@@ -850,6 +850,9 @@ def build(slug, out_root, only=None, clips_root=None):
                         facts.insert(1 if facts else 0, plan_line)
                 if dom:
                     facts.insert(0, DT.label(dom))    # first, so nothing is read before it
+                elif (rows.get(bid) or {}).get("plan") and (rows.get(bid) or {}).get("note"):
+                    # a plan whose balls include Cricket-21 first-class cricket says so first
+                    facts.insert(0, rows[bid]["note"])
                 lhb = (meta.get("hand") or "").upper().startswith("L")
                 sub = " · ".join(["Left-hander" if lhb else "Right-hander"]
                                  + ([meta["role"].lower()] if meta.get("role") else []))

@@ -100,7 +100,12 @@ SERVED_COMPETITIONS = ("Ranji", "Duleep", "Hazare", "Irani", "India A", "South A
                        # one-dayers. "One-Day Cup 2024" and "2026" carry no other word, so they are
                        # prefixes (SERVED_PREFIXES): as a substring "One-Day Cup 20" would take the
                        # ECB Womens One-Day Cup as well. South Africa A in England is served above.
-                       "Royal London One-Day Cup", "One Day Cup (England)", "England Lions")
+                       "Royal London One-Day Cup", "One Day Cup (England)", "England Lions",
+                       # New Zealand's first-class cricket, for the New Zealand home Test packs (Tom,
+                       # 25-11-2026): the Plunket Shield and the NZ A unofficial Tests. The names
+                       # carry the side ("New Zealand A in", "New Zealand A v") so the NZ A WOMEN's
+                       # series are not matched. "India A in New Zealand" is served by "India A".
+                       "Plunket Shield", "New Zealand A in", "New Zealand A v")
 # Matched at the START of the competition name (LIKE 'x%'), for names too generic for a substring.
 # The T20 Blast names (Coles, Jack and Thomas Rew in the England T20I packs, Tom 16-11-2026) are
 # prefixes for the same reason as the One-Day Cup: "Vitality Blast" as a substring also matches
@@ -272,7 +277,7 @@ _DOMESTIC_COUNTRY = (("CSA ", "South Africa"), ("SA20", "South Africa"),
                      ("Vitality Blast", "England"), ("T20 Blast", "England"),
                      ("Bangladesh Cricket League", "Bangladesh"),
                      ("National Cricket League", "Bangladesh"),
-                     ("Zimbabwe Twenty20", "Zimbabwe"))
+                     ("Zimbabwe Twenty20", "Zimbabwe"), ("Plunket Shield", "New Zealand"))
 _TOUR_HOST = re.compile(r"\bin ([A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)*?)(?: A)?"
                         r"(?= unofficial| Test| ODI| T20I| T20| Series| \d|$)")
 
@@ -296,6 +301,10 @@ def competition_names(rows):
         n = str(r.get("competition") or "")
         if " A in South Africa" in n:
             n = "A-team series in South Africa"     # not "Sri Lanka A tours": the batter is at home
+        elif " A in New Zealand" in n:
+            n = "A-team series in New Zealand"      # India A at New Zealand's home, not "India A tours"
+        elif n.startswith("New Zealand A v "):
+            n = "New Zealand A series"              # "New Zealand A v Australia A Unofficial Test Series"
         elif " A in " in n:
             n = n.split(" in ", 1)[0] + " tours"
         elif n.startswith("CSA ") and "Day" in n:

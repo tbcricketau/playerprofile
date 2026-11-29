@@ -190,6 +190,21 @@ def _threat(P):
     }
 
 
+def _c21_domestic_note(bid, fmt, group, balls):
+    """"N of the M balls here are first-class cricket (Plunket Shield, ...), from Cricket-21." — said
+    on a senior-level row whose figures include Cricket-21 domestic or A-team balls against this
+    bowler group (New Zealand home Tests, 25-11-2026: Ravindra's left-arm pace plan is 160 balls,
+    66 of them Tests). "" when none of the balls are domestic."""
+    import c21_source as C
+    types = (MACRO_GROUPS.get(group) or BOWLER_GROUPS.get(group) or (set(),))[0]
+    dom = [r for r in C.domestic_rows(C.load_batter_deliveries(bid, fmt))
+           if r.get("bowler_type_simple") in types
+           and str(r.get("legal_ball")).strip().lower() in ("1", "true", "1.0")]
+    if not dom:
+        return ""
+    return f"{len(dom)} of the {balls} balls here are {C.record_phrase(dom)}, from Cricket-21."
+
+
 def build(opp, group, only=None, fmt="Test", level="international", source="warehouse",
           before=None):
     """`only` = batter ids to (re)build, merging into the existing overview and leaving every other
@@ -257,6 +272,10 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
                      "threat": _threat(P) if balls else None})
         if dom:
             rows[-1]["note"] = DT.label(dom)
+        elif source != "warehouse" and level == "international" and balls:
+            note = _c21_domestic_note(bid, fmt, group, balls)
+            if note:
+                rows[-1]["note"] = note
         # Short balls from ONE pace sub-type are too few to rate, so fall back to the batter's
         # whole pace record for that column and say so — an unanswered bouncer question is worse
         # than a wider-but-labelled one.
