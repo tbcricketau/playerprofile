@@ -1641,7 +1641,37 @@ build turned up, each fixed in code:
   every page. It is script text, not a link.
 
 Open: Connolly, Rocchiccioli, Bartlett and Fisher have no Test delivery profile and so no
-match-ups. Devon Conway has no headshot. One refresh is due before 09-12 with head-to-head frozen.
+match-ups. One refresh is due before 09-12 with head-to-head frozen. Devon Conway's headshot was
+added 25-11 (CA:3692, one-day kit, cricket-core `0b212d0`).
+
+**First-class cricket from Cricket-21 for the left-arm pace plans (Tom, 25-11-2026).** Left-arm pace
+against the 20 New Zealand batters with a Test record was 2,316 Test balls. The portal had no NZ
+domestic cricket in the mirror, so 13 competitions were imported (`bulk_import.py --comps
+1456,1501,1561,1641,1705,1796,1562,1677,1496,1668,1735,1536,1792`: six Plunket Shield seasons, six NZ A
+unofficial Test series and India A in New Zealand 2026). 50 matches and 69,950 balls came in, which
+adds 449 left-arm pace balls (2,765 in all). Plunket Shield 2025/26 and 2026/27 and NZ A in India 2022
+and Sri Lanka 2026 are on the portal with **no coded balls**, so they add nothing until the vendor codes
+them. A re-import then picks them up (`bulk_import.py` skips matches already present).
+
+- `c21_source.SERVED_COMPETITIONS` gained "Plunket Shield", "New Zealand A in" and "New Zealand A v"
+  (side named, so NZ A Women are not matched). `c21_player_map.json` gained the 20 batters, matched on
+  name and team in the mirror's NZ matches (the mirror holds no date of birth, so the usual
+  DOB check was not possible), multi-day ids only, `c21_ids_white` empty so no one-day read is attributed.
+  `build_c21_player_map.py` is India-only and rewrites the whole file, so these were merged by a script
+  that proved every existing entry unchanged. Not mapped: O'Rourke (no C21 record).
+- **Left-arm pace only.** `build_overview.py --group left_pace --source both --only <13 ids>` rebuilt
+  those rows and nothing else. Pack figures, the about file and every other plan type still read Tests
+  alone. A row whose balls include first-class cricket says so (`_c21_domestic_note`): "49 of the 720
+  balls here are first-class cricket (Plunket Shield), from Cricket-21." The hub shows it first in the
+  batter's facts when the row has a plan, Scouting's Pace pack shows it before the plan.
+- **Result: one new plan, not three.** The plan needs a length bucket and a line bucket of 40 balls
+  each (`plan_facts`), and the added balls spread thin across buckets. Mitchell (171 to 183 balls) now
+  has one. Ravindra (66 to 158), Santner (89 to 169) and Phillips (47 to 92) have more balls and still
+  no plan. Left-arm pace plans: 6 of 21, from 5. The gate was not lowered.
+- Smith, Foulkes, Sears, O'Rourke and Fisher have no left-arm pace balls in either source, Conway,
+  Young and Bracewell no first-class ones. The `!! suspect a failed build` line on Smith is real data.
+- The mirror on the box was replaced from the laptop's (204 MB, the old one is `~/tmp/cricket21_mirror_before_nz2511.sqlite`).
+  Steps file `~/build_logs/nz_3011.steps`.
 
 ### The hub half — the Scouting page's Archive (04-10-2026)
 
