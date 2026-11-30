@@ -252,6 +252,10 @@ _ORDER = {
 }
 
 
+LENLINE_MIN = 40       # balls a length or line group needs to be listed. build_overview --bucket-floor
+                       # lowers it for one build (New Zealand left-arm pace, 30-11-2026)
+
+
 def dimension_split(rows: list, key: str, min_balls: int = 40) -> list:
     """Split faced deliveries by a categorical row key -> per-bucket batting stats. Ordered by
     the natural zone order where we have one, else by vulnerability (false-shot % desc). Buckets
@@ -508,8 +512,8 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
         "seam":  dimension_split(arows, "seam_dir"),
         "swing": dimension_split(arows, "swing_dir"),
         "speed": dimension_split(arows, "speed_band") if is_pace_dims else [],
-        "length": dimension_split(arows, "length_band"),
-        "line":  dimension_split(arows, "line_region"),
+        "length": dimension_split(arows, "length_band", min_balls=LENLINE_MIN),
+        "line":  dimension_split(arows, "line_region", min_balls=LENLINE_MIN),
         "over_round": dimension_split(arows, "is_round", min_balls=60),
         "stroke": dimension_split(arows, "stroke_family", min_balls=25),
     }

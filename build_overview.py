@@ -17,6 +17,7 @@ import os
 import time
 
 from batter_profile import build_batter_profile, BOWLER_GROUPS, MACRO_GROUPS
+import batting_report
 from batting_report import plan_sentence, plan_facts
 import field_engine
 
@@ -206,7 +207,7 @@ def _c21_domestic_note(bid, fmt, group, balls):
 
 
 def build(opp, group, only=None, fmt="Test", level="international", source="warehouse",
-          before=None):
+          before=None, fallback_floor=None):
     """`only` = batter ids to (re)build, merging into the existing overview and leaving every other
     row as it was. Adding one player to a squad shouldn't re-profile the whole opposition.
     `before` (ISO date) profiles every batter as they stood before that day — see
@@ -260,6 +261,21 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
                                                 source=source, before=before).get("dims")
             except Exception as e:
                 print(f"     ! spin baseline for {name}: {type(e).__name__}")
+        # A row with no plan at the usual 40-ball floor is tried again at the lower one, so a plan
+        # that already exists is never replaced by one resting on a thinner group (Tom, 30-11-2026)
+        floored = False
+        if fallback_floor and not thin and not plan_sentence(P, baseline=baseline):
+            import batter_profile
+            try:
+                batting_report.BUCKET_FLOOR = batter_profile.LENLINE_MIN = fallback_floor
+                P2 = build_batter_profile(bid, group=group, fmt=fmt, level=lvl,
+                                          source=source, before=before)
+                if plan_sentence(P2, baseline=baseline):
+                    P, floored = P2, True
+            except Exception as e:
+                print(f"     ! lower-floor retry for {name}: {type(e).__name__}")
+            finally:
+                batting_report.BUCKET_FLOOR = batter_profile.LENLINE_MIN = 40
         rows.append({"bid": bid, "name": name,
                      "sub": " · ".join(x for x in (meta.get("hand"), meta.get("role")) if x),
                      "balls": balls,
@@ -276,6 +292,21 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
             note = _c21_domestic_note(bid, fmt, group, balls)
             if note:
                 rows[-1]["note"] = note
+        # a plan that only exists because the bucket floor was lowered says what it rests on
+        # (Tom, 30-11-2026: 30 balls for the New Zealand left-arm pace rows)
+        if floored and rows[-1]["plan"]:
+            dims = P["dims"]
+            sizes = []
+            for k in ("length", "line"):         # the group each half of the plan picked
+                cand = [d for d in dims.get(k, []) if d.get("avg") is not None]
+                if cand:
+                    w = min(cand, key=lambda d: d["avg"])
+                    if w["balls"] < 40:
+                        sizes.append(w["balls"])
+            small = f"{min(sizes)} balls" if sizes else "fewer than 40 balls"
+            note_thin = (f"Thin sample: this plan rests on a length or line group of {small}, "
+                         f"where a plan usually needs 40 or more.")
+            rows[-1]["note"] = (rows[-1]["note"] + " " + note_thin) if rows[-1].get("note") else note_thin
         # Short balls from ONE pace sub-type are too few to rate, so fall back to the batter's
         # whole pace record for that column and say so — an unanswered bouncer question is worse
         # than a wider-but-labelled one.
@@ -441,6 +472,10 @@ def main():
     ap.add_argument("--before", default=None, metavar="YYYY-MM-DD",
                     help="profile every batter as they stood before this date — for a mid-series "
                          "fix that must not pull in the games just played")
+    ap.add_argument("--bucket-floor", type=int, default=None, metavar="N",
+                    help="a row with no plan at the usual 40 balls per length or line group is tried "
+                         "again at N. A plan that rests on a group under 40 says so in its note. "
+                         "Rows that already have a plan are not touched")
     ap.add_argument("--html-only", action="store_true",
                     help="re-render the page from the existing JSON (no warehouse)")
     a = ap.parse_args()
@@ -448,7 +483,8 @@ def main():
         render_only(a.opp, a.group)
         return
     build(a.opp, a.group, only=[x.strip() for x in a.only.split(",") if x.strip()] or None,
-          fmt=a.fmt, level=a.level, source=a.source, before=a.before)
+          fmt=a.fmt, level=a.level, source=a.source, before=a.before,
+          fallback_floor=a.bucket_floor)
 
 
 if __name__ == "__main__":

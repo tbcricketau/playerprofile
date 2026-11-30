@@ -425,9 +425,13 @@ def _dim_rows(dim: list, key: str, is_spin: bool = False) -> list:
     return rows
 
 
+BUCKET_FLOOR = 40       # balls a length or line bucket needs before a plan can rest on it.
+                        # build_overview --bucket-floor lowers it for one build (NZ left-arm pace, 30-11-2026)
+
+
 def _worst(dim: list, by="avg"):
-    """Most vulnerable bucket in a dimension (lowest avg / highest dis-rate), min 40 balls."""
-    cand = [d for d in dim if d["balls"] >= 40 and d.get("avg") is not None]
+    """Most vulnerable bucket in a dimension (lowest avg / highest dis-rate), min BUCKET_FLOOR balls."""
+    cand = [d for d in dim if d["balls"] >= BUCKET_FLOOR and d.get("avg") is not None]
     if not cand:
         return None
     return min(cand, key=lambda d: d["avg"]) if by == "avg" else max(cand, key=lambda d: d["dismissal_per100"] or 0)
