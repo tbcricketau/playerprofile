@@ -264,6 +264,7 @@ class Run:
         self.findings = []         # dict rows
         self.read = set()          # every file the gate opened and accounted for
         self.unknown = []
+        self.index_links = []      # (index page, its folder, the page it links)
 
     def reel(self, surface, page, ctx, key, title, items, want):
         self.reels.append((surface, page, ctx, key, title, items, want))
@@ -455,10 +456,73 @@ def collect_coach(root, slug, run):
                 run.reel("A4 report", r, stem, k, pl["title"], pl["items"], w)
             continue
 
+        # ── a frozen portal copy's attack cards: how bowlers have gone at one of our batters ──
+        if d == "attacked-our-squad" and fn.endswith(".html"):
+            if fn.endswith("-vision.html"):
+                containers.add(p)
+                continue
+            run.read.add(p)
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S)
+            import html as _html
+            nm = _html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip().lower() if h1 else ""
+            players = json.load(open(os.path.join(HERE, "players.json"), encoding="utf-8"))
+            pid = next((i for i, rec in players.items() if (rec.get("name") or "").lower() == nm), None)
+            if pid is None:
+                run.fail("attack card", r, nm, "", "BLIND", 0, 0, "the page's player resolves to no id, so no reel on it can be checked")
+                continue
+            vp = p[:-len(".html")] + "-vision.html"
+            pls, src = _page_playlists(vp) if os.path.exists(vp) else (None, vp)
+            if pls is None:
+                pls, src = _page_playlists(p, text)
+            containers.add(src)
+            keys = set(re.findall(r'-vision\.html#([A-Za-z0-9_]+)', text)) | set(re.findall(r'data-pl=[\'"]([^\'"]+)[\'"]', text))
+            for k in sorted(keys):
+                pl = (pls or {}).get(k)
+                if not pl:
+                    run.fail("attack card", r, nm, k, "MISSING", 0, 0, "the button's reel is not on the vision page")
+                    continue
+                want = {"striker": str(pid), "page_fmt": "Test"}      # attack cards read Tests
+                m3 = re.match(r"^c\d+([ps])\d+$", k)
+                if m3:                                               # a plan cell of the pace or the spin table
+                    want["family"] = "pace" if m3.group(1) == "p" else "spin"
+                elif not re.match(r"^s\d+$", k):
+                    run.fail("attack card", r, nm, k, "UNKNOWN-REEL", 0, len(pl["items"]), "a reel key this gate has no rule for")
+                    continue
+                run.reel("attack card", r, nm, k, pl["title"], pl["items"], want)
+            continue
+
+        # ── an index of reports: it plays nothing itself, so every report it links must be one this
+        # gate reads, and a folder that names a scope must link reports of that scope ──
+        if fn == "index.html":
+            run.read.add(p)
+            for href in sorted(set(re.findall(r'href="([^"#?]+\.html)', text))):
+                if href.startswith(("http", "/")):
+                    continue
+                tgt = os.path.normpath(os.path.join(os.path.dirname(p), href))
+                run.index_links.append((r, d, tgt))
+            continue
+
         # ── anything else that carries vision is a surface nobody taught this gate ──
         if fn in ("nav.json",):
             continue
         run.unknown.append(r)
+
+    for r, d, tgt in run.index_links:
+        if not os.path.exists(tgt):
+            continue                                    # a dead link is check_site's to report
+        if tgt not in run.read and tgt not in containers and carries_vision(_read(tgt), os.path.basename(tgt)):
+            run.fail("report index", r, "", "", "UNKNOWN-SURFACE", 0, 0, f"links a page that carries vision and no rule reads: {rel(tgt)}")
+        stem = re.sub(r"\.(pmode|player)$", "", os.path.basename(tgt)[:-len(".html")])
+        top = d.split("/")[0]
+        if top.startswith("batters-to-") and "_batting_" in stem:
+            fam = top.rsplit("-", 1)[-1]
+            m4 = re.search(r"_vs_([a-z_]+)$", stem)
+            if not m4 or (m4.group(1) != fam and FAMILY.get(m4.group(1)) != fam):
+                run.fail("report index", r, top, "", "INDEX-SCOPE", 0, 0, f"a {fam} folder links a report that is not against {fam}: {os.path.basename(tgt)}")
+        if top.startswith("bowlers-vs-") and "_bowling_" in stem:
+            hand = top.rsplit("-", 1)[-1]
+            if not stem.endswith("_" + hand):
+                run.fail("report index", r, top, "", "INDEX-SCOPE", 0, 0, f"a {hand} folder links a report that is not to {hand}: {os.path.basename(tgt)}")
 
     # a sidecar nothing links is not served to anyone through a button, but it is still uploaded
     for p in sorted(files):

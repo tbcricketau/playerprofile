@@ -531,7 +531,20 @@ clip had no format and the red-v-white check skipped it. `vision_gate.match_fmt`
 own length first, and a clip whose format still cannot be told is a refusal in both gates.
 
 **Adding a page that plays footage** means teaching `vision_gate.collect_coach` its rule, or the
-upload refuses it. That is the point.
+upload refuses it. That is the point. It refused three page kinds on its first day (the frozen
+copies' group index pages and Bangladesh's attack cards), which is how they got rules: an index
+must link only reports the gate reads, and a `batters-to-spin` or `bowlers-vs-lhb` folder only
+reports of that scope. An attack card's reels are that batter's, in Tests, pace cells from pace.
+
+**State on 30-11-2026, every series in storage read:** New Zealand rebuilt (1,553 reels, 12,116
+clips) · England ODI, England T20I, South Africa Test and South Africa ODI repaired with
+`rescope_web.py` and a coach rebuild from the same data files (card data identical apart from
+vision, checked field by field) · Bangladesh and Zimbabwe frozen copies clean as they stood
+(1,148 reels) · hub and Pages packs of the three active series clean (9,610 reels). 0 findings
+on all of it. The laptop's `coach_build` still holds the pages from before the fix for every
+series but New Zealand's earlier build: the uploader refuses them, so rebuild or copy from the box
+before uploading from there. The England series' tab reels are the thinner re-scoped ones (ODI
+550 clips under tabs from 1,945) until their next normal rebuild.
 
 ## Vision reels are scoped to the EXACT bowler type — and say when they aren't
 
