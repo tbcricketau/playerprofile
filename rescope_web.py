@@ -113,14 +113,51 @@ def rescope(slug, root=None, dry=False):
     return tot
 
 
+def replan(slug, root=None, dry=False):
+    """The same narrow repair for the Pace and Spin plan packs of a series whose data files are no
+    longer here to rebuild from (South Africa ODI, frozen out of series.json): each technique on
+    each card gets its own vision page, cut from the batter's re-scoped web clips, and the one
+    all-bowling link per batter goes. Nothing else in the card data is touched."""
+    from build_coach_site import _batter_vision, _file_version, PACK_JS
+    base = os.path.join(root or os.path.join(HERE, "coach_build"), "coach", slug)
+    n = v = 0
+    for fn in ("pace.html", "spin.html"):
+        p = os.path.join(base, "plans", fn)
+        if not os.path.exists(p):
+            continue
+        text = open(p, encoding="utf-8").read()
+        m = re.search(r"(window\.PK=)(\{.*?\})(;</script>)", text, re.S)
+        if not m:
+            raise SystemExit(f"rescope_web: {slug}/plans/{fn} has no card data")
+        pk = json.loads(m.group(2))
+        labels = {g["key"]: g.get("long") or g.get("label") or g["key"] for g in pk.get("groups", [])}
+        for b in pk.get("batters", []):
+            b.pop("vision", None)
+            for g, row in (b.get("groups") or {}).items():
+                n += 1
+                row["vision"] = "" if dry else _batter_vision(base, str(b["id"]), b.get("name") or "", g, labels.get(g, g))
+                v += bool(row["vision"])
+        new = (text[:m.start()] + m.group(1) + json.dumps(pk, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+               + m.group(3) + text[m.end():])
+        new = re.sub(r'src="/coach/pack\.js\?v=[^"]*"', f'src="/coach/pack.js?v={_file_version(PACK_JS)}"', new)
+        if not dry:
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(new)
+    print(f"  {slug}: plan packs re-linked, {v} of {n} technique cards with a vision page of their own" + (" (dry run)" if dry else ""))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug", nargs="+")
     ap.add_argument("--root", help="the folder holding coach/ (default coach_build)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--plans", action="store_true",
+                    help="also re-link the Pace and Spin plan packs in place (a series that cannot be rebuilt)")
     a = ap.parse_args()
     for s in a.slug:
         rescope(s, a.root, a.dry_run)
+        if a.plans:
+            replan(s, a.root, a.dry_run)
     return 0
 
 

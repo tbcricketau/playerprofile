@@ -416,8 +416,9 @@ def collect_coach(root, slug, run):
             containers.add(p)
             continue
 
-        # ── reports/: the A4 reports, their print and gallery pages ──
-        if d == "reports":
+        # ── the A4 reports, their print and gallery pages: reports/ in a coach build, and a group
+        # folder (pace/, spin/, batters/) in a frozen portal copy. Told by the file name. ──
+        if d == "reports" or re.search(r"_(batting|bowling)_", fn):
             if fn.endswith(".clips.json"):
                 containers.add(p)
                 continue
