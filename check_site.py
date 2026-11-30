@@ -39,7 +39,10 @@ _CLIP_SRC = re.compile(r'const (?:VM_SRC|PL_SRC) = "([^"]+)"')
 # check meant to catch an expired SAS could therefore never pass a Fairplay bundle at all, and it
 # refused the Zimbabwe packs on 2026-09-11 with a token that served 200 when probed directly.
 _EXTERNAL = re.compile(r'"(https://[^"]+?\.(?:mp4|MP4|png|jpg|jpeg)(?:\?[^"]*)?)"')
-_SKIP = ("http://", "https://", "data:", "#", "mailto:", "javascript:")
+# "${": a link inside a script's template string (the web reports' `href="${editHref(...)}"`), which
+# is code and not a link. It read as a dead link on every web report, 131 a series, so a coach
+# build never came back clean and a real dead link would have sat in that noise (30-11-2026).
+_SKIP = ("http://", "https://", "data:", "#", "mailto:", "javascript:", "${")
 # The coach view (04-10-2026) links by path from the site root - /coach/<slug>/plans/pace.html - since
 # its pages sit at different depths and the planner, which the app renders itself, links back to them.
 # Those resolve against the bundle. These first segments are the app's own routes, not files in any
