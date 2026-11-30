@@ -263,14 +263,19 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
                 print(f"     ! spin baseline for {name}: {type(e).__name__}")
         # A row with no plan at the usual 40-ball floor is tried again at the lower one, so a plan
         # that already exists is never replaced by one resting on a thinner group (Tom, 30-11-2026)
-        floored = False
+        # The plan and its facts are read WHILE the floor is lowered: the length and line groups
+        # picked from a thin group are dropped again by the usual 40 (the first run of this on the
+        # box wrote no plan for Ravindra or Santner for exactly that reason).
+        floored, fl_plan, fl_facts = False, None, []
         if fallback_floor and not thin and not plan_sentence(P, baseline=baseline):
             import batter_profile
             try:
                 batting_report.BUCKET_FLOOR = batter_profile.LENLINE_MIN = fallback_floor
                 P2 = build_batter_profile(bid, group=group, fmt=fmt, level=lvl,
                                           source=source, before=before)
-                if plan_sentence(P2, baseline=baseline):
+                fl_plan = plan_sentence(P2, baseline=baseline)
+                if fl_plan:
+                    fl_facts = plan_facts(P2, baseline=baseline)
                     P, floored = P2, True
             except Exception as e:
                 print(f"     ! lower-floor retry for {name}: {type(e).__name__}")
@@ -279,9 +284,9 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
         rows.append({"bid": bid, "name": name,
                      "sub": " · ".join(x for x in (meta.get("hand"), meta.get("role")) if x),
                      "balls": balls,
-                     "plan": None if thin else plan_sentence(P, baseline=baseline),
+                     "plan": None if thin else (fl_plan if floored else plan_sentence(P, baseline=baseline)),
                      # the same line as labelled facts, for pages that set them out as rows
-                     "facts": [] if thin else plan_facts(P, baseline=baseline),
+                     "facts": [] if thin else (fl_facts if floored else plan_facts(P, baseline=baseline)),
                      "field": None if thin else _field_parts(P, group, fmt),
                      "fields": [] if thin else _field_images(
                          P, group, os.path.join(HERE, "reports", "fields", opp, group), bid, fmt),
