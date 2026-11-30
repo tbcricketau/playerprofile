@@ -1653,9 +1653,21 @@ added 25-11 (CA:3692, one-day kit, cricket-core `0b212d0`).
   (`batting_report.BUCKET_FLOOR` and `batter_profile.LENLINE_MIN`) for a row that has no plan at 40,
   reads the plan while they are lowered, and restores 40. A row that already has a plan is untouched
   (19 of 21 rows byte-equal). Ravindra (38-ball line group) and Santner (32) gained plans, each with a
-  "Thin sample" line in its note. Phillips did not: 92 balls, no length group reaches even 25 because
-  most carry no recorded length. Left-arm pace plans are 8 of 21. The earlier note that the added
+  "Thin sample" line in its note. Phillips did not: 92 balls, of which 49 have a measured length
+  (Full 14, Good length 19, Back of a length 12, Short 4) and 45 are Otago Plunket Shield balls
+  (24-02-2023 v Wellington, 05-03-2023 v Canterbury) that Cricket-21 did not track (length at its
+  −1810 mm untracked placeholder). Left-arm pace plans are 8 of 21. The earlier note that the added
   balls "spread thin across buckets" was half the cause, the 40-ball group minimum was the other half.
+- **Phillips's plan is from his ODI record** (Tom, atq 30-11-2026, "can we get some ODI data to use").
+  `build_overview --odi-plan-for 4090006` gives a named batter with no Test plan one from ODIs
+  (158 balls, 6 dismissals), the plan text leading "ODI record, not Test (…)" so no page can show it
+  as a Test plan, and the note saying 49 of 92 balls have a measured length. Never for a batter who
+  has a plan. CricViz was checked first and does hold both Otago matches with all 45 balls, but it
+  carries a coder's length label ("length ball", "full") and no measured length or line. Against
+  1,718 measured balls on three ODIs both sources hold, the labels run in order (median 4.0 m full,
+  6.1 length ball, 8.1 back of a length) with wide overlap. Using them would give groups of about 30
+  balls with one dismissal each, so it was not built. Box run `box_nz_3011d.sh`, gates clean, 3 files
+  uploaded (Starc's pack, the players page, the coach Pace plans).
 - **Borrowed shapes** are named in `matchupmodel/shape_supplements.json` under `Test:international`,
   now with an optional `type` so a bowler with no balls in the scope can still be asked
   (Rocchiccioli has none): Connolly left orthodox from his own 108 Tests, Rocchiccioli off spin from
