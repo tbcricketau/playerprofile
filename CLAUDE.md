@@ -1644,7 +1644,32 @@ Open: Connolly, Rocchiccioli and Fisher have no Test delivery profile and so no
 match-ups. One refresh is due before 09-12 with head-to-head frozen. Devon Conway's headshot was
 added 25-11 (CA:3692, one-day kit, cricket-core `0b212d0`).
 
-**Tom's calls, atq 30-11-2026. Decided, none built yet.**
+**Tom's calls, atq 30-11-2026. Built and uploaded the same day** (box runs `box_nz_3011b.sh` and
+`box_nz_3011c.sh`, steps `~/build_logs/nz_3011b.steps` and `nz_3011c.steps`, every gate clean, fieldplans
+0 lost and 0 changed). What each one turned out to be:
+- **The 30-ball floor is two thresholds, not one.** `batting_report._worst` wanted 40 balls, but
+  `batter_profile.dimension_split` had already dropped every length and line group under 40, so
+  lowering `_worst` alone changed nothing. `build_overview --bucket-floor 30` now lowers both
+  (`batting_report.BUCKET_FLOOR` and `batter_profile.LENLINE_MIN`) for a row that has no plan at 40,
+  reads the plan while they are lowered, and restores 40. A row that already has a plan is untouched
+  (19 of 21 rows byte-equal). Ravindra (38-ball line group) and Santner (32) gained plans, each with a
+  "Thin sample" line in its note. Phillips did not: 92 balls, no length group reaches even 25 because
+  most carry no recorded length. Left-arm pace plans are 8 of 21. The earlier note that the added
+  balls "spread thin across buckets" was half the cause, the 40-ball group minimum was the other half.
+- **Borrowed shapes** are named in `matchupmodel/shape_supplements.json` under `Test:international`,
+  now with an optional `type` so a bowler with no balls in the scope can still be asked
+  (Rocchiccioli has none): Connolly left orthodox from his own 108 Tests, Rocchiccioli off spin from
+  1,427 tracked first-class balls, Fisher right pace from 239 ODI balls (his 71 Tests are untracked).
+  Their 50 rows were merged onto the existing bowler profile and the other 8,215 rows left as they
+  were, so no other bowler's shape moved. Outcomes are not borrowed.
+- **Bartlett** left the packs, planner and hub (20 players on the squad index). His 39 old hub pages
+  were moved to `~/hub_stale_3011`, not deleted. Uploaded pages stay in storage, unlinked.
+- **Leg spin**: `leg_spin_individual_opposition_v1.0.pptx` (12 batters), planner pack added to the
+  manifest and uploaded (25 files). The other four packs in the manifest were identical to the box's.
+  `build_individual_packs.py --packs leg_spin` builds it, a bare run still builds the four.
+- **Still to do**: the deck covers (fixtures needed from Tom) and the decks' v1.2.
+
+Original calls:
 - **Xavier Bartlett is out injured** and came off our roster the same day (`not_picked` in
   `squads.json`, 20 left). `fieldbackup.py who 2840029` found nothing saved against him. His pages
   leave the packs, planner and decks at the next rebuild.
