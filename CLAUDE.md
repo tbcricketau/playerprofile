@@ -1640,9 +1640,23 @@ build turned up, each fixed in code:
 - `check_site coach_build` reports the web reports' `${editHref(...)}` template as a dead link on
   every page. It is script text, not a link.
 
-Open: Connolly, Rocchiccioli, Bartlett and Fisher have no Test delivery profile and so no
+Open: Connolly, Rocchiccioli and Fisher have no Test delivery profile and so no
 match-ups. One refresh is due before 09-12 with head-to-head frozen. Devon Conway's headshot was
 added 25-11 (CA:3692, one-day kit, cricket-core `0b212d0`).
+
+**Tom's calls, atq 30-11-2026. Decided, none built yet.**
+- **Xavier Bartlett is out injured** and came off our roster the same day (`not_picked` in
+  `squads.json`, 20 left). `fieldbackup.py who 2840029` found nothing saved against him. His pages
+  leave the packs, planner and decks at the next rebuild.
+- **Thin left-arm pace plans:** the bucket floor drops from 40 to 30 balls for this series' left-arm
+  pace overview rows only, through a per-build setting so no other series or plan type moves. A plan
+  resting on fewer than 40 per bucket says so on its card. Check Ravindra, Santner and Phillips
+  before anything goes up.
+- **Mitchell Hay is not added.** Our side stays the selection planner's wider squad.
+- **Connolly, Rocchiccioli and Fisher get a borrowed shape** for match-ups, as Mitch Owen did: where
+  the ball pitches comes from the nearest cricket held, outcomes are never borrowed, the card says so.
+- **Deck covers carry every Test's dates and venue.** The fixtures need confirming first.
+- **A leg-spin deck and a leg-spin planner pack are built**, beside what exists, nothing regenerated.
 
 **First-class cricket from Cricket-21 for the left-arm pace plans (Tom, 25-11-2026).** Left-arm pace
 against the 20 New Zealand batters with a Test record was 2,316 Test balls. The portal had no NZ
