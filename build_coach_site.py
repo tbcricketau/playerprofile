@@ -257,15 +257,30 @@ def _bowler_vision(root, bid, name, about, variations=None):
     card shows the same button on both sides of the segment."""
     from cricket_core.video import build_player_html, playlist_item, resolve_playlist
     keys = {"stock": "stock", "wicket": "wkt", "new_ball": "nb"}
-    playlists, titles, counts = {}, {}, {"RHB": {}, "LHB": {}}
+    playlists, titles, counts = {}, {}, {"RHB": {}, "LHB": {}, "notes": {}}
+    words = {"rhb": "right-handers", "lhb": "left-handers"}
     for h, word in (("RHB", "right-handers"), ("LHB", "left-handers")):
         for kind, title in _REELS:
             clips = [e for e in (about.get(f"{kind}_clips_{h.lower()}") or []) if e.get("clip_stem") or e.get("url")]
             if not clips:
                 continue
+            # The builder's DECLARED fallbacks (build_opponent_about._store_hand_reels): a bowler with
+            # no footage to this hand shows the other hand's reel, and a thin record borrows a phase
+            # of another format. The packs star and footnote both. Here they went out under the plain
+            # label until 30-11-2026: Blair Tickner's "Wickets" to left-handers was nine balls to
+            # right-handers. Now the button, the page title and each caption say what the reel is,
+            # and `notes` tells vision_gate.py what was declared, so it holds the clips to that.
+            xh = str(about.get(f"clip_hand_{kind}_{h.lower()}") or "").lower()
+            xf = str(about.get(f"clip_format_{kind}_{h.lower()}") or "")
+            shown = words.get(xh, word)
+            fword = ("" if not xf else str(about.get("c21_words") or "Cricket-21") if xf == "C21"
+                     else "T20 league" if xf == "T20" else xf)
+            said = " · ".join(x for x in ((f"to {shown}" if xh in words and xh != h.lower() else ""),
+                                          (f"{fword} footage" if fword else "")) if x)
             items = []
             for i, e in enumerate(clips):
-                it = playlist_item(e.get("delivery_id"), e.get("clip_stem"), caption=f"{title} to {word} · {i + 1} of {len(clips)}")
+                it = playlist_item(e.get("delivery_id"), e.get("clip_stem"),
+                                   caption=f"{title} to {shown}{' · ' + fword + ' footage' if fword else ''} · {i + 1} of {len(clips)}")
                 if not e.get("clip_stem") and e.get("url"):
                     it["url"] = e["url"]
                 items.append(it)
@@ -273,8 +288,12 @@ def _bowler_vision(root, bid, name, about, variations=None):
             if avail:
                 key = keys[kind] + h[0]
                 playlists[key] = resolved
-                titles[key] = f"{title} to {word}"
+                titles[key] = f"{title} to {shown}" + (f" · {fword} footage" if fword else "")
                 counts[h][kind] = avail
+                if said:
+                    counts["notes"][key] = {"label": said,
+                                            "hand": xh if xh in words and xh != h.lower() else "",
+                                            "fmt": {"T20I": "T20"}.get(xf, xf) if xf in ("Test", "ODI", "T20", "T20I") else ""}
     v = (variations or {}).get(str(bid)) or {}
     vclips = [c for c in (v.get("clips") or []) if c.get("url")]
     if vclips:
@@ -367,6 +386,34 @@ def _landing(title, href):
             f'<p><a href="{h}">{_html.escape(title)}</a></p>')
 
 
+def _batter_vision(root, pid, name, group, label):
+    """vision/bat_<pid>_<group>.html: one batter's reels against ONE bowling type, for the Vision
+    button on that technique's card. Returns the link from a plans page, or '' with no footage.
+
+    The reels are the web report's own for that type tab (`web/batting_<pid>.clips.json`, keys
+    ending `__<group>`, built by report_web.py from that type's rows alone), so the card and the
+    report's tab play the same clips. **Build the web reports before the coach view.**
+
+    Until 30-11-2026 every card on the Pace pack and the Spin pack, on every technique, opened the
+    batter's one all-bowling playlist page: 83% of the clips a New Zealand Spin card opened were
+    pace. `vision_gate.py` now resolves every clip behind this link and refuses any that is not
+    faced by this batter from this type."""
+    out = os.path.join(root, "vision", f"bat_{pid}_{group}.html")
+    side = os.path.join(root, "web", f"batting_{pid}.clips.json")
+    sx = f"__{group}"
+    d = json.load(open(side, encoding="utf-8")) if os.path.exists(side) else {}
+    pls = {k[:-len(sx)]: v["items"] for k, v in d.items() if k.endswith(sx) and v.get("items")}
+    if not pls:
+        if os.path.exists(out):
+            os.remove(out)              # the last build's page for a technique that has no clips now
+        return ""
+    from cricket_core.video import build_player_html
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    build_player_html(pls, out, title=name, subtitle=f"Against {label}",
+                      titles={k[:-len(sx)]: v.get("title") or "" for k, v in d.items() if k.endswith(sx)})
+    return f"../vision/bat_{pid}_{group}.html"
+
+
 def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planner, heads):
     """Write plans/<pack>.html from the group overviews. Returns False when the series has no
     overview for the pack's macro group (a white-ball squad with no spin plan, say)."""
@@ -393,15 +440,12 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
         sub = (base.get("sub") or meta.get("hand") or "").split(" · ")
         hand, role = sub[0], (sub[1] if len(sub) > 1 else (meta.get("role") or ""))
         hit = _pick(smap, pid, "batting", fmt, level)
-        report = vision = ""
+        report = ""
         if hit:
             b = hit[1]
             if os.path.exists(os.path.join(root, "reports", f"{b}.html")):
                 report = f"../reports/{b}.html"
         report = _report_href(root, "batting", pid, report)
-        if hit:
-            if os.path.exists(os.path.join(root, "reports", f"{b}.player.html")):
-                vision = f"../reports/{b}.player.html"
         per = {}
         for g, _d in groups:
             r = rows[g].get(pid)
@@ -423,11 +467,14 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
             per[g] = {"balls": r.get("balls") or 0, "plan": (plan[:1].upper() + plan[1:]) if plan else "",
                       "field": r.get("field"), "threat": r.get("threat"), "error": bool(r.get("error")),
                       "fields": fields, "note": r.get("note") or "",
+                      # the Vision button is this technique's own: the batter against off spin on the
+                      # Off spin tab, never one all-bowling page for every tab (Tom, 30-11-2026)
+                      "vision": _batter_vision(root, pid, name, g, long_label[g]),
                       "shots": _shot_view(((shot_types.get(pid) or {}).get("groups") or {}).get(g))}
         tier = tiers.get(pid, "")
         out.append({"id": pid, "name": name, "hand": hand, "role": role, "tier": tier,
                     "chip": SR.TIER_CHIP.get(tier, ""), "initials": _initials(name),
-                    "head": ("../" + heads[pid]) if heads.get(pid) else "", "report": report, "vision": vision,
+                    "head": ("../" + heads[pid]) if heads.get(pid) else "", "report": report,
                     "groups": per})
     data = {"pack": pack, "label": title, "series": entry.get("name") or slug, "planner": planner,
             "minBalls": min_balls, "autoFields": fmt == "Test",     # field_engine is Test-only

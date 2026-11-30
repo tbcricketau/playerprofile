@@ -124,7 +124,7 @@ def _pack_pages(site):
     """Every pack page under `site`, at any depth — (root, filename, 'batting'|'bowling', page slug).
     The built site keeps them flat, the assembled bundle nests them under players/. Bowling packs
     were never opened before 24-09-2026, which is how 45% of the reel buttons went unaudited."""
-    for root, _dirs, files in os.walk(site):
+    for root, _dirs, files in os.walk(site, followlinks=True):     # the box links players/ to its build
         for fn in sorted(files):
             if fn.endswith("-batting.html"):
                 yield root, fn, "batting", fn[:-len("-batting.html")]
@@ -253,7 +253,7 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
     facts, allids = {}, sorted(allids)
     for i in range(0, len(allids), 500):
         ch = allids[i:i + 500]
-        q = (f"SELECT D.delivery_id did, PL.batting_hand_id bh, SR.name series, "
+        q = (f"SELECT D.delivery_id did, PL.batting_hand_id bh, SR.name series, M.match_length_id ml, "
              f"D.striker_id sid, D.bowler_id bid, "
              f"CASE WHEN D.bowler_style_id IN ('1','2','3') AND D.bowler_hand_id='1' THEN 'right_pace' "
              f"     WHEN D.bowler_style_id IN ('1','2','3') AND D.bowler_hand_id='2' THEN 'left_pace' "
@@ -267,9 +267,13 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
              f"LEFT JOIN [{DATA_SCHEMA}].[Matches] M ON M.match_id=D.match_id "
              f"LEFT JOIN [{DATA_SCHEMA}].[Series] SR ON SR.series_id=M.series_id "
              f"WHERE D.delivery_id IN ({', '.join(chr(39) + str(x) + chr(39) for x in ch)})")
+        # The format comes from the match's own length, the series name only as a fallback: the name
+        # "International ICC Champions Trophy M" holds neither "odi" nor "test", so every Champions
+        # Trophy clip read as no format and the red-v-white check below skipped it (30-11-2026).
+        from vision_gate import match_fmt
         for r in run_query(q, conn, cur):
             facts[str(r["did"])] = {"hand": "lhb" if r["bh"] == "2" else "rhb",
-                                    "fmt": _series_fmt(r.get("series")),
+                                    "fmt": match_fmt(r.get("ml"), r.get("series")),
                                     "striker": str(r["sid"]), "bowler": str(r["bid"]),
                                     "group": r.get("grp") if r.get("grp") not in (None, "None") else None}
     # Cricket-21 deliveries are not in the warehouse — resolve those from the mirror, or every
@@ -361,6 +365,11 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
         # other clip from the wrong side of red/white is never right.
         nonlocal offfmt, borrowed
         if want_fmt:
+            if any(i in facts and not facts[i]["fmt"] for i in ids):
+                # a clip whose format cannot be told was skipped here until 30-11-2026. It is a
+                # refusal now: the check cannot pass a reel it could not read.
+                offfmt += 1
+                print(f"  NO-FORMAT  {fn:<30} {k:<16} holds clip(s) from a match whose format cannot be told")
             fgot = {facts[i]["fmt"] for i in ids if i in facts and facts[i]["fmt"]}
             bad = (fgot & red) if want_fmt in white else (fgot & white)
             if allow:

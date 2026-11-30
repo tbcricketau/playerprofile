@@ -460,6 +460,79 @@ re-scoping a group) changes the link *targets*, so the reports must be re-inject
 Assemble copies only what the packs link, so a stale bake shows up as dead links — which is exactly
 what the check catches.
 
+## ⛔ The vision gate — every page that carries vision is checked, at the upload (Tom, 30-11-2026)
+
+**The rule.** A reel is scoped to whatever the page, tab or card around it is about. A Spin card
+plays spin. A Left-handers tab plays balls to left-handers. A Death tab plays death overs. A reel
+that is anything else says so on its button. Tom, after pace vision turned up in the Spin packs:
+"we have done this so many times and this exact error continues to pop up".
+
+**Why it kept coming back.** Every earlier gate opened the page kinds it was written for.
+`audit_pack_hands` reads the hub and Pages packs. Nothing read the coach site, so three things
+went up unchecked from the day they were built, on all five series then in storage:
+
+| Where | What was wrong | Findings |
+|---|---|---|
+| Pace and Spin plan packs | one Vision link per batter, to their all-bowling report page, on every technique | 792 reels |
+| Web reports, batters | every type tab played the all-bowling reels | 611 reels |
+| Web reports, bowlers | every hand tab (Tests) and phase tab (white ball) played the all-scope reels | 753 reels |
+| Their bowlers | an other-hand or borrowed-format reel under a plain label (Tickner's "Wickets" to left-handers was nine balls to right-handers) | 15 reels |
+
+2,172 reels and 12,419 clip placements in all (the list: `docs/VISION_AUDIT_2026-11-30.csv`).
+A New Zealand Spin card opened on 83% pace clips. The hub player packs were clean.
+
+**Three things make the gate (`vision_gate.py`) different from the ones before it:**
+
+1. **It finds vision by looking for it, not by page name.** Every `.html`, `.json` and `.js` under
+   the bundle is scanned for clip links, play buttons and playlist links
+   (`cricket_core.visiongate.carries_vision`, one definition shared with the uploader). A file that
+   carries any and is not a surface the gate reads is `UNKNOWN-SURFACE`, a refusal. A new page
+   kind arrives as a refusal, never as silence.
+2. **What a button should show is read from the page around it**: the scope pane it sits in, the
+   technique in the card data, the hand in the reel key, the report's file name. Never from what
+   the builder says about its own reel.
+3. **What a clip is comes from its url**, resolved to the delivery (warehouse by match id and file
+   name, the Cricket-21 mirror, the CricViz cache). The url is what plays.
+
+```
+venv/bin/python vision_gate.py coach coach_build --slug <slug> [--csv findings.csv]
+venv/bin/python vision_gate.py packs ~/hub_nz --slug <slug> --with <folder whose players/ is the Pages build>
+```
+
+Rules it holds, per surface: batter's type tab and plan card = that batter, that exact type ·
+bowler's hand tab and Their bowlers reel = that bowler, that hand · phase tab = that phase by the
+clip's own format bands · A4 report = one player, the hand or type its file name gives · every
+reel = the page's red or white ball. `packs` runs `audit_pack_hands` over the hub pages and the
+Pages build's own pack pages, and refuses any other file there that carries vision.
+
+**The gate is inside the upload.** On a pass it writes a receipt: the content hash of every file
+it read (`~/.cricket/vision_gate_receipts.json`). `playerpacks/upload_packs.py` refuses to send
+any file that carries vision and has no receipt, exit 3. A page changed after the gate ran has no
+receipt, and a page staged to a temp folder still has one, because the receipt is by content. So a
+build script cannot forget the gate. `--vision-override "<reason>"` is for a frozen archive only,
+and is printed and logged.
+
+**What the builders do now:**
+- `report_web.py` builds each scope tab its own reels from that tab's rows (`scoped_clips`), into
+  the page's own `web/<kind>_<pid>.clips.json`, keys `dismissals__off_spin`, `wickets__lhb`,
+  `yorkers__death`. It needs to probe clips, so it stops where it cannot (`prime_vision`).
+- `build_coach_site._batter_vision` cuts `vision/bat_<pid>_<group>.html` from that file, and each
+  technique on a plan card links its own (`groups[g].vision`). **Web reports before the coach view.**
+- `_bowler_vision` reads the builder's `clip_hand_*` and `clip_format_*` declarations: the button
+  says "Wickets · to right-handers" or "Stock ball · ODI footage", and `reels.notes` tells the gate
+  what was declared.
+- `rescope_web.py <slug>` repairs a series already built without re-deriving a figure: each tab
+  keeps the clips of its own the page already held, a button left with none goes. Used on England
+  ODI, England T20I and both South Africa series on 30-11. A normal rebuild replaces its thinner reels.
+
+**A second hole found on the way.** The pack audit read a match's format from its series name, and
+"International ICC Champions Trophy M" holds neither "odi" nor "test", so every Champions Trophy
+clip had no format and the red-v-white check skipped it. `vision_gate.match_fmt` reads the match's
+own length first, and a clip whose format still cannot be told is a refusal in both gates.
+
+**Adding a page that plays footage** means teaching `vision_gate.collect_coach` its rule, or the
+upload refuses it. That is the point.
+
 ## Vision reels are scoped to the EXACT bowler type — and say when they aren't
 
 A pack's footage must match the bowler whose pack it is. Scoped to the macro pace/spin group, an

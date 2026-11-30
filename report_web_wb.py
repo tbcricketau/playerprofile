@@ -241,8 +241,32 @@ def _scope(key, phase, P, ctx, fmt):
                       else "<p class='note'>Density shades where most balls land. The All overs view also draws each "
                            "ball.</p>")))
 
-    out.append(sec(sid("vis"), "Vision", "", RW._vision(ctx.get("clips"))))
+    out.append(sec(sid("vis"), "Vision", "", RW._vision((ctx.get("scope_clips") or {}).get(key))))
     return "".join(out)
+
+
+def scope_playlists(P, fmt, target_country=None):
+    """`{scope: {reel: [resolved items]}}`: All overs, then each phase tab's reels from that phase's
+    own balls (Tom, 30-11-2026). Until then every tab played the All overs set, so the Powerplay
+    tab offered the death-overs reel. A phase gets its tab only on MIN_PHASE_BALLS, as the page
+    decides it, so a phase with no tab builds no reels."""
+    import playlists as PL
+    f = "T20I" if fmt == "T20" else fmt
+    out = {"all": PL.build_odi_playlists(P, cap=8, target_country=target_country, fmt=f)["playlists"]}
+    counts = {p["phase"]: p["balls"] for p in P.get("phases") or []}
+    for ph in ("Powerplay", "Middle", "Death"):
+        rows = [r for r in (P.get("raw") or []) if r.get("phase") == ph]
+        if not rows or counts.get(ph, 0) < MIN_PHASE_BALLS:
+            continue
+        pls = PL.build_odi_playlists(dict(P, raw=rows), cap=8, target_country=target_country, fmt=f)["playlists"]
+        if ph == "Middle":       # the builder has a reel of the powerplay and of the death, none of the middle
+            cand = sorted((r for r in PL._warm_c21(rows) if PL._has_clip(r)),
+                          key=lambda r: r.get("match_date") or "", reverse=True)
+            items, _a, _n = PL._resolve_take(PL._diversify(cand), P["is_spin"], 8, target_country)
+            if items:
+                pls = {"middle": items, **pls}
+        out[ph.lower()] = pls
+    return out
 
 
 _JUMP = (("sum", "Summary"), ("ph", "Phases"), ("var", "Length and variations"), ("mu", "Match-ups"),

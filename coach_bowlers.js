@@ -119,9 +119,11 @@
   }
 
   function reels(b) {
-    const r = (b.reels || {})[state.h] || {}, s = state.h[0];
+    const r = (b.reels || {})[state.h] || {}, s = state.h[0], said = (b.reels || {}).notes || {};
+    // a reel that is not this hand's own, or not this format's, says so on the button (30-11-2026):
+    // "Wickets · to right-handers", "Stock ball · ODI footage"
     const byHand = [["stock", "stock", "Stock ball"], ["wicket", "wkt", "Wickets"], ["new_ball", "nb", "New ball"]]
-      .filter(([k]) => r[k]).map(([, key, lab]) => `<a href="${esc(b.vision)}#${key}${s}">${PLAY} ${lab}</a>`).join("");
+      .filter(([k]) => r[k]).map(([, key, lab]) => `<a href="${esc(b.vision)}#${key}${s}">${PLAY} ${lab}${said[key + s] ? " · " + esc(said[key + s].label) : ""}</a>`).join("");
     // A variation is not a property of the batter's hand, so this one button shows on both sides
     // of the segment (Tom, 09-11-2026). Its tooltip names what is in it.
     const nv = (b.reels || {}).var || 0;

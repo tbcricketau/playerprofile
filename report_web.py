@@ -890,7 +890,7 @@ def _bowler_scope(key, P, Ps, ctx):
     s.append(sec(sid("fld"), "Their field", "", f"<div class='two'>{fb}</div>"
                  "<p class='note'>The planner's fields for this bowler. A field the coaches set replaces the estimate and carries a "
                  "gold dot.</p>"))
-    s.append(sec(sid("vis"), "Vision", "", _vision(ctx.get("clips"))))
+    s.append(sec(sid("vis"), "Vision", "", _vision((ctx.get("scope_clips") or {}).get(key))))
     return "".join(s)
 
 
@@ -1456,11 +1456,14 @@ def _batter_scope(key, P, Pb, ctx):
         if w:
             extra.append(f"Lowest average by {word}{' v ' + against if key == 'all' else ''}: "
                          f"{E(str(BR._blabel(w['bucket'], k)).lower())} {w['avg']:.1f} over {w['balls']:,} balls.")
-    # the reels sit with the numbers they show (the same reels on every scope, as the Vision section was)
-    clips = ctx.get("clips") or {}
+    # the reels sit with the numbers they show, and are this scope's own: the off-spin tab plays
+    # balls from off spin and nothing else (Tom, 30-11-2026). Until then every tab played the one
+    # all-bowling set, so a spin tab was mostly pace. vision_gate.py holds each tab to its type.
+    clips = (ctx.get("scope_clips") or {}).get(key) or {}
+    sx = scope_suffix(key)
     used = set()
     s.append(sec(sid("vul"), "Where they get out", who,
-                 _reels(clips, ("dismissals", "danger"), used)
+                 _reels(clips, (f"dismissals{sx}", f"danger{sx}"), used)
                  + "<div class='two wide-l'><div class='col'>" + label(f"Dismissals · {n_out}") + pics + danger + how + "</div>"
                  f"<div class='col'>{label('By ball, v ' + against) if key == 'all' else ''}{dtabs}</div></div>"
                  f"<p class='note'>{' '.join(extra)} The shaded row in each table is the lowest average on 40 balls or more. "
@@ -1473,9 +1476,9 @@ def _batter_scope(key, P, Pb, ctx):
     shot = lambda b: "Pull" if isg and b == "Pull/Hook" else b.replace("/", " / ")
     worst_false = max(range(len(st)), key=lambda i: st[i].get("false_pct") or 0) if st else None
     stab = (label("Shots v " + against) if key == "all" and st else "") + table(["Shot"] + _BAT_HEADS, [_bat_row(E(shot(d["bucket"])), d) for d in st], hi=worst_false) if st else ""
-    rest = [k for k in (clips or {}) if k not in used and k not in ("risky_stroke", "false_shots")]
+    rest = [k for k in (clips or {}) if k not in used and k not in (f"risky_stroke{sx}", f"false_shots{sx}")]
     s.append(sec(sid("score"), "How they score", who,
-                 _reels(clips, ("risky_stroke", "false_shots", *rest), used)
+                 _reels(clips, (f"risky_stroke{sx}", f"false_shots{sx}", *rest), used)
                  + f"<div class='two'><div>{ctx['wheels'][key]}</div><div class='col'>{figs(sfig)}{stab}"
                  + ("<p class='note'>The shaded shot has the most false shots.</p>" if st else "") + "</div></div>"))
 
@@ -1612,6 +1615,38 @@ def _snippet(clips, src):
                                  {k: v.get("title") or "" for k, v in clips.items()}, src=src)
 
 
+def scope_suffix(key):
+    """A scope tab's reels carry the tab in their key (`dismissals__off_spin`). All has none."""
+    return "" if key == "all" else f"__{key}"
+
+
+def scoped_clips(by_scope, titles=None):
+    """`{scope: {reel: [resolved items]}}` -> (`{scope: {reel+suffix: {title, items}}}`, and the flat
+    dict the page's own clips file holds). One reel set per scope tab, each built from that scope's
+    rows alone, so a tab can only play what it is about."""
+    from cricket_core.video import playlist_payload
+    by, flat = {}, {}
+    for sk, pls in by_scope.items():
+        pay = playlist_payload(pls, (titles or {}).get(sk))
+        by[sk] = {f"{k}{scope_suffix(sk)}": v for k, v in pay.items()}
+        flat.update(by[sk])
+    return by, flat
+
+
+def write_clips(web, name, flat):
+    """Write a page's clips file beside it and return the src the page fetches, or ('' when none)."""
+    import json
+    import os
+    path = os.path.join(web, name)
+    if not flat:
+        if os.path.exists(path):
+            os.remove(path)          # a rebuild with no footage must not leave the last build's file
+        return ""
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(flat, fh, ensure_ascii=False, separators=(",", ":"))
+    return name
+
+
 def _index(title, sub, groups, back):
     """web/index.html: everyone with a new-look report, bowlers then batters."""
     tiles = []
@@ -1635,8 +1670,7 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
     import json
     import os
     import time
-    from build_coach_site import _series, _fmt_level, _about, _bowler_plans, _pick, _opp_key
-    from publish_site import _sidecar_map
+    from build_coach_site import _series, _fmt_level, _about, _bowler_plans, _opp_key
     here = os.path.dirname(os.path.abspath(__file__))
     out_root = out_root or os.path.join(here, "coach_build")
     try:
@@ -1652,7 +1686,6 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         level = "a-team" if str(sq.get("level") or "").lower().startswith("a") else "international"
     fmt = {"test": "Test", "odi": "ODI", "t20": "T20"}[fk]
     bowlers, batters = _about(slug)
-    smap = _sidecar_map()
     planner = entry.get("planner_series") or ""
     plans = (_bowler_plans(slug) or {}).get("bowlers") or {}
     opp = _opp_key(slug)
@@ -1679,22 +1712,15 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
                 return f"../img/{pid}{ext}"
         return ""
 
-    def clips_of(pid, kind, name=""):
-        hit = _pick(smap, pid, kind, fk, level)
-        base = hit[1] if hit else None
-        if not base and name:
-            # no render sidecars here (a machine that only holds the coach build): find the coach
-            # build's clip list by the report's file name, firstname_surname_<kind>_..._test_<hand>
-            import glob as _g
-            import re as _re
-            stem = _re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-            got = sorted(f for f in _g.glob(os.path.join(root, "reports", f"{stem}_{kind}_*{fk}*.clips.json"))
-                         if "_vs_" not in f)
-            base = os.path.basename(got[0])[:-len(".clips.json")] if got else None
-        if not base:
-            return {}, ""
-        p = os.path.join(root, "reports", f"{base}.clips.json")
-        return (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}), f"../reports/{base}.clips.json"
+    # Every page builds its own reels, one set per scope tab, from the rows that tab shows (Tom,
+    # 30-11-2026). Until then a page borrowed the A4 report's one clip list for every tab. That
+    # needs a credential that can tell whether a clip is in storage: with none, every reel would
+    # come out empty and the page would say "No available footage" of a player with plenty.
+    from cricket_core.video import prime_vision
+    if not prime_vision(ttl_hours=72):
+        raise SystemExit("report_web: no way to probe clips here (no SAS and no identity). "
+                         "Build on the build machine, or sign in first.")
+    target = entry.get("target_country")
 
     order = lambda people: sorted(people.items(), key=lambda kv: (int(kv[1].get("order") or 99), kv[1].get("name") or ""))
     # Scouting links these pages in place of the A4 reports (Tom, 13-10-2026), so the way back is
@@ -1719,23 +1745,32 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
             P = WB.wb_profile(pid, fmt=fmt, level=DT.LEVEL if dom else level)
             if P.get("empty"):
                 return f"no {fmt} bowling"
-            clips, src = clips_of(pid, "bowling", bowlers.get(pid, {}).get("name", ""))
-            ctx = {"clips": clips, "img": img(pid), "planner": planner, "built": built,
+            by, flat = scoped_clips(WB.scope_playlists(P, fmt, target))
+            src = write_clips(web, f"bowling_{pid}.clips.json", flat)
+            ctx = {"scope_clips": by, "img": img(pid), "planner": planner, "built": built,
                    "back_href": back_bowl[0], "back_label": back_bowl[1],
                    "rec_note": DT.label(dom) if dom else ""}
             body, hp, title = WB.wb_bowler_page(pid, P, ctx, fmt)
             open(os.path.join(web, f"bowling_{pid}.html"), "w", encoding="utf-8").write(
-                page(title, body, hp, fields_v=fields_v, snippet=_snippet(clips, src)))
+                page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
             return "bowling"
         Ps = bowler_profiles(pid, fmt=fmt, level=level)
         if not Ps.get("All"):
             return f"no {fmt} bowling"
-        clips, src = clips_of(pid, "bowling", bowlers.get(pid, {}).get("name", ""))
-        ctx = bowler_ctx(pid, Ps, os.path.join(web, "pics"), plan=plans.get(pid), clips=clips, img=img(pid),
+        from playlists import build_playlists
+        pls, titles = {}, {}
+        for H in ("All", "RHB", "LHB"):          # each hand's reels from that hand's own profile
+            if Ps.get(H):
+                b = build_playlists(Ps[H], cap=8, target_country=target)
+                pls[H.lower()], titles[H.lower()] = b["playlists"], (b["meta"].get("titles") or {})
+        by, flat = scoped_clips(pls, titles)
+        src = write_clips(web, f"bowling_{pid}.clips.json", flat)
+        ctx = bowler_ctx(pid, Ps, os.path.join(web, "pics"), plan=plans.get(pid), img=img(pid),
                          planner=planner, built=built, back=back_bowl, opp=opp)
+        ctx["scope_clips"] = by
         body, hp, title = bowler_page(pid, Ps, ctx)
         open(os.path.join(web, f"bowling_{pid}.html"), "w", encoding="utf-8").write(
-            page(title, body, hp, fields_v=fields_v, snippet=_snippet(clips, src)))
+            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
         return "bowling"
 
     def one_batter(pid):
@@ -1747,15 +1782,22 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         Pb = batter_profiles(pid, fmt=fmt, level=DT.LEVEL if dom else level, source=source)
         if not Pb.get("All"):
             return f"no {fmt} batting"
-        clips, src = clips_of(pid, "batting", batters.get(pid, {}).get("name", ""))
-        ctx = batter_ctx(pid, Pb, os.path.join(web, "pics"), clips=clips, img=img(pid), planner=planner,
+        from playlists import build_batting_playlists
+        pls = {"all": build_batting_playlists(Pb["All"], cap=8)}
+        for g, _l in BAT_GROUPS:                 # each type tab's reels from that type's own rows
+            if Pb.get(g):
+                pls[g] = build_batting_playlists(Pb[g], cap=8)
+        by, flat = scoped_clips(pls)
+        src = write_clips(web, f"batting_{pid}.clips.json", flat)
+        ctx = batter_ctx(pid, Pb, os.path.join(web, "pics"), img=img(pid), planner=planner,
                          built=built, back=back_bat, opp=opp, fmt=fmt,
                          field_rows={g: rows[pid] for g, rows in overview.items() if pid in rows})
+        ctx["scope_clips"] = by
         if dom:
             ctx["rec_note"] = DT.label(dom)
         body, hp, title = batter_page(pid, Pb, ctx)
         open(os.path.join(web, f"batting_{pid}.html"), "w", encoding="utf-8").write(
-            page(title, body, hp, fields_v=fields_v, snippet=_snippet(clips, src)))
+            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
         return "batting"
 
     # A warehouse timeout part-way through a squad (seen 12-10-2026, after six bowlers) costs that
