@@ -14,6 +14,7 @@ import argparse
 import html
 import json
 import os
+import re
 import time
 
 from batter_profile import build_batter_profile, BOWLER_GROUPS, MACRO_GROUPS
@@ -207,7 +208,7 @@ def _c21_domestic_note(bid, fmt, group, balls):
 
 
 def build(opp, group, only=None, fmt="Test", level="international", source="warehouse",
-          before=None, fallback_floor=None):
+          before=None, fallback_floor=None, odi_plan_for=None):
     """`only` = batter ids to (re)build, merging into the existing overview and leaving every other
     row as it was. Adding one player to a squad shouldn't re-profile the whole opposition.
     `before` (ISO date) profiles every batter as they stood before that day — see
@@ -312,6 +313,35 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
             note_thin = (f"Thin sample: this plan rests on a length or line group of {small}, "
                          f"where a plan usually needs 40 or more.")
             rows[-1]["note"] = (rows[-1]["note"] + " " + note_thin) if rows[-1].get("note") else note_thin
+        # A named batter with no Test plan gets one from their ODI record, labelled as ODI in the plan
+        # text itself so no page can show it as a Test plan (Tom, atq 30-11-2026: Glenn Phillips, whose
+        # 49 measured Test balls v left-arm pace split four ways, and whose 45 Plunket Shield balls have
+        # no measured length). The Test row is otherwise unchanged. Never for a batter with a plan.
+        if bid in (odi_plan_for or ()) and fmt == "Test" and not rows[-1]["plan"] and not thin:
+            try:
+                import batter_profile
+                PO = build_batter_profile(bid, group=group, fmt="ODI", level="international",
+                                          source="warehouse", before=before)
+                odi_plan = plan_sentence(PO)
+                if odi_plan:
+                    nb, nd = int(PO.get("n_balls") or 0), int(PO.get("n_out") or 0)
+                    try:                      # how many of the Test balls have a measured length
+                        batting_report.BUCKET_FLOOR = batter_profile.LENLINE_MIN = 1
+                        measured = sum(d["balls"] for d in build_batter_profile(
+                            bid, group=group, fmt=fmt, level=lvl, source=source,
+                            before=before)["dims"].get("length", []))
+                    finally:
+                        batting_report.BUCKET_FLOOR = batter_profile.LENLINE_MIN = 40
+                    lead = f"ODI record, not Test ({nb} balls, {nd} dismissals). "
+                    bare = re.sub(r"^Lowest average v [^:]+: ", "Lowest average: ", odi_plan)
+                    rows[-1]["plan"] = lead + bare
+                    rows[-1]["facts"] = [{"label": "ODI record, not Test", "text": f"{nb} balls, {nd} dismissals"}] \
+                        + plan_facts(PO)
+                    why = (f"No Test plan: {measured} of these {balls} balls have a measured length, "
+                           f"too few to split by length. The plan is from the ODI record.")
+                    rows[-1]["note"] = (rows[-1]["note"] + " " + why) if rows[-1].get("note") else why
+            except Exception as e:
+                print(f"     ! ODI plan for {name}: {type(e).__name__}")
         # Short balls from ONE pace sub-type are too few to rate, so fall back to the batter's
         # whole pace record for that column and say so — an unanswered bouncer question is worse
         # than a wider-but-labelled one.
@@ -481,6 +511,10 @@ def main():
                     help="a row with no plan at the usual 40 balls per length or line group is tried "
                          "again at N. A plan that rests on a group under 40 says so in its note. "
                          "Rows that already have a plan are not touched")
+    ap.add_argument("--odi-plan-for", default="", metavar="IDS",
+                    help="comma-separated batter ids with no Test plan who get one from their ODI "
+                         "record, labelled ODI in the plan text. Test only. A batter who has a plan "
+                         "is not touched")
     ap.add_argument("--html-only", action="store_true",
                     help="re-render the page from the existing JSON (no warehouse)")
     a = ap.parse_args()
@@ -489,7 +523,8 @@ def main():
         return
     build(a.opp, a.group, only=[x.strip() for x in a.only.split(",") if x.strip()] or None,
           fmt=a.fmt, level=a.level, source=a.source, before=a.before,
-          fallback_floor=a.bucket_floor)
+          fallback_floor=a.bucket_floor,
+          odi_plan_for=[x.strip() for x in a.odi_plan_for.split(",") if x.strip()] or None)
 
 
 if __name__ == "__main__":
