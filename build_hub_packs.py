@@ -658,7 +658,7 @@ def _detail(path, title, head, card, hp, js_v, fields_v, snippet):
 def build(slug, out_root, only=None, clips_root=None):
     import build_player_site as BPS
     from build_coach_site import _series, _fmt_level, _opp_key, _about, _tiers
-    from squads import roster
+    from squads import pack_roster
     entry = _series(slug)
     fmt, level = _fmt_level(entry)
     fmt = {"test": "Test", "odi": "ODI", "t20i": "T20I", "t20": "T20"}.get(str(fmt).lower(), fmt)
@@ -756,7 +756,8 @@ def build(slug, out_root, only=None, clips_root=None):
                                                                -((about_bat[b] or {}).get("order") or 0)))
 
     pages, index_rows = 0, []
-    for pid in roster(slug):
+    # a hidden player (squads.json "hidden") stays in the squad for the data and has no pack
+    for pid in pack_roster(slug):
         rec = players.get(str(pid)) or {"name": str(pid), "role": "Unknown"}
         name, pslug = rec.get("name") or str(pid), BPS._slug(rec.get("name") or str(pid))
         bts = rec.get("bowl_types") or []
@@ -920,7 +921,8 @@ def build(slug, out_root, only=None, clips_root=None):
         if os.path.isfile(os.path.join(out_root, "packs", d, "index.html")):
             m = squads.get(d) or {}
             series_rows.append(f'<a class="tile" href="{E(d)}/index.html"><span><b>{E(m.get("name") or d)}</b>'
-                               f'<span>{len(m.get("players") or [])} players</span></span></a>')
+                               f'<span>{len(set(map(str, m.get("players") or [])) - set(map(str, m.get("hidden") or {})))}'
+                               f' players</span></span></a>')
     open(os.path.join(out_root, "packs", "index.html"), "w", encoding="utf-8").write(_page(
         "Player packs", "<header class='ph'><div class='in'><div class='who'><div><h1>Player packs</h1></div></div></div>"
                         f"</header><main class='wrap hpw'><div class='tiles'>{''.join(series_rows)}</div></main>"))

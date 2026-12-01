@@ -1839,8 +1839,14 @@ def build(out_dir, no_video=False, only=None, squad=None, include_archived=False
         # The whole squad for the index and the photos; only the named players for the pages.
         # With --only the index used to list just the named players, which is a roster page
         # missing most of the roster.
+        # A hidden player (squads.json "hidden", Tom 01-12-2026) stays in the squad for the data
+        # and gets no pack, no index line and no clip file.
+        off = {str(k) for k in (meta.get("hidden") or {})}
+        if off:
+            print(f"  {slug}: {len(off)} hidden player(s) get no pack: "
+                  + ", ".join(players.get(p, {}).get("name", p) for p in sorted(off)))
         roster_all = [(pid, players.get(pid, {"name": pid, "role": "Unknown", "packs": ["batting"]}))
-                      for pid in meta.get("players", [])]
+                      for pid in meta.get("players", []) if str(pid) not in off]
         roster = [(pid, rec) for pid, rec in roster_all if not only or pid in only]
         s_dir = out_dir if single else os.path.join(out_dir, slug)
         os.makedirs(s_dir, exist_ok=True)
@@ -2053,7 +2059,8 @@ def build(out_dir, no_video=False, only=None, squad=None, include_archived=False
         items = "\n".join(
             f'<li><a href="{s}/index.html"><b>{html.escape(squads[s].get("name", s))}</b>'
             f'<span class="sub">{html.escape(squads[s].get("opposition",""))}</span></a>'
-            f'<span class="n">{len(squads[s].get("players",[]))} players</span></li>' for s in slugs)
+            f'<span class="n">{len(set(map(str, squads[s].get("players", []))) - set(map(str, squads[s].get("hidden") or {})))}'
+            f' players</span></li>' for s in slugs)
         open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(
             _page("Player packs", f'<h1>Player packs</h1><p class="lead">Select a series.</p>'
                                   f'<ul class="cards">{items}</ul>'))

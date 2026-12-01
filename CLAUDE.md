@@ -1029,6 +1029,17 @@ id into `players`. Their rows also came out of the matchup store and h2h (snapsh
 page in the folder. A pack page stays in storage once uploaded (`upload_packs` never deletes), just
 unlinked.
 
+**One of ours kept in the squad and left off the player packs: `hidden`** (Tom, 01-12-2026: "the
+rest can just be hidden for now"). A `hidden` map (id → why) on the slug in `squads.json`. The
+player stays in `players`, so the match-up store, the bowler types the opposition cards are built
+for (`_our_groups`), Scouting and the planner all keep them, and the type they bowl keeps its plans
+and its coaches' notes. Only `squads.pack_roster` drops them, which `build_hub_packs` and
+`build_player_site` read: no pack pages, no index line, no clip file. `build_hub_packs` never
+removes a page, so their old hub pages are moved aside before the build (`<player-slug>-*.html`).
+Bring one back by deleting their line and rebuilding the packs. New Zealand Tests start with 13 of
+the 20. Swepson is hidden and likely to play the third Test, and leg spin stays on Bowling plans,
+the planner and the web reports. Use `not_picked` when a player should leave the roster altogether.
+
 **An opposition player out of a series is WITHDRAWN, never removed** (Tom, 13-11-2026: "a player can
 be in a squad, never play a game, be removed, but will still be part of that squad", as in
 selectionplanner). Set their tier to `withdrawn` in series.json (the `tiers` map and their group
@@ -1697,6 +1708,81 @@ the open points: `docs/PLAYER_PACK_REDESIGN.md` § "The web reports".
 - **Locally**, serve `coach_build` with `PACKS_DIR`, `PACKS_CACHE_MB=0` and `FIELDPLANNER_DEV_USER=coach`.
   Until 12-10 the app's gzip cache was keyed on the path alone, so a rebuilt page reached a browser
   in its old form while curl saw the new one.
+
+### A short Test record reads first-class cricket, section by section (fc_topup, Tom 01-12-2026)
+
+Tom compared Glenn Phillips's 92 balls against left-arm pace with CricViz's first-class count of
+420, and his web report had no Left-arm pace tab, so nowhere for a coach's notes. Three causes:
+
+| Where the 420 are | Balls | Read before 01-12 |
+|---|---|---|
+| Tests (Starc 34, Shoriful 13) | 47 | yes |
+| Warehouse first-class: NZ domestic from October 2020, County Championship, A-team | 170 | no. Every loader scopes a Test read to "International Tests M" |
+| CricViz only: Plunket Shield before October 2020, England v New Zealand A 2019, one 2023 match | about 200 | no. Not in the warehouse |
+
+(45 of the 170 had been read from Cricket-21 since 25-11, untracked there and tracked in the
+warehouse. The CricViz screen's "SM Curran, Eng, 79 balls" is the 2019 tour match, not a Test.)
+The earlier note that the warehouse held no New Zealand domestic cricket was about the Cricket-21
+mirror. The warehouse was never asked. Its multi-day series are worth listing before any pull:
+`NZ Domestic 1st Class M` (147 matches), `England County Championship M` (1,168), `Aus Domestic 1st
+Class M` (712), `International 1st Class M` (56).
+
+**Tom's calls (atq 01-12-2026):**
+- A **section under 300 Test balls adds first-class cricket and says so first.** A section is a
+  batter against one bowler type, a bowler to one hand, or the whole record. Each stands alone:
+  Latham against right-arm pace stays Tests only, his leg-spin section (224 Test balls) adds 66.
+- **Bowlers too**, by the hand they bowl to.
+- **The CricViz-only matches are pulled in the same build.**
+- The six never-named players came **off**, not under Withdrawn. That heading is for a player who
+  was selected and then pulled out.
+
+**How it is built:**
+- `cricket_core.config`: level `with-first-class` (Tests plus the four series above). International
+  Tour Matches is left out, it mixes two-day and T20 warm-ups with first-class games.
+- `fc_topup.py` holds the rule. It is switched on per series by `"first_class_topup": true` in
+  series.json, for every player in that entry. **No builder passes a flag**: the two delivery
+  loaders widen the read and apply the rule at the finest grain (`prepare`), and
+  `build_batter_profile` and `build_profile` apply it to every coarser section (`section`). Code
+  that pools the loader's rows itself (all pace, both hands) must call `fc_topup.section`.
+- A profile carries `fc` (`fc_topup.counts`: Test balls, first-class balls, years, competitions) and
+  every surface that shows its figures starts with `fc_topup.label`: overview rows (`note`, `fc`),
+  pack extras, the about file's three fact lists, Their bowlers ("Record" fact), the hub cards and
+  sample lines, the web report summaries and header.
+- **Reels stay on Test footage.** `fc_topup.no_footage` takes the clip names off every first-class
+  row at the loader, so no reel builder can pick one up. Fairplay holds almost none of the Plunket
+  Shield (1 of 25 matches sampled, 0 of 25 county matches, 8 of 11 A-team). A reel of first-class
+  footage is a new reel kind with its own label, and would go through the four places.
+- `cricviz_source.py pull-fc --players <ids>` caches first-class matches (CricViz class 4, not a
+  Test) the warehouse does not hold, in `data/cricviz/fc/`, with an index of who played in each and
+  the resolved id maps (`_maps.json`). They are read one player at a time at this level only. The
+  feed has no ball-by-ball data for most Plunket Shield matches before 2018 (70 of 270 asked had it).
+  Copy `data/cricviz/fc/` to the box before a build there.
+- ⚠ **One builder at a time on the box for a series that reads first-class cricket.** The box has
+  900 MB of memory. Two builders side by side (overviews in one lane, plans and pack figures in the
+  other) went to swap on 01-12: load average 10 on two cores, the pace overview used 37 s of CPU in
+  47 minutes, the plans step lost its database connection and four pack pictures timed out in
+  Chromium. `build_pack_extras` aborts on three failures and leaves the old file, so the whole
+  step is lost. Check `free -m` and `vmstat` before reading a slow step as a database problem.
+- `fc_topup.one_copy` drops a pulled match within a day of one of the player's warehouse matches,
+  for a match the warehouse holds without its CricViz id.
+
+**Not read with first-class cricket:** the match-up store (matchupmodel's Test profiles), head-to-
+head, the shot matrix, attack cards, batter role, and the A4 reports (not re-rendered).
+⚠ One hand or type just over the line reads oddly beside its neighbour: Michael Rae has 302 Test
+balls to right-handers (Tests only, 5 wickets) and 90 to left-handers (read with 2,230 first-class).
+
+### Every batter has a section against every bowler type (Tom, 01-12-2026)
+
+"Every opposition player will need a section for every bowler type that we have in our squad,
+otherwise we can't put in any coach notes." Three surfaces had gaps:
+- **Web reports**: a type tab needed 60 balls. Now all five types always. Under 60 (or none) it is a
+  short tab: the count, the figures as they stand, the coaches' notes and the field
+  (`report_web._batter_thin_scope`). Your field shows a box per type even with no estimate.
+- **The planner**, where notes and fields are written: a Test series' batter side is read out of the
+  decks, which carried 12 batters a pack. `build_planner_batters.py --slug <slug> --out <dir> --fill
+  [--drop <ids>]` adds a card for every pinned batter a pack lacks and rewrites nothing the decks
+  exported. **Run it after every deck export**, or the cards it added are gone.
+- **Bowling plans cards** already showed every batter on every technique.
 
 ### New Zealand home Tests, first build (24-11-2026)
 

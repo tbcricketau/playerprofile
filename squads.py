@@ -75,6 +75,22 @@ def roster(slug, path=None, allow_archived=False):
     return [str(p) for p in m.get("players", [])]
 
 
+def hidden(slug, path=None):
+    """Our players kept on the roster and left off the player packs: {id: why} (Tom, 01-12-2026).
+
+    A hidden player is still in the squad for every data builder (the match-up store, the bowler
+    types the opposition cards are built for, Scouting), so the type they bowl keeps its plans and
+    its coaches' notes. Only the player pack view skips them. Bring one back by deleting their line.
+    `not_picked` is the other thing: off the roster altogether."""
+    return {str(k): v for k, v in (meta(slug, path).get("hidden") or {}).items()}
+
+
+def pack_roster(slug, path=None, allow_archived=False):
+    """The roster the player packs are built for: `roster` without the hidden players."""
+    out = hidden(slug, path)
+    return [p for p in roster(slug, path, allow_archived) if p not in out]
+
+
 def opp_key(slug, path=None):
     """The token that names this series' opposition DATA FILES — matchup_store_{key}.json,
     h2h_{key}.json, overview_{group}_{key}.json, opponent_about_{key}.json, and the rest.

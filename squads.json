@@ -287,6 +287,15 @@
     "not_picked": {
       "2840029": "Xavier Bartlett, out injured (Tom, 30-11-2026)"
     },
-    "_note": "Provisional, 24-11-2026 (Tom, atq): the selection planner's wider squad for Tests v New Zealand, its 11 selected and 9 possible, plus Xavier Bartlett (marked unavailable there, added on Tom's call). Bartlett came off the roster 30-11-2026 (out injured), nothing saved against him in the fieldplans store, bring him back by moving the id into players. Cut to the named squad before the series is opened to players."
+    "hidden": {
+      "2480067": "Brendan Doggett, not in the 13 the packs start with (Tom, 01-12-2026)",
+      "3550371": "Cooper Connolly, not in the 13 the packs start with (Tom, 01-12-2026)",
+      "2730059": "Jhye Richardson, not in the 13 the packs start with (Tom, 01-12-2026)",
+      "3080078": "Mitchell Swepson, not in the 13 the packs start with (Tom, 01-12-2026). Very likely to play the third Test, so leg spin stays on the coach side",
+      "1300071": "Nathan Lyon, not in the 13 the packs start with (Tom, 01-12-2026)",
+      "3550677": "Sam Konstas, not in the 13 the packs start with (Tom, 01-12-2026)",
+      "2700257": "Todd Murphy, not in the 13 the packs start with (Tom, 01-12-2026)"
+    },
+    "_note": "Provisional, 24-11-2026 (Tom, atq): the selection planner's wider squad for Tests v New Zealand, its 11 selected and 9 possible, plus Xavier Bartlett (marked unavailable there, added on Tom's call). Bartlett came off the roster 30-11-2026 (out injured), nothing saved against him in the fieldplans store, bring him back by moving the id into players. 01-12-2026 (Tom): the player packs start with 13 (Cummins, Boland, Carey, Clayton, Green, Hazlewood, Head, Inglis, Neser, Renshaw, Rocchiccioli, Smith, Starc). The other seven are in hidden: still in the squad for every data builder, so every bowler type keeps its plans and coaches' notes, and off the player packs. Bring one back by deleting their hidden line and rebuilding the packs."
   }
 }
