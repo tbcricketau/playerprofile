@@ -484,14 +484,26 @@ def _client():
     return CricViz()
 
 
-def _bbb(cv, cvid, pause=1.0):
-    balls, page = [], 1
-    while page:
-        d = cv._raw(f"match/{cvid}/bbb?page={page}")
-        balls += d.get("ball") or []
-        page = (d.get("page") or {}).get("next_page")
+def _bbb(cv, cvid, pause=1.0, workers=1):
+    """Every ball of a match. The feed pages at 50 balls and the page size cannot be raised (tried
+    01-12-2026), so a first-class match is about 44 requests. `workers` above 1 asks for the pages
+    after the first that many at a time, which is what makes a pull of seventy such matches an
+    afternoon's wait or twenty minutes. The pages are put back in order."""
+    d = cv._raw(f"match/{cvid}/bbb?page=1")
+    balls = list(d.get("ball") or [])
+    last = int((d.get("page") or {}).get("last_page") or 1)
+    if last <= 1:
+        return balls
+    if workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(workers) as pool:
+            for part in pool.map(lambda p: cv._raw(f"match/{cvid}/bbb?page={p}").get("ball") or [], range(2, last + 1)):
+                balls += part
+        return balls
+    for page in range(2, last + 1):
         if pause:
             time.sleep(pause)
+        balls += cv._raw(f"match/{cvid}/bbb?page={page}").get("ball") or []
     return balls
 
 
@@ -565,6 +577,38 @@ def _fc_index() -> dict:
     return _fc["idx"]
 
 
+FC_MAPS = os.path.join(FC_DIR, "_maps.json")
+
+
+def _fc_maps_load():
+    """The id maps resolved so far (CricViz player -> warehouse player, bowler -> coded style,
+    CricViz team -> warehouse team), kept beside the cache. Resolving them costs a query over each
+    bowler's whole career: 54 s for one batter's 12 matches on 01-12-2026, which sixteen players in a
+    dozen builder processes cannot each pay."""
+    if _fc.get("maps_read"):
+        return
+    _fc["maps_read"] = True
+    if os.path.exists(FC_MAPS):
+        with open(FC_MAPS, encoding="utf-8") as fh:
+            m = json.load(fh)
+        _fc["cv_of"].update(m.get("cv_of") or {})
+        _fc["players"].update(m.get("players") or {})
+        _fc["styles"].update({k: tuple(v) for k, v in (m.get("styles") or {}).items()})
+        _fc["teams"].update({k: tuple(v) for k, v in (m.get("teams") or {}).items()})
+        _fc["asked"] = set(m.get("asked") or [])
+        _fc["styled"] = set(m.get("styled") or [])
+        _fc["teamed"] = set(m.get("teamed") or [])
+
+
+def _fc_maps_save():
+    tmp = FC_MAPS + f".{os.getpid()}.part"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"cv_of": _fc["cv_of"], "players": _fc["players"], "styles": _fc["styles"], "teams": _fc["teams"],
+                   "asked": sorted(_fc.get("asked") or ()), "styled": sorted(_fc.get("styled") or ()),
+                   "teamed": sorted(_fc.get("teamed") or ())}, fh)
+    os.replace(tmp, FC_MAPS)
+
+
 def _fc_write_index(idx):
     tmp = FC_INDEX + ".part"
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -618,7 +662,7 @@ def pull_first_class(player_ids, force=False):
     for k, cvid in enumerate(todo, 1):
         m = found[cvid]
         label = f"{cvid} {m['start_date'][:10]} {m.get('comp_name')}: {m.get('team1_name')} v {m.get('team2_name')}"
-        balls = _bbb(cv, cvid, pause=0)
+        balls = _bbb(cv, cvid, pause=0, workers=4)
         entry = {"date": m["start_date"][:10], "comp": str(m.get("comp_name") or ""),
                  "teams": [str(m.get("team1_name")), str(m.get("team2_name"))], "balls": len(balls),
                  "players": sorted({str(b.get(c)) for b in balls for c in ("batting_player_id", "bowling_player_id")
@@ -640,7 +684,8 @@ def pull_first_class(player_ids, force=False):
 def _fc_player(player_id, fmt="Test", level="international") -> dict:
     """{"rows", "innings"} for one warehouse player from the pulled first-class matches, in the
     warehouse row shape. Empty unless the read is a Test read at FC_LEVEL. Each match is parsed
-    for this player alone and the result kept for the process."""
+    for this player alone and the result kept for the process. The id maps it resolves are kept
+    on disk (`_fc_maps_load`), so the warehouse is asked only about ids nobody has met yet."""
     if level != FC_LEVEL or str(fmt) != "Test":
         return _FC_NONE
     idx = _fc_index()
@@ -651,32 +696,44 @@ def _fc_player(player_id, fmt="Test", level="international") -> dict:
         return _fc["by_player"][pid]
     from cricket_core.config import DATA_SCHEMA as S
     from cricket_core.warehouse import run_query, set_conn_cursor
+    _fc_maps_load()
+    for k in ("asked", "styled", "teamed"):
+        _fc.setdefault(k, set())
     out = {"rows": [], "innings": []}
-    conn, cur = set_conn_cursor()
+    db = {}
+    learned = [False]
+
+    def q(sql):
+        if not db:
+            db["conn"], db["cur"] = set_conn_cursor()
+        learned[0] = True
+        return run_query(sql, db["conn"], db["cur"])
+
     try:
         if pid not in _fc["cv_of"]:
-            got = run_query(f"SELECT value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
-                            f"WHERE external_id_type_id = {CV_TYPE} AND player_id = {int(pid)}", conn, cur) if pid.isdigit() else []
+            got = q(f"SELECT value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
+                    f"WHERE external_id_type_id = {CV_TYPE} AND player_id = {int(pid)}") if pid.isdigit() else []
             _fc["cv_of"][pid] = str(got[0]["cv"]) if got else None
         cvid = _fc["cv_of"][pid]
         if _fc["held"] is None:
-            # a pulled match the warehouse has since loaded is ignored, the warehouse's copy wins
+            # a pulled match the warehouse has since loaded is ignored, the warehouse's copy wins.
+            # Asked once per process and never kept on disk: it is the one answer that changes.
             ids = sorted(k for k, e in idx.items() if e.get("balls"))
             _fc["held"] = set()
             for i in range(0, len(ids), 900):
-                _fc["held"] |= {str(r["cv"]) for r in run_query(
+                _fc["held"] |= {str(r["cv"]) for r in q(
                     f"SELECT value_as_int32 AS cv FROM [{S}].[MatchExternalIds] WHERE external_id_type_id = {CV_TYPE} "
                     f"AND value_as_int32 IN ({','.join(ids[i:i + 900])}) "
-                    f"AND match_id IN (SELECT DISTINCT match_id FROM [{S}].[Deliveries])", conn, cur)}
+                    f"AND match_id IN (SELECT DISTINCT match_id FROM [{S}].[Deliveries])")}
         mine = sorted(k for k, e in idx.items() if cvid and e.get("balls") and cvid in e.get("players", ())
                       and k not in _fc["held"] and os.path.exists(os.path.join(FC_DIR, f"{k}.json")))
         if not mine:
             _fc["by_player"][pid] = out
             return out
         if _fc["look"] is None:
-            _fc["look"] = {(str(r["lookup_type_id"]), str(r["id"])): r["description"] for r in run_query(
+            _fc["look"] = {(str(r["lookup_type_id"]), str(r["id"])): r["description"] for r in q(
                 f"SELECT lookup_type_id, id, description FROM [{S}].[Lookups] "
-                f"WHERE lookup_type_id IN (10, 24, 2805, 2812, 33)", conn, cur)}
+                f"WHERE lookup_type_id IN (10, 24, 2805, 2812, 33)")}
             _fc["fielding"] = _fielding_names(_fc["look"])
         docs = []
         for k in mine:
@@ -702,40 +759,35 @@ def _fc_player(player_id, fmt="Test", level="international") -> dict:
                     kept.append(b)
             docs.append(({"match": d["match"], "ball": kept}, tot))
         pids = sorted({str(b.get(c)) for d, _t in docs for b in d["ball"]
-                       if cvid in (str(b.get("batting_player_id")), str(b.get("bowling_player_id")))
                        for c in ("batting_player_id", "bowling_player_id", "nonstriker_player_id", "out_player_id")
-                       if str(b.get(c) or "0") not in ("0", "None")} - set(_fc["players"]) - _fc.setdefault("asked", set()))
+                       if str(b.get(c) or "0") not in ("0", "None")} - set(_fc["players"]) - _fc["asked"])
         for i in range(0, len(pids), 900):
-            for r in run_query(
-                    f"SELECT player_id, value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
-                    f"WHERE external_id_type_id = {CV_TYPE} AND value_as_int32 IN ({','.join(pids[i:i + 900])})", conn, cur):
+            for r in q(f"SELECT player_id, value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
+                       f"WHERE external_id_type_id = {CV_TYPE} AND value_as_int32 IN ({','.join(pids[i:i + 900])})"):
                 _fc["players"][str(r["cv"])] = str(r["player_id"])
         _fc["asked"] |= set(pids)
         tids = sorted({str(b.get(c)) for d, _t in docs for b in d["ball"][:1] + d["ball"][-1:]
-                       for c in ("batting_team_id", "bowling_team_id")} - set(_fc["teams"]) - {"None"})
+                       for c in ("batting_team_id", "bowling_team_id")} - set(_fc["teams"]) - _fc["teamed"] - {"None"})
         if tids:
-            for r in run_query(f"SELECT T.team_id, T.team_name, X.value_as_int32 AS cv FROM [{S}].[TeamExternalIds] X "
-                               f"JOIN [{S}].[Teams] T ON T.team_id = X.team_id WHERE X.external_id_type_id = {CV_TYPE} "
-                               f"AND X.value_as_int32 IN ({','.join(tids)}) AND T.team_name LIKE '% M'", conn, cur):
+            for r in q(f"SELECT T.team_id, T.team_name, X.value_as_int32 AS cv FROM [{S}].[TeamExternalIds] X "
+                       f"JOIN [{S}].[Teams] T ON T.team_id = X.team_id WHERE X.external_id_type_id = {CV_TYPE} "
+                       f"AND X.value_as_int32 IN ({','.join(tids)}) AND T.team_name LIKE '% M'"):
                 _fc["teams"][str(r["cv"])] = (str(r["team_id"]), r["team_name"])
+            _fc["teamed"] |= set(tids)
         bowlers = sorted({_fc["players"][str(b["bowling_player_id"])] for d, _t in docs for b in d["ball"]
-                          if str(b.get("batting_player_id")) == cvid and str(b["bowling_player_id"]) in _fc["players"]}
-                         - set(_fc["styles"]) - _fc.setdefault("styled", set()))
+                          if str(b["bowling_player_id"]) in _fc["players"]} - set(_fc["styles"]) - _fc["styled"])
         for i in range(0, len(bowlers), 300):
-            rows = run_query(f"""SELECT bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id, COUNT(*) n
+            rows = q(f"""SELECT bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id, COUNT(*) n
                 FROM [{S}].[Deliveries] WHERE bowler_id IN ({','.join(bowlers[i:i + 300])})
-                GROUP BY bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id""", conn, cur)
+                GROUP BY bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id""")
             for r in sorted(rows, key=lambda r: int(r["n"])):          # the most common wins
                 _fc["styles"][str(r["bowler_id"])] = (r["bowler_style_id"], r["bowler_hand_id"], r["bowler_pace_spin_id"])
         _fc["styled"] |= set(bowlers)
-        if pid not in _fc["styles"]:                 # this player's own bowling, as the warehouse codes it
-            rows = run_query(f"""SELECT bowler_style_id, bowler_hand_id, bowler_pace_spin_id, COUNT(*) n
-                FROM [{S}].[Deliveries] WHERE bowler_id = {int(pid)}
-                GROUP BY bowler_style_id, bowler_hand_id, bowler_pace_spin_id ORDER BY COUNT(*) DESC""", conn, cur)
-            if rows:
-                _fc["styles"][pid] = (rows[0]["bowler_style_id"], rows[0]["bowler_hand_id"], rows[0]["bowler_pace_spin_id"])
     finally:
-        conn.close()
+        if db:
+            db["conn"].close()
+        if learned[0]:
+            _fc_maps_save()
     st = {"players": _fc["players"], "teams": _fc["teams"], "styles": _fc["styles"], "look": _fc["look"],
           "fielding": _fc["fielding"]}
     for d, tot in docs:

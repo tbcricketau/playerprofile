@@ -1565,7 +1565,7 @@ def _batter_thin_scope(key, P, Pb, ctx):
               (f"{P.get('n_out') or 0}", "Dismissals")]
         body = (f"<p class='note'>{E(f'{nb:,} ball' + ('' if nb == 1 else 's'))} faced against {E(who)} in {E(cricket)}, "
                 f"under the {MIN_TAB_BALLS} a profile needs. The figures are shown as they stand.</p>"
-                + _fc_line(P, f"against {who}") + figs(fg))
+                + (_fc_line(P, f"against {who}") if rec and rec["test"] else "") + figs(fg))
     return sec(sid("sum"), "Summary", who, notes + body) + _field_sec(sid, pid, [key], gword, Pb["All"], ctx)
 
 
