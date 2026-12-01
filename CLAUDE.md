@@ -1784,6 +1784,36 @@ otherwise we can't put in any coach notes." Three surfaces had gaps:
   exported. **Run it after every deck export**, or the cards it added are gone.
 - **Bowling plans cards** already showed every batter on every technique.
 
+### New Zealand home Tests, the named 16 and the 13-player packs (01-12-2026)
+
+Built on the box and uploaded the same day, closed to players. Scripts `box_nz_0112a.sh`, `0112b`
+and `0112c` in `~/tmp` there, steps `~/build_logs/nz_0112a.steps`, 05:08 to 12:18 UTC.
+
+- **Their squad is New Zealand's named 16.** Santner, Ajaz Patel, Bracewell, Foulkes, Tickner and
+  Sears came off (`fieldbackup.py who` found nothing saved for them). Their 210 hub pages are in
+  `~/hub_stale_0112` and 42 Scouting pages in `~/tmp/web_stale_0112`, moved and not deleted. Dean
+  Foxcroft (4353579) is new: no Test record, so every figure of his is first-class and says so.
+- **Plans, of 16 batters per type** (in brackets, what the same players had before the first-class
+  rule): right-arm pace 16 (12), left-arm pace 13 (8), off spin 14 (10), left-arm orthodox 15 (10),
+  leg spin 9 (3), all pace 16, all spin 16. Phillips against left-arm pace reads 393 balls, 47 Test
+  and 346 first-class, and has a plan from them, so his ODI plan is no longer shown.
+- **The CricViz pull**: 70 of the 270 first-class matches asked for had ball data. The sixteen
+  faced 17,419 and bowled 15,657 balls in them.
+- **Planner**: all five packs hold all 16 batters (20 cards added by `--fill`), 11 bowlers.
+- **Our packs are 13 players** (`hidden`, above): 309 hub pack pages, and the seven hidden players'
+  173 old pages are in `~/hub_stale_0112_hidden`.
+- **Gates**: hand audit 1,488 reels on 300 pages, vision gate 1,383 reels and 10,297 clips on 134
+  coach pages and 618 reels on 22 Pages pack pages, 0 findings. Fieldplans 0 lost, 0 changed.
+  688 of 1,639 files uploaded.
+- ⚠ **`build_coach_site` exits 1 when a pinned player has no A4 report**, having written every
+  page. Foxcroft has none (no Test record, as Coles and Jack in the England ODI series), and a
+  script that stops on that exit stops a clean build. Check that the `! no report for` lines name
+  only the players expected, as `box_nz_0112c.sh` does.
+- **Open**: Foxcroft has no headshot and no bowling match-ups (no Test delivery profile). Jacob
+  Duffy's batting role reads "Top order" in the about file, as it did before this build, which
+  puts a number ten fourth in the batting order on our bowling packs. The decks are unchanged, and
+  any deck export must be followed by `build_planner_batters.py --fill`.
+
 ### New Zealand home Tests, first build (24-11-2026)
 
 Slug `new-zealand-home-2026-27`, opp key `new_zealand_test`, planner series
