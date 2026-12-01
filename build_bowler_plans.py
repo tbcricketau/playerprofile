@@ -167,6 +167,7 @@ def build(slug, planner_out=None, only=None):
     FMT = {"test": "Test", "odi": "ODI", "t20": "T20"}.get(fmt.lower(), "Test")
     white = FMT != "Test"
     import domestic_topup as DT
+    import fc_topup as FC
     bowlers, _batters = _about(slug)
     tiers = _tiers(entry)
     out = {"slug": slug, "series": entry.get("name") or slug, "format": FMT,
@@ -221,9 +222,15 @@ def build(slug, planner_out=None, only=None):
                 "round_pct": P.get("round_pct"),
                 # labelled facts (Tom, 06-10-2026: generated text states facts, the coaches instruct);
                 # the grouped keys stay for anything still reading them
+                # a hand under 300 Test balls reads first-class cricket beside them, and says so first
+                # (fc_topup, Tom 01-12-2026)
                 "how_to_play": {"facts": ([{"label": "Record", "text": DT.label(dom)}] if dom else [])
+                                         + ([{"label": "Record", "text": FC.label(
+                                             P["fc"], "to left-handers" if h == "LHB" else "to right-handers")}]
+                                            if P.get("fc") else [])
                                          + list(htp.get("facts") or [])[:6],
                                 **{k: _they(htp.get(k)) for k in ("respect", "attack", "watch")}},
+                "fc": P.get("fc"),
                 "fields": cats}
             if planner_out:
                 b["hands"][h]["_wheel_df"] = P.get("df")       # for the planner's wheel, dropped before writing
@@ -306,7 +313,10 @@ def _planner_export(slug, entry, out, root, merge=False):
             if b.get("domestic"):                       # no ODI record: the domestic one-day cricket
                 import domestic_topup as DT
                 fw = DT.short_words(b["domestic"])      # "Domestic and Lions one-day" (15-11-2026)
-            fields = [{"slot": c["slot"], "label": c["label"], "spare": c["spare"],
+            elif x.get("fc"):                           # a short Test record to this hand (fc_topup)
+                import fc_topup
+                fw = fc_topup.sample_words(x["fc"], fw)  # "Tests and first-class", "First-class"
+            fields =[{"slot": c["slot"], "label": c["label"], "spare": c["spare"],
                        "fielders": [{"angle": f["angle"], "radius": f["radius"]} for f in c["fielders"]]}
                       for c in x["fields"] if len(c["fielders"]) == 9]
             hands[h] = {"sample": f"{fw} to {word}, career · {w:,} wickets off {n:,} balls" if n else "",

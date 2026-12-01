@@ -343,6 +343,14 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
                                                           source=source))
     if before:
         raw = [r for r in raw if (r.get("match_date") or "") < before]
+    # A batter whose short Test sections read first-class cricket (fc_topup). `fine_rows` is what
+    # the loader gave: Tests, plus the first-class balls of each exact type that is under 300 Test
+    # balls. Every section formed here is held to the same rule, starting with the whole record.
+    import fc_topup
+    fine_rows = raw
+    topped = any(fc_topup.is_fc(r) for r in raw)
+    if topped:
+        raw = fc_topup.section(fine_rows)
     # correct known warehouse hand errors for the profiled batter (all his deliveries)
     _hov = _HAND_OVERRIDE.get(str(batter_id))
     if _hov:
@@ -352,8 +360,8 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
     # dismissal-evidence rule (was he caught at a specific catcher, e.g. Carey's leg slip?).
     _catch_pos = _annotate_batter_catches(batter_id, raw, fmt=fmt, level=level)
     innings = load_batter_innings(batter_id, fmt=fmt, level=level)
-    if before:                                  # innings rows carry no date — keep the cut's matches
-        _kept = {str(r.get("match_id")) for r in raw}
+    if before or topped:                        # innings rows carry no date — keep the cut's matches,
+        _kept = {str(r.get("match_id")) for r in raw}         # and a topped-up record's own matches
         innings = [i for i in innings if str(i.get("match_id")) in _kept]
     info = load_batter_info(batter_id, fmt=fmt, level=level)
 
@@ -365,10 +373,10 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
     is_spin_group = group in ("off_spin", "leg_spin", "left_orthodox", "left_unorthodox", "spin")
     if group in MACRO_GROUPS:
         types, group_label, _subs = MACRO_GROUPS[group]
-        raw = [r for r in raw_all if r.get("bowler_type_simple") in types]
+        raw = fc_topup.section([r for r in fine_rows if r.get("bowler_type_simple") in types])
     elif group and group in BOWLER_GROUPS:
         types, group_label = BOWLER_GROUPS[group]
-        raw = [r for r in raw_all if r.get("bowler_type_simple") in types]
+        raw = fc_topup.section([r for r in fine_rows if r.get("bowler_type_simple") in types])
     elif group:
         # REFUSE an unknown group. This used to fall through, leaving `raw` unfiltered — so the
         # profile silently described EVERY delivery while the page around it said "vs leg spin".
@@ -542,4 +550,7 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
         "caught_positions": caught_positions,
         "dismissal_bowler_type": dismissal_bowler_type,
         "dims": dims, "dims_spin": dims_spin, "grid_danger": grid, "n_faced_dims": len(arows),
+        # what this section is built on when it reads first-class cricket beside Tests, else None
+        # (fc_topup.counts: test, fc, first, last, comps). A page showing these figures says so.
+        "fc": fc_topup.counts(raw),
     }

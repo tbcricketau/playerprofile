@@ -294,6 +294,12 @@ def build(opp, group, only=None, fmt="Test", level="international", source="ware
                      "threat": _threat(P) if balls else None})
         if dom:
             rows[-1]["note"] = DT.label(dom)
+        elif P.get("fc"):
+            # a section under 300 Test balls reads first-class cricket beside them (fc_topup, Tom
+            # 01-12-2026), and the row says what it is built on before anything else
+            import fc_topup
+            rows[-1]["note"] = fc_topup.label(P["fc"], f"against {label[:1].lower() + label[1:]}")
+            rows[-1]["fc"] = P["fc"]
         elif source != "warehouse" and level == "international" and balls:
             note = _c21_domestic_note(bid, fmt, group, balls)
             if note:

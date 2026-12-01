@@ -66,8 +66,10 @@ MATCH_PREFIX, BALL_PREFIX, PLAYER_PREFIX = "88", "88", "77"
 COUNTRY = {"ENG": 1, "AUS": 2, "SA": 3, "WI": 4, "NZ": 5, "IND": 6, "PAK": 7, "SL": 8, "ZIM": 9,
            "BAN": 10}
 _CLASS_FMT = {"1": "Test", "2": "ODI", "3": "T20I"}          # CricViz class id -> our format
-_MATCH_LENGTH = {"Test": "5", "ODI": "1", "T20I": "7"}       # Matches.match_length_id, 2025-26
-_ML_NAME = {"Test": "5 Day", "ODI": "1 Day", "T20I": "T20"}
+FC_CLASS = "4"                                 # first-class: a Test carries 1 AND 4, so 1 is read first
+FC_LEVEL = "with-first-class"                  # cricket_core.config.SERIES_LEVELS, read by fc_topup
+_MATCH_LENGTH = {"Test": "5", "ODI": "1", "T20I": "7", "FC": "4"}    # Matches.match_length_id, 2025-26
+_ML_NAME = {"Test": "5 Day", "ODI": "1 Day", "T20I": "T20", "FC": "4 Day"}
 _SERIES = {"Test": "International Tests M", "ODI": "International ODI M",
            "T20I": "International T20 M"}
 
@@ -230,13 +232,22 @@ def _pid(st, cvid):
     return st["players"].get(cvid, PLAYER_PREFIX + cvid)
 
 
-def _rows_for(match):
+def _ball_order(b):
+    """A ball's place in its innings. First-class matches carry no innings_ball_number, so the over,
+    the ball in it and the feed's own id decide (an international keeps its number, as before)."""
+    return (int(b["innings_number"]), int(b.get("innings_ball_number") or 0), int(b.get("over_number") or 0),
+            int(b.get("ball_number") or 0), int(b.get("ball_id") or 0))
+
+
+def _rows_for(match, st=None, only=None):
     """One cached match -> rows in the warehouse shape (a superset of the bowling and batting
-    loaders' columns, all strings)."""
-    st = _state
+    loaders' columns, all strings). `st` is the id maps to resolve against (the internationals'
+    state by default) and `only` a CricViz player id: rows are then built just for the balls that
+    player faced or bowled, which is how a first-class match is read (one player at a time)."""
+    st = st or _state
     meta, balls = match["match"], match["ball"]
-    fmt = next((_CLASS_FMT[str(c.get("id"))] for c in (meta.get("class") or [])
-                if str(c.get("id")) in _CLASS_FMT), None)
+    cls = [str(c.get("id")) for c in (meta.get("class") or [])]
+    fmt = next((_CLASS_FMT[c] for c in cls if c in _CLASS_FMT), "FC" if FC_CLASS in cls else None)
     if fmt is None:
         return fmt, []
     date = str(meta.get("start_date") or "")[:10]
@@ -251,9 +262,14 @@ def _rows_for(match):
     facts = {"match_id": mid, "match_date": date, "match_length_id": _MATCH_LENGTH[fmt],
              "season": season, "gender_id": "1", "match_name": f"{_ML_NAME[fmt]} {ta} v {tb} {dd}",
              "venue_country": str(meta.get("country_name") or "None"),
-             "venue_city": str(meta.get("ground_city") or "None"), "competition": _SERIES[fmt]}
+             "venue_city": str(meta.get("ground_city") or "None"),
+             # a first-class match keeps the feed's own competition name ("Plunket Shield"), and
+             # `fc` marks it as not a Test for fc_topup
+             "competition": _SERIES[fmt] if fmt != "FC" else str(meta.get("comp_name") or "First-class")}
+    if fmt == "FC":
+        facts["fc"] = "1"
     look = st["look"]
-    order = sorted(balls, key=lambda b: (int(b["innings_number"]), int(b["innings_ball_number"])))
+    order = sorted(balls, key=_ball_order)
     arrival: dict = {}
     out = []
     for b in order:
@@ -261,6 +277,8 @@ def _rows_for(match):
         arr = arrival.setdefault(inn, {})
         for k in ("batting_player_id", "nonstriker_player_id"):
             arr.setdefault(str(b.get(k)), len(arr) + 1)
+        if only and only not in (str(b.get("batting_player_id")), str(b.get("bowling_player_id"))):
+            continue
         striker, bowler = _pid(st, b["batting_player_id"]), _pid(st, b["bowling_player_id"])
         lhb = str(b.get("batting_hand")) == "left"
         style = st["styles"].get(bowler) or _style_from_desc(b.get("bowling_desc"))
@@ -271,6 +289,11 @@ def _rows_for(match):
         # `is_out`, not the dismissals list: that also carries 'retired not out (hurt)', which the
         # warehouse does not count (the one disagreement in the 1,622 calibration balls)
         is_out = str(b.get("is_out")) == "1"
+        if b.get("is_out") is None:
+            # a first-class ball leaves is_out empty: out when the feed names who is out, and a
+            # retirement is not a dismissal (the same call the warehouse makes)
+            is_out = (str(b.get("out_player_id") or "0") not in ("0", "None", "")
+                      and "retired" not in str(b.get("dismissal_name") or "").lower())
         by_bowler = str(b.get("is_dismissal_by_bowler")) == "1" or (is_out and how in _BOWLER_OUT)
         ang, ln = _wagon(b.get("field_direction"), b.get("field_magnitude"), lhb)
         stroke_id = _STROKE.get(str(b.get("batting_shot") or "").lower(), "None")
@@ -292,7 +315,7 @@ def _rows_for(match):
             "match_innings": inn, "over": str(b["over_number"]),
             "ball_in_over": str(b["ball_number"]), "bowler_spell": str(b.get("bowling_spell") or "None"),
             "match_day": str(b.get("day_number") or "1"),
-            "striker_batting_position": str(arr.get(str(b["batting_player_id"]), "None")),
+            "striker_batting_position": str(b.get("_pos") or arr.get(str(b["batting_player_id"]), "None")),
             "team_batting_id": bteam, "team_bowling_id": fteam,
             "over_the_wicket": {"over": "True", "round": "False"}.get(str(b.get("bowling_from")), "None"),
             "bowler_variation": "False", "legal_ball": "0" if (wide or nb) else "1",
@@ -373,7 +396,7 @@ def _in_scope(fmt, level):
     """Only senior internationals are pulled. The pooled T20 scope takes the T20Is too. A record read
     with its domestic one-day cricket (level "with-domestic", domestic_topup.py) keeps its pulled
     internationals: the domestic matches are in the warehouse already."""
-    if level not in ("international", "with-domestic"):
+    if level not in ("international", "with-domestic", FC_LEVEL):
         return []
     rows = _all_rows()
     if fmt == "T20":
@@ -386,15 +409,13 @@ def _public(r):
 
 
 def bowler_rows(bowler_id, fmt="Test", level="international"):
-    if not enabled():
-        return []
-    return [_public(r) for r in _in_scope(fmt, level) if r["bowler_id"] == str(bowler_id)]
+    out = [_public(r) for r in _in_scope(fmt, level) if r["bowler_id"] == str(bowler_id)] if enabled() else []
+    return out + [_public(r) for r in _fc_player(bowler_id, fmt, level)["rows"] if r["bowler_id"] == str(bowler_id)]
 
 
 def batter_rows(batter_id, fmt="Test", level="international"):
-    if not enabled():
-        return []
-    return [_public(r) for r in _in_scope(fmt, level) if r["striker_id"] == str(batter_id)]
+    out = [_public(r) for r in _in_scope(fmt, level) if r["striker_id"] == str(batter_id)] if enabled() else []
+    return out + [_public(r) for r in _fc_player(batter_id, fmt, level)["rows"] if r["striker_id"] == str(batter_id)]
 
 
 def all_format_rows(player_id, col):
@@ -408,8 +429,13 @@ def all_format_rows(player_id, col):
 
 def batter_innings(batter_id, fmt="Test", level="international"):
     """`batting_loaders.load_batter_innings` rows for the pulled matches."""
+    fc = _fc_player(batter_id, fmt, level)["innings"]
     if not enabled():
-        return []
+        return list(fc)
+    return _intl_innings(batter_id, fmt, level) + list(fc)
+
+
+def _intl_innings(batter_id, fmt, level):
     rows = _in_scope(fmt, level)
     bid = str(batter_id)
     mine = {r["match_id"] for r in rows if r["striker_id"] == bid}
@@ -435,10 +461,9 @@ def batter_innings(batter_id, fmt="Test", level="international"):
 
 
 def batter_catch_positions(batter_id, fmt="Test", level="international"):
-    if not enabled():
-        return {}
+    rows = (_in_scope(fmt, level) if enabled() else []) + _fc_player(batter_id, fmt, level)["rows"]
     return {r["delivery_id"]: (None if r["_catch_pos"] == "None" else r["_catch_pos"])
-            for r in _in_scope(fmt, level)
+            for r in rows
             if r["striker_id"] == str(batter_id) and r["striker_dismissed"] == "True" and r["how_out_id"] == "5"}
 
 
@@ -459,13 +484,14 @@ def _client():
     return CricViz()
 
 
-def _bbb(cv, cvid):
+def _bbb(cv, cvid, pause=1.0):
     balls, page = [], 1
     while page:
         d = cv._raw(f"match/{cvid}/bbb?page={page}")
         balls += d.get("ball") or []
         page = (d.get("page") or {}).get("next_page")
-        time.sleep(1.0)
+        if pause:
+            time.sleep(pause)
     return balls
 
 
@@ -511,6 +537,221 @@ def pull(country, start, end, force=False):
         wrote.append(cvid)
         print(f"  pulled {len(balls):4d} balls {label}")
     return wrote
+
+
+# ── first-class cricket the warehouse does not hold (Tom, 01-12-2026) ────────────
+# The warehouse holds New Zealand's domestic first-class cricket from October 2020 and the County
+# Championship from 2017. Glenn Phillips had faced 420 balls of left-arm pace in first-class cricket
+# by CricViz's count and 217 by the warehouse's: the rest were the Plunket Shield of 2018 to 2020
+# and England v New Zealand A in 2019. `pull_first_class` caches every first-class match (CricViz
+# class 4, not a Test) a player appeared in that the warehouse does not hold ball by ball, whole, in
+# data/cricviz/fc/<cricviz id>.json, with an index of who played in each. They are read only at level
+# "with-first-class", one player at a time (`_fc_player`), so a process never parses a match it has
+# no use for. No tracking, like every pulled ball. Most Plunket Shield matches before 2018 carry no
+# ball-by-ball data in the feed at all (70 of the 270 asked for on 01-12-2026 had it).
+FC_DIR = os.path.join(CACHE, "fc")
+FC_INDEX = os.path.join(FC_DIR, "_index.json")
+_fc: dict = {"idx": None, "held": None, "cv_of": {}, "players": {}, "teams": {}, "styles": {},
+             "look": None, "fielding": None, "by_player": {}}
+_FC_NONE = {"rows": [], "innings": []}
+
+
+def _fc_index() -> dict:
+    if _fc["idx"] is None:
+        _fc["idx"] = {}
+        if os.environ.get("PLAYERPROFILE_CRICVIZ", "1") != "0" and os.path.exists(FC_INDEX):
+            with open(FC_INDEX, encoding="utf-8") as fh:
+                _fc["idx"] = json.load(fh)
+    return _fc["idx"]
+
+
+def _fc_write_index(idx):
+    tmp = FC_INDEX + ".part"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(idx, fh, indent=0, sort_keys=True)
+    os.replace(tmp, FC_INDEX)
+
+
+def pull_first_class(player_ids, force=False):
+    """Cache the first-class matches these warehouse players appeared in that the warehouse does
+    not hold ball by ball. A match the feed has no ball-by-ball data for is recorded in the index
+    with 0 balls and not asked again (`force` asks again). Returns the ids written."""
+    from cricket_core.config import DATA_SCHEMA as S
+    from cricket_core.warehouse import run_query, set_conn_cursor
+    ids = [str(int(p)) for p in player_ids]
+    conn, cur = set_conn_cursor()
+    cvs = {str(r["player_id"]): str(r["cv"]) for r in run_query(
+        f"SELECT player_id, value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] WHERE external_id_type_id = {CV_TYPE} "
+        f"AND player_id IN ({','.join(ids)})", conn, cur)}
+    for p in ids:
+        if p not in cvs:
+            print(f"  ! {p} has no CricViz id in the warehouse, skipped")
+    cv = _client()
+    found = {}
+    for p in ids:
+        if p not in cvs:
+            continue
+        n = 0
+        for m in cv.results(player_id=cvs[p], class_id=FC_CLASS):
+            cls = {str(c.get("id")) for c in (m.get("class") or [])}
+            if FC_CLASS in cls and not cls & set(_CLASS_FMT):
+                found[str(m["match_id"])] = m
+                n += 1
+        print(f"  {p}: {n} first-class match(es) that are not Tests", flush=True)
+    held = set()
+    all_ids = sorted(found)
+    for i in range(0, len(all_ids), 900):
+        held |= {str(r["cv"]) for r in run_query(
+            f"SELECT value_as_int32 AS cv FROM [{S}].[MatchExternalIds] WHERE external_id_type_id = {CV_TYPE} "
+            f"AND value_as_int32 IN ({','.join(all_ids[i:i + 900])}) "
+            f"AND match_id IN (SELECT DISTINCT match_id FROM [{S}].[Deliveries])", conn, cur)}
+    conn.close()
+    os.makedirs(FC_DIR, exist_ok=True)
+    idx = {}
+    if os.path.exists(FC_INDEX):
+        with open(FC_INDEX, encoding="utf-8") as fh:
+            idx = json.load(fh)
+    todo = [c for c in sorted(found, key=lambda c: found[c]["start_date"]) if c not in held and (force or c not in idx)]
+    print(f"{len(found)} matches · {len(held)} in the warehouse · {len(found) - len(held) - len(todo)} already "
+          f"asked · {len(todo)} to ask", flush=True)
+    wrote = []
+    for k, cvid in enumerate(todo, 1):
+        m = found[cvid]
+        label = f"{cvid} {m['start_date'][:10]} {m.get('comp_name')}: {m.get('team1_name')} v {m.get('team2_name')}"
+        balls = _bbb(cv, cvid, pause=0)
+        entry = {"date": m["start_date"][:10], "comp": str(m.get("comp_name") or ""),
+                 "teams": [str(m.get("team1_name")), str(m.get("team2_name"))], "balls": len(balls),
+                 "players": sorted({str(b.get(c)) for b in balls for c in ("batting_player_id", "bowling_player_id")
+                                    if str(b.get(c) or "0") not in ("0", "None")})}
+        if balls:
+            dest = os.path.join(FC_DIR, f"{cvid}.json")
+            tmp = dest + ".part"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"match": m, "ball": balls,
+                           "pulled_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}, fh)
+            os.replace(tmp, dest)
+            wrote.append(cvid)
+        idx[cvid] = entry
+        _fc_write_index(idx)
+        print(f"  [{k}/{len(todo)}] {'pulled %5d balls' % len(balls) if balls else 'no ball-by-ball   '} {label}", flush=True)
+    return wrote
+
+
+def _fc_player(player_id, fmt="Test", level="international") -> dict:
+    """{"rows", "innings"} for one warehouse player from the pulled first-class matches, in the
+    warehouse row shape. Empty unless the read is a Test read at FC_LEVEL. Each match is parsed
+    for this player alone and the result kept for the process."""
+    if level != FC_LEVEL or str(fmt) != "Test":
+        return _FC_NONE
+    idx = _fc_index()
+    pid = str(player_id)
+    if not idx:
+        return _FC_NONE
+    if pid in _fc["by_player"]:
+        return _fc["by_player"][pid]
+    from cricket_core.config import DATA_SCHEMA as S
+    from cricket_core.warehouse import run_query, set_conn_cursor
+    out = {"rows": [], "innings": []}
+    conn, cur = set_conn_cursor()
+    try:
+        if pid not in _fc["cv_of"]:
+            got = run_query(f"SELECT value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
+                            f"WHERE external_id_type_id = {CV_TYPE} AND player_id = {int(pid)}", conn, cur) if pid.isdigit() else []
+            _fc["cv_of"][pid] = str(got[0]["cv"]) if got else None
+        cvid = _fc["cv_of"][pid]
+        if _fc["held"] is None:
+            # a pulled match the warehouse has since loaded is ignored, the warehouse's copy wins
+            ids = sorted(k for k, e in idx.items() if e.get("balls"))
+            _fc["held"] = set()
+            for i in range(0, len(ids), 900):
+                _fc["held"] |= {str(r["cv"]) for r in run_query(
+                    f"SELECT value_as_int32 AS cv FROM [{S}].[MatchExternalIds] WHERE external_id_type_id = {CV_TYPE} "
+                    f"AND value_as_int32 IN ({','.join(ids[i:i + 900])}) "
+                    f"AND match_id IN (SELECT DISTINCT match_id FROM [{S}].[Deliveries])", conn, cur)}
+        mine = sorted(k for k, e in idx.items() if cvid and e.get("balls") and cvid in e.get("players", ())
+                      and k not in _fc["held"] and os.path.exists(os.path.join(FC_DIR, f"{k}.json")))
+        if not mine:
+            _fc["by_player"][pid] = out
+            return out
+        if _fc["look"] is None:
+            _fc["look"] = {(str(r["lookup_type_id"]), str(r["id"])): r["description"] for r in run_query(
+                f"SELECT lookup_type_id, id, description FROM [{S}].[Lookups] "
+                f"WHERE lookup_type_id IN (10, 24, 2805, 2812, 33)", conn, cur)}
+            _fc["fielding"] = _fielding_names(_fc["look"])
+        docs = []
+        for k in mine:
+            with open(os.path.join(FC_DIR, f"{k}.json"), encoding="utf-8") as fh:
+                d = json.load(fh)
+            # keep this player's balls, each with the striker's place in the order, and what the
+            # innings totals need. The rest of the match is dropped, or a long career holds
+            # gigabytes of other people's deliveries.
+            tot, arrival, kept = {}, {}, []
+            for b in sorted(d["ball"], key=_ball_order):
+                inn = str(b["innings_number"])
+                arr = arrival.setdefault(inn, {})
+                for c in ("batting_player_id", "nonstriker_player_id"):
+                    arr.setdefault(str(b.get(c)), len(arr) + 1)
+                t = tot.setdefault(inn, {"team_bat": 0, "his_runs": 0, "his_balls": 0, "his_out": 0})
+                runs = int(b.get("runs_off_bat") or 0)
+                t["team_bat"] += runs
+                if str(b.get("batting_player_id")) == cvid:
+                    t["his_runs"] += runs
+                    t["his_balls"] += not (int(b.get("wides") or 0) or int(b.get("noballs") or 0))
+                if cvid in (str(b.get("batting_player_id")), str(b.get("bowling_player_id"))):
+                    b["_pos"] = arr.get(str(b.get("batting_player_id")))
+                    kept.append(b)
+            docs.append(({"match": d["match"], "ball": kept}, tot))
+        pids = sorted({str(b.get(c)) for d, _t in docs for b in d["ball"]
+                       if cvid in (str(b.get("batting_player_id")), str(b.get("bowling_player_id")))
+                       for c in ("batting_player_id", "bowling_player_id", "nonstriker_player_id", "out_player_id")
+                       if str(b.get(c) or "0") not in ("0", "None")} - set(_fc["players"]) - _fc.setdefault("asked", set()))
+        for i in range(0, len(pids), 900):
+            for r in run_query(
+                    f"SELECT player_id, value_as_int32 AS cv FROM [{S}].[PlayerExternalIds] "
+                    f"WHERE external_id_type_id = {CV_TYPE} AND value_as_int32 IN ({','.join(pids[i:i + 900])})", conn, cur):
+                _fc["players"][str(r["cv"])] = str(r["player_id"])
+        _fc["asked"] |= set(pids)
+        tids = sorted({str(b.get(c)) for d, _t in docs for b in d["ball"][:1] + d["ball"][-1:]
+                       for c in ("batting_team_id", "bowling_team_id")} - set(_fc["teams"]) - {"None"})
+        if tids:
+            for r in run_query(f"SELECT T.team_id, T.team_name, X.value_as_int32 AS cv FROM [{S}].[TeamExternalIds] X "
+                               f"JOIN [{S}].[Teams] T ON T.team_id = X.team_id WHERE X.external_id_type_id = {CV_TYPE} "
+                               f"AND X.value_as_int32 IN ({','.join(tids)}) AND T.team_name LIKE '% M'", conn, cur):
+                _fc["teams"][str(r["cv"])] = (str(r["team_id"]), r["team_name"])
+        bowlers = sorted({_fc["players"][str(b["bowling_player_id"])] for d, _t in docs for b in d["ball"]
+                          if str(b.get("batting_player_id")) == cvid and str(b["bowling_player_id"]) in _fc["players"]}
+                         - set(_fc["styles"]) - _fc.setdefault("styled", set()))
+        for i in range(0, len(bowlers), 300):
+            rows = run_query(f"""SELECT bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id, COUNT(*) n
+                FROM [{S}].[Deliveries] WHERE bowler_id IN ({','.join(bowlers[i:i + 300])})
+                GROUP BY bowler_id, bowler_style_id, bowler_hand_id, bowler_pace_spin_id""", conn, cur)
+            for r in sorted(rows, key=lambda r: int(r["n"])):          # the most common wins
+                _fc["styles"][str(r["bowler_id"])] = (r["bowler_style_id"], r["bowler_hand_id"], r["bowler_pace_spin_id"])
+        _fc["styled"] |= set(bowlers)
+        if pid not in _fc["styles"]:                 # this player's own bowling, as the warehouse codes it
+            rows = run_query(f"""SELECT bowler_style_id, bowler_hand_id, bowler_pace_spin_id, COUNT(*) n
+                FROM [{S}].[Deliveries] WHERE bowler_id = {int(pid)}
+                GROUP BY bowler_style_id, bowler_hand_id, bowler_pace_spin_id ORDER BY COUNT(*) DESC""", conn, cur)
+            if rows:
+                _fc["styles"][pid] = (rows[0]["bowler_style_id"], rows[0]["bowler_hand_id"], rows[0]["bowler_pace_spin_id"])
+    finally:
+        conn.close()
+    st = {"players": _fc["players"], "teams": _fc["teams"], "styles": _fc["styles"], "look": _fc["look"],
+          "fielding": _fc["fielding"]}
+    for d, tot in docs:
+        _f, rows = _rows_for(d, st=st, only=cvid)
+        out["rows"] += rows
+        mid = MATCH_PREFIX + str(d["match"]["match_id"])
+        for r in rows:
+            if r["striker_id"] == pid and r["striker_dismissed"] == "True":
+                tot[r["match_innings"]]["his_out"] = 1
+        match_bat = sum(t["team_bat"] for t in tot.values())
+        out["innings"] += [{"match_id": mid, "match_innings": i, "team_bat": str(t["team_bat"]),
+                            "his_runs": str(t["his_runs"]), "his_balls": str(t["his_balls"]),
+                            "his_out": str(t["his_out"]), "match_bat": str(match_bat)}
+                           for i, t in sorted(tot.items()) if t["his_balls"] > 0]
+    _fc["by_player"][pid] = out
+    return out
 
 
 def attach_clips():
@@ -619,8 +860,14 @@ if __name__ == "__main__":
     p.add_argument("--force", action="store_true")
     sub.add_parser("status")
     sub.add_parser("clips", help="link each cached ball to its Cricket-21 clip, from the mirror")
+    p = sub.add_parser("pull-fc", help="first-class matches these warehouse players appeared in that the "
+                                       "warehouse does not hold ball by ball")
+    p.add_argument("--players", nargs="+", required=True, help="warehouse player ids")
+    p.add_argument("--force", action="store_true", help="ask again for matches already in the index")
     a = ap.parse_args()
-    if a.cmd == "pull":
+    if a.cmd == "pull-fc":
+        pull_first_class(a.players, a.force)
+    elif a.cmd == "pull":
         pull(a.country, a.start, a.end, a.force)
     elif a.cmd == "clips":
         attach_clips()

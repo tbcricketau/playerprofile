@@ -710,6 +710,15 @@ def _vision(clips):
         f"<a class='vlink rl' data-pl='{E(k)}' data-n='{n}' href='#'>{E(t)}</a>" for k, t, n in rows) + "</div>"
 
 
+def _fc_line(P, against=""):
+    """What a section is built on when it reads first-class cricket beside a short Test record
+    (fc_topup, Tom 01-12-2026), as the first line of its summary. Nothing for a Tests-only section."""
+    if not (P or {}).get("fc"):
+        return ""
+    import fc_topup
+    return f"<p class='note rec'>{E(fc_topup.label(P['fc'], against))}</p>"
+
+
 def _bowler_scope(key, P, Ps, ctx):
     """One scope pane: every section for all batters, or for one hand."""
     sid = lambda s: f"{key}-{s}"
@@ -730,7 +739,8 @@ def _bowler_scope(key, P, Ps, ctx):
     fp = pct_rows(P.get("fingerprint"))
     peer = next((f.get("peer") for f in P.get("fingerprint") or [] if f.get("peer")), "bowlers of the type")
     s.append(sec(sid("sum"), "Summary", who,
-                 notes + figs(fg) + facts(_summary_facts(P, Ps, key)) + _form_table(P, "" if key == "all" else " · all batters")
+                 notes + _fc_line(P, "" if key == "all" else ("to left-handers" if key == "lhb" else "to right-handers"))
+                 + figs(fg) + facts(_summary_facts(P, Ps, key)) + _form_table(P, "" if key == "all" else " · all batters")
                  + ((label(f"Against other {type_word(P.get('primary_type')).lower()} bowlers, career and last 3 years" + ("" if key == "all" else ", all batters")) + fp
                      + "<p class='note'>The solid mark is the career, the dotted gold mark the last three years. Bands: 80 and above "
                        "among the highest, 60-80 above average, 40-60 around average, 20-40 below average, under 20 among the lowest. "
@@ -913,9 +923,10 @@ def bowler_page(bid, Ps, ctx):
     head = (f"<header class='ph'><div class='in'><a class='back' href='{E(ctx.get('back_href', 'index.html'))}'>‹ "
             f"{E(ctx.get('back_label', 'Reports'))}</a>"
             f"<div class='who'>{av}<div><h1>{E(name)}</h1><div class='sb'>{E(type_word(P.get('primary_type')))} · "
-            f"{E(team_word(P.get('team')))} · Tests, career</div></div></div>"
+            f"{E(team_word(P.get('team')))} · {'Tests and first-class cricket' if P.get('fc') else 'Tests'}, career</div>"
+            f"</div></div>"
             f"<div class='ctl'><span class='k'>Batters</span>{seg}<span class='stamp'>Built {E(ctx['built'])} · "
-            f"Tests to {_day(last)}</span></div></div></header>")
+            f"{'Record' if P.get('fc') else 'Tests'} to {_day(last)}</span></div></div></header>")
     nav = ("<nav class='jump'><div class='in'>" + "".join(
         f"<a href='#all-{a}' data-to='{a}'>{E(t)}</a>" for a, t in _JUMP) + "</div></nav>")
     body = "".join(f"<div class='scope' data-scope='{k}'{'' if i == 0 else ' hidden'}>"
@@ -1179,7 +1190,9 @@ def _vs_squad(bid, store):
             "targets": [(c["batter"], c["bat_hand"], c["sim_avg"]) for c in targets]}
 
 
-def _bat_fields(pid, rows_by_group, group, title, hand, fmt="Test"):
+def _bat_fields(pid, rows_by_group, group, title, hand, fmt="Test", always=False):
+    """`always`: draw the box with no estimate in it too, so the coaches' fields against the type
+    show (and "No field yet." where there are none)."""
     import json as _j
     row = rows_by_group.get(group) or {}
     opts = [{"slot": "", "name": _FIELD_NAME.get(f["label"], f["label"]),
@@ -1188,7 +1201,7 @@ def _bat_fields(pid, rows_by_group, group, title, hand, fmt="Test"):
     if not opts and fmt != "Test":
         from build_hub_packs import _batter_field_opts  # white-ball: the packs' GPS fields, in their planner slots
         opts = _batter_field_opts(row, fmt, group, hand)
-    if not opts:
+    if not opts and not always:
         return ""
     data = _j.dumps(opts, ensure_ascii=False, separators=(",", ":"))
     return (f"<div class='fb' data-fb='{E(str(pid))}' data-kind='batter' data-hand='{hand}' "
@@ -1376,7 +1389,9 @@ def _batter_scope(key, P, Pb, ctx):
     import batting_report as BR
     sid = lambda s: f"{key}-{s}"
     pid = str(P["batter_id"])
-    groups = [g for g, _l in BAT_GROUPS if Pb.get(g)] if key == "all" else [key]
+    # every type our attack carries, whatever the sample: a coach's notes and fields against a type
+    # must have somewhere to show (Tom, 01-12-2026)
+    groups = [g for g, _l in BAT_GROUPS] if key == "all" else [key]
     gword = dict(BAT_GROUPS)
     who = "all bowling" if key == "all" else gword[key].lower()
     isg = bool(P.get("is_spin_group"))
@@ -1399,7 +1414,8 @@ def _batter_scope(key, P, Pb, ctx):
         fg.append((f"{sh['team_share_median']:.1f}%", "Typical share of team runs"))
     fp = _bat_pct(ctx["fp"]) if key == "all" else ""
     s.append(sec(sid("sum"), "Summary", who,
-                 notes + figs(fg) + fact_tiles(_bat_facts(P, key))
+                 notes + _fc_line(P, "" if key == "all" else f"against {gword[key].lower()}")
+                 + figs(fg) + fact_tiles(_bat_facts(P, key))
                  + ((label(f"Against {ctx.get('one', 'Test')} batters, career and last 3 years" if ctx.get("fmt", "Test") == "Test"
                           else f"Against {'T20I' if ctx.get('fmt') == 'T20' else ctx.get('one')} batters: internationals between "
                                "full members since 2015") + fp
@@ -1510,16 +1526,53 @@ def _batter_scope(key, P, Pb, ctx):
                      extra="<span class='sim'>Match simulation</span>"))
 
     # ── field and vision ──
-    fb = [(gword[g], _bat_fields(pid, ctx["field_rows"], g, "v " + gword[g].lower(), "LHB" if P.get("is_lhb") else "RHB",
-                                 ctx.get("fmt") or "Test"))
-          for g in groups]
-    fb = [f for f in fb if f[1]]
-    if fb:
-        body = (panes([f[0] for f in fb], [f[1] for f in fb], "Bowler type") if len(fb) > 1 else fb[0][1])
-        s.append(sec(sid("fld"), "Your field", "", f"<div class='two'><div>{body}</div><div><p class='note'>The planner's fields "
-                     "for this batter, one per situation. A field the coaches set replaces the estimate and carries a gold dot.</p>"
-                     "</div></div>"))
+    s.append(_field_sec(sid, pid, groups, gword, P, ctx))
     return "".join(s)
+
+
+def _field_sec(sid, pid, groups, gword, P, ctx):
+    """Your field: a box per type, always (Tom, 01-12-2026). A type with no estimate still has its
+    box, so a field the coaches set against it shows here."""
+    fb = [(gword[g], _bat_fields(pid, ctx["field_rows"], g, "v " + gword[g].lower(), "LHB" if P.get("is_lhb") else "RHB",
+                                 ctx.get("fmt") or "Test", always=True))
+          for g in groups]
+    body = (panes([f[0] for f in fb], [f[1] for f in fb], "Bowler type") if len(fb) > 1 else fb[0][1])
+    return sec(sid("fld"), "Your field", "", f"<div class='two'><div>{body}</div><div><p class='note'>The planner's fields "
+               "for this batter, one per situation. A field the coaches set replaces the estimate and carries a gold dot.</p>"
+               "</div></div>")
+
+
+def _batter_thin_scope(key, P, Pb, ctx):
+    """A type tab for a sample too small to profile (under MIN_TAB_BALLS, or no balls at all). Until
+    01-12-2026 there was no tab, so the coaches had nowhere to read or reach their notes and fields
+    against that type (Tom, on Glenn Phillips and left-arm pace). It carries the count, the figures
+    the balls give, the coaches' notes and the field."""
+    sid = lambda s: f"{key}-{s}"
+    pid = str(Pb["All"]["batter_id"])
+    gword = dict(BAT_GROUPS)
+    who = gword[key].lower()
+    notes = (f"<div class='notes2'><div class='cn' data-notes='{E(pid)}' data-pack='{E(key)}' "
+             f"data-title=\"Coaches' notes\" hidden></div></div>")
+    nb = sum(1 for r in (P or {}).get("raw") or [] if r.get("is_legal"))
+    many = ctx.get("many", "Tests")
+    rec = (P or {}).get("fc")
+    if not nb:
+        line = f"No balls faced against {who} in {many}" + (" or first-class cricket" if _fc_series(pid, ctx) else "") + "."
+        body = f"<p class='note'>{E(line)}</p>"
+    else:
+        cricket = ("first-class cricket" if rec and not rec["test"] else f"{many} and first-class cricket" if rec else many)
+        fg = [(f"{nb:,}", "Balls"), (f"{P['runs']:,.0f}", "Runs"), (_n(P.get("average"), 1), "Average"),
+              (f"{P.get('n_out') or 0}", "Dismissals")]
+        body = (f"<p class='note'>{E(f'{nb:,} ball' + ('' if nb == 1 else 's'))} faced against {E(who)} in {E(cricket)}, "
+                f"under the {MIN_TAB_BALLS} a profile needs. The figures are shown as they stand.</p>"
+                + _fc_line(P, f"against {who}") + figs(fg))
+    return sec(sid("sum"), "Summary", who, notes + body) + _field_sec(sid, pid, [key], gword, Pb["All"], ctx)
+
+
+def _fc_series(pid, ctx):
+    """Is this batter read with first-class cricket (fc_topup)?"""
+    import fc_topup
+    return fc_topup.reads(pid, "Test" if ctx.get("fmt", "Test") == "Test" else ctx.get("fmt"), "international")
 
 
 _BAT_JUMP = (("sum", "Summary"), ("type", "By bowler type"), ("vul", "Where they get out"), ("score", "How they score"),
@@ -1532,12 +1585,17 @@ def batter_profiles(pid, raw=None, fmt="Test", level="international", source="wa
     from batting_loaders import load_batter_deliveries
     from batter_profile import build_batter_profile, process_batting_rows
     raw = process_batting_rows(raw if raw is not None else load_batter_deliveries(pid, fmt=fmt, level=level, source=source))
-    Pb = {"All": build_batter_profile(pid, raw=raw, fmt=fmt, level=level, source=source), "_source": source}
+    Pb = {"All": build_batter_profile(pid, raw=raw, fmt=fmt, level=level, source=source), "_source": source,
+          # the types under MIN_TAB_BALLS: a short tab each (the count, the notes, the field), so
+          # every batter has a section against every type our attack carries (Tom, 01-12-2026)
+          "_thin": {}}
     for g, _l in BAT_GROUPS:
         P = build_batter_profile(pid, raw=raw, group=g, fmt=fmt, level=level, source=source)
         nb = sum(1 for r in P["raw"] if r.get("is_legal"))
         if nb >= MIN_TAB_BALLS or (nb and (str(pid), g, fmt) in TAB_EXCEPTIONS):
             Pb[g] = P
+        else:
+            Pb["_thin"][g] = P
     cut = (dt.date.today() - dt.timedelta(days=int(365.25 * 3))).isoformat()
     rec = [r for r in raw if (r.get("match_date") or "") >= cut]
     Pb["_recent"] = (build_batter_profile(pid, raw=rec, fmt=fmt, level=level, source=source)
@@ -1578,8 +1636,13 @@ def batter_page(pid, Pb, ctx):
     if not rec_note and Pb.get("_source", "warehouse") != "warehouse":
         import batting_report as BR
         rec_note = BR._record_label(P.get("raw") or [], ctx.get("fmt", "Test"), "international")
+    if not rec_note and P.get("fc"):                # a short Test record read with first-class cricket
+        import fc_topup
+        rec_note = fc_topup.label(P["fc"])
+        ctx["rec_note"] = rec_note
     name = person(P["name"])
-    scopes = [("all", "All")] + [(g, lab) for g, lab in BAT_GROUPS if Pb.get(g)]
+    thin = Pb.get("_thin") or {}
+    scopes = [("all", "All")] + [(g, lab) for g, lab in BAT_GROUPS if Pb.get(g) or g in thin]
     seg = ("<div class='seg' role='tablist' aria-label='Bowling'>" + "".join(
         f"<button type='button' data-scope='{k}' class='{'on' if i == 0 else ''}'>{E(lab)}</button>"
         for i, (k, lab) in enumerate(scopes)) + "</div>")
@@ -1597,8 +1660,12 @@ def batter_page(pid, Pb, ctx):
             f"{'Record' if ctx.get('rec_note') else ctx.get('many', 'Tests')} to {_day(last)}</span></div></div></header>")
     nav = ("<nav class='jump'><div class='in'>" + "".join(
         f"<a href='#all-{a}' data-to='{a}'>{E(t)}</a>" for a, t in _BAT_JUMP) + "</div></nav>")
-    body = "".join(f"<div class='scope' data-scope='{k}'{'' if i == 0 else ' hidden'}>"
-                   f"{_batter_scope(k, P if k == 'all' else Pb[k], Pb, ctx)}</div>" for i, (k, _l) in enumerate(scopes))
+    def pane(k):
+        if k != "all" and not Pb.get(k):
+            return _batter_thin_scope(k, thin.get(k), Pb, ctx)
+        return _batter_scope(k, P if k == "all" else Pb[k], Pb, ctx)
+    body = "".join(f"<div class='scope' data-scope='{k}'{'' if i == 0 else ' hidden'}>{pane(k)}</div>"
+                   for i, (k, _l) in enumerate(scopes))
     hp = {"series": ctx.get("planner") or "", "pid": str(pid), "kind": "batter"}
     return head + nav + f"<main class='hpw'>{body}</main>" + ctx["defs"].html(), hp, f"{name} · batting"
 

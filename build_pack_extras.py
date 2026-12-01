@@ -105,7 +105,9 @@ def bowler_entry(bid, meta, fmt, level, before, pic_dir, pics=True):
              "spd_lo": P.get("speed_p05") if spin else None, "spd_hi": P.get("speed_p95") if spin else None,
              "short_pct": P.get("short_pct") if P.get("is_pace") else None, "round_pct": P.get("round_pct"),
              "stumps": ({k: s[k] for k in ("rate", "expected", "verdict", "label", "tracked")} if s else None),
-             "facts": (P.get("how_to_play") or {}).get("facts") or [], "n_wkt_balls": len(wk), "pics": {}}
+             "facts": (P.get("how_to_play") or {}).get("facts") or [], "n_wkt_balls": len(wk), "pics": {},
+             # under 300 Test balls to this hand: first-class cricket is read beside them (fc_topup)
+             "fc": P.get("fc")}
         if pics:
             x["pics"] = _pics(wk, pic_dir, f"bowl_{bid}_{h.lower()}", h == "LHB", spin)
         e["hands"][h] = x
@@ -175,9 +177,11 @@ def batter_entry(bid, meta, groups, fmt, level, before, pic_dir, source="warehou
              "short_false": (100 * sum(1 for r in short_q if r.get("is_false_shot")) / len(short_q)
                              if short_q else None),
              "short_balls": sum(1 for r in short if r.get("is_legal")),
-             "facts": facts, "zones": zones, "n_dismissals": n, "pics": {}}
+             "facts": facts, "zones": zones, "n_dismissals": n, "pics": {},
+             # under 300 Test balls against this type: first-class cricket is read beside them
+             "fc": P.get("fc")}
         if pics:
-            outs = [r for r in rows if r.get("is_out") or r.get("is_wicket")
+            outs =[r for r in rows if r.get("is_out") or r.get("is_wicket")
                     or str(r.get("striker_dismissed")) in ("1", "True", "true")]
             x["pics"] = _pics(outs, pic_dir, f"bat_{bid}_{g}", bool(P.get("is_lhb")), g in _SPIN, wheel_rows=rows)
         e["groups"][g] = x

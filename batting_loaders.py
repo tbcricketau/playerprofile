@@ -151,6 +151,17 @@ def load_batter_deliveries(batter_id: str, fmt: str = "Test",
     there and hundreds of tracked balls in Cricket-21 (see c21_source)."""
     if source not in ("warehouse", "c21", "both"):
         raise ValueError(f"unknown source {source!r} — warehouse | c21 | both")
+    # A player whose short Test sections read first-class cricket (fc_topup, Tom 01-12-2026): the
+    # read is widened to their first-class cricket and the under-300 rule is applied here, by the
+    # bowler's exact type, so no builder has to ask for it.
+    import fc_topup
+    if fc_topup.reads(batter_id, fmt, level):
+        rows = _load_batter_deliveries(batter_id, fmt, fc_topup.LEVEL, source, dedupe)
+        return fc_topup.prepare(rows, "bat")
+    return _load_batter_deliveries(batter_id, fmt, level, source, dedupe)
+
+
+def _load_batter_deliveries(batter_id, fmt, level, source, dedupe):
     # a player read with domestic cricket whose Cricket-21 cricket joins it, whatever the builder
     # asked for (c21_source.source_for): their one-day cricket (James Coles, Tom 15-11-2026) and, in
     # the pooled T20 scope, their T20 Blast and Lions T20s (16-11-2026)
@@ -199,7 +210,7 @@ def _warehouse_batter_rows(batter_id: str, fmt: str, level: str) -> list:
         D.[bowler_pace_spin_id], L_bps.[description] AS bowler_pace_spin,
         {_BOWLER_TYPE_CASE} AS bowler_type_simple,
         D.[delivery_id], D.[video_file_name], M.[match_length_id],
-        S.[name] AS season, SR.[gender_id],
+        S.[name] AS season, SR.[gender_id], SR.[name] AS competition,
         CONVERT(VARCHAR(10), M.[match_date], 120) AS match_date
     FROM [{DATA_SCHEMA}].[Deliveries] AS D
     JOIN [{DATA_SCHEMA}].[Matches] AS M ON D.[match_id] = M.[match_id]
@@ -224,8 +235,13 @@ def load_batter_innings(batter_id: str, fmt: str = "Test",
                         level: str = "international") -> list:
     """Per-innings aggregation for the share-of-runs metric: the batter's off-bat runs
     and balls in each innings, the team's off-bat innings total, and the match total
-    (both teams) — computed in SQL so we don't pull every ball twice."""
+    (both teams) — computed in SQL so we don't pull every ball twice.
+
+    For a player whose short Test sections read first-class cricket (fc_topup) these are the innings
+    of both. `build_batter_profile` keeps the ones its own rows come from."""
     import cricviz_source
+    import fc_topup
+    level = fc_topup.level_for(batter_id, fmt, level)
     conn, cur = set_conn_cursor()
     # A batter with no balls in this scope gets no innings, and the query below is not asked. Thomas
     # Rew has county T20s in the warehouse and no T20Is, and for him it scanned every T20I innings
@@ -270,6 +286,8 @@ def load_batter_catch_positions(batter_id: str, fmt: str = "Test",
     """Where THIS batter's caught dismissals in that format were taken: {delivery_id: fielding_position_id}.
     The catcher is the DeliveryFielders row with fielder_catch = 1; unrecorded (0/28/NULL) -> None.
     Mirror of data_loaders.load_bowler_catch_positions, keyed on the striker being out caught."""
+    import fc_topup
+    level = fc_topup.level_for(batter_id, fmt, level)       # first-class catches too, for those rows
     conn, cur = set_conn_cursor()
     q = f"""
     SELECT D.[delivery_id] AS delivery_id, DF.[fielder_event_position_id] AS pos_id

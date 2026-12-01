@@ -504,6 +504,10 @@ def bowler_card(bid, meta, plan, x, hand, clips, img, pics_url, tier, new_ball_m
     if domestic:                                    # a short ODI record, topped up (domestic_topup.py)
         import domestic_topup as DT
         fmt_pl = DT.sample_words(domestic, fmt_pl)
+    fc = (x or {}).get("fc")                        # under 300 Test balls to this hand (fc_topup, 01-12-2026)
+    if fc:
+        import fc_topup
+        fmt_pl = fc_topup.sample_words(fc, fmt_pl)
     n_w = (x or {}).get("n_wkts") or 0
     sample = (f"{fmt_pl} · {n_w:,} wicket{'s' if n_w != 1 else ''} to {word}" if (x or {}).get("n_balls")
               else f"No {fmt} balls to {word}")
@@ -527,7 +531,8 @@ def bowler_card(bid, meta, plan, x, hand, clips, img, pics_url, tier, new_ball_m
             if figs[4][0] is None:
                 figs[4] = (_num(x.get("n_wkts"), 0), "Wickets")
         nums.append(_figures(figs))
-        nums.append(_facts(x.get("facts")))
+        nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"to {word}")}] if fc else [])
+                           + list(x.get("facts") or [])))
         nums.append(_pics("Their wicket balls", x, "", pics_url))
     opts = _bowler_field_opts((plan.get("hands") or {}).get(hand))
     plan_half.append(_field(bid, "Their field", opts, hand, "bowler"))
@@ -559,6 +564,11 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
         # mid-sentence ("Only 20 domestic one-day balls v off spin"), so lower case
         fmt_one = (DT.short_words(domestic, cap=False) if not domestic.get("odi")
                    else f"{fmt} and {DT.short_words(domestic, cap=False)}")
+    fc = (x or {}).get("fc")                        # under 300 Test balls against this type (fc_topup)
+    if fc:
+        import fc_topup
+        fmt_pl = fc_topup.sample_words(fc, fmt_pl)
+        fmt_one = "first-class" if not fc["test"] else "Test and first-class"
     n = (x or {}).get("balls") or 0
     thin = not x or x.get("thin") or not x.get("balls")
     sample = (f"{fmt_pl} · {n:,} balls v {glabel}" if not thin
@@ -585,7 +595,8 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
         if len(figs) > 6:
             figs = figs[1:]       # Balls makes way, as mocked: the sample line under the name gives it
         nums.append(_figures(figs))
-        nums.append(_facts(x.get("facts")))
+        nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"against {glabel}")}] if fc else [])
+                           + list(x.get("facts") or [])))
         nums.append(_shots(shot, group))
         nums.append(_wheel(bid, x, lhb, pics_url, shot, group))
         n_d = x.get("n_dismissals") or 0
@@ -850,6 +861,12 @@ def build(slug, out_root, only=None, clips_root=None):
                         facts.insert(1 if facts else 0, plan_line)
                 if dom:
                     facts.insert(0, DT.label(dom))    # first, so nothing is read before it
+                elif (rows.get(bid) or {}).get("plan") and (rows.get(bid) or {}).get("fc"):
+                    # the plan line is the exact type's and reads first-class cricket beside a short
+                    # Test record, the other points are the macro type's: said straight before the plan
+                    import fc_topup
+                    at = next((i for i, f in enumerate(facts) if f == plan_line), 0)
+                    facts.insert(at, fc_topup.plan_label(rows[bid]["fc"], f"against {glabel}"))
                 elif (rows.get(bid) or {}).get("plan") and (rows.get(bid) or {}).get("note"):
                     # a plan whose balls include Cricket-21 first-class cricket says so first
                     facts.insert(0, rows[bid]["note"])

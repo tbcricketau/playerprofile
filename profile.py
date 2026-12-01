@@ -1307,6 +1307,13 @@ def build_profile(
         raw = process_rows(load_bowler_deliveries(bowler_id, fmt=fmt, level=level,
                                                   source=source))
     _annotate_catches(raw, bowler_id)
+    # A bowler whose short Test sections read first-class cricket (fc_topup). `fine_rows` is what
+    # the loader gave: Tests, plus the first-class balls to each hand that is under 300 Test balls.
+    # The whole record and each hand are held to the same rule here.
+    import fc_topup
+    fine_rows = raw
+    if any(fc_topup.is_fc(r) for r in raw):
+        raw = fc_topup.section(fine_rows)
 
     # Bowler-type override for warehouse mis-codes (e.g. an express quick coded Medium).
     _bt_fix = _BOWLER_TYPE_OVERRIDE.get(str(bowler_id))
@@ -1331,9 +1338,9 @@ def build_profile(
     # ── Filters ────────────────────────────────────────────────────────────────
     df = list(raw)
     if hand == "vs LHB":
-        df = [r for r in df if r["is_lhb"]]
+        df = fc_topup.section([r for r in fine_rows if r["is_lhb"]])
     elif hand == "vs RHB":
-        df = [r for r in df if not r["is_lhb"]]
+        df = fc_topup.section([r for r in fine_rows if not r["is_lhb"]])
     hand_df = list(df)   # hand-filtered only — basis for the length match-ups below
     if position in _POS_MAX:
         pm = _POS_MAX[position]
@@ -1579,6 +1586,8 @@ def build_profile(
         "line_zones": line_zones, "length_zones": length_zones,
         "speed_p05": speed_p05, "speed_p95": speed_p95,
         "filters": {"hand": hand, "position": position, "spell": spell, "length_mode": length_mode},
+        # what this section is built on when it reads first-class cricket beside Tests, else None
+        "fc": fc_topup.counts(df),
         # headline
         "n_balls": n_balls, "n_wkts": n_wkts, "runs": runs_tot,
         "economy": runs_tot / (n_balls / 6) if n_balls else None,

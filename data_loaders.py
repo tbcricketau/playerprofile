@@ -109,6 +109,9 @@ def load_bowler_catch_positions(bowler_id: str) -> dict:
     The catcher is the DeliveryFielders row with fielder_catch = 1.  Some catches
     have no recorded position (id 0/28/NULL) — those map to None.
     """
+    import fc_topup
+    # a bowler whose short Test sections read first-class cricket has those catches located too
+    scope = _intl("Test", "M", fc_topup.level_for(bowler_id))
     conn, cursor = set_conn_cursor()
     query = f"""
     SELECT D.[delivery_id] AS delivery_id, DF.[fielder_event_position_id] AS pos_id
@@ -117,7 +120,7 @@ def load_bowler_catch_positions(bowler_id: str) -> dict:
     JOIN [{DATA_SCHEMA}].[DeliveryFielders] AS DF
         ON DF.delivery_id = D.delivery_id AND DF.fielder_catch = 1
     WHERE D.bowler_id = '{bowler_id}'
-      AND {_intl_test('M')}
+      AND {scope}
       AND D.bowler_dismissal = '1'
       AND D.how_out_id = '5'
     """
@@ -241,6 +244,16 @@ def load_bowler_deliveries(bowler_id: str, dev_limit: int = 0, fmt: str = "Test"
     """
     if source not in ("warehouse", "c21", "both"):
         raise ValueError(f"unknown source {source!r} — warehouse | c21 | both")
+    # A player whose short Test sections read first-class cricket (fc_topup, Tom 01-12-2026): the
+    # read is widened and the under-300 rule applied here, by the hand they are bowling to.
+    import fc_topup
+    if fc_topup.reads(bowler_id, fmt, level):
+        rows = fc_topup.prepare(_load_bowler_deliveries(bowler_id, 0, fmt, fc_topup.LEVEL, source, dedupe), "bowl")
+        return rows[:dev_limit] if dev_limit > 0 else rows
+    return _load_bowler_deliveries(bowler_id, dev_limit, fmt, level, source, dedupe)
+
+
+def _load_bowler_deliveries(bowler_id, dev_limit, fmt, level, source, dedupe):
     # a player read with domestic cricket whose Cricket-21 cricket joins it, whatever the builder
     # asked for (c21_source.source_for): their one-day cricket (James Coles and Eddie Jack, Tom
     # 15-11-2026) and, in the pooled T20 scope, their T20 Blast and Lions T20s (16-11-2026)

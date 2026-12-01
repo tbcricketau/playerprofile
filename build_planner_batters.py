@@ -153,6 +153,120 @@ def build(slug, out_root, only=None):
     return man
 
 
+def fill(slug, out_root, drop=None):
+    """A Test series' planner comes from the decks, and a deck carries a page only for the batters
+    it was built for: New Zealand's five packs held 12 batters each, so Matthew Fisher, William
+    O'Rourke and Michael Rae had no card against any type, and nowhere for a coach to write a note
+    or set a field (Tom, 01-12-2026: every opposition player needs a section for every bowler type
+    we have). This adds a card for every pinned batter a pack lacks, from our own data: headshot,
+    the sample line, both wheels, and the row's estimated field as the starting field where the
+    overview has one (the pack's stock field otherwise, as the planner already does for a batter
+    with no deck page).
+
+    Nothing the decks exported is rewritten. A card already in a pack is left exactly as it is,
+    whatever its figures say. `drop` takes players out of every pack, by id, and says who: for a
+    provisional squad cut to the named one, after `playerpacks/fieldbackup.py who` has shown
+    nothing is saved against them. Run it after every deck export, on the build machine."""
+    from batter_profile import build_batter_profile, process_batting_rows
+    from batting_loaders import load_batter_deliveries
+    from build_bowler_plans import _webp, _zones_png, WHEEL_PX
+    from build_coach_site import _about, _fmt_level, _opp_key, _overview, _series
+    from photos import get_photo_bytes
+    from report import _start_kaleido
+    from cricket_core import cricviz
+    import fc_topup
+
+    entry = _series(slug)
+    series = entry.get("planner_series")
+    fmt, level = _fmt_level(entry)
+    if fmt.lower() != "test":
+        raise SystemExit(f"{slug} is {fmt}: its planner is built whole by this script, with no --fill")
+    base = os.path.join(os.path.expanduser(out_root), "fieldplanner", series)
+    path = os.path.join(base, "manifest.json")
+    if not os.path.exists(path):
+        raise SystemExit(f"no {path}: export the planner from the decks first (presentationbuilder "
+                         f"scripts/export_field_planner.py)")
+    man = json.load(open(path, encoding="utf-8"))
+    img = os.path.join(base, "img")
+    os.makedirs(img, exist_ok=True)
+    _bowlers, batters = _about(slug)
+    order = sorted(batters.items(), key=lambda kv: (-int(kv[1].get("order") or 0), kv[1].get("name") or ""))
+    rank = {str(p): i for i, (p, _m) in enumerate(order)}
+    drop = {str(d) for d in (drop or ())}
+    for p in man["packs"]:
+        gone = [b["name"] for b in p["batters"] if str(b["player_id"]) in drop]
+        if gone:
+            p["batters"] = [b for b in p["batters"] if str(b["player_id"]) not in drop]
+            print(f"  {p['key']}: taken out {', '.join(gone)}")
+    _start_kaleido()
+    added = 0
+    for pid, meta in order:
+        pid, name = str(pid), meta.get("name") or str(pid)
+        if pid in drop:
+            continue
+        need = [p for p in man["packs"] if pid not in {str(b["player_id"]) for b in p["batters"]}]
+        if not need:
+            continue
+        raw = process_batting_rows(load_batter_deliveries(pid, fmt="Test", level=level))
+        head = ""
+        try:
+            data = get_photo_bytes(pid, fmt="test", name=name)
+            if data:
+                open(os.path.join(img, f"head_{pid}.webp"), "wb").write(_webp(data, 192))
+                head = f"img/head_{pid}.webp"
+        except Exception as e:
+            print(f"  ! headshot {name}: {type(e).__name__}")
+        seen = {}
+        for p in need:
+            g = p["key"]
+            P = build_batter_profile(pid, raw=raw, group=g, fmt="Test", level=level)
+            lhb = bool(P.get("is_lhb")) if raw else (meta.get("hand") or "").upper().startswith("L")
+            rows = [r for r in (P.get("raw") or []) if r.get("is_legal")]
+            runs = int(sum(r.get("bat_score_n") or 0 for r in rows))
+            seen[g] = len(rows)
+            wheels, note = {}, ""
+            if rows:
+                try:
+                    name_a = f"{g}_{pid}_zones.webp"
+                    open(os.path.join(img, name_a), "wb").write(_webp(_zones_png(rows, lhb), WHEEL_PX))
+                    wheels["report"] = f"img/{name_a}"
+                    tmp = os.path.join(img, f"_{g}_{pid}_spider.png")
+                    cricviz.render("wagon_wheel", rows, tmp, lhb=lhb, scale=2)
+                    name_s = f"{g}_{pid}_spider.webp"
+                    open(os.path.join(img, name_s), "wb").write(_webp(open(tmp, "rb").read(), WHEEL_PX))
+                    os.remove(tmp)                      # our own intermediate, written a line above
+                    wheels["spider"] = f"img/{name_s}"
+                except Exception as e:
+                    print(f"  ! wheels {name} {g}: {type(e).__name__}: {str(e)[:60]}")
+            else:
+                note = f"No Test or first-class balls v {GROUP_WORDS[g]}" if fc_topup.reads(pid) else \
+                    f"No Test balls v {GROUP_WORDS[g]}"
+            b = {"player_id": pid, "name": name, "hand": "LHB" if lhb else "RHB", "notes": [],
+                 "sample": (f"{fc_topup.sample_words(P.get('fc'))} v {GROUP_WORDS[g]}, career · {runs:,} "
+                            f"run{'' if runs == 1 else 's'} off {len(rows):,} ball{'' if len(rows) == 1 else 's'}") if rows else "",
+                 "wheels": wheels, "wheel_note": note, "headshot": head, "filled": "playerprofile"}
+            row = next((r for r in ((_overview(slug, g) or {}).get("rows") or []) if str(r.get("bid")) == pid), None)
+            est = next((f.get("fielders") for f in (row or {}).get("fields") or [] if len(f.get("fielders") or []) == 9), None)
+            if est:
+                b["deck_field"] = {"fielders": [{"angle": f["angle"], "radius": f["radius"]} for f in est]}
+            at = next((i for i, q in enumerate(p["batters"]) if rank.get(str(q["player_id"]), 999) > rank[pid]),
+                      len(p["batters"]))
+            p["batters"].insert(at, b)
+            added += 1
+        print(f"  {name:22} added to " + " · ".join(f"{g} ({n} balls)" for g, n in seen.items()), flush=True)
+    man["exported_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    man["filled"] = ("playerprofile build_planner_batters.py --fill: a card for every pinned batter a deck "
+                     "pack did not carry")
+    json.dump(man, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    short = {p["key"]: [m.get("name") for q, m in order if str(q) not in drop
+                        and str(q) not in {str(b["player_id"]) for b in p["batters"]}] for p in man["packs"]}
+    print(f"planner batter side: {added} card(s) added, " + ", ".join(f"{k} {len(p['batters'])}" for k, p in
+          ((p["key"], p) for p in man["packs"])) + f" -> {path}")
+    if any(short.values()):
+        raise SystemExit(f"still missing: {short}")
+    return man
+
+
 def planner_seeds(fs):
     """A batter's starting fields as the planner reads them: `auto_fields` (slot, label, fielders,
     spare), and `deck_field` = the first, for a planner that reads Option 1 alone."""
@@ -184,7 +298,16 @@ def main():
     ap.add_argument("--reseed", action="store_true",
                     help="only rewrite the starting fields of the manifest already in --out")
     ap.add_argument("--only", nargs="*", help="just these batter ids, merged into the manifest already in --out")
+    ap.add_argument("--fill", action="store_true",
+                    help="a Test series: add a card for every pinned batter a deck pack lacks, to the manifest "
+                         "the decks exported into --out (nothing already there is rewritten)")
+    ap.add_argument("--drop", nargs="*", help="with --fill: take these player ids out of every pack")
     a = ap.parse_args()
+    if a.fill:
+        fill(a.slug, a.out, a.drop)
+        from report import finish_rendering
+        finish_rendering(0)
+        return
     if a.reseed:
         from build_coach_site import _series, _opp_key
         import whiteball_fields

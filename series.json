@@ -497,7 +497,7 @@
    "opposition": "New Zealand",
    "format": "Test",
    "level": "international",
-   "_note": "Provisional, pinned 24-11-2026 (Tom, atq): likely XI is the eleven who played India on 19-11-2026, the rest are the bowlers of the earlier pre-squad list plus Will Young. Kane Williamson is retired. Correct it when New Zealand name their touring squad. The record is to 24-11 with one refresh before the first Test on 09-12 (head-to-head kept frozen). `tiers` covers the whole squad, batters included, and the group tiers must stay in step with it.",
+   "_note": "Named squad, re-pinned 01-12-2026 (Tom): Latham (c), Blundell (wk), Conway, Duffy, Fisher, Foxcroft, Henry, Jamieson, Mitchell, Nicholls, O'Rourke, Phillips, Rae, Ravindra, Smith, Young. Six of the provisional list were never named and came off (`not_named`), nothing saved against them in the fieldplans store. Bring one back by moving the id into `tiers` (and the bowlers group, the pin and the store). The likely XI is still the eleven who played India on 19-11-2026, our reading and not a named side. `first_class_topup`: a section of a player's record with under 300 Test balls also reads their first-class cricket (fc_topup.py, Tom 01-12-2026). `tiers` covers the whole squad, batters included, and the group tiers must stay in step with it.",
    "tiers": {
     "380804": "xi",
     "4850002": "xi",
@@ -511,15 +511,10 @@
     "2960001": "xi",
     "1440317": "xi",
     "3760059": "squad",
-    "1940290": "squad",
     "6020006": "squad",
-    "2793870": "squad",
-    "380800": "squad",
-    "5460096": "squad",
-    "3760057": "squad",
-    "2700193": "squad",
     "4353552": "squad",
-    "4390006": "squad"
+    "4390006": "squad",
+    "4353579": "squad"
    },
    "groups": [
     {
@@ -563,39 +558,9 @@
        "name": "Jacob Duffy"
       },
       {
-       "id": "1940290",
-       "tier": "squad",
-       "name": "Mitchell Santner"
-      },
-      {
        "id": "6020006",
        "tier": "squad",
        "name": "William O'Rourke"
-      },
-      {
-       "id": "2793870",
-       "tier": "squad",
-       "name": "Ajaz Patel"
-      },
-      {
-       "id": "380800",
-       "tier": "squad",
-       "name": "Michael Bracewell"
-      },
-      {
-       "id": "5460096",
-       "tier": "squad",
-       "name": "Zakary Foulkes"
-      },
-      {
-       "id": "3760057",
-       "tier": "squad",
-       "name": "Blair Tickner"
-      },
-      {
-       "id": "2700193",
-       "tier": "squad",
-       "name": "Ben Sears"
       },
       {
        "id": "4353552",
@@ -606,10 +571,24 @@
        "id": "4390006",
        "tier": "squad",
        "name": "Matthew Fisher"
+      },
+      {
+       "id": "4353579",
+       "tier": "squad",
+       "name": "Dean Foxcroft"
       }
      ]
     }
-   ]
+   ],
+   "first_class_topup": true,
+   "not_named": {
+    "1940290": "Mitchell Santner",
+    "2793870": "Ajaz Patel",
+    "380800": "Michael Bracewell",
+    "5460096": "Zakary Foulkes",
+    "3760057": "Blair Tickner",
+    "2700193": "Ben Sears"
+   }
   },
   {
    "slug": "australia-reference",

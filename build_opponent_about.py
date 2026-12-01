@@ -164,6 +164,8 @@ def _stems(rows):
     import c21_source
     out = []
     for r in rows:
+        if r.get("fc") == "1":
+            continue        # first-class cricket read for the figures (fc_topup): reels stay on Tests
         ref = c21_source.clip_ref(r, clip_stem(
             r.get("season"), r.get("gender_id"), r.get("match_length_id"),
             r.get("match_id"), r.get("video_file_name")))
@@ -173,7 +175,12 @@ def _stems(rows):
 
 
 def _has_vid(r):
-    """Does this delivery have footage anywhere — Fairplay or Cricket-21?"""
+    """Does this delivery have footage anywhere — Fairplay or Cricket-21? A first-class ball read
+    beside a short Test record (fc_topup, 01-12-2026) counts as none: its figures are used and
+    labelled, and a reel that played it under a Test button would not say what it is. Fairplay holds
+    almost none of the Plunket Shield in any case (1 of 25 matches sampled)."""
+    if r.get("fc") == "1":
+        return False
     return (r.get("video_file_name") not in (None, "None", "none", "", "nan")
             or r.get("c21_video_url") not in (None, "None", "none", "", "nan"))
 
@@ -269,6 +276,8 @@ def _clips_from_rows(rows, cap):
     rows = sorted(rows, key=lambda r: r.get("match_date") or "", reverse=True)
     refs = []
     for r in rows:
+        if r.get("fc") == "1":
+            continue        # as _stems: reels stay on Tests
         ref = c21_source.clip_ref(r, clip_stem(
             r.get("season"), r.get("gender_id"), r.get("match_length_id"),
             r.get("match_id"), r.get("video_file_name")))
@@ -862,6 +871,11 @@ def _test_balls(conn, cur, bid, role, fmt="Test", level="international", source=
     while building from `source='both'` sent every player whose record is only in Cricket-21 down
     the fallback path — which is warehouse-only too, found nothing, and skipped them entirely.
     Aman Mokhade and Ayush Pandey have no warehouse record and 788 and 163 C21 balls."""
+    import fc_topup
+    if fc_topup.reads(bid, fmt, level):
+        # a short Test record read with first-class cricket (fc_topup): count what the profile will
+        # be built from, the whole-record section of the loader's own rows
+        return sum(1 for r in _fc_rows(bid, role, fmt, level, source) if r.get("legal_ball") in ("1", "True", "true"))
     import c21_source
     source = c21_source.source_for(bid, level, source, fmt)     # as the loaders do (15-11-2026)
     col = "bowler_id" if role == "bowl" else "striker_id"
@@ -880,6 +894,46 @@ def _test_balls(conn, cur, bid, role, fmt="Test", level="international", source=
         bowl, bat = c21_source.coverage(bid, fmt=fmt)
         c = bowl if role == "bowl" else bat
         n = c if source == "c21" else n + c
+    return n
+
+
+def _fc_rows(bid, role, fmt, level, source, types=None):
+    """One section of a topped-up player's record as the profiles read it (fc_topup): the whole
+    record, or for a batter the balls from `types` (bowler_type_simple values)."""
+    import fc_topup
+    if role == "bowl":
+        from data_loaders import load_bowler_deliveries
+        rows = load_bowler_deliveries(bid, fmt=fmt, level=level, source=source)
+    else:
+        from batting_loaders import load_batter_deliveries
+        rows = load_batter_deliveries(bid, fmt=fmt, level=level, source=source)
+    if types:
+        rows = [r for r in rows if r.get("bowler_type_simple") in types]
+    return fc_topup.section(rows)
+
+
+def mark_first_class(entry, bid, role, fmt, level, source):
+    """Say first, on each fact list of a topped-up player, what that list is built on (fc_topup,
+    Tom 01-12-2026). A batter's lists are three sections (all bowling, pace, spin) and each gets its
+    own line, or none when that section is Tests alone. Returns how many lists were labelled."""
+    import fc_topup
+    if not fc_topup.reads(bid, fmt, level):
+        return 0
+    from batter_profile import MACRO_GROUPS
+    n = 0
+    lists = [("facts", None, "")]
+    if role == "bat":
+        lists += [("facts_pace", MACRO_GROUPS["pace"][0], "against pace"),
+                  ("facts_spin", MACRO_GROUPS["spin"][0], "against spin")]
+    for key, types, against in lists:
+        if not entry.get(key):
+            continue
+        rec = fc_topup.counts(_fc_rows(bid, role, fmt, level, source, types))
+        if rec:
+            note = fc_topup.label(rec, against)
+            entry[key] = [note] + [f for f in entry[key] if f != note]
+            entry.setdefault("fc", {})[key] = rec
+            n += 1
     return n
 
 
@@ -1421,6 +1475,8 @@ def main():
             if thin:
                 mark_t20_leagues(out["bowlers"][bid], "bowl", thin, _prof)
                 tag += f" · T20I {thin[0]} balls, read with all T20 ({thin[1]})"
+            if _prof and mark_first_class(out["bowlers"][bid], bid, "bowl", pf, lvl, args.source):
+                tag += " · short Test record, read with first-class cricket"
             print(f"  bowler {nm}: {len(out['bowlers'][bid]['facts'])} facts{tag}")
         except Exception as e:
             n_err += 1
@@ -1502,6 +1558,10 @@ def main():
             if thin:
                 mark_t20_leagues(out["batters"][bid], "bat", thin, _prof)
                 tag += f" · T20I {thin[0]} balls, read with all T20 ({thin[1]})"
+            if _prof:
+                _n = mark_first_class(out["batters"][bid], bid, "bat", pf, lvl, args.source)
+                if _n:
+                    tag += f" · {_n} fact list(s) read with first-class cricket"
             print(f"  batter {nm}: {len(out['batters'][bid]['facts'])} facts{tag}")
         except Exception as e:
             n_err += 1
