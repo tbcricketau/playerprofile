@@ -1960,6 +1960,16 @@ series has no scouting pages anywhere, so it is not listed.
 
 ### Archived so far
 
+- **England ODI and England T20I — 2026-12-03** (Tom, atq: close both to players, archive the squads,
+  an Archive on the Player Packs list). Both squads archived in `squads.json`, so Scouting lists
+  them under Archive and no builder prepares for them. Both closed to players on the hub (they were
+  the only two open, so none is open until New Zealand is opened), `check_access.py` clean. Neither
+  ever went to GitHub Pages. Every page, coach note and field is kept and coaches still open them.
+  The open England jobs (web reports rebuild, the Variations QA for Root and Bethell) lapse with it.
+  **The Player Packs list has an Archive from this date**: `build_hub_packs.write_series_index`
+  puts a series whose squad is archived in a closed-until-opened section, newest first, and
+  `--index-only` rewrites the list without building. The tiles keep the anchor shape the app filters
+  for the players' login, and the section hides itself when the app has taken every tile out.
 - **South Africa Test — 2026-11-09** (Tom: "available for coaches to see but not players"). Squad
   archived in `squads.json`, so Scouting lists it under Archive. Closed to players on the hub
   (`/admin/players`), where coaches still see it. GitHub Pages off on `tbcricketau/player-packs`

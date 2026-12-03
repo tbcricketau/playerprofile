@@ -915,28 +915,53 @@ def build(slug, out_root, only=None, clips_root=None):
            f"<main class='wrap hpw'>{''.join(lists)}</main>")
     open(os.path.join(s_dir, "index.html"), "w", encoding="utf-8").write(_page(f"{series_name} — player packs", idx))
 
-    # the list of series, rebuilt from what is on disk so a second series never drops the first
-    series_rows = []
-    for d in sorted(os.listdir(os.path.join(out_root, "packs"))):
-        if os.path.isfile(os.path.join(out_root, "packs", d, "index.html")):
-            m = squads.get(d) or {}
-            series_rows.append(f'<a class="tile" href="{E(d)}/index.html"><span><b>{E(m.get("name") or d)}</b>'
-                               f'<span>{len(set(map(str, m.get("players") or [])) - set(map(str, m.get("hidden") or {})))}'
-                               f' players</span></span></a>')
-    open(os.path.join(out_root, "packs", "index.html"), "w", encoding="utf-8").write(_page(
-        "Player packs", "<header class='ph'><div class='in'><div class='who'><div><h1>Player packs</h1></div></div></div>"
-                        f"</header><main class='wrap hpw'><div class='tiles'>{''.join(series_rows)}</div></main>"))
+    write_series_index(out_root)
     print(f"{slug}: {pages} pack page(s), {len(index_rows)} on the squad index -> {os.path.relpath(s_dir, HERE)}")
     return s_dir
 
 
+def write_series_index(out_root):
+    """The list of series, rebuilt from what is on disk so a second series never drops the first.
+    A series whose squad is archived (squads.json) sits in an Archive that is closed until opened,
+    newest first with its date, as on the Scouting list (Tom, 03-12-2026). Every tile keeps the
+    one anchor shape the playerpacks app filters for the players' login, and the archive's holder
+    is not the bare `tiles` div the app swaps for its "No series is open yet" line."""
+    import squads as squads_mod
+    sq = squads_mod.load()
+    active, old = [], []
+    for d in sorted(os.listdir(os.path.join(out_root, "packs"))):
+        if not os.path.isfile(os.path.join(out_root, "packs", d, "index.html")):
+            continue
+        m = sq.get(d) or {}
+        n = len(set(map(str, m.get("players") or [])) - set(map(str, m.get("hidden") or {})))
+        when = m.get("archived") or ""
+        said = f"{n} players" + (f" · archived {when[8:10]}-{when[5:7]}-{when[:4]}" if len(when) == 10 else "")
+        tile = (f'<a class="tile" href="{E(d)}/index.html"><span><b>{E(m.get("name") or d)}</b>'
+                f'<span>{E(said)}</span></span></a>')
+        (old if when else active).append((when, tile))
+    old.sort(key=lambda t: t[0], reverse=True)
+    archive = (f'<details class="archive"><summary>Archive <span>{len(old)} series</span></summary>'
+               f"<div class='tiles old'>{''.join(t for _w, t in old)}</div></details>" if old else "")
+    open(os.path.join(out_root, "packs", "index.html"), "w", encoding="utf-8").write(_page(
+        "Player packs", "<header class='ph'><div class='in'><div class='who'><div><h1>Player packs</h1></div></div></div>"
+                        f"</header><main class='wrap hpw'><div class='tiles'>{''.join(t for _w, t in active)}</div>"
+                        f"{archive}</main>"))
+    print(f"packs index: {len(active)} active, {len(old)} archived")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--slug", required=True)
+    ap.add_argument("--slug")
     ap.add_argument("--out", default=os.path.join(HERE, "hub_pack_site"))
     ap.add_argument("--only", nargs="*", help="rebuild these of our players' pages, leave the rest")
     ap.add_argument("--clips", help="where the Pages packs were built (default player_site)")
+    ap.add_argument("--index-only", action="store_true",
+                    help="rewrite the list of series from what is on disk, and build nothing")
     a = ap.parse_args(argv)
+    if a.index_only:
+        return write_series_index(a.out)
+    if not a.slug:
+        ap.error("--slug is needed unless --index-only")
     build(a.slug, a.out, only=set(a.only) if a.only else None, clips_root=a.clips)
 
 

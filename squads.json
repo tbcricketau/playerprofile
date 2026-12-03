@@ -179,6 +179,7 @@
   },
   "england-odi-home-2026": {
     "name": "England Home ODI Series 2026",
+    "archived": "2026-12-03",
     "opposition": "Australia v England · ODIs · in Australia",
     "format": "ODI",
     "team": "Australia",
@@ -222,6 +223,7 @@
   },
   "england-t20i-home-2026": {
     "name": "England Home T20I Series 2026",
+    "archived": "2026-12-03",
     "opposition": "Australia v England · T20Is · in Australia",
     "format": "T20I",
     "team": "Australia",
