@@ -1809,10 +1809,24 @@ and `0112c` in `~/tmp` there, steps `~/build_logs/nz_0112a.steps`, 05:08 to 12:1
   page. Foxcroft has none (no Test record, as Coles and Jack in the England ODI series), and a
   script that stops on that exit stops a clean build. Check that the `! no report for` lines name
   only the players expected, as `box_nz_0112c.sh` does.
-- **Open**: Foxcroft has no headshot and no bowling match-ups (no Test delivery profile). Jacob
-  Duffy's batting role reads "Top order" in the about file, as it did before this build, which
-  puts a number ten fourth in the batting order on our bowling packs. The decks are unchanged, and
-  any deck export must be followed by `build_planner_batters.py --fill`.
+- **Open**: Foxcroft has no bowling match-ups (no Test delivery profile). Jacob Duffy's batting
+  role reads "Top order" in the about file, as it did before this build, which puts a number ten
+  fourth in the batting order on our bowling packs.
+- **The individual-opposition decks were retired on 02-12-2026** (Tom, in presentationbuilder: "we
+  no longer need the individual opposition packs"). The five decks were moved, not deleted, to
+  `presentationbuilder/output/new_zealand_home/archive/individual_opposition_retired_02-12-2026/`
+  and their config carries `frozen`, so `build_individual_packs.py` refuses to build them. Nothing
+  in this project reads a deck by path. The planner's batter side stays as uploaded on 01-12 (the
+  decks' last export plus the `--fill` cards), and with no further export the fill does not need
+  rerunning. The deck covers and the decks' v1.2, listed as still to do in the first-build section
+  below, are closed by this.
+- **Foxcroft's headshot is from Tom (03-12-2026)**, saved by hand: cricket.com.au has a page for
+  him (CA:3708) with no photo, only a placeholder. It is `cricket-core/headshots/4353579.png`,
+  where a hand-supplied photo goes (as Coles's and Jack's), copied to the box by hand. His planner
+  cards were given it in place (`box_nz_0312.sh`: the headshot set on his five batter cards and
+  his bowler card, nothing else in either file touched), and the packs, the coach view and his
+  web report were rebuilt. A headshot found after a `--fill` is not picked up by a later fill,
+  which leaves an existing card as it is.
 
 ### New Zealand home Tests, first build (24-11-2026)
 
