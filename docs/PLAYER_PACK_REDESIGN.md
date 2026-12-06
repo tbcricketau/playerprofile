@@ -436,3 +436,41 @@ carried field **takes the place of** the generated starting field in its slot ·
   option1/c3/c5 only, so a field saved in c4 ("Middle overs") carries as an extra option beside the
   generated c3 Middle overs, not in place of it. Decide with Tom whether c2/c4/c6 should map onto
   option1/c3/c5 for that one series.
+
+## Opposition cards, round 3: the pictures as a switch, clickable balls (draft, 06-12-2026)
+
+**A draft only. Nothing here is built, and Tom pushes it when he is ready.** The draft is
+`docs/mockups/opposition_cards_draft3.html` (one page, real balls: Jacob Duffy to left-handers and
+Tom Latham against right-arm pace, the field and reel counts placeholders).
+
+Tom's ask: a wagon wheel beside the pitch maps on the opposition bowler cards, the distribution of
+balls in each region as well as the dismissals, a switch between the views, and a click on a ball
+to watch it. Redrafted with coach notes present and absent in mind, and aligned with the bowling packs.
+
+His calls (first draft, then atq, 06-12-2026):
+- **Layout**: the coach note runs the full width of the card under the name. The field is the left
+  half, with figures, facts and Vision in the right half. The three pictures (pitch map, beehive,
+  wagon wheel) are a full-width row under both halves.
+- **One switch for all three pictures**: All balls · Boundaries · Wickets (Dismissals on a batter
+  card). A card opens on All balls.
+- **Pitch map**: the current picture's length and bands, with the short region split at 12 m:
+  Full toss, Yorker, Full, Good, Hard, **Short (10 to 12 m)**, **Bouncer (12 m and shorter)**.
+- **Wickets view**: the wheel shows where the catches were taken. Bowled and lbw have no mark and
+  the caption counts them.
+- **Click a ball**: the first click marks it on all three pictures and shows its details in a box,
+  with a Watch this ball button. A ball with no vision is still clickable and the box says
+  "No vision for this ball".
+- **Both card types in one build**: the batter cards in our bowling packs take the same layout,
+  switch and clickable balls.
+- **Record**: the pictures count the same record as the card's figures, first-class balls included
+  where the section reads them, said in the caption. Those balls show as no vision.
+- **Stumps**: a wood colour, and a region's figure is drawn on top of the stumps, never under them.
+
+To do, not started:
+- **Check every Scouting surface against the Short and Bouncer split** (Tom, 06-12-2026): the plan
+  text, facts ("short ball", "Short balls" figure, "False v short ball"), the web reports and the
+  A4 builders name lengths from their own bands, and they must agree with the pictures before this
+  is built.
+- Open points from the draft: a batter with hundreds of boundaries (Latham has 349 against
+  right-arm pace) fills the pictures, two catches at one position draw as one mark, and the spin
+  packs' Sweeps wheel needs a place in the switch.
