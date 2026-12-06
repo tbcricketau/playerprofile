@@ -1367,6 +1367,25 @@ the sample line already gives it).
   Scouting. `build_coach_site._shot_view` feeds `coach_pack.js`. Upload `coach/<slug>/` and
   `coach/*.js` only: the box's Scouting index lists just what the box has built.
 
+### Boundaries off their bowlers, a reel per hand (06-12-2026)
+
+Tom asked for boundaries beside the stock, wicket and head-to-head reels on the opposition bowlers,
+left-handers first. A **Boundaries** button on each bowler's row and card in our batting packs: that
+bowler's newest 20 fours and sixes off the bat to the pack batter's hand that play, captioned
+"Four · dd-mm-yyyy". The pack's own format only, nothing borrowed and no other-hand stand-in, so it
+is never starred, and a hand with none has no button (Foxcroft, with no Test record).
+
+- **`build_boundary_reels.py --slug <slug> [--hand lhb|rhb] [--only <ids>]`** on the box writes
+  `data/boundaries_<opp>.json`, a sidecar. A run for one hand or named bowlers keeps the rest of
+  the file. About 90 seconds for 11 bowlers. Run it before `build_player_site.py`.
+- **The four places**: the builder, `build_player_site` (keys `bdyL_<bid>` and `bdyR_<bid>`, added
+  beside the clip file's other reels), `build_hub_packs._bowler_reels`, and `audit_pack_hands`,
+  twice: `_classify` holds the key to the bowler, the hand and the format as a stock reel, and its
+  clip index reads the sidecar.
+- New Zealand Tests, both hands, went up on 06-12: 260 new reels (1,488 to 1,748), every gate clean,
+  fieldplans 0 lost and 0 changed. `~/tmp/box_nz_bdy.sh <hand>` on the box is the whole run in three
+  minutes. Not on Scouting's Their bowlers cards, and not on the Pages packs' own pages.
+
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
 Built by `build_coach_site.py --slug <slug>` into `coach_build/coach/<slug>/`, after Tom's read of
