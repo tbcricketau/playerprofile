@@ -460,6 +460,14 @@ His calls (first draft, then atq, 06-12-2026):
 - **Click a ball**: the first click marks it on all three pictures and shows its details in a box,
   with a Watch this ball button. A ball with no vision is still clickable and the box says
   "No vision for this ball".
+- **Several balls can be selected** (Tom, later on 06-12): each click adds or removes a ball, the
+  box lists the selection and says which have no vision, one button watches the ones with vision
+  together, and a **Clear selection** button empties it.
+- **An over or round the wicket filter** beside the view switch (Over and round · Over the wicket ·
+  Round the wicket, each with its ball count), on all three pictures and both card types.
+- **The phone view is drafted beside the laptop view**: the draft's Screen switch shows the same
+  page in a 390 px frame. On a phone the order is note, field, figures, facts, pictures (pitch map
+  and beehive side by side, the wheel under them), then Vision.
 - **Both card types in one build**: the batter cards in our bowling packs take the same layout,
   switch and clickable balls.
 - **Record**: the pictures count the same record as the card's figures, first-class balls included
