@@ -70,7 +70,9 @@ def _classify(key):
     # sco/dsm the scoring and dismissal reels. swp/rsw/slg/rmp/rrm the sweeps, reverse sweeps, slog
     # sweeps, ramps and reverse ramps (build_shot_types.py, 10-11-2026): the same batter's balls from
     # the same declared type, so the same rules
-    m = re.match(r'^(sco|dsm|swp|rsw|slg|rmp|rrm)(RP|LP|OS|LS|LO|LU|s|p)_(\d+)$', key)
+    # bnd: the batter's boundaries against one type (build_boundary_reels.py --batters, 06-12-2026).
+    # An exact code is held to that exact type, bndp_/bnds_ to the family, as the scoring reels are.
+    m = re.match(r'^(sco|dsm|swp|rsw|slg|rmp|rrm|bnd)(RP|LP|OS|LS|LO|LU|s|p)_(\d+)$', key)
     if m:
         return "opp_batter", {"group": _TYPE_CODE[m.group(2)], "them": m.group(3),
                               "macro": m.group(2) in ("s", "p")}
@@ -203,9 +205,14 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
     # …and the boundary reels' in build_boundary_reels.py's sidecar (06-12-2026)
     bdy_path = os.path.join(HERE, "data", f"boundaries_{opp}.json")
     if os.path.exists(bdy_path):
-        for b in (json.load(open(bdy_path, encoding="utf-8")).get("bowlers") or {}).values():
+        bdy = json.load(open(bdy_path, encoding="utf-8"))
+        for b in (bdy.get("bowlers") or {}).values():
             for h in ("lhb", "rhb"):
                 for e in (b.get(h) or {}).get("clips") or []:
+                    _index(e)
+        for b in (bdy.get("batters") or {}).values():
+            for ge in (b.get("groups") or {}).values():
+                for e in ge.get("clips") or []:
                     _index(e)
 
     reels, allids, kinds, unknown = {}, set(), {}, []

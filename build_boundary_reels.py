@@ -77,6 +77,104 @@ def bowler_entry(bid, fmt, level, source, hands):
     return out
 
 
+_EXACT = ("right_pace", "left_pace", "off_spin", "left_orthodox", "leg_spin", "left_unorthodox")
+_FAMILY = {"right_pace": "pace", "left_pace": "pace", "off_spin": "spin", "left_orthodox": "spin",
+           "leg_spin": "spin", "left_unorthodox": "spin"}
+
+
+def _type_of(r):
+    """The bowler's exact type on this ball, from the coded style and arm, or None. The same test
+    audit_pack_hands applies to the clip, so what is built here is what the gate will hold it to. A
+    ball with no type is in no reel: an untyped ball never counts as "any type"."""
+    import build_opponent_about as BOA
+    s, h = str(r.get("bowler_style_id")), str(r.get("bowler_hand_id"))
+    return next((g for g in _EXACT if BOA._STYLE_ROW[g](s, h)), None)
+
+
+def batter_entry(bid, groups, fmt, level, source, before):
+    """{group: {fours, sixes, scope, types, clips}}: the boundaries this batter hit against each
+    bowling type our squad bowls (Tom, 06-12-2026).
+
+    Every ball is typed by `_type_of`, and a reel holds ONE exact type. When the exact type has no
+    boundary that plays, the reel is the batter's boundaries against the rest of the same family
+    (pace stays pace, spin stays spin), `scope` says so and `types` names exactly which types are in
+    it, so the button can say "against right-arm pace" on a left-arm bowler's pack. Pace is never
+    shown for spin or spin for pace."""
+    import build_opponent_about as BOA
+    from batter_profile import process_batting_rows
+    from batting_loaders import load_batter_deliveries
+    from build_pack_extras import _cut
+    raw = _cut(process_batting_rows(load_batter_deliveries(bid, fmt=fmt, level=level, source=source)), before)
+    hit = [(r, _type_of(r)) for r in raw
+           if r.get("fc") != "1" and int(r.get("bat_score_n") or 0) in (4, 6)]
+    fam_reel = {}
+
+    def family(fam):
+        if fam not in fam_reel:
+            rows = [r for r, t in hit if t and _FAMILY[t] == fam]
+            by_id = {str(r.get("delivery_id")): _type_of(r) for r in rows}
+            clips = BOA._playable_first(_refs(rows), REEL_CAP)
+            fam_reel[fam] = (clips, sorted({by_id[str(c["delivery_id"])] for c in clips}))
+        return fam_reel[fam]
+
+    out = {}
+    for g in groups:
+        rows = [r for r, t in hit if t == g]
+        e = {"fours": sum(1 for r in rows if int(r["bat_score_n"]) == 4),
+             "sixes": sum(1 for r in rows if int(r["bat_score_n"]) == 6),
+             "scope": g, "types": [g], "clips": BOA._playable_first(_refs(rows), REEL_CAP)}
+        if not e["clips"]:
+            clips, types = family(_FAMILY[g])
+            e.update({"scope": _FAMILY[g], "types": types, "clips": clips})
+        out[g] = e
+    return out
+
+
+def build_batters(slug, only=None):
+    import build_opponent_about as BOA
+    from build_coach_site import _series, _fmt_level, _opp_key, _about
+    from build_pack_extras import _our_groups
+    from domestic_topup import level_for
+    entry = _series(slug)
+    fmt, level = _fmt_level(entry)
+    fmt = {"test": "Test", "odi": "ODI", "t20i": "T20I", "t20": "T20"}.get(str(fmt).lower(), fmt)
+    opp = _opp_key(slug)
+    _bowlers, batters = _about(slug)
+    groups = [g for g in _our_groups(slug) if g in _EXACT]
+    path = os.path.join(DATA, f"boundaries_{opp}.json")
+    out = (json.load(open(path, encoding="utf-8")) if os.path.exists(path)
+           else {"slug": slug, "opp": opp, "format": fmt, "level": level, "bowlers": {}})
+    out.setdefault("batters", {})
+    px = os.path.join(DATA, f"pack_extras_{opp}.json")
+    before = (json.load(open(px, encoding="utf-8")).get("before") if os.path.exists(px) else None)
+    out.update({"built": datetime.date.today().isoformat(), "groups": groups})
+    print(f"{slug}: {len(batters)} batters, {fmt}, our types {', '.join(groups)}"
+          + (f", record before {before}" if before else ""), flush=True)
+    BOA._require_fairplay()
+    failed = []
+    for bid, meta in batters.items():
+        if only and bid not in only:
+            continue
+        source = "both" if any(str(v).startswith("C21:") for k, v in meta.items()
+                               if k.startswith("clip_scope_")) else "warehouse"
+        t0 = time.time()
+        try:
+            e = batter_entry(bid, groups, fmt, level_for(opp, bid, "bat", fmt, level), source, before)
+            out["batters"][bid] = {"name": meta.get("name") or bid, "groups": e}
+            print(f"  {str(meta.get('name', bid)):22} {time.time() - t0:5.0f}s  "
+                  + " · ".join(f"{g} {len(v['clips'])}" + ("" if v["scope"] == g else f" ({'+'.join(v['types']) or 'none'})")
+                               for g, v in e.items()), flush=True)
+        except Exception as ex:
+            failed.append(bid)
+            print(f"  ! {meta.get('name', bid)}: {type(ex).__name__}: {str(ex)[:120]}", flush=True)
+    if failed:
+        raise SystemExit(f"ABORTING: {len(failed)} batter(s) failed ({', '.join(failed)}) — "
+                         f"{os.path.relpath(path, HERE)} left as it was")
+    json.dump(out, open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
+    print(f"wrote {os.path.relpath(path, HERE)}")
+    return out
+
+
 def build(slug, hands=("lhb", "rhb"), only=None):
     import build_opponent_about as BOA
     from build_coach_site import _series, _fmt_level, _opp_key, _about
@@ -120,8 +218,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--hand", choices=("lhb", "rhb", "both"), default="both")
-    ap.add_argument("--only", nargs="*", help="rebuild these bowler ids into the existing file")
+    ap.add_argument("--only", nargs="*", help="rebuild these player ids into the existing file")
+    ap.add_argument("--batters", action="store_true",
+                    help="their batters' boundaries against each bowling type we bowl, for our bowling packs")
     a = ap.parse_args(argv)
+    if a.batters:
+        return build_batters(a.slug, only=set(a.only) if a.only else None)
     build(a.slug, hands=("lhb", "rhb") if a.hand == "both" else (a.hand,),
           only=set(a.only) if a.only else None)
 

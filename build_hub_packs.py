@@ -435,6 +435,24 @@ def _batter_reels(clips, bid, group, about, fmt, shot=None, dom=None, rec=None):
         if home.get(k[:3]):
             out[i] = (k, href, t if t.endswith("*") else t + "*", n)
             notes.append(f"* Includes {_dom_words(rec, cap=False)} footage")
+    # The boundaries they hit against our bowler's exact type (build_boundary_reels.py --batters,
+    # Tom 06-12-2026). When that type has none on film the reel is their boundaries against the rest
+    # of the same family, and the BUTTON names the types it holds ("Boundaries v right-arm pace*"),
+    # with a footnote, so a left-arm bowler is never shown right-arm footage unlabelled (Tom). The
+    # family is the bowler's own: pace under pace, spin under spin, which the hand audit enforces.
+    code = _GROUP_CODE.get(group, "")
+    fam = "s" if group in _SPIN_GROUPS else "p"
+    exact = bool(code) and code not in ("s", "p")      # a pack with no exact type gets no boundary reel
+    b = clips.button(f"bnd{code}_{bid}", "Boundaries") if exact else None
+    if not b and exact:
+        v = clips.get(f"bnd{fam}_{bid}")
+        if v:
+            shown = str(v.get("title") or "Boundaries").strip()
+            b = clips.button(f"bnd{fam}_{bid}", shown + "*")
+            notes.append(f"* No boundaries on film against {_GROUP_LABEL.get(group, group)}. "
+                         f"{shown.replace('Boundaries v ', 'This reel is against ')}")
+    if b:
+        out.append(b)
     # a sweep or ramp reel against the exact type, or against the wider spin or pace set when the
     # exact type has none, starred like the scoring reels (build_shot_types.py, 10-11-2026)
     for kind, rv in ((shot or {}).get("reels") or {}).items():

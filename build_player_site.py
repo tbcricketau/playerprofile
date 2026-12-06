@@ -1204,6 +1204,27 @@ def _build_vision(dest_dir, page_slug, name, card, extra=None, opp_clips=None, s
             if avail:
                 playlists[key] = resolved[:20]
                 titles[key] = f"Boundaries hit by {word}"
+    # …and each opposition batter's boundaries against each bowling type we bowl, for our bowling
+    # packs. One reel per exact type, keyed bnd<type code>_<bid>. A type with none on film takes the
+    # batter's boundaries against the rest of the same family, keyed bndp_/bnds_ like the scoring
+    # reels' wider set, and its TITLE names the types that are in it ("Boundaries v right-arm
+    # pace"), which the pack button repeats. audit_pack_hands holds an exact key to its exact type
+    # and a family key to its family, so pace can never sit under spin.
+    for bid, e in ((_load_boundaries(_VAR_KEY) or {}).get("batters") or {}).items():
+        if bid not in (opp_clips or {}):
+            continue
+        for g, ge in (e.get("groups") or {}).items():
+            scope = ge.get("scope") or g
+            key = f"bnd{_SHOT_CODE[scope]}_{bid}"
+            if key in playlists:
+                continue
+            items = [_clip_item(c, caption=c.get("caption") or "") for c in ge.get("clips") or [] if _playable(c)]
+            if not items:
+                continue
+            resolved, avail, _tot = resolve_playlist(items)
+            if avail:
+                playlists[key] = resolved[:20]
+                titles[key] = "Boundaries v " + " and ".join(_SHOT_GROUP[t] for t in (ge.get("types") or [scope]))
 
     # similar reference bowler (e.g. Sajid Khan for Lyon) — how they went vs the opposition batters
     similar_href = None
