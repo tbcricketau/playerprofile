@@ -60,7 +60,10 @@ _FAMILY = {"right_pace": "pace", "left_pace": "pace", "off_spin": "spin", "leg_s
 
 def _classify(key):
     """(kind, detail) for a playlist key, or ('unknown', None)."""
-    m = re.match(r'^(stock|wkt|nb|dth|mid)(X?)([LR])_(\d+)$', key)
+    # bdy: the boundaries hit off that bowler by one hand (build_boundary_reels.py, 06-12-2026). The
+    # same bowler, hand and format rules as a stock or wicket reel, with no other-hand form and no
+    # borrow, so an X key or a starred one has nothing to declare and fails as any other reel would.
+    m = re.match(r'^(stock|wkt|nb|dth|mid|bdy)(X?)([LR])_(\d+)$', key)
     if m:
         return "opp_bowler", {"x": bool(m.group(2)), "hand": "lhb" if m.group(3) == "L" else "rhb",
                               "them": m.group(4)}
@@ -196,6 +199,14 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
                 for rv in (ge.get("reels") or {}).values():
                     for e in rv.get("clips") or []:
                         _index(e)
+
+    # …and the boundary reels' in build_boundary_reels.py's sidecar (06-12-2026)
+    bdy_path = os.path.join(HERE, "data", f"boundaries_{opp}.json")
+    if os.path.exists(bdy_path):
+        for b in (json.load(open(bdy_path, encoding="utf-8")).get("bowlers") or {}).values():
+            for h in ("lhb", "rhb"):
+                for e in (b.get(h) or {}).get("clips") or []:
+                    _index(e)
 
     reels, allids, kinds, unknown = {}, set(), {}, []
     for root, fn, pkind, ps in _pack_pages(site):

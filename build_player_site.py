@@ -1185,6 +1185,25 @@ def _build_vision(dest_dir, page_slug, name, card, extra=None, opp_clips=None, s
                 if avail:
                     playlists[key] = resolved[:20]
                     titles[key] = f"{_SHOT_TITLE[kind]} v {_SHOT_GROUP[rv['scope']]}"
+    # The boundaries hit off each opposition bowler, a reel per batter's hand (Tom, 06-12-2026), read
+    # from build_boundary_reels.py's sidecar and only ADDED, as the reels above. Keys bdyL_<bid> and
+    # bdyR_<bid>, so audit_pack_hands holds each to its bowler, its hand and the pack's format like
+    # the stock and wicket reels.
+    for bid, e in ((_load_boundaries(_VAR_KEY) or {}).get("bowlers") or {}).items():
+        if bid not in (opp_clips or {}):
+            continue
+        for h, H, word in (("lhb", "L", "left-handers"), ("rhb", "R", "right-handers")):
+            key = f"bdy{H}_{bid}"
+            if key in playlists:
+                continue
+            items = [_clip_item(c, caption=c.get("caption") or "")
+                     for c in (e.get(h) or {}).get("clips") or [] if _playable(c)]
+            if not items:
+                continue
+            resolved, avail, _tot = resolve_playlist(items)
+            if avail:
+                playlists[key] = resolved[:20]
+                titles[key] = f"Boundaries hit by {word}"
 
     # similar reference bowler (e.g. Sajid Khan for Lyon) — how they went vs the opposition batters
     similar_href = None
@@ -1597,6 +1616,24 @@ def _load_shot_types(key):
             print(f"  shot types sidecar unreadable ({type(e).__name__}) — skipped")
             _SHOT_CACHE[key] = {}
     return _SHOT_CACHE[key]
+
+
+_BDY_CACHE = {}
+
+
+def _load_boundaries(key):
+    """build_boundary_reels.py's sidecar, `data/boundaries_<key>.json`, read once per build. Missing
+    or unreadable reads as empty: the packs are then exactly what they were before the reels existed."""
+    if not key:
+        return {}
+    if key not in _BDY_CACHE:
+        p = os.path.join(HERE, "data", f"boundaries_{key}.json")
+        try:
+            _BDY_CACHE[key] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        except Exception as e:                                           # noqa: BLE001
+            print(f"  boundaries sidecar unreadable ({type(e).__name__}) — skipped")
+            _BDY_CACHE[key] = {}
+    return _BDY_CACHE[key]
 
 
 def _load_manual_vision(slug):

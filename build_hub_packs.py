@@ -407,6 +407,12 @@ def _bowler_reels(clips, bid, hand, about, dom=None, rec=None):
                 out.append((xkey, f"{clips.vision_url}#{xkey}",
                             f"{lab} · to {word}" + ("*" if home or xfmt else ""),
                             clips.count(xkey)))
+    # The boundaries hit off them by batters of this hand (build_boundary_reels.py, Tom 06-12-2026).
+    # The pack's own format and hand only, nothing borrowed, so no star. Added after the reels
+    # above, never in place of one.
+    bkey = f"bdy{H}_{bid}"
+    if clips.get(bkey):
+        out.append((bkey, f"{clips.vision_url}#{bkey}", "Boundaries", clips.count(bkey)))
     # An analyst's hand-cut variations, if a set has been published for this series. One reel, not
     # one per hand: an off cutter is an off cutter whoever faces it (Tom, 09-11-2026). Added after
     # the hand reels, never in place of one.
