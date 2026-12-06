@@ -1383,8 +1383,27 @@ is never starred, and a hand with none has no button (Foxcroft, with no Test rec
   twice: `_classify` holds the key to the bowler, the hand and the format as a stock reel, and its
   clip index reads the sidecar.
 - New Zealand Tests, both hands, went up on 06-12: 260 new reels (1,488 to 1,748), every gate clean,
-  fieldplans 0 lost and 0 changed. `~/tmp/box_nz_bdy.sh <hand>` on the box is the whole run in three
-  minutes. Not on Scouting's Their bowlers cards, and not on the Pages packs' own pages.
+  fieldplans 0 lost and 0 changed. `~/tmp/box_nz_bdy.sh <lhb|rhb|batters>` on the box is the whole
+  run in three minutes. Not on Scouting's Their bowlers cards, and not on the Pages packs' own pages.
+
+**Their batters too, one reel per bowling type we bowl** (Tom, same day: "be very careful to not mix
+up types", and a reel that is not the exact type "very clearly labeled"). `build_boundary_reels.py
+--slug <slug> --batters` adds a `batters` block to the same sidecar. A **Boundaries** button on each
+batter's row and card in our bowling packs, after Dismissals.
+
+- **Every ball is typed by the coded style and arm** (`_type_of`, the `_STYLE_ROW` tests, which are
+  the hand audit's own CASE), and a ball with no type is in no reel. A reel holds one exact type,
+  key `bnd<RP|LP|OS|LO|LS|LU>_<bid>`, and the audit holds it to exactly that type.
+- **A type with none on film** takes the batter's boundaries against the rest of the same family,
+  key `bndp_`/`bnds_`, which the audit holds to the family: pace is never under spin. The sidecar
+  records the types in it (`types`), the clip file's title names them, and the button repeats the
+  title with a star, "Boundaries v right-arm pace*", over the footnote "* No boundaries on film
+  against left-arm pace. This reel is against right-arm pace".
+- Test footage only, nothing borrowed from another format. A pack with no exact type (a macro
+  pace or spin pack) gets no boundary reel.
+- New Zealand, 06-12: 258 more reels (2,006 in all), 138 bowling pack pages carry the button, 10 of
+  them the wider "v right-arm pace*" form on a left-arm pace pack (Smith, Duffy, O'Rourke, Rae,
+  Foxcroft). Every gate clean.
 
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
