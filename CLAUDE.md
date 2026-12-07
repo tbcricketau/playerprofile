@@ -1485,6 +1485,29 @@ to the store in use, and the same for head-to-head (he has no meetings on film w
 bowlers). Snapshots in `~/tmp/before_jw`. 14 player packs. Scouting's Match-ups page is a baked
 copy and does not show him.
 
+### New Zealand, the full rebuild of the figures (07-12-2026)
+
+Tom, after `refresh_short.py` showed 29 rows on a newer record than the 01-12 build: rebuild all
+of it and keep every note and field. `~/tmp/box_nz_rebuild.sh` on the box, one builder at a time,
+14:32 to 19:02 UTC, steps `~/build_logs/nz_rebuild.steps`.
+
+- **Order**: fieldplans backup, about file, the seven overviews (left-arm pace with
+  `--bucket-floor 30 --odi-plan-for 4090006`), bowler plans and the planner's bowler side, pack
+  figures, shot types, swing, shot matrix, then the Pages build, hub packs, coach site, web
+  reports, coach site again, every gate, upload, app restart. Head-to-head and the match-up store
+  were left as they were.
+- **Guards in the script**: it stops before any page is built if a player drops out of the about
+  file or the planner's bowler list, and uploads only when every gate and the fieldplans diff are
+  clean. The files as they were are in `~/tmp/before_0712`.
+- **Result**: the same batters have a plan as before on every type (pace 16, spin 16, right-arm
+  pace 16, left-arm pace 13, off spin 14, left-arm orthodox 15, leg spin 9 of 16). The plan line
+  changed on 74 of the 112 rows. Hand audit 2,378 reels on 312 pages, vision gate 1,391 reels and
+  10,346 clips on 134 coach pages, 0 findings. Fieldplans 0 lost, 0 changed. 576 of 1,674 files
+  uploaded.
+- ⚠ **The box's disk is full: 170 MB free of 30 GB after this run.** `~/tmp` holds 11 GB of old
+  upload staging folders and snapshots, `~/bak` 3.2 GB. Nothing was deleted. The next build there
+  needs space cleared first, on Tom's say.
+
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
 Built by `build_coach_site.py --slug <slug>` into `coach_build/coach/<slug>/`, after Tom's read of
