@@ -644,7 +644,8 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
 # ── pages ─────────────────────────────────────────────────────────────────────────────────────
 def _css():
     from cricket_core import webcharts as wc
-    return wc.CSS + open(os.path.join(HERE, "hub_pack.css"), encoding="utf-8").read()
+    import plan_summary
+    return wc.CSS + open(os.path.join(HERE, "hub_pack.css"), encoding="utf-8").read() + plan_summary.CSS
 
 
 def _page(title, body, hp=None, js_v="0", fields_v="0", snippet=""):
@@ -765,6 +766,9 @@ def build(slug, out_root, only=None, clips_root=None):
     # the script, under a URL that changes with its content
     shutil.copy2(PACK_JS, os.path.join(out_root, "packs", "pack.js"))
     js_v = _hash(PACK_JS)
+    import plan_summary as PSUM
+    shutil.copy2(PSUM.JS, os.path.join(out_root, "packs", "plans.js"))
+    sum_v = _hash(PSUM.JS)
     fields_v = _hash(os.path.join(HERE, "..", "playerpacks", "static", "fields.js"))
     short = _short
 
@@ -865,6 +869,8 @@ def build(slug, out_root, only=None, clips_root=None):
             gword = glabel[:1].upper() + glabel[1:]
             tw = "spin" if group in ("off_spin", "leg_spin", "left_orthodox", "left_unorthodox", "spin") else "pace"
             xi, more = [], []
+            sum_href = f"{pslug}-plans-{bt}.html"     # no "-bowling-": the audit must not read it as a pack page
+            sum_rows = []
             for bid in bat_order:
                 meta = about_bat[bid] or {}
                 eb = extras["batters"].get(bid) or {}
@@ -903,6 +909,9 @@ def build(slug, out_root, only=None, clips_root=None):
                 lhb = (meta.get("hand") or "").upper().startswith("L")
                 sub = " · ".join(["Left-hander" if lhb else "Right-hander"]
                                  + ([meta["role"].lower()] if meta.get("role") else []))
+                sum_rows.append(PSUM.row(bid, meta, rows.get(bid), tier,
+                                         _batter_field_opts(rows.get(bid), fmt, group, "LHB" if lhb else "RHB"),
+                                         face, detail))
                 reels, note = _batter_reels(clips, bid, group, meta, fmt, shot, dom_reels.get(bid), dom)
                 label = f"You to {short(nm)}"
                 (xi if tier == "xi" else more).append(_summary(
@@ -911,11 +920,24 @@ def build(slug, out_root, only=None, clips_root=None):
             body = (_player_head(name, my_img, f"{gword} · Bowling pack",
                                  [(lbl, h, h == href) for lbl, h in tab_list], "index.html", series_name)
                     + "<main class='wrap hpw'><section class='band-note' hidden></section>"
+                    # the plan summary is the first row of a bowling pack (Tom, 07-12-2026)
+                    + f"<a class='sumrow' href='{E(sum_href)}'><span><b>Plan summary</b><span>Every batter on one page: "
+                      f"the bowling plan and the key field placements</span></span><i>Open ›</i></a>"
                     + _section("Their batters", f"{fmt_pl} · v {glabel}",
                                "Tap a batter for their summary, the coaches' notes and the vision. "
                                "View coach notes and fields opens everything on them.", xi, more) + "</main>")
             open(os.path.join(s_dir, href), "w", encoding="utf-8").write(
                 _page(f"{name} — bowling ({bt})", body, hp, js_v, fields_v, snippet))
+            pages += 1
+            # the summary page: this type's batters, the planner as at the last publish to players
+            sbody = (_player_head(name, my_img, f"{gword} · Plan summary", [], href, "All batters")
+                     + "<main class='wrap hpw'>"
+                     + PSUM.block(planner, [PSUM.group(group, sum_rows, glabel)], players=True,
+                                  title=f"{series_name} · v {glabel}")
+                     + f"</main><script src='/static/fields.js?v={fields_v}'></script>"
+                       f"<script src='../plans.js?v={sum_v}' defer></script>")
+            open(os.path.join(s_dir, sum_href), "w", encoding="utf-8").write(
+                _page(f"{name} — plan summary ({bt})", sbody))
             pages += 1
 
     # ── the squad index: a list of names, each with its packs (Tom, 10-11-2026: as the old packs) ──

@@ -211,6 +211,8 @@ def _nav(slug, have, planner):
     if "matchups.html" in have:
         bat.append(("matchups", "Match-ups", f"{base}/plans/matchups.html"))
     bowl = [(key, label, f"{base}/plans/{key}.html") for key, label in (("pace", "Pace"), ("spin", "Spin")) if key in have]
+    if "summary" in have:
+        bowl.append(("summary", "Plan summary", f"{base}/plans/summary.html"))
     if planner:
         bowl.append(("fields", "Set Field Plans", f"/fields/{planner}/"))
     if "shot-matrix.html" in have:
@@ -501,6 +503,44 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
     return body
 
 
+def _summary_page(slug, entry, batters, tiers, fmt, planner, heads):
+    """plans/summary.html (Tom, 07-12-2026): every batter on one page per bowling type, the coaches'
+    notes as the bowling plan and their fields in words, to read on a screen or print for the pace
+    and spin meetings. The same page the player packs open from a bowling pack (plan_summary.py),
+    here with every type the series has an overview for and the coaches' saves as they stand.
+    Returns None when the series has no exact-type overview."""
+    import plan_summary as PSUM
+    from build_hub_packs import _batter_field_opts, _ROLE_RANK, _GROUP_LABEL as _LONG
+    fmt_name = {"test": "Test", "odi": "ODI", "t20i": "T20I", "t20": "T20"}.get(str(fmt).lower(), fmt)
+    # the packs' own order: down the batting order, the likely XI first (plan_summary.js splits them)
+    order = sorted((b for b in batters if tiers.get(str(b)) != "withdrawn"),
+                   key=lambda b: (_ROLE_RANK.get((batters[b] or {}).get("role"), 4), -int((batters[b] or {}).get("order") or 0)))
+    groups = []
+    for _pack, (_t, _macro, keys) in _PACKS.items():
+        for g in keys:
+            d = _overview(slug, g)
+            if not d:
+                continue
+            rows = {str(r.get("bid")): r for r in d.get("rows") or []}
+            out = []
+            for bid in order:
+                meta = batters[bid] or {}
+                hand = "LHB" if str(meta.get("hand") or "").upper().startswith("L") else "RHB"
+                out.append(PSUM.row(bid, meta, rows.get(str(bid)), tiers.get(str(bid), ""),
+                                    _batter_field_opts(rows.get(str(bid)), fmt_name, g, hand),
+                                    ("../" + heads[str(bid)]) if heads.get(str(bid)) else ""))
+            groups.append(PSUM.group(g, out, _LONG.get(g, g)))
+    if not groups:
+        return None
+    title = entry.get("name") or slug
+    lead = ("Every batter on one page for each bowling type: the coaches' notes as the bowling plan, and their fields "
+            "in words. A batter with no coaches' note or field shows the one from the data, marked. Print lists every field.")
+    return (f"<h1>Plan summary</h1><p class=\"lead\">{lead}</p><style>{PSUM.CSS}</style>"
+            + PSUM.block(planner, groups, players=False, title=title, print_button=True)
+            + f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'
+            + f'<script src="/coach/plans.js?v={_file_version(PSUM.JS)}" defer></script>')
+
+
 def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     entry = _series(slug)
     fmt, level = _fmt_level(entry)
@@ -572,6 +612,9 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     have = _plans(slug, root, entry, batters, tiers, smap, fmt, level, planner, heads)
     plans = _bowler_plans(slug)
     have["bowler_plans"] = bool(plans)
+    summary = _summary_page(slug, entry, batters, tiers, fmt, planner, heads) if planner else None
+    if summary:
+        have["summary"] = summary
     sides = _nav(slug, have, planner)
     # Publish to players under the tabs of every page, for a series with a planner: the player packs
     # show the coaches' fields and notes as at the last publish (coach_publish.js, Tom 10-11-2026)
@@ -592,6 +635,13 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
         if key in have:
             open(os.path.join(root, "plans", f"{key}.html"), "w", encoding="utf-8").write(
                 SR.page(f"{_PACKS[key][0]} — {title}", have[key], up=crumb, tabs=nav_for("bowl", key), wide=True))
+
+    if summary:
+        import plan_summary as PSUM
+        shutil_copy(PSUM.JS, os.path.join(out, "coach", "plans.js"))
+        os.makedirs(os.path.join(root, "plans"), exist_ok=True)
+        open(os.path.join(root, "plans", "summary.html"), "w", encoding="utf-8").write(
+            SR.page(f"Plan summary — {title}", summary, up=crumb, tabs=nav_for("bowl", "summary"), wide=True))
 
     # Batting plans → Their bowlers: the cards where the bowler plans are built, else the grid
     os.makedirs(os.path.join(root, "batting"), exist_ok=True)
