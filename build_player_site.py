@@ -1165,6 +1165,16 @@ def _build_vision(dest_dir, page_slug, name, card, extra=None, opp_clips=None, s
                   "caption": c.get("caption") or "Variation", "meta": {}} for c in vclips]
         playlists[f"var_{bid}"] = items
         titles[f"var_{bid}"] = "Variations"
+    # A front-on video of each opposition bowler (Tom, 07-12-2026), keyed fro_<bid>. Supplied
+    # footage like the variations: its own sidecar, only ADDED, one reel whatever the batter's hand,
+    # and only for a bowler this pack covers.
+    for bid, v in (_load_fronton(_VAR_KEY) or {}).items():
+        fclips = [c for c in (v.get("clips") or []) if c.get("url")]
+        if not fclips or f"fro_{bid}" in playlists or bid not in (opp_clips or {}):
+            continue
+        playlists[f"fro_{bid}"] = [{"delivery_id": None, "clip_stem": None, "url": c["url"],
+                                    "caption": c.get("caption") or "Front on", "meta": {}} for c in fclips]
+        titles[f"fro_{bid}"] = "Front on"
     # Each opposition batter's sweeps against spin and ramps against pace (Tom, 10-11-2026), read
     # from build_shot_types.py's sidecar and only ADDED, as the variations above. One reel per shot
     # and bowling type, keyed like the scoring reels (swpLS_<bid>, rmpRP_<bid>; s/p for the wider
@@ -1608,6 +1618,22 @@ def _load_variations(key):
         return (json.load(open(p, encoding="utf-8")) or {}).get("bowlers") or {}
     except Exception as e:                                               # noqa: BLE001
         print(f"  variations sidecar unreadable ({type(e).__name__}) — skipped")
+        return {}
+
+
+def _load_fronton(key):
+    """{bid: {name, clips:[{caption, url}]}} — a front-on video of each opposition bowler (Tom,
+    07-12-2026), written by `videobuilder/scripts/publish_variations.py --kind fronton` as
+    `data/fronton_<key>.json`. Its own file for the reasons `_load_variations` gives."""
+    if not key:
+        return {}
+    p = os.path.join(HERE, "data", f"fronton_{key}.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        return (json.load(open(p, encoding="utf-8")) or {}).get("bowlers") or {}
+    except Exception as e:                                               # noqa: BLE001
+        print(f"  front-on sidecar unreadable ({type(e).__name__}) — skipped")
         return {}
 
 

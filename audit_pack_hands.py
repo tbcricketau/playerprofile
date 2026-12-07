@@ -92,6 +92,10 @@ def _classify(key):
     # urls with no delivery behind them, which puts them with `manual` in the unchecked count.
     if re.match(r'^var_\d+$', key):
         return "variations", None
+    # A supplied front-on video of the bowler (07-12-2026): media-store urls with no delivery behind
+    # them and no hand, counted with the hand-supplied reels as not checkable.
+    if re.match(r'^fro_\d+$', key):
+        return "fronton", None
     return "unknown", None
 
 
@@ -413,7 +417,7 @@ def run_audit(site, opp="bangladesh", slug="bangladesh-home-2026", quiet=False, 
     for (fn, pkind, nm, k), (kind, det, ids, n_items) in sorted(reels.items()):
         pages.add(fn)
         pid = name2pid.get(nm)
-        if kind in ("manual", "similar", "variations"):
+        if kind in ("manual", "similar", "variations", "fronton"):
             unchecked += 1                # no delivery ids to resolve; counted so it is visible
             continue
         if pid is None:

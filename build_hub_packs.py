@@ -419,6 +419,11 @@ def _bowler_reels(clips, bid, hand, about, dom=None, rec=None):
     vkey = f"var_{bid}"
     if clips.get(vkey):
         out.append((vkey, f"{clips.vision_url}#{vkey}", "Variations", clips.count(vkey)))
+    # A front-on video of the bowler, where one was supplied (Tom, 07-12-2026: "Front on", last in
+    # the list). One reel for both hands' packs, as the variations.
+    fkey = f"fro_{bid}"
+    if clips.get(fkey):
+        out.append((fkey, f"{clips.vision_url}#{fkey}", "Front on", clips.count(fkey)))
     return out, (f"* {' and '.join(sorted(borrowed))} footage" if borrowed else "")
 
 
