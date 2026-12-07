@@ -1405,6 +1405,26 @@ batter's row and card in our bowling packs, after Dismissals.
   them the wider "v right-arm pace*" form on a left-arm pace pack (Smith, Duffy, O'Rourke, Rae,
   Foxcroft). Every gate clean.
 
+### Front on, a supplied video per bowler (07-12-2026)
+
+Tom supplied a zip of front-on broadcast footage, one compilation of about three balls per New
+Zealand bowler (11 videos, 14 to 26 seconds). His calls (atq): one clip as supplied, a button
+called **Front on**, last in the bowler's list, the same video on both hands' batting packs, player
+packs only (not Scouting).
+
+- **`videobuilder/scripts/publish_variations.py --kind fronton`** uploads to the media store under
+  `vision/fronton/` and writes `data/fronton_<key>.json` (signed links, gitignored), the Variations
+  route with its own sidecar. `--ids "Folder=ID"` names the player for a folder that does not
+  resolve: two Daryl Mitchells, and the folder spelt "Matthew Fischer".
+- Key `fro_<bid>`, hand-free: `build_player_site` adds it, `build_hub_packs._bowler_reels` draws
+  it after Variations, `audit_pack_hands` counts it as `fronton` with the hand-supplied reels (no
+  delivery behind it, so nothing to check).
+- **Publish from the build machine.** The laptop's link dropped every large upload (three tries,
+  an SSL write error on the first 58 MB file). The zip went to the box by scp and 376 MB uploaded
+  there in 11 seconds. The box has no videobuilder checkout: the publisher and
+  `plan_from_folder.py` were copied to `~/projects/videobuilder/scripts/`. `~/tmp/box_nz_fro.sh`.
+- Live 07-12: all 11 links answer, 156 pack pages carry the button, gates clean, fieldplans 0 lost.
+
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
 Built by `build_coach_site.py --slug <slug>` into `coach_build/coach/<slug>/`, after Tom's read of
