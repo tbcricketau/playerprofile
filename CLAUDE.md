@@ -1425,6 +1425,36 @@ packs only (not Scouting).
   `plan_from_folder.py` were copied to `~/projects/videobuilder/scripts/`. `~/tmp/box_nz_fro.sh`.
 - Live 07-12: all 11 links answer, 156 pack pages carry the button, gates clean, fieldplans 0 lost.
 
+### The bowling plan summary, every batter on one page per bowling type (07-12-2026)
+
+Tom's old pace meeting slide (Batter, Bowling plan, Key field placements) as a page that reads the
+planner. His calls (atq 07-12): one table per bowler type, the first row of every bowling pack and
+a tab in Scouting, a button for each field the coaches saved (the first showing), a batter with no
+coaches' note shows the plan from the data marked "From the data", all 16 batters with the XI
+first, the pack copy as at the last Publish to players, and print from the Scouting copy.
+
+- **`plan_summary.py` and `plan_summary.js`** hold the page. A build writes who the batters are, the
+  plan from the data and the estimated fields. The coaches' notes and fields are fetched when the
+  page opens, so none of their work is stored in a built file and no build writes to the planner.
+- **Packs**: `build_hub_packs` writes `<player>-plans-<type>.html` and a green Plan summary row
+  above the batter list. The name carries neither "-batting" nor "-bowling-", so the hand audit
+  does not read it as a pack page. Script at `/packs/plans.js`, so stage `packs/*.js`.
+- **Scouting**: `build_coach_site._summary_page` writes `plans/summary.html`, a Plan summary tab
+  under Bowling plans (in `nav.json` too, so the planner shows it), every type with an overview,
+  the coaches' saves as they stand, and a Print button. Print lists every field, A4 landscape.
+- **A field in words** uses the planner's own `positionName`: the ring and catchers round from the
+  slips, then "Out:" for fielders at radius 0.8 or more. A private draft is never shown.
+- Live 07-12 for New Zealand: 9 pack summary pages, 5 types in Scouting, every gate clean. Not yet
+  looked at on a live page by anyone.
+
+### Jake Weatherald into the New Zealand Test squad (07-12-2026)
+
+Tom: in as a batter. `squads.json` roster plus an `added` note, a batting pack only. On the box
+(`~/tmp/box_nz_jw.sh`) the store was exported whole and **his ten `we_bat` rows alone** were added
+to the store in use, and the same for head-to-head (he has no meetings on film with their
+bowlers). Snapshots in `~/tmp/before_jw`. 14 player packs. Scouting's Match-ups page is a baked
+copy and does not show him.
+
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
 Built by `build_coach_site.py --slug <slug>` into `coach_build/coach/<slug>/`, after Tom's read of
