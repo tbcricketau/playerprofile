@@ -252,6 +252,20 @@ _ORDER = {
 }
 
 
+SHORT_FROM_M = 10.0    # the short ball: pace pitched this far from the batter's stumps, or further
+
+
+def short_ball_rows(raw: list) -> list:
+    """A batter's short balls: pace, tracked, pitched 10 m or further from their stumps (Tom,
+    07-12-2026), the redesign's Short and Bouncer bands together. The `Short` length band alone is
+    12 m and further, 61 of Latham's 6,392 tracked pace balls against 422 from 10 m, which is why
+    "vs the short ball" read too few for 13 of 16 New Zealand batters. One definition for
+    Scouting's cards (build_overview) and the hub packs' (build_pack_extras)."""
+    from cricket_core.charts import is_tracked_length
+    return [r for r in raw or [] if r.get("vs_pace") and is_tracked_length(r.get("pitch_length_m"))
+            and r["pitch_length_m"] >= SHORT_FROM_M]
+
+
 LENLINE_MIN = 40       # balls a length or line group needs to be listed. build_overview --bucket-floor
                        # lowers it for one build (New Zealand left-arm pace, 30-11-2026)
 

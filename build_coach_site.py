@@ -533,8 +533,9 @@ def _summary_page(slug, entry, batters, tiers, fmt, planner, heads):
     if not groups:
         return None
     title = entry.get("name") or slug
-    lead = ("Every batter on one page for each bowling type: the coaches' notes as the bowling plan, and their fields "
-            "in words. A batter with no coaches' note or field shows the one from the data, marked. Print lists every field.")
+    lead = ("Every batter on one page for each bowling type: the coaches' notes as the bowling plan, and the key fielders "
+            "a coach has picked. A batter with no coaches' notes shows the plan from the data, marked. "
+            "Set key fielders on a row to pick them.")
     return (f"<h1>Plan summary</h1><p class=\"lead\">{lead}</p><style>{PSUM.CSS}</style>"
             + PSUM.block(planner, groups, players=False, title=title, print_button=True)
             + f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'

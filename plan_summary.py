@@ -7,9 +7,15 @@ Two builders write it and `plan_summary.js` draws both:
   build_coach_site.py  plans/summary.html, a tab under Bowling plans. Every type the series has an
                        overview for, the coaches' saves as they stand, and a Print button.
 
-The page holds what a build knows: who the batters are, in the pack's order, the plan from the
-data and the estimated fields. The coaches' notes and fields are fetched from the planner when the
-page opens, so nothing a coach wrote is stored in a built file, and no build writes to the planner.
+The page holds what a build knows: who the batters are, in the pack's order, and the plan from the
+data. The coaches' notes are fetched from the planner when the page opens, so nothing a coach wrote
+is stored in a built file, and no build writes to the planner.
+
+Key field placements names only the key fielders, and a coach picks them on the Scouting page
+(Tom, 07-12-2026, his option C): slips with a count, the key fielders and the fielders out on the
+rope, per batter and bowling type. They are not read from the saved fields. The page saves them
+through the planner's own notes save, under the pack `kf_<type>`, so each save is a revision, a
+Publish to players sends them with everything else, and `fieldbackup.py` covers them.
 
 The pack page's name carries neither "-batting" nor "-bowling-", so `audit_pack_hands` does not
 read it as a pack page. It holds no vision.
@@ -53,10 +59,19 @@ CSS = """
 .psum ul{margin:0;padding-left:18px} .psum li{margin:1px 0} .psum td p{margin:0 0 2px}
 .psum .gen{color:var(--m)}
 .psum .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong,#cbd5e1);border-radius:3px;padding:1px 5px;margin-right:6px}
-.psum .fbtn{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;margin-bottom:6px}
-.psum .fbtn button{font-size:12.5px;border-radius:14px;padding:3px 10px;flex:0 0 auto}
-.psum .fv.off,.psum .fv .pn{display:none}
-.psum .fn{font-size:13px;color:var(--m);font-style:italic}
+.psum .kset{font-size:12px;padding:3px 9px;border-radius:14px;margin-top:5px}
+.psum .kfe{border:1px solid var(--a);border-radius:8px;padding:10px 12px;background:#fff}
+.psum .kfe .kl{font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--m);margin:8px 0 5px}
+.psum .kfe .kl:first-child{margin-top:0}
+.psum .chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px}
+.psum .chips button{flex:0 0 auto;min-height:36px;padding:0 11px;border-radius:6px}
+.psum .chips .step{display:inline-flex;align-items:center;border:1px solid var(--line-strong,#cbd5e1);border-radius:6px;overflow:hidden;min-height:36px;font-weight:600;font-size:13px;color:var(--a);background:#fff}
+.psum .chips .step.on{background:var(--a);color:#fff;border-color:var(--a)}
+.psum .chips .step button{border:0;border-radius:0;background:transparent;color:inherit;padding:0 11px;min-height:36px}
+.psum .chips .step span{padding:0 4px;white-space:nowrap}
+.psum .kact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px} .psum .kact span{font-size:12px;color:var(--m)}
+.psum .kact button[disabled]{opacity:.5;cursor:default}
+.psum .kmsg{font-size:13px;color:#9a3412;margin:8px 0 0}
 .psum .src{font-size:12px;color:var(--m);margin-top:4px}
 .psum .src.set::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px}
 .psum .cap,.psum .wait{font-size:12.5px;color:var(--m);margin:10px 0 0}
@@ -76,12 +91,11 @@ a.sumrow:hover{background:var(--accent-deep,#0a4a30)}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   body{background:#fff !important;max-width:none !important;padding:0 !important}
-  header.top,.crumb,.snav,header.ph,.psum .ctl,.psum .fbtn,.psum .cap{display:none !important}
+  header.top,.crumb,.snav,header.ph,.psum .ctl,.psum .kset,.psum .cap{display:none !important}
   .psum{border:0;padding:0;font-size:11.5px} .psum .phead{display:block;margin:0 0 6px;color:#444}
   .psum h2{font-size:18px} .psum table.sum th,.psum table.sum td{padding:5px 8px}
   .psum table.sum th,.psum tr.brk td,.psum td.who .xi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .psum tr{break-inside:avoid} .psum thead{display:table-header-group}
-  .psum .fv.off{display:block} .psum .fv+.fv{margin-top:5px} .psum .fv .pn{display:block}
   .psum .src{display:none} .psum td.who .av{width:26px;height:26px;font-size:10px}
 }
 """
@@ -106,8 +120,7 @@ def row(bid, meta, ov_row, tier, est, img="", href=""):
     return {"bid": str(bid), "name": (meta or {}).get("name") or str(bid), "ini": initials((meta or {}).get("name")),
             "img": img or "", "href": href or "", "tier": tier or "",
             "sub": " · ".join(["Left-hander" if lhb else "Right-hander"] + ([role] if role else [])),
-            "plan": plan_text(ov_row),
-            "est": [{"slot": o.get("slot") or "", "name": o["name"], "fielders": o["fielders"]} for o in est or []]}
+            "plan": plan_text(ov_row)}       # `est` (the estimated fields) is no longer shown here
 
 
 def group(key, rows, long_label=""):

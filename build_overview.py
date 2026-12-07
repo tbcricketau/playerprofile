@@ -158,12 +158,18 @@ from batter_profile import _PACE_SUBS, _SPIN_SUBS       # the canonical sub-type
 
 
 def _short_read(P):
-    """False-shot rate against the short ball, or None if the sample is too small to quote."""
-    short = next((d for d in (P.get("dims", {}).get("length") or [])
-                  if str(d.get("bucket", "")).lower() == "short"), None)
-    if not short or short.get("balls", 0) < _MIN_SHORT_BALLS or short.get("false_pct") is None:
+    """False-shot rate against the short ball, or None if the sample is too small to quote.
+
+    The short ball is pace pitched 10 m or further from the batter's stumps (Tom, 07-12-2026), the
+    redesign's Short and Bouncer bands together. It used to be the `Short` length band alone, which
+    is 12 m and further: 61 of Latham's 6,392 tracked pace balls against 422 from 10 m, and 13 of the
+    16 New Zealand batters had no figure. Counted over tracked balls that carry a shot quality, as
+    the card's false-shot figure is."""
+    from batter_profile import short_ball_rows
+    rows = [r for r in short_ball_rows(P.get("raw")) if r.get("has_shot_q")]
+    if len(rows) < _MIN_SHORT_BALLS:
         return None
-    return f"{short['false_pct']:.0f}% false ({short['balls']} balls)"
+    return f"{100 * sum(1 for r in rows if r.get('is_false_shot')) / len(rows):.0f}% false ({len(rows)} balls)"
 
 
 def _threat(P):

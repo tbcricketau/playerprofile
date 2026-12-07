@@ -116,6 +116,9 @@ SHELL = """<!doctype html><meta charset=utf8><meta name=viewport content="width=
  .pcard .figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0} .pcard .figs.f5{grid-template-columns:repeat(5,minmax(0,1fr))}
  .pcard .fig{border-top:2px solid #e5e7eb;padding-top:5px;min-width:0} .pcard .fig .v{font-size:20px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums} .pcard .fig .v.sm{font-size:13.5px;font-weight:600;line-height:1.25;margin-top:3px}
  .pcard .fig .k{display:block;color:#6b7280;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px} .pcard .fig .muted{color:#6b7280;font-style:italic;font-weight:500}
+ .pcard .fig .s{display:block;color:#6b7280;font-size:11px;margin-top:1px} .pcard .fig .na{color:#9aa4b2}
+ .pcard .scout ul.sl{margin:0;padding-left:18px} .pcard .scout ul.sl li{font-size:15px;line-height:1.45;margin:1px 0} .pcard .scout ul.sl b{color:#003087}
+ .pcard .scout .foot{color:#6b7280;font-size:12px;line-height:1.4;margin:6px 0 0}
  .pcard .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0} .pcard .acts a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 13px;border-radius:7px;background:#eef1f6;color:#003087;border:1px solid #d5dced} .pcard .acts a.solid{background:#003087;color:#fff;border-color:#003087}
  .pcard .fieldp{border-left:1px solid #e5e7eb;padding-left:22px;min-width:0}
  .pcard .fhead{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px} .pcard .fhead .ftags{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 auto;min-width:0} .pcard .fhead .ftags .tag{font-size:11.5px;padding:2px 7px} .pcard .fhead a{margin-left:auto} .pcard .fhead .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#003087} .pcard .fhead .by{color:#6b7280;font-size:12px} .pcard .fhead a{font-size:12.5px;font-weight:600;white-space:nowrap}

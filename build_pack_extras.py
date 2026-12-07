@@ -160,7 +160,11 @@ def batter_entry(bid, meta, groups, fmt, level, before, pic_dir, source="warehou
         sq = [r for r in (P.get("raw") or []) if r.get("has_shot_q")]     # as build_overview._threat
         # the short ball from the rows, not from `dims`, which drops a length band under 40 balls.
         # Same false-shot test as batter_profile._split_stats, and the count goes with it
-        short = [r for r in (P.get("raw") or []) if r.get("length_band") == "Short"]
+        # Against pace the short ball starts at 10 m (batter_profile.short_ball_rows, Tom 07-12-2026).
+        # A spin group keeps its own Short band.
+        from batter_profile import short_ball_rows
+        short = (short_ball_rows(P.get("raw")) if g not in _SPIN
+                 else [r for r in (P.get("raw") or []) if r.get("length_band") == "Short"])
         short_q = [r for r in short if r.get("has_shot_q")]
         n_out = int(P.get("n_out") or 0)
         zones = {}
