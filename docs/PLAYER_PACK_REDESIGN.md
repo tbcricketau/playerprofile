@@ -500,3 +500,10 @@ The draft page is `docs/mockups/opposition_cards_draft3.html` (draft 7). Still a
 - **A selection stays until cleared**, through a change of view, angle or period. The box says how
   many selected balls are outside the filters now set.
 - Draft data for the spin card: Latham against off spin, 1,895 Test balls, 106 sweeps.
+### Draft 8 (Tom, 07-12-2026)
+
+- **A full wagon wheel.** In the All balls view the wheel has its own switch, Runs by area · Every
+  scoring shot. Every scoring shot is a line coloured by its runs, and a line can be clicked.
+- **Dismissals are coloured by type**: bowled, LBW, caught behind, caught in the cordon, caught in
+  the field, stumped, other. The legend lists the types present with their counts. The draft
+  splits a catch by where it was taken. The build should read the coded catch position.
