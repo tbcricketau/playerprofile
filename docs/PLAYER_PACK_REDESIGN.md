@@ -482,3 +482,21 @@ To do, not started:
 - Open points from the draft: a batter with hundreds of boundaries (Latham has 349 against
   right-arm pace) fills the pictures, two catches at one position draw as one mark, and the spin
   packs' Sweeps wheel needs a place in the switch.
+### Draft 7, Tom's calls (atq 07-12-2026)
+
+The draft page is `docs/mockups/opposition_cards_draft3.html` (draft 7). Still a draft, nothing built.
+
+- **A period filter** for a player with many balls in a view (Latham has 349 boundaries): Last 2
+  years · Last 5 years · All, opening on All so the pictures match the card's figures.
+- **Sweeps is a fourth view on a spin pack's batter cards**: All balls · Boundaries · Dismissals ·
+  Sweeps. The pitch map and beehive show each sweep, coloured as the Sweeps wheel is now, and the
+  wheel shows the sweeps that scored. Each can be clicked.
+- **On a phone the view stays on show** and over or round and the period sit behind one Filters
+  button that says what is set. Tom: every row of buttons must line up. "Over and round", "Over"
+  and "Round" fit on one row, and no mix of centred and left-justified buttons. Each row is one
+  control the full width of the card with equal-width buttons.
+- **Balls at one spot are one mark with a count.** A click takes every ball there, and the
+  selection box lists them.
+- **A selection stays until cleared**, through a change of view, angle or period. The box says how
+  many selected balls are outside the filters now set.
+- Draft data for the spin card: Latham against off spin, 1,895 Test balls, 106 sweeps.
