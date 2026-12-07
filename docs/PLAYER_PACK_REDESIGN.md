@@ -507,3 +507,30 @@ The draft page is `docs/mockups/opposition_cards_draft3.html` (draft 7). Still a
 - **Dismissals are coloured by type**: bowled, LBW, caught behind, caught in the cordon, caught in
   the field, stumped, other. The legend lists the types present with their counts. The draft
   splits a catch by where it was taken. The build should read the coded catch position.
+### Draft 9 and the wheel audit (Tom, 07-12-2026)
+
+The wheel's second mode is called **Wagon wheel**. Tom: there are two versions of the spider in
+use and no reason for more than one, the CricViz one preferred, with its own legend and colours
+where needed. What is drawn where today:
+
+| Surface | Runs by area | Every scoring shot | Sweeps |
+|---|---|---|---|
+| Hub packs, batter card | own SVG, white (`build_hub_packs._zones_svg`) | CricViz picture (`pack_extras`) | own SVG, white (`_sweeps_svg`) |
+| Scouting, Spin pack | none | none | own SVG, white (`coach_pack.js sweepsPanel`) |
+| Planner cards | deck-style picture (`_zones_png`) | CricViz picture | none |
+| Web reports | the packs' zones wheel | CricViz SVG | none |
+| A4 reports | plotly (`wagon_wheel_zones`) | none | none |
+
+So one hub card switches between three looks. `cricket_core.cricviz.wagon_wheel` already takes a
+colour per line (`colour_of`), a group, a delivery id on every line and a sector heat mode, so it
+can draw every one of these. Conclusion: no reason for more than one. Draft 9 draws all four wheel
+views (runs by area, wagon wheel, boundaries, sweeps, catches) on the CricViz field with its
+colours: 1 to 3 white, four cyan, six purple, wicket red.
+
+### "Vs the short ball" reads too few (07-12-2026)
+
+The figure counts balls in the `Short` band of `cricket_core.charts.LENGTH_ZONES_PACE`, which is
+12 m and shorter, and needs 40 of them (`build_overview._MIN_SHORT_BALLS`). Latham has 6,392
+tracked pace balls, 61 of them at 12 m+ and 422 at 10 m+. 13 of the 16 New Zealand batters have no
+figure against right-arm pace. Reading 10 m and shorter would match the redesign's Short and
+Bouncer bands.

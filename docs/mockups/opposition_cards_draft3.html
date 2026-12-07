@@ -432,7 +432,7 @@ details.archive:not(:has(a.tile)) { display:none }
 }
 </style></head>
 <body class="hp">
-<div class="draftbar"><b>Draft 8 · not built</b>
+<div class="draftbar"><b>Draft 9 · not built</b>
   <div class="grp">Card <button data-card="bowl" class="on">Their bowler · our batting pack</button><button data-card="bat">Their batter · our pace pack</button><button data-card="spin">Their batter · our spin pack</button></div>
   <div class="grp">Screen <button data-screen="lap" class="on">Laptop</button><button data-screen="phone">Phone</button><button data-screen="both">Both</button></div>
   <div class="grp">Coach notes <button data-notes="1" class="on">Written</button><button data-notes="0">None</button></div>
@@ -447,16 +447,16 @@ const TODAY = new Date(2026, 11, 7);
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const K = 2.6, X = b => -b.pl * K, SX = b => -b.sl;          // a left-hander both times: off side on the viewer's right
-const COL = { w: "#d64545", 4: "#2a78d6", 6: "#eb6834" }, SWC = { sweep: "#2a78d6", reverse: "#eb6834", slog: "#1baf7a" }, SWN = { sweep: "Sweep", reverse: "Reverse sweep", slog: "Slog sweep" }
+const COL = { w: "#ee4b4b", 4: "#31c1f2", 6: "#8f2fe0" }, SWC = { sweep: "#31c1f2", reverse: "#f0a830", slog: "#8f2fe0" }, SWN = { sweep: "Sweep", reverse: "Reverse sweep", slog: "Slog sweep" }
 // how they got out, a colour each. A catch is split by where it was taken (draft: from the catch position)
-const DK = [["bowled", "Bowled", "#d64545"], ["lbw", "LBW", "#7b4fc9"], ["behind", "Caught behind", "#e08a00"], ["cordon", "Caught in the cordon", "#1b8f8f"],
-  ["field", "Caught in the field", "#2a78d6"], ["stumped", "Stumped", "#c2438f"], ["other", "Other", "#6b7a70"]];
+const DK = [["bowled", "Bowled", "#ee4b4b"], ["lbw", "LBW", "#8f2fe0"], ["behind", "Caught behind", "#f0a830"], ["cordon", "Caught in the cordon", "#2456c9"],
+  ["field", "Caught in the field", "#31c1f2"], ["stumped", "Stumped", "#e0489b"], ["other", "Other", "#5f6b64"]];
 const DC = Object.fromEntries(DK.map(([k, , c]) => [k, c])), DN = Object.fromEntries(DK.map(([k, n]) => [k, n]));
 const kind = b => { const h = (b.h || "").toLowerCase();
   if (h.includes("bowled")) return "bowled"; if (h.includes("lbw")) return "lbw"; if (h.includes("stump")) return "stumped";
   if (h.includes("caught")) return b.a == null ? "field" : Math.abs(b.a) >= 172 ? "behind" : (b.a >= 125 && b.ln <= 45) ? "cordon" : "field";
   return "other"; };
-const RUNC = { 1: "#8fb3a0", 2: "#4f9272", 3: "#1d6b4a", 4: "#2a78d6", 5: "#2a78d6", 6: "#eb6834" }, WOOD = "#b8894f", WOOD_D = "#8a6332";
+const RUNC = { 1: "#f4f4f4", 2: "#f4f4f4", 3: "#f4f4f4", 4: "#31c1f2", 5: "#31c1f2", 6: "#8f2fe0" }, ROPE = .87, WOOD = "#b8894f", WOOD_D = "#8a6332";
 const mix = t => { const a = [238,244,238], c = [13,91,59]; return "rgb(" + a.map((v, i) => Math.round(v + (c[i] - v) * t)).join(",") + ")"; };
 const LEN = [[-1.6,0,"Full toss"],[0,2,"Yorker"],[2,6,"Full"],[6,8,"Good"],[8,10,"Hard"],[10,12,"Short"],[12,14.1,"Bouncer"]];
 const LINE = [[-1.1,-.15,"Leg side"],[-.15,.15,"Stumps"],[.15,.5,"Channel"],[.5,1.1,"Wide"]], LINEK = LINE.map(([a, b, n]) => [a * K, b * K, n]);
@@ -576,50 +576,55 @@ function build(key) {
   }
   function wheel() {
     const s = document.getElementById("ww"); s.innerHTML = "";
-    s.appendChild(el("circle", { r: 1.005, fill: "#fff", stroke: "#0d5b3b", "stroke-width": .012 }));
+    const defs = el("defs", {}), gr = el("radialGradient", { id: "fld" });
+    gr.appendChild(el("stop", { offset: "0%", "stop-color": "#bad39a" })); gr.appendChild(el("stop", { offset: "100%", "stop-color": "#a3c47f" }));
+    defs.appendChild(gr); s.appendChild(defs);
+    s.appendChild(el("circle", { r: 1, fill: "url(#fld)" }));
+    const rings = () => { s.appendChild(el("ellipse", { rx: ROPE * .42, ry: ROPE * .46, fill: "none", stroke: "#fff", "stroke-width": .006, opacity: .9 }));
+      s.appendChild(el("circle", { r: ROPE, fill: "none", stroke: "#fff", "stroke-width": .006, "stroke-dasharray": ".018 .018", opacity: .95 })); };
     const P = (a, r) => [Math.sin(a * Math.PI / 180) * r, Math.cos(a * Math.PI / 180) * r];
-    const spokes = () => { for (let a = 0; a < 360; a += 45) { const [x, y] = P(a, 1); s.appendChild(el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: "#e3e9e4", "stroke-width": .008 })); }
+    const spokes = () => { rings();
       s.appendChild(el("text", { x: .98, y: -.95, "font-size": .075, "text-anchor": "end", "font-weight": 700, fill: "#5a6b61" }, "OFF"));
       s.appendChild(el("text", { x: -.98, y: -.95, "font-size": .075, "font-weight": 700, fill: "#5a6b61" }, "LEG")); };
     const placed = legal.filter(b => b.a != null && b.r > 0), tot = placed.reduce((t, b) => t + b.r, 0) || 1;
     let ttl = C.runs + " · runs by area";
     const wsw = document.getElementById("wsw"); wsw.innerHTML = ""; wsw.style.display = view === "all" ? "" : "none";
-    if (view === "all") [["area", "Runs by area"], ["shots", "Every scoring shot"]].forEach(([k, n]) => { const b = document.createElement("button"); b.type = "button";
+    if (view === "all") [["area", "Runs by area"], ["shots", "Wagon wheel"]].forEach(([k, n]) => { const b = document.createElement("button"); b.type = "button";
       b.className = wmode === k ? "on" : ""; b.textContent = n; b.onclick = () => { wmode = k; draw(); }; wsw.appendChild(b); });
     if (view === "all" && wmode === "shots") {
       spokes(); ttl = C.runs + " · " + placed.length.toLocaleString() + " scoring shots";
       const thin = placed.length > 400;
       // singles first, so the boundaries are drawn on top
-      placed.slice().sort((p, q) => p.r - q.r).forEach(b => { const [x, y] = P(b.a, Math.min(1, (b.ln || 60) / 100)), on = sel.has(b.i);
-        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: on ? "#f5b800" : RUNC[b.r] || RUNC[1], "stroke-width": on ? .034 : (thin ? .007 : .013), "stroke-linecap": "round",
-          opacity: b.v ? (thin && b.r < 4 ? .55 : 1) : .3, class: "ball" });
+      placed.slice().sort((p, q) => p.r - q.r).forEach(b => { const [x, y] = P(b.a, Math.min(1.13, (b.ln || 60) / 100) * ROPE), on = sel.has(b.i), big = b.r >= 4;
+        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: on ? "#111" : RUNC[b.r] || RUNC[1], "stroke-width": on ? .03 : big ? (thin ? .008 : .011) : (thin ? .004 : .0065), "stroke-linecap": "round",
+          opacity: b.v ? (big ? 1 : .8) : .35, class: "ball" });
         l.appendChild(el("title", {}, b.r + (b.r === 1 ? " run" : " runs") + " · " + b.d + (b.v ? "" : " · no vision")));
         l.addEventListener("click", () => pick(b)); s.appendChild(l); });
     } else if (view === "all") {
       const runs = SECT.map(([lo, hi]) => placed.filter(b => b.a >= lo && b.a < hi || (hi === 180 && b.a === 180)).reduce((t, b) => t + b.r, 0)), mx = Math.max(...runs, 1);
-      SECT.forEach(([lo, hi, n], k) => { const t = .12 + .88 * runs[k] / mx, [x1, y1] = P(lo, 1), [x2, y2] = P(hi, 1), [lx, ly] = P((lo + hi) / 2, .66);
-        s.appendChild(el("path", { d: `M0 0 L${x1} ${y1} A1 1 0 0 0 ${x2} ${y2} Z`, fill: mix(t), stroke: "#fff", "stroke-width": .014 }));
+      SECT.forEach(([lo, hi, n], k) => { const t = .12 + .88 * runs[k] / mx, [x1, y1] = P(lo, ROPE), [x2, y2] = P(hi, ROPE), [lx, ly] = P((lo + hi) / 2, .58);
+        s.appendChild(el("path", { d: `M0 0 L${x1} ${y1} A${ROPE} ${ROPE} 0 0 0 ${x2} ${y2} Z`, fill: mix(t), opacity: .94, stroke: "#fff", "stroke-width": .012 }));
         const ink = t > .55 ? "#fff" : "#122219", sub = t > .55 ? "rgba(255,255,255,.85)" : "#5a6b61";
         s.appendChild(el("text", { x: lx, y: ly - .05, "font-size": .078, "text-anchor": "middle", "font-weight": 600, fill: sub }, n));
         s.appendChild(el("text", { x: lx, y: ly + .085, "font-size": .15, "text-anchor": "middle", "font-weight": 700, fill: ink, "font-family": "Barlow Condensed, Barlow, sans-serif" }, runs[k].toLocaleString()));
         s.appendChild(el("text", { x: lx, y: ly + .17, "font-size": .066, "text-anchor": "middle", "font-weight": 600, fill: sub }, Math.round(100 * runs[k] / tot) + "%")); });
     } else if (view === "bdy") {
       spokes(); ttl = "Where the boundaries went";
-      const mxl = Math.max(...bd.map(b => b.ln || 0), 1);
-      bd.filter(b => b.a != null).forEach(b => { const [x, y] = P(b.a, Math.min(1, (b.ln || mxl) / mxl));
-        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: sel.has(b.i) ? "#f5b800" : COL[b.r], "stroke-width": sel.has(b.i) ? .034 : (many() ? .008 : .016), "stroke-linecap": "round", opacity: b.v ? (many() ? .6 : 1) : .3, class: "ball" });
+      bd.filter(b => b.a != null).forEach(b => { const [x, y] = P(b.a, Math.min(1.13, (b.ln || 100) / 100) * ROPE);
+        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: sel.has(b.i) ? "#111" : COL[b.r], "stroke-width": sel.has(b.i) ? .03 : (many() ? .007 : .011), "stroke-linecap": "round", opacity: b.v ? (many() ? .6 : 1) : .3, class: "ball" });
         l.addEventListener("click", () => pick(b)); s.appendChild(l); });
     } else if (view === "swp") {
       spokes(); ttl = "Where the sweeps went · scoring sweeps";
-      sw.filter(b => b.a != null && b.r > 0).forEach(b => { const [x, y] = P(b.a, Math.min(1, (b.ln || 60) / 100));
-        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: sel.has(b.i) ? "#f5b800" : SWC[b.sw], "stroke-width": sel.has(b.i) ? .034 : .016, "stroke-linecap": "round", opacity: b.v ? 1 : .3, class: "ball" });
+      sw.filter(b => b.a != null && b.r > 0).forEach(b => { const [x, y] = P(b.a, Math.min(1.13, (b.ln || 60) / 100) * ROPE);
+        const l = el("line", { x1: 0, y1: 0, x2: x, y2: y, stroke: sel.has(b.i) ? "#111" : SWC[b.sw], "stroke-width": sel.has(b.i) ? .03 : .011, "stroke-linecap": "round", opacity: b.v ? 1 : .3, class: "ball" });
         l.addEventListener("click", () => pick(b)); s.appendChild(l); });
     } else {
       spokes(); ttl = "Where the catches were taken";
-      const at = b => P(b.a, Math.min(.97, Math.max(.16, (b.ln || 20) / 100)));
+      const at = b => P(b.a, Math.min(1.1, Math.max(.16, (b.ln || 20) / 100)) * ROPE);
       marks(s, wk.filter(b => /caught/i.test(b.h) && b.a != null), b => at(b)[0], b => at(b)[1], .04, .035);
     }
-    s.appendChild(el("rect", { x: -.05, y: -.09, width: .1, height: .18, fill: "#d8c08a", stroke: "#b89a5c", "stroke-width": .006 }));
+    if (view === "all" && wmode === "area") rings();
+    s.appendChild(el("rect", { x: -ROPE * .05, y: -ROPE * .016, width: ROPE * .1, height: ROPE * .2, rx: .004, fill: "#f2efbf", stroke: "#e8e4a8", "stroke-width": .005 }));
     document.getElementById("wwt").textContent = ttl;
   }
   function draw() {
@@ -641,7 +646,7 @@ function build(key) {
     const set = view === "wkt" ? wk : view === "swp" ? sw : bd, n = set.length, film = set.filter(b => b.v).length;
     const scopeWords = [ang === "any" ? "" : ang + " the wicket", per === "all" ? "" : "the last " + per + " years"].filter(Boolean).join(", ");
     const present = DK.filter(([k]) => wk.some(b => kind(b) === k));
-    leg.innerHTML = view === "all" ? (wmode === "shots" ? [[1, "One"], [2, "Two"], [3, "Three"], [4, "Four"], [6, "Six"]].map(([r, n]) => `<span><i style="background:${RUNC[r]}"></i>${n}</span>`).join("")
+    leg.innerHTML = view === "all" ? (wmode === "shots" ? [[1, "1 to 3"], [4, "Four"], [6, "Six"]].map(([r, n]) => `<span><i style="background:${RUNC[r]};${r === 1 ? "border:1.5px solid #9a9a9a;box-sizing:border-box" : ""}"></i>${n}</span>`).join("")
         + "<span>Wheel: click a shot to select it</span>" : "")
       : view === "wkt" ? present.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${wk.filter(b => kind(b) === k).length}</span>`).join("")
         + `<span><i class="h"></i>No vision</span><span>A number is that many balls at one spot</span><span>Click balls to select them, then watch them together</span>`
