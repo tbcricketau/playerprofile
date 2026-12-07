@@ -59,7 +59,15 @@ def main(argv=None):
 
         def profile(g, src):
             if src not in raws:
-                raws[src] = process_batting_rows(load_batter_deliveries(bid, fmt=fmt, level=level, source=src))
+                for attempt in range(4):           # the warehouse read times out now and then
+                    try:
+                        raws[src] = process_batting_rows(load_batter_deliveries(bid, fmt=fmt, level=level, source=src))
+                        break
+                    except Exception as e:         # noqa: BLE001
+                        if attempt == 3:
+                            raise
+                        print(f"    read failed ({type(e).__name__}), trying again", flush=True)
+                        time.sleep(20)
             return build_batter_profile(bid, raw=raws[src], group=g, fmt=fmt, level=level, source=src)
         name, notes = bid, []
         whole = None                                 # the all-pace read, for a sub-type with too few
