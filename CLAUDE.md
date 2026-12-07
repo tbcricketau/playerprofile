@@ -1429,24 +1429,54 @@ packs only (not Scouting).
 
 Tom's old pace meeting slide (Batter, Bowling plan, Key field placements) as a page that reads the
 planner. His calls (atq 07-12): one table per bowler type, the first row of every bowling pack and
-a tab in Scouting, a button for each field the coaches saved (the first showing), a batter with no
-coaches' note shows the plan from the data marked "From the data", all 16 batters with the XI
-first, the pack copy as at the last Publish to players, and print from the Scouting copy.
+a tab in Scouting, a batter with no coaches' note shows the plan from the data marked "From the
+data", all 16 batters with the XI first, the pack copy as at the last Publish to players, and print
+from the Scouting copy.
 
-- **`plan_summary.py` and `plan_summary.js`** hold the page. A build writes who the batters are, the
-  plan from the data and the estimated fields. The coaches' notes and fields are fetched when the
-  page opens, so none of their work is stored in a built file and no build writes to the planner.
+- **`plan_summary.py` and `plan_summary.js`** hold the page. A build writes who the batters are and
+  the plan from the data. The coaches' notes are fetched when the page opens, so none of their work
+  is stored in a built file and no build writes to the planner.
+- **Key field placements names only the key fielders, and a coach picks them** (Tom, later on
+  07-12, his option C. The first build listed every saved field in words behind a button each, and
+  he did not want every field listed). On the Scouting page a coach presses Set key fielders on a
+  row and taps positions: slips with a count, the key fielders, and Out for the rope. It is not
+  read from the saved fields and saving it touches none of them.
+- **They are saved through the planner's own notes save**, `POST /fields/<series>/api/notes`, under
+  the pack `kf_<type>` (`kf_right_pace`), one line per pick: `S:3`, `K:Gully`, `O:Deep fine leg`.
+  So every save is a revision, a clash answers 409 with the other coach's picks, Publish to players
+  sends them with the notes and fields, and `fieldbackup.py` covers them. No change to the
+  playerpacks app was needed. At most 14 positions (the notes store keeps 15 lines). A row with
+  none reads "Not set yet". Tested against a local file store on 07-12, not yet used on the live one.
 - **Packs**: `build_hub_packs` writes `<player>-plans-<type>.html` and a green Plan summary row
   above the batter list. The name carries neither "-batting" nor "-bowling-", so the hand audit
   does not read it as a pack page. Script at `/packs/plans.js`, so stage `packs/*.js`.
 - **Scouting**: `build_coach_site._summary_page` writes `plans/summary.html`, a Plan summary tab
   under Bowling plans (in `nav.json` too, so the planner shows it), every type with an overview,
-  the coaches' saves as they stand, and a Print button. Print lists every field, A4 landscape.
-- **A field in words** uses the planner's own `positionName`: the ring and catchers round from the
-  slips, then "Out:" for fielders at radius 0.8 or more. A private draft is never shown.
-- Live 07-12 for New Zealand: 9 pack summary pages, 5 types in Scouting, every gate clean. Not yet
-  looked at on a live page by anyone.
+  the coaches' saves as they stand, and a Print button, A4 landscape.
+- Tom is showing the coaches the other two options (tick fielders on a saved field, a typed line)
+  from the draft in case they prefer one.
 
+### Scouting's batter card tidied, and the short ball from 10 m (07-12-2026)
+
+Tom, from a screenshot of a Pace card: mixed font sizes in the figures, scouting notes with no line
+breaks, the sample label too prominent, and "vs the short ball" reading "too few" on large samples.
+
+- **`coach_pack.js`**: every figure is one size with a small line under it for its sample. The
+  overview's text values are split for it ("leg (56% of runs)" reads 56% over "Runs on the leg
+  side", "Caught (62%)" reads 62% over "Out caught"). A figure with no sample reads n/a. Coaches'
+  notes lose a typed leading dash. The scouting notes are one fact per line (`scoutLines`), a pace
+  card's ramps are the last line, and the row's `note` (what the figures are read from) follows in
+  small type as "Sample: …". A Spin card keeps its sweeps figures, which key the Sweeps wheel.
+- **The short ball is pace pitched 10 m or further** (`batter_profile.short_ball_rows`), for
+  Scouting (`build_overview._short_read`, still 40 balls minimum) and the hub packs
+  (`build_pack_extras`). It was the `Short` length band, 12 m and further: 61 of Latham's 6,392
+  tracked pace balls against 422, and 13 of 16 New Zealand batters had no figure. Now 13 of 16 have.
+- **`refresh_short.py --slug <slug> --apply`** re-reads that figure alone for a series already
+  built (about 30 s a batter) and copies the files to `data/_history/` first. Used for New Zealand.
+  ⚠ It printed 29 rows whose ball count differs from the stored one: the record has moved since
+  01-12 (new Tests, and Nathan Smith is over 300 Test balls so his first-class top-up no longer
+  applies: 2,805 stored, 342 now). Those cards' other figures are still as built on 01-12. A normal
+  rebuild of the overviews and pack figures puts everything on one date.
 ### Jake Weatherald into the New Zealand Test squad (07-12-2026)
 
 Tom: in as a batter. `squads.json` roster plus an `added` note, a batting pack only. On the box
