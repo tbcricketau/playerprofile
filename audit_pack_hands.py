@@ -118,7 +118,7 @@ def _series_fmt(series_name):
     Order matters: 'International List A ODI M' has to reach the white-ball test, so the
     first-class check names its buckets rather than matching a loose 'class'/'tour'."""
     n = (series_name or "").lower()
-    if "1st class" in n or "first class" in n or "tour matches" in n:
+    if "1st class" in n or "first class" in n or "first-class" in n or "tour matches" in n:
         return "Test"                       # A-team / tour red-ball cricket
     if "test" in n:
         return "Test"
