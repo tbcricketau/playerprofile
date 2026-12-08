@@ -86,9 +86,10 @@
   function fieldCell(r, g) {
     if (state.edit && state.edit.g === g && state.edit.bid === r.bid) return editor(r);
     const p = picksOf(g, r.bid), [inn, out] = words(p), edit = canEdit(g);
-    const btn = label => edit ? `<button type="button" class="kset" data-kf="open" data-bid="${esc(r.bid)}">${label}</button>` : "";
-    if (!inn && !out) return `<p class="src">Not set yet</p>${btn("Set key fielders")}`;
-    return (inn ? `<p>${esc(inn)}</p>` : "") + (out ? `<p><b>Out:</b> ${esc(out)}</p>` : "") + btn("Change");
+    // view only since 08-12-2026: a coach sets them on the batter's card in Set Field Plans
+    const btn = label => edit ? `<a class="kset" href="/fields/${encodeURIComponent(PS.series)}/?pack=${encodeURIComponent(g)}#b${esc(r.bid)}">${label}</a>` : "";
+    if (!inn && !out) return `<p class="src">Not set yet</p>${btn("Set in Set Field Plans")}`;
+    return (inn ? `<p>${esc(inn)}</p>` : "") + (out ? `<p><b>Out:</b> ${esc(out)}</p>` : "") + btn("Change in Set Field Plans");
   }
   function table(g) {
     const grp = groups.find(x => x.key === g);

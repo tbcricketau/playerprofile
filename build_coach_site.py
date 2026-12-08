@@ -211,12 +211,12 @@ def _nav(slug, have, planner):
     if "matchups.html" in have:
         bat.append(("matchups", "Match-ups", f"{base}/plans/matchups.html"))
     bowl = [(key, label, f"{base}/plans/{key}.html") for key, label in (("pace", "Pace"), ("spin", "Spin")) if key in have]
-    if "summary" in have:
-        bowl.append(("summary", "Plan summary", f"{base}/plans/summary.html"))
     if planner:
         bowl.append(("fields", "Set Field Plans", f"/fields/{planner}/"))
     if "shot-matrix.html" in have:
         bowl.append(("shots", "Unorthodox shots", f"{base}/plans/shot-matrix.html"))
+    if "summary" in have:      # last, and view only: key fielders are set on Set Field Plans (Tom, 08-12-2026)
+        bowl.append(("summary", "Preview plan summary", f"{base}/plans/summary.html"))
     return [("bowl", "Bowling plans", bowl), ("bat", "Batting plans", bat)]
 
 
@@ -535,8 +535,8 @@ def _summary_page(slug, entry, batters, tiers, fmt, planner, heads):
     title = entry.get("name") or slug
     lead = ("Every batter on one page for each bowling type: the coaches' notes as the bowling plan, and the key fielders "
             "a coach has picked. A batter with no coaches' notes shows the plan from the data, marked. "
-            "Set key fielders on a row to pick them.")
-    return (f"<h1>Plan summary</h1><p class=\"lead\">{lead}</p><style>{PSUM.CSS}</style>"
+            "This page is a preview. Notes and key fielders are set on Set Field Plans.")
+    return (f"<h1>Preview plan summary</h1><p class=\"lead\">{lead}</p><style>{PSUM.CSS}</style>"
             + PSUM.block(planner, groups, players=False, title=title, print_button=True)
             + f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'
             + f'<script src="/coach/plans.js?v={_file_version(PSUM.JS)}" defer></script>')
@@ -642,7 +642,7 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
         shutil_copy(PSUM.JS, os.path.join(out, "coach", "plans.js"))
         os.makedirs(os.path.join(root, "plans"), exist_ok=True)
         open(os.path.join(root, "plans", "summary.html"), "w", encoding="utf-8").write(
-            SR.page(f"Plan summary — {title}", summary, up=crumb, tabs=nav_for("bowl", "summary"), wide=True))
+            SR.page(f"Preview plan summary — {title}", summary, up=crumb, tabs=nav_for("bowl", "summary"), wide=True))
 
     # Batting plans → Their bowlers: the cards where the bowler plans are built, else the grid
     os.makedirs(os.path.join(root, "batting"), exist_ok=True)

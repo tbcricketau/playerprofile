@@ -59,7 +59,7 @@ CSS = """
 .psum ul{margin:0;padding-left:18px} .psum li{margin:1px 0} .psum td p{margin:0 0 2px}
 .psum .gen{color:var(--m)}
 .psum .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong,#cbd5e1);border-radius:3px;padding:1px 5px;margin-right:6px}
-.psum .kset{font-size:12px;padding:3px 9px;border-radius:14px;margin-top:5px}
+.psum a.kset{display:inline-block;font-size:12px;margin-top:5px;color:var(--accent,#0b5f3a);text-decoration:underline}
 .psum .kfe{border:1px solid var(--a);border-radius:8px;padding:10px 12px;background:#fff}
 .psum .kfe .kl{font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--m);margin:8px 0 5px}
 .psum .kfe .kl:first-child{margin-top:0}
