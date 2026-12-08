@@ -534,3 +534,11 @@ The figure counts balls in the `Short` band of `cricket_core.charts.LENGTH_ZONES
 tracked pace balls, 61 of them at 12 m+ and 422 at 10 m+. 13 of the 16 New Zealand batters have no
 figure against right-arm pace. Reading 10 m and shorter would match the redesign's Short and
 Bouncer bands.
+
+## Opposition cards, round 3: Tom's calls to build (atq 08-12-2026)
+
+- **Build and ship now**, before the first Test, the draft 9 cards and the one CricViz-style wagon wheel on every surface.
+- **Built as drafted.** The dismissal and wheel colours, the catch split by position and the control row stay as draft 9. The control row is checked on pace and spin cards at laptop and phone width.
+- **Screenshots of real cards go to Tom before the upload**, and the upload waits for his OK.
+- To do first: every Scouting surface against the Short (10 to 12 m) and Bouncer (12 m+) bands.
+- **Held behind a data fix (08-12).** The warehouse renamed `International 1st Class M` to `International First-Class M`, so `cricket_core.config` no longer reads A-team first-class cricket (Foxcroft lost 550 balls against pace in the 07-12 rebuild). The per-ball data for the new cards is built after that is put right.
