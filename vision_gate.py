@@ -689,6 +689,48 @@ def gate_packs(site, slug, also=(), receipt=True):
         bad += bool(r["mixed"] or r["wrong"] or r["pooled"] or r["offfmt"] or r["owner"] or r["type"] or r["unres"]
                     or r["blind"] or r["hands_empty"] or r["unknown"])
         known |= {os.path.join(root, fn) for root, fn, _k, _s in _pack_pages(sub)}
+    # The round 3 cards' ball files (build_card_balls.py, 08-12-2026): every ball that can be clicked
+    # carries its clip. bowl_<bid>_<hand>.json is that bowler to that hand, bat_<bid>_<group>.json
+    # that batter against that exact type (a macro pace or spin file is held to the family), and
+    # every clip is the pack's red or white ball. A ball file under any other name is a stray.
+    brun = Run(slug, fmt)
+    for base in (site,) + also:
+        for dp, _dn, fs in os.walk(base, followlinks=True):
+            parts = dp.replace(os.sep, "/").split("/")
+            if slug not in parts or parts[-1] != "balls":
+                continue
+            for fn in fs:
+                m = re.match(r"^(bowl|bat)_(\d+)_([a-z_]+)\.json$", fn)
+                if not m:
+                    continue
+                p = os.path.join(dp, fn)
+                try:
+                    d = json.loads(_read(p))
+                except ValueError:
+                    brun.fail("card balls", os.path.relpath(p, base), "", fn, "UNREADABLE", 0, 0, "not JSON")
+                    known.add(p)
+                    continue
+                items = [{"url": b["u"]} for b in d.get("balls") or [] if b.get("u")]
+                if m.group(1) == "bowl":
+                    want = {"bowler": m.group(2), "hand": m.group(3)}
+                    ok = m.group(3) in ("lhb", "rhb") and str(d.get("id")) == m.group(2) and d.get("hand") == m.group(3)
+                else:
+                    g = m.group(3)
+                    want = {"striker": m.group(2), **({"family": g} if g in ("pace", "spin") else {"type": g})}
+                    ok = (g in FAMILY or g in ("pace", "spin")) and str(d.get("id")) == m.group(2) and d.get("group") == g
+                if not ok:
+                    brun.fail("card balls", os.path.relpath(p, base), "", fn, "NAME", 0, len(items),
+                              "the file's name and what it says it holds do not agree")
+                if items:
+                    brun.reels.append(("card balls", os.path.relpath(p, base), "", fn, fn, items, want))
+                known.add(p)
+    if brun.reels or brun.findings:
+        check(brun, quiet=True)
+        n_clips = sum(len(i) for *_x, i, _w in brun.reels)
+        print(f"  card balls: {len(brun.reels):,} files, {n_clips:,} clips · {len(brun.findings):,} finding(s)")
+        for f in brun.findings[:40]:
+            print(f"     {f['rule']:<14} {f['page']}: {f['wrong']} of {f['clips']} · {f['detail']}")
+        bad += bool(brun.findings)
     files, strays = [], []
     for base in (site,) + also:
         for dp, _dn, fs in os.walk(base, followlinks=True):

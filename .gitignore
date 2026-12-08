@@ -86,3 +86,6 @@ data/variations_*.json
 data/fronton_*.json
 # ...and the copy it keeps of the previous sidecar before a run adds to it (signed links too).
 data/_history/
+
+# the round 3 cards' ball files (build_card_balls.py): large, rebuilt on the box
+data/card_balls_*/

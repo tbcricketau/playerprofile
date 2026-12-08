@@ -302,6 +302,29 @@ def _vision(buttons, h2h, none_text, star_note=""):
     return f'<div class="vis o8">{_label("Vision")}{reels}{tail}</div>' if (b or tail) else ""
 
 
+CARDS_JS = os.path.join(HERE, "hub_cards.js")
+_BALLS = {"dir": None, "v": "0"}        # set by build(): the series' card_balls folder, and cards.js's hash
+
+
+def _balls_block(name, title, wk, of, runs, sweeps=False):
+    """The round 3 pictures (Tom, atq 08-12-2026): the pitch map, beehive and wagon wheel drawn in the
+    page by hub_cards.js from the card's own balls (build_card_balls.py). Empty when that file has
+    not been built for this card, and the card then keeps the pictures it had."""
+    if not _BALLS["dir"] or not os.path.exists(os.path.join(_BALLS["dir"], name)):
+        return ""
+    return (f'<div class="pband"><div class="bw o7" id="bw" data-src="balls/{E(name)}?v={_hash(os.path.join(_BALLS["dir"], name))}" '
+            f'data-title="{E(title)}" data-wk="{E(wk)}" data-of="{E(of)}" data-runs="{E(runs)}" '
+            f'data-sweeps="{"1" if sweeps else "0"}"></div></div>')
+
+
+def _card_v3(anchor, head, notes, plan, nums, band):
+    """Round 3: the coach note the full width under the name, the field the left half, figures, facts
+    and Vision the right half, the pictures a full-width row under both. On a phone: note, field,
+    figures, facts, pictures, Vision (the `oN` classes)."""
+    return (f'<article class="pc v3" id="{E(anchor)}">{head}{notes}<div class="plan">{"".join(plan)}</div>'
+            f'<div class="nums">{"".join(nums)}</div>{band}</article>')
+
+
 def _card(anchor, head, plan, nums):
     """Two halves (Tom, 11-10-2026): the plan — the coaches' notes, the field, the vision — and the
     numbers — figures, facts, pictures. On a phone the plan comes first, every block in one column
@@ -562,6 +585,9 @@ def bowler_card(bid, meta, plan, x, hand, clips, img, pics_url, tier, new_ball_m
         nums.append(_figures(figs))
         nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"to {word}")}] if fc else [])
                            + list(x.get("facts") or [])))
+    band = _balls_block(f"bowl_{bid}_{hand.lower()}.json", f"Their bowling to {word}", "Wickets", f"bowled to {word}",
+                        "Where the runs go") if (x or {}).get("n_balls") else ""
+    if (x or {}).get("n_balls") and not band:
         nums.append(_pics("Their wicket balls", x, "", pics_url))
     opts = _bowler_field_opts((plan.get("hands") or {}).get(hand))
     plan_half.append(_field(bid, "Their field", opts, hand, "bowler"))
@@ -572,6 +598,9 @@ def bowler_card(bid, meta, plan, x, hand, clips, img, pics_url, tier, new_ball_m
         none = "No available footage."
     elif not h2h:
         none = f"You v {opp_short}: no available footage."
+    if band:
+        return _card_v3(f"b{bid}", _head(bid, meta["name"], img, tier, sub, sample, report), plan_half[0],
+                        plan_half[1:], nums + [_vision(reels, h2h, none, note)], band)
     plan_half.append(_vision(reels, h2h, none, note))
     return _card(f"b{bid}", _head(bid, meta["name"], img, tier, sub, sample, report), plan_half, nums)
 
@@ -603,7 +632,7 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
     sample = (f"{fmt_pl} · {n:,} balls v {glabel}" if not thin
               else f"{'Only ' + format(n, ',') if n else 'No'} {fmt_one} balls v {glabel}")
     plan_half = [_notes_slot(bid), _field(bid, "Your field", _batter_field_opts(row, fmt, group, hand), hand, "batter")]
-    nums = []
+    nums, band = [], ""
     # a small sample still shows its numbers and pictures, under its "Only N balls" line (Tom, 10-11-2026)
     if n:
         # under three dismissals there is no balls-per-dismissal figure; the count says why
@@ -627,9 +656,12 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
         nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"against {glabel}")}] if fc else [])
                            + list(x.get("facts") or [])))
         nums.append(_shots(shot, group))
-        nums.append(_wheel(bid, x, lhb, pics_url, shot, group))
-        n_d = x.get("n_dismissals") or 0
-        nums.append(_pics("Their dismissals", x, f"{n_d:,} dismissal{'s' if n_d != 1 else ''}", pics_url))
+        band = _balls_block(f"bat_{bid}_{group}.json", f"Their batting against {glabel}", "Dismissals",
+                            f"faced from {glabel}", "Where they score", sweeps=group in _SPIN_GROUPS)
+        if not band:
+            nums.append(_wheel(bid, x, lhb, pics_url, shot, group))
+            n_d = x.get("n_dismissals") or 0
+            nums.append(_pics("Their dismissals", x, f"{n_d:,} dismissal{'s' if n_d != 1 else ''}", pics_url))
     reels, note = _batter_reels(clips, bid, group, meta, fmt, shot, dom_reels, domestic)
     h2h = clips.button(f"hbowl_{bid}", f"You to {opp_short}")
     none = None
@@ -637,6 +669,9 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
         none = "No available footage."
     elif not h2h:
         none = f"You to {opp_short}: no available footage."
+    if n and band:
+        return _card_v3(f"b{bid}", _head(bid, meta["name"], img, tier, sub, sample, report), plan_half[0],
+                        plan_half[1:], nums + [_vision(reels, h2h, none, note)], band)
     plan_half.append(_vision(reels, h2h, none, note))
     return _card(f"b{bid}", _head(bid, meta["name"], img, tier, sub, sample, report), plan_half, nums)
 
@@ -654,6 +689,8 @@ def _page(title, body, hp=None, js_v="0", fields_v="0", snippet=""):
     data = (f"<script>window.HP={json.dumps(hp, ensure_ascii=False)};</script>"
             f"<script src='/static/fields.js?v={fields_v}'></script>"
             f"<script src='../pack.js?v={js_v}' defer></script>") if hp is not None else ""
+    if 'id="bw"' in body:                      # the round 3 pictures, drawn after the player's snippet has loaded
+        snippet = (snippet or "") + f"<script src='../cards.js?v={_BALLS['v']}' defer></script>"
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width, initial-scale=1'>"
             f"<title>{E(title)}</title>{wc.head_links()}<style>{_css()}</style>"
@@ -768,6 +805,12 @@ def build(slug, out_root, only=None, clips_root=None):
     js_v = _hash(PACK_JS)
     import plan_summary as PSUM
     shutil.copy2(PSUM.JS, os.path.join(out_root, "packs", "plans.js"))
+    # the round 3 cards: the script, and each card's balls beside the pack pages (build_card_balls.py)
+    shutil.copy2(CARDS_JS, os.path.join(out_root, "packs", "cards.js"))
+    import build_card_balls as BCB
+    _BALLS.update({"dir": BCB.out_dir(opp) if os.path.isdir(BCB.out_dir(opp)) else None, "v": _hash(CARDS_JS)})
+    if _BALLS["dir"]:
+        shutil.copytree(_BALLS["dir"], os.path.join(s_dir, "balls"), dirs_exist_ok=True)
     sum_v = _hash(PSUM.JS)
     fields_v = _hash(os.path.join(HERE, "..", "playerpacks", "static", "fields.js"))
     short = _short
