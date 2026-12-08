@@ -1453,6 +1453,7 @@ from the Scouting copy.
 - **Scouting**: `build_coach_site._summary_page` writes `plans/summary.html`, a Plan summary tab
   under Bowling plans (in `nav.json` too, so the planner shows it), every type with an overview,
   the coaches' saves as they stand, and a Print button, A4 landscape.
+- **Key fielders are set in Set Field Plans, and the summary is a preview (Tom, 08-12-2026).** The picker moved to the batter's card in the planner, under the notes, batter side only (playerpacks `static/fields.js` `initKf`, same `kf_<type>` lines, same two position lists as `plan_summary.js`: change both together). The Scouting page is the last Bowling plans tab, **Preview plan summary**, view only, with a link on each row to that batter's card in the planner. A change to the picker needs the playerpacks app deployed (`cricket-core/scripts/deploy_container_app.py playerpacks --apply`, from the laptop with playerprofile's venv), not just an upload.
 - Tom is showing the coaches the other two options (tick fielders on a saved field, a typed line)
   from the draft in case they prefer one.
 
