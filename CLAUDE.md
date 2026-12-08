@@ -1504,9 +1504,8 @@ of it and keep every note and field. `~/tmp/box_nz_rebuild.sh` on the box, one b
   changed on 74 of the 112 rows. Hand audit 2,378 reels on 312 pages, vision gate 1,391 reels and
   10,346 clips on 134 coach pages, 0 findings. Fieldplans 0 lost, 0 changed. 576 of 1,674 files
   uploaded.
-- ⚠ **The box's disk is full: 170 MB free of 30 GB after this run.** `~/tmp` holds 11 GB of old
-  upload staging folders and snapshots, `~/bak` 3.2 GB. Nothing was deleted. The next build there
-  needs space cleared first, on Tom's say.
+- **The box's disk filled during this run** (170 MB free of 30 GB). Tom, atq 08-12: the old `up_*` upload staging folders in `~/tmp` went (55 folders, 4.8 GB free after), `up_nz_kf` and every snapshot kept. Check `df -h ~` before a long build there.
+- Jacob Duffy's batting role reads Lower order since this rebuild (Top order on 01-12), so he is no longer fourth in the order on our bowling packs.
 
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
