@@ -1508,6 +1508,65 @@ of it and keep every note and field. `~/tmp/box_nz_rebuild.sh` on the box, one b
 - **The box's disk filled during this run** (170 MB free of 30 GB). Tom, atq 08-12: the old `up_*` upload staging folders in `~/tmp` went (55 folders, 4.8 GB free after), `up_nz_kf` and every snapshot kept. Check `df -h ~` before a long build there.
 - Jacob Duffy's batting role reads Lower order since this rebuild (Top order on 01-12), so he is no longer fourth in the order on our bowling packs.
 
+### Squad order, set once by a coach and followed everywhere (08-12-2026)
+
+Tom asked to order the opposition batters by hand, once, and have the player packs follow. His
+calls (atq 08-12): coaches set it in Scouting on its own tab, **Squad order**, the first tab of a
+series. Whole squad, with a separate bowling order. Coaches also move a player between Likely XI
+and In the squad. Players see it at the next Publish to players. Tom sets the first order.
+
+- **Saved through the planner's notes save**, pack `sq`, one row per opposition player, lines
+  `T:xi|squad`, `B:<batting place>`, `W:<bowling place>`. So every save is a revision, a clash
+  answers 409, Publish to players carries it and `fieldbackup.py` covers it. No build writes it.
+- **`build_coach_site._order_page`** writes `order.html` (script `coach_order.js`, served as
+  `/coach/order.js`): two columns, ▲ ▼ and To squad / To XI, Save posts the changed rows.
+- **One reader, the app's `/static/squadorder.js`** (`SquadOrder.load`, `tier`, `sort`), used by
+  the Pace and Spin packs, Their bowlers, the plan summary, Set Field Plans (playerpacks
+  `fields.js`) and the hub packs (`hub_pack.js`, with `view=players`). A player with no saved place
+  follows the placed ones in the order the build gave. Withdrawn and fringe are never overridden.
+- **A built page still carries the build's order** and is re-ordered when it opens. A hub pack
+  page always writes both lists (`data-tier='xi'` and `'squad'`) so a player can move between them.
+- Live 08-12 (`~/tmp/box_nz_sq.sh`), gates clean, fieldplans 0 lost and 0 changed. Not yet used on
+  the live store. A change to `squadorder.js` or `fields.js` needs the playerpacks app deployed.
+
+### Slow playlists, and viewing copies for the hub (08-12-2026)
+
+Tom reported slow playlists on playerpacks. The clip list was small (36 KB). Each clip was relayed
+whole through the app (`video.serve_vision` reads the full clip before the first byte, 19 MB on
+average and up to 45), two of twelve Fairplay reads took 8 to 11 seconds, and the app ran on
+0.25 vCPU and 0.5 GB with 448 MB of caches allowed. His calls (atq): a bigger app now and 720p
+copies next, a store in Australia, and a top-up as the last step of every build.
+
+- **App**: 0.5 vCPU, 1 GB, `PACKS_CACHE_MB=192`, `VISION_CACHE_MB=320`, `PACKVISION_REGION=au`
+  (cricket-core `deploy_container_app.py`).
+- **Copies**: 5,901 New Zealand clips to 720p in `stcaanalyticsau`, 77.8 GB in and 37.2 GB out,
+  none failed, about three hours on the temporary machine (roughly AUD 7.50), which is deleted.
+  A copy starts in about 0.3 s. The app's `/diag` line reads "viewing copies: N clips, token set,
+  rewrite on" when it is using them.
+- **`viewcopies_topup.py --region au <built folders>`** is the last step of a build script: it
+  lists the clips a build links that have no copy and converts up to 150 on the box (about 20 s a
+  clip). More than that wants the temporary machine. Today's rebuild added one clip.
+- **One token per store**: `PACKVISION_SAS_AU` on the laptop, which `viewcopies.token()` and the
+  deploy prefer over the plain `PACKVISION_SAS` when the region is `au`. The plain one on the laptop
+  is the South African store's.
+- ⚠ The store's read policy runs 90 days from 08-12-2026 (to about 08-03-2027). Extend it with
+  `viewcopies.ensure_policy` before then or every copy link stops.
+- ⚠ The temporary machine runs Ubuntu's unattended upgrades, which restarted the worker once
+  mid-run. It resumed with nothing lost, but a watcher that reads "service not active" as
+  "finished" is wrong for a few seconds.
+- **Every playlist from here gets copies, and ask Tom where the viewers will be each time**
+  (cricket-core `docs/HOSTING.md` § Viewing copies).
+
+### The A-team first-class series was renamed in the warehouse (08-12-2026)
+
+`International 1st Class M` became `International First-Class M`, so the 07-12 rebuild read no
+A-team first-class cricket. `cricket_core.config.A_TEAM_FC` holds both names. New Zealand was
+rebuilt on 08-12 (`~/tmp/box_nz_rebuild2.sh`, snapshot `~/tmp/before_0812`): 25 plan rows moved, 6
+in substance (Foxcroft against all spin 1,134 to 1,551 balls, left-arm orthodox 639 to 795, leg
+spin 189 to 290, O'Rourke against pace, Duffy against spin). Gates clean, fieldplans 0 lost.
+A series name that stops matching returns no rows and no error, so a ball count that falls
+between two builds is the tell.
+
 ### The coach view's series page: a tab row, two plan packs, the bowlers grid (04-10-2026)
 
 Built by `build_coach_site.py --slug <slug>` into `coach_build/coach/<slug>/`, after Tom's read of
