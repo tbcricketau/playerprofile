@@ -169,8 +169,23 @@
     document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.h === state.h));
   }
 
+  // the coaches' squad order and Likely XI tags (Scouting's Squad order tab, /static/squadorder.js)
+  function squadOrder(list, series, kind) {
+    const SO = window.SquadOrder;
+    if (!SO || !series || !list) return;
+    SO.load(series, false).then(st => {
+      if (!st.ok) return;
+      const CHIP = { xi: "XI", squad: "Squad" };
+      list.forEach(b => { const t = SO.tier(st, b.id, b.tier); if (t !== b.tier) { b.tier = t; b.chip = CHIP[t] || b.chip; } });
+      const by = Object.fromEntries(list.map(b => [String(b.id), b]));
+      const ordered = SO.sort(st, list.map(b => String(b.id)), kind).map(id => by[id]);
+      list.splice(0, list.length, ...ordered);
+      render();
+    });
+  }
   document.querySelectorAll(".seg button").forEach(x => x.addEventListener("click", () => { state.h = x.dataset.h; render(); }));
   render();
+  squadOrder(BK.bowlers, BK.planner, "bowl");
 
   // the planner's current notes and fields for both hands
   if (BK.planner && window.fetch) {

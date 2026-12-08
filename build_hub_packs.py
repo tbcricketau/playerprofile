@@ -683,11 +683,16 @@ def _css():
     return wc.CSS + open(os.path.join(HERE, "hub_pack.css"), encoding="utf-8").read() + plan_summary.CSS
 
 
+def _so_tag():
+    from build_coach_site import squadorder_tag
+    return squadorder_tag()
+
+
 def _page(title, body, hp=None, js_v="0", fields_v="0", snippet=""):
     from cricket_core import webcharts as wc
     from cricket_core.video import click_guard
     data = (f"<script>window.HP={json.dumps(hp, ensure_ascii=False)};</script>"
-            f"<script src='/static/fields.js?v={fields_v}'></script>"
+            f"<script src='/static/fields.js?v={fields_v}'></script>{_so_tag()}"
             f"<script src='../pack.js?v={js_v}' defer></script>") if hp is not None else ""
     if 'id="bw"' in body:                      # the round 3 pictures, drawn after the player's snippet has loaded
         snippet = (snippet or "") + f"<script src='../cards.js?v={_BALLS['v']}' defer></script>"
@@ -709,10 +714,11 @@ def _section(title, sub, lead, xi_rows, more_rows):
     """The likely XI, then the rest of the squad, every player a row that opens the same way
     (Tom, 10-11-2026)."""
     s = f' <span>{E(sub)}</span>' if sub else ""
-    out = f"<h2 class='sec'>{E(title)}{s}</h2><p class='lead'>{E(lead)}</p><div class='opps'>{''.join(xi_rows)}</div>"
-    if more_rows:
-        out += f"<h2 class='sec' id='also'>Also in the squad</h2><div class='opps'>{''.join(more_rows)}</div>"
-    return out
+    # both lists are always written (the second hidden when empty): pack.js moves a row between them
+    # and reorders them when the coaches have set the squad order (Squad order tab, 08-12-2026)
+    hide = "" if more_rows else " hidden"
+    return (f"<h2 class='sec'>{E(title)}{s}</h2><p class='lead'>{E(lead)}</p><div class='opps' data-tier='xi'>{''.join(xi_rows)}</div>"
+            f"<h2 class='sec' id='also'{hide}>Also in the squad</h2><div class='opps' data-tier='squad'{hide}>{''.join(more_rows)}</div>")
 
 
 def _detail(path, title, head, card, hp, js_v, fields_v, snippet):
@@ -977,7 +983,7 @@ def build(slug, out_root, only=None, clips_root=None):
                      + "<main class='wrap hpw'>"
                      + PSUM.block(planner, [PSUM.group(group, sum_rows, glabel)], players=True,
                                   title=f"{series_name} · v {glabel}")
-                     + f"</main><script src='/static/fields.js?v={fields_v}'></script>"
+                     + f"</main><script src='/static/fields.js?v={fields_v}'></script>{_so_tag()}"
                        f"<script src='../plans.js?v={sum_v}' defer></script>")
             open(os.path.join(s_dir, sum_href), "w", encoding="utf-8").write(
                 _page(f"{name} — plan summary ({bt})", sbody))

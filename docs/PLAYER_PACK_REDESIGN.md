@@ -542,3 +542,15 @@ Bouncer bands.
 - **Screenshots of real cards go to Tom before the upload**, and the upload waits for his OK.
 - To do first: every Scouting surface against the Short (10 to 12 m) and Bouncer (12 m+) bands.
 - **Held behind a data fix (08-12).** The warehouse renamed `International 1st Class M` to `International First-Class M`, so `cricket_core.config` no longer reads A-team first-class cricket (Foxcroft lost 550 balls against pace in the 07-12 rebuild). The per-ball data for the new cards is built after that is put right.
+
+## Squad order: the coaches order the opposition and tag the likely XI (Tom, atq 08-12-2026)
+
+Tom: order the opposition batters by hand, set once, and have the player packs follow (Nathan Smith eighth above Duffy, Conway second). His calls:
+
+- **Coaches set it in Scouting**, saved in the planner's store as key fielders are, so it has revisions and backups and a change needs no rebuild.
+- **Order within Likely XI and within In the squad, and coaches set that tag too.** It starts from the tiers in series.json, which Tom sets before a series. Withdrawn stays a config change.
+- **The whole squad, with two orders**: a batting order (their batters on our bowling packs, Bowling plans, the plan summary, the planner) and a separate bowling order (their bowlers on our batting packs, Their bowlers, the planner's bowler side).
+- **Players see a change at the next Publish to players.** Scouting shows it at once.
+- **Its own tab, Squad order**, first on the series. View only for anyone who is not a coach.
+
+Store: pack `sq`, one row per opposition player, lines `T:xi` or `T:squad`, `B:<batting position>`, `W:<bowling position>`. A player with no row keeps the config tier and the built order, after the players who have one.

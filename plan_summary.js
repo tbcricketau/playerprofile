@@ -63,7 +63,8 @@
   // ── drawing ─────────────────────────────────────────────────────────────────────────────
   function who(r) {
     const av = r.img ? `<img class="av" src="${esc(r.img)}" alt="" loading="lazy">` : `<span class="av ini">${esc(r.ini)}</span>`;
-    const chip = r.tier === "xi" ? '<span class="xi">XI</span>' : "";
+    const SO = window.SquadOrder, t = (SO && state.order) ? SO.tier(state.order, r.bid, r.tier) : r.tier;
+    const chip = t === "xi" ? '<span class="xi">XI</span>' : "";
     const inner = `${av}<span class="nm"><b>${esc(r.name)}</b>${chip}<i>${esc(r.sub)}</i></span>`;
     return r.href ? `<a href="${esc(r.href)}">${inner}</a>` : `<span class="a">${inner}</span>`;
   }
@@ -97,7 +98,11 @@
     if (PS.series && !state.done[g]) return '<p class="wait">Loading the coaches\' plans…</p>';
     const st = state.planner[g];
     const row = r => `<tr><td class="who">${who(r)}</td><td class="plan">${planCell(st, r)}</td><td class="fld">${fieldCell(r, g)}</td></tr>`;
-    const xi = grp.rows.filter(r => r.tier === "xi"), more = grp.rows.filter(r => r.tier !== "xi");
+    // the coaches' order and Likely XI tags, where they have set them (Squad order tab)
+    const SO = window.SquadOrder, so = state.order;
+    const tierOf = r => (SO && so) ? SO.tier(so, r.bid, r.tier) : r.tier;
+    const inOrder = (SO && so) ? (by => SO.sort(so, grp.rows.map(r => String(r.bid)), "bat").map(id => by[id]))(Object.fromEntries(grp.rows.map(r => [String(r.bid), r]))) : grp.rows;
+    const xi = inOrder.filter(r => tierOf(r) === "xi"), more = inOrder.filter(r => tierOf(r) !== "xi");
     const brk = xi.length && more.length ? '<tr class="brk"><td colspan="3">Also in the squad</td></tr>' : "";
     const noted = grp.rows.filter(r => notesOf(st, r.bid).length).length;
     const set = grp.rows.filter(r => { const p = picksOf(g, r.bid); return p.slips || p.key.length || p.out.length; }).length;
@@ -177,4 +182,5 @@
   }
   draw();
   load(state.g);
+  if (window.SquadOrder && PS.series) window.SquadOrder.load(PS.series, !!PS.players).then(st => { if (st.ok) { state.order = st; draw(); } });
 })();

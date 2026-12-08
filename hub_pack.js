@@ -133,7 +133,32 @@
     } catch (e) { /* the page stands without the planner: estimates and no notes */ }
   }
 
+  /* The coaches' squad order (Scouting's Squad order tab), as at the last Publish to players: a
+     batting pack lists their bowlers in the bowling order, a bowling pack their batters in the
+     batting order, and a player moves between the likely XI and the rest of the squad with their tag. */
+  function squadOrder() {
+    const SO = window.SquadOrder, boxes = document.querySelectorAll(".opps[data-tier]");
+    if (!SO || boxes.length < 2 || !HP.series) return;
+    SO.load(HP.series, true).then(st => {
+      if (!st.ok || !Object.keys(st.rows).length) return;
+      const xi = boxes[0], sq = boxes[1], by = {}, ids = [];
+      const idOf = e => String(e.id || "").replace(/^b/, "");
+      [[xi, "xi"], [sq, "squad"]].forEach(([box, t]) => Array.from(box.children).forEach(e => { by[idOf(e)] = [e, t]; ids.push(idOf(e)); }));
+      SO.sort(st, ids, HP.kind === "bat" ? "bowl" : "bat").forEach(id => {
+        const [e, built] = by[id], t = SO.tier(st, id, built);
+        (t === "xi" ? xi : sq).appendChild(e);
+        if (t !== built) { const nm = e.querySelector(".nm"), chip = nm && nm.querySelector(".chip");
+          if (chip) chip.remove();
+          if (nm) nm.insertAdjacentHTML("beforeend", t === "xi" ? '<span class="chip xi">XI</span>' : '<span class="chip squad">Squad</span>'); }
+      });
+      const also = document.getElementById("also");
+      sq.hidden = !sq.children.length;
+      if (also) also.hidden = sq.hidden;
+    });
+  }
+
   drawFields();
+  squadOrder();
   if (HP.series && window.fetch) {
     load(HP.cardPack, d => { state.cards = d; }).then(() => { drawNotes(); drawFields(); });
     load(HP.bandPack, d => { state.band = d; }).then(drawBand);

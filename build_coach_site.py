@@ -174,6 +174,13 @@ def _file_version(path):
         return "0"
 
 
+def squadorder_tag():
+    """The squad order reader (playerpacks static/squadorder.js, Tom 08-12-2026), for every page that
+    lists the opposition: the coaches' order and Likely XI tags are read when the page opens."""
+    p = os.path.join(HERE, "..", "playerpacks", "static", "squadorder.js")
+    return f'<script src="/static/squadorder.js?v={_file_version(p) if os.path.exists(p) else 0}"></script>'
+
+
 def _fields_js_version():
     """The field planner's script, as the playerpacks app serves it (sibling clone). It must match
     `fieldplanner.script_version()` to share the browser's cached copy; a mismatch only costs a
@@ -217,7 +224,10 @@ def _nav(slug, have, planner):
         bowl.append(("shots", "Unorthodox shots", f"{base}/plans/shot-matrix.html"))
     if "summary" in have:      # last, and view only: key fielders are set on Set Field Plans (Tom, 08-12-2026)
         bowl.append(("summary", "Preview plan summary", f"{base}/plans/summary.html"))
-    return [("bowl", "Bowling plans", bowl), ("bat", "Batting plans", bat)]
+    sides = [("bowl", "Bowling plans", bowl), ("bat", "Batting plans", bat)]
+    if have.get("order"):        # first, on its own: it sets both sides (Tom, atq 08-12-2026)
+        sides.insert(0, ("squad", "Squad order", [("order", "Squad order", f"{base}/order.html")]))
+    return sides
 
 
 # ── Batting plans: their bowlers, a card each, switched by our batter's hand ──────────────────────
@@ -371,10 +381,54 @@ def _bowlers_page(slug, root, entry, plans, about, tiers, heads, reports, planne
     body = (f"<h1>Their bowlers</h1><p class=\"lead\">{lead}</p>"
             f'<div class="seg" role="tablist" aria-label="Batter\'s hand">{seg}</div><div id="bk-cards"></div>'
             f"<script>window.BK={json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')};</script>"
-            f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'
+            f'<script src="/static/fields.js?v={_fields_js_version()}"></script>{squadorder_tag()}'
             f'<script src="/coach/bowlers.js?v={_file_version(BOWLERS_JS)}"></script>')
     print(f"  their bowlers: {len(out)} cards, vision for {n_vis}, variations for {n_var}")
     return body
+
+
+ORDER_JS = os.path.join(HERE, "coach_order.js")
+_ORDER_CSS = """
+.sqo .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.sqo .bar span{color:var(--muted);font-size:14px}.sqo .bar span.err{color:#a4161a;font-weight:600}
+.sqo .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.sqo .col{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.sqo .col h2{margin:0 0 2px}.sqo .col .cap{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.sqo .col h3{display:flex;justify-content:space-between;margin:14px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.sqo .r{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.sqo .r .n{width:22px;text-align:right;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.sqo .r .av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#e6efe9;flex:none;display:grid;place-items:center;font-weight:700;font-size:12px}
+.sqo .r .nm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.sqo .r .nm i{font-style:normal;color:var(--muted);font-size:12.5px}
+.sqo .r .act{display:flex;gap:4px;flex:none}
+.sqo .r .act button{min-height:0;width:auto;padding:4px 8px;font-size:12px;letter-spacing:0;text-transform:none;background:#fff;color:var(--accent);border:1px solid var(--line-strong);border-radius:4px}
+.sqo .r .act button:disabled{opacity:.3}.sqo .r .act button.tag{min-width:64px}
+@media print{.sqo .bar,.sqo .act{display:none}}
+"""
+
+
+def _order_page(slug, entry, bowlers, batters, tiers, planner, heads):
+    """order.html, the Squad order tab (Tom, atq 08-12-2026): the coaches put the opposition in batting
+    and bowling order and tag each player Likely XI or In the squad. The page carries the built
+    order and tiers, coach_order.js reads what the coaches have saved and saves through the planner."""
+    from build_hub_packs import _ROLE_RANK, _TYPE_LABEL
+    bat = sorted(batters, key=lambda b: (_ROLE_RANK.get((batters[b] or {}).get("role"), 4), -((batters[b] or {}).get("order") or 0)))
+    bowl = sorted(bowlers, key=lambda b: (-((bowlers[b] or {}).get("new_ball") or 0), -((bowlers[b] or {}).get("order") or 0)))
+    players = []
+    for pid in list(dict.fromkeys(bat + bowl)):
+        bm, wm = batters.get(pid) or {}, bowlers.get(pid) or {}
+        name = bm.get("name") or wm.get("name") or pid
+        btype = _TYPE_LABEL.get(str(wm.get("type") or "").lower(), wm.get("type") or "") if wm else ""
+        sub = " · ".join(x for x in ((bm.get("role") or ""), btype) if x)
+        players.append({"id": str(pid), "name": name, "sub": sub, "ini": _initials(name),
+                        "img": ("/coach/%s/%s" % (slug, heads[str(pid)])) if heads.get(str(pid)) else "",
+                        "tier": tiers.get(str(pid), ""), "bat": bat.index(pid) if pid in bat else None,
+                        "bowl": bowl.index(pid) if pid in bowl else None})
+    lead = ("Put their players in batting order and bowling order, and tag each one Likely XI or In the squad. "
+            "Every Scouting page follows a save at once. The player packs follow at the next Publish to players.")
+    data = json.dumps({"series": planner, "players": players}, ensure_ascii=False)
+    return (f'<h1>Squad order</h1><p class="lead">{lead}</p><style>{_ORDER_CSS}</style><div class="sqo" id="sqo"></div>'
+            f'<script>window.SQ={data};</script>{squadorder_tag()}'
+            f'<script src="/coach/order.js?v={_file_version(ORDER_JS)}" defer></script>')
 
 
 def _landing(title, href):
@@ -498,7 +552,7 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
     body = (f"<h1>{_html.escape(title)}</h1><p class=\"lead\">{lead}</p>"
             f'<div class="seg" role="tablist" aria-label="Bowling technique">{seg}</div><div id="pk-cards"></div>'
             f"<script>window.PK={json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')};</script>"
-            f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'
+            f'<script src="/static/fields.js?v={_fields_js_version()}"></script>{squadorder_tag()}'
             f'<script src="/coach/pack.js?v={_file_version(PACK_JS)}"></script>')
     return body
 
@@ -538,7 +592,7 @@ def _summary_page(slug, entry, batters, tiers, fmt, planner, heads):
             "This page is a preview. Notes and key fielders are set on Set Field Plans.")
     return (f"<h1>Preview plan summary</h1><p class=\"lead\">{lead}</p><style>{PSUM.CSS}</style>"
             + PSUM.block(planner, groups, players=False, title=title, print_button=True)
-            + f'<script src="/static/fields.js?v={_fields_js_version()}"></script>'
+            + f'<script src="/static/fields.js?v={_fields_js_version()}"></script>{squadorder_tag()}'
             + f'<script src="/coach/plans.js?v={_file_version(PSUM.JS)}" defer></script>')
 
 
@@ -616,6 +670,8 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     summary = _summary_page(slug, entry, batters, tiers, fmt, planner, heads) if planner else None
     if summary:
         have["summary"] = summary
+    order_page = _order_page(slug, entry, bowlers, batters, tiers, planner, heads) if planner else None
+    have["order"] = bool(order_page)
     sides = _nav(slug, have, planner)
     # Publish to players under the tabs of every page, for a series with a planner: the player packs
     # show the coaches' fields and notes as at the last publish (coach_publish.js, Tom 10-11-2026)
@@ -625,7 +681,9 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
         pub = (f'<p class="pub" data-series="{_html.escape(planner)}" hidden></p>'
                f'<script src="/coach/publish.js?v={_file_version(PUBLISH_JS)}" defer></script>')
     nav_for = lambda side, key: SR.series_nav(sides, side, key, pub)   # noqa: E731
-    home = next(items[0][2] for _s, _l, items in sides if items)     # where the series opens
+    # where the series opens: Bowling plans, not the Squad order tab in front of it
+    home = next((items[0][2] for s, _l, items in sides if items and s != "squad"),
+                next(items[0][2] for _s, _l, items in sides if items))
     crumb = [("/coach/index.html", "Scouting"), (home, title)]
     if any(k in have for k in ("pace", "spin")):
         shutil_copy(PACK_JS, os.path.join(out, "coach", "pack.js"))
@@ -636,6 +694,11 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
         if key in have:
             open(os.path.join(root, "plans", f"{key}.html"), "w", encoding="utf-8").write(
                 SR.page(f"{_PACKS[key][0]} — {title}", have[key], up=crumb, tabs=nav_for("bowl", key), wide=True))
+
+    if order_page:
+        shutil_copy(ORDER_JS, os.path.join(out, "coach", "order.js"))
+        open(os.path.join(root, "order.html"), "w", encoding="utf-8").write(
+            SR.page(f"Squad order — {title}", order_page, up=crumb, tabs=nav_for("squad", "order"), wide=True))
 
     if summary:
         import plan_summary as PSUM
