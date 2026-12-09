@@ -17,7 +17,7 @@
   const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
   let SEQ = 0;
   const K = 2.6, DENSE = 250, WATCH_MAX = 40;
-  const COL = { w: "#ee4b4b", 4: "#31c1f2", 6: "#8f2fe0", run: "#ffffff", dot: "#7d8a82" }, SWC = { sweep: "#31c1f2", reverse: "#f0a830", slog: "#8f2fe0" },
+  const COL = { w: "#ee4b4b", 4: "#31c1f2", 6: "#8f2fe0", run: "#ffffff", dot: "#7d8a82" }, SWC = { sweep: "#2a78d6", reverse: "#eb6834", slog: "#1baf7a" },
     SWN = { sweep: "Sweep", reverse: "Reverse sweep", slog: "Slog sweep" };
   // how they got out, a colour each. A catch is split by the coded catch position (build_card_balls._kind)
   const DK = [["bowled", "Bowled", "#ee4b4b"], ["lbw", "LBW", "#8f2fe0"], ["behind", "Caught behind", "#f0a830"], ["cordon", "Caught in the cordon", "#2456c9"],
@@ -27,11 +27,13 @@
   const CAUGHT = ["behind", "cordon", "field", "caught"];
   const ROPE = .87, WOOD = "#b8894f", WOOD_D = "#8a6332", GOLD = "#f5b800";
   const mix = t => { const a = [238, 244, 238], c = [13, 91, 59]; return "rgb(" + a.map((v, i) => Math.round(v + (c[i] - v) * t)).join(",") + ")"; };
-  const LEN = [[-1.6, 0, "Full toss"], [0, 2, "Yorker"], [2, 6, "Full"], [6, 8, "Good"], [8, 10, "Hard"], [10, 12, "Short"], [12, 14.1, "Bouncer"]];
+  const LEN_PACE = [[-1.6, 0, "Full toss"], [0, 2, "Yorker"], [2, 6, "Full"], [6, 8, "Good"], [8, 10, "Back of a length"], [10, 12, "Short"], [12, 14.1, "Bouncer"]];
+  // spin is CricViz's set with a good length of 3.5 to 5.5 m, and the map stops at 10 m
+  const LEN_SPIN = [[-1.6, 0, "Full toss"], [0, 2, "Yorker"], [2, 3.5, "Full"], [3.5, 5.5, "Good"], [5.5, 7.5, "Back of a length"], [7.5, 10.1, "Short"]];
+  const SPIN_GROUPS = { off_spin: 1, leg_spin: 1, left_orthodox: 1, left_unorthodox: 1, spin: 1 };
   const HGT = [[0, .36], [.36, .71], [.71, 1.1], [1.1, 1.9]];
   const SECT = [[0, 45, "Mid-off"], [45, 90, "Cover"], [90, 135, "Point"], [135, 180, "Third man"], [-45, 0, "Mid-on"], [-90, -45, "Midwicket"], [-135, -90, "Square leg"], [-180, -135, "Fine leg"]];
   const inSect = (a, lo, hi) => a >= lo && a < hi || (hi === 180 && a === 180);
-  const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();
 
   /* A page may hold many of these (a card per batter on Scouting), and a card may be redrawn and
      mounted again, so nothing here is looked up by id: every part is found inside its own root.
@@ -54,10 +56,13 @@
     const C = { title: root.dataset.title || "", wk: root.dataset.wk || "Wickets", of: root.dataset.of || "", runs: root.dataset.runs || "Where the runs go",
       sweeps: root.dataset.sweeps === "1" };
     const $ = k => root.querySelector('[data-k="' + k + '"]'), FLD = "fld" + (++SEQ);
+    // the bands follow the bowling: a batter's file names its type, a bowler's card says so (data-spin)
+    const spin = root.dataset.spin === "1" || !!SPIN_GROUPS[D.group], LEN = spin ? LEN_SPIN : LEN_PACE, FAR = spin ? 10 : 14;
+    const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();
     const B = D.balls, lhb = D.kind === "bowler" ? D.hand === "lhb" : !!D.lhb, byI = new Map(B.map(b => [String(b.i), b]));
     // tracked lines are negative on the off side for either hand. Off side on the right for a
     // left-hander and on the left for a right-hander, as every picture on these cards is drawn
-    const M = lhb ? 1 : -1, X = b => -b.pl * K * M, SX = b => -b.sl * M, PN = b => Math.max(-1.5, Math.min(14, b.pn)), SH = b => b.sh;
+    const M = lhb ? 1 : -1, X = b => -b.pl * K * M, SX = b => -b.sl * M, PN = b => Math.max(-1.5, Math.min(FAR, b.pn)), SH = b => b.sh;
     const L0 = [[-1.1, -.15, "Leg side"], [-.15, .15, "Stumps"], [.15, .5, "Channel"], [.5, 1.1, "Wide"]];
     const LINE = (lhb ? L0 : L0.map(([a, b, n]) => [-b, -a, n]).reverse()), LINEK = LINE.map(([a, b, n]) => [a * K, b * K, n]);
     const offSide = lhb ? "Off side on the right." : "Off side on the left.";
@@ -84,7 +89,7 @@
       <div class="ctl"><div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
         <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
       <div class="now zone" data-k="zone" hidden></div>
-      <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 16.3"></svg></div>
+      <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 ${FAR + 2.3}"></svg></div>
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
         <div class="ww"><p class="ttl" data-k="wwt"></p><svg data-k="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
       <div class="leg" data-k="leg"></div><div class="now" data-k="now" hidden></div><div class="cap" data-k="cap"></div>`;
@@ -142,12 +147,14 @@
     function pitch() {
       const s = $("pm"); s.innerHTML = "";
       const W = 1.1 * K, heat = disp === "heat", list = For("pm").filter(b => b.t);
-      s.appendChild(el("rect", { x: -4.1, y: -1.9, width: 9.4, height: 16.3, fill: "#b9d39a" }));
-      s.appendChild(el("rect", { x: -W, y: -1.6, width: 2 * W, height: 15.7, fill: "#efecc0" }));
+      s.appendChild(el("rect", { x: -4.1, y: -1.9, width: 9.4, height: FAR + 2.3, fill: "#b9d39a" }));
+      s.appendChild(el("rect", { x: -W, y: -1.6, width: 2 * W, height: FAR + 1.7, fill: "#efecc0" }));
       const txt = heat ? cells(s, "pm", list, LINEK, LEN, X, PN, false, .4, pmName) : [];
       LEN.forEach(([y0, y1, n]) => { s.appendChild(el("line", { x1: -4.1, x2: 5.3, y1: y0, y2: y0, stroke: "rgba(255,255,255,.7)", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
-        s.appendChild(el("text", { x: W + .25, y: (y0 + y1) / 2 + .15, "font-size": .44, "font-weight": 700, fill: "#fff" }, n)); });
-      [0, 2, 4, 6, 8, 10, 12, 14].forEach(m => s.appendChild(el("text", { x: -W - .2, y: m + .14, "font-size": .36, "text-anchor": "end", fill: "#fff", "font-weight": 600 }, m === 10 ? "Half" : m + "m")));
+        const two = / of a /.test(n) ? n.split(" of a ") : null, ty = (y0 + y1) / 2 + .15, ta = { x: W + .25, "font-size": .44, "font-weight": 700, fill: "#fff" };
+        if (two) { s.appendChild(el("text", Object.assign({ y: ty - .26 }, ta), two[0] + " of a")); s.appendChild(el("text", Object.assign({ y: ty + .26 }, ta), two[1])); }
+        else s.appendChild(el("text", Object.assign({ y: ty }, ta), n)); });
+      [0, 2, 4, 6, 8, 10, 12, 14].filter(m => m <= FAR).forEach(m => s.appendChild(el("text", { x: -W - .2, y: m + .14, "font-size": .36, "text-anchor": "end", fill: "#fff", "font-weight": 600 }, m === 10 && !spin ? "Half" : m + "m")));
       s.appendChild(el("line", { x1: -W - .2, x2: W + .2, y1: 1.22, y2: 1.22, stroke: "#fff", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
       [-.114 * K, 0, .114 * K].forEach(x => s.appendChild(el("rect", { x: x - .05, y: -.32, width: .1, height: .32, fill: WOOD, stroke: WOOD_D, "stroke-width": .5, "vector-effect": "non-scaling-stroke", "pointer-events": "none" })));
       txt.forEach(t => s.appendChild(t));

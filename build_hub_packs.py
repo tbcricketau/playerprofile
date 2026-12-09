@@ -193,7 +193,6 @@ _SPIN_GROUPS = {"off_spin", "leg_spin", "left_orthodox", "left_unorthodox", "spi
 _SHOT_LABEL = {"sweep": "Sweep", "reverse": "Reverse sweep", "slog": "Slog sweep",
                "ramp": "Ramp", "reverse_ramp": "Reverse ramp"}
 _SHOT_COLOUR = {"sweep": "#2a78d6", "reverse": "#eb6834", "slog": "#1baf7a"}
-_CARD_SWEEP = {"sweep": "#31c1f2", "reverse": "#f0a830", "slog": "#8f2fe0"}     # hub_cards.js SWC
 _SHOT_KEY = {"sweep": "swp", "reverse": "rsw", "slog": "slg", "ramp": "rmp", "reverse_ramp": "rrm"}
 _SHOT_TITLE = {"sweep": "Sweeps", "reverse": "Reverse sweeps", "slog": "Slog sweeps",
                "ramp": "Ramps", "reverse_ramp": "Reverse ramps"}
@@ -206,14 +205,14 @@ def _many(n, word):
 def _ramp_figs(shot, group):
     """Ramps against pace and sweeps against spin as figures for the card's first row (Tom, atq
     09-12-2026: a row of their own took the height of one). A sweep carries the colour it has on
-    the card's Sweeps filter (hub_cards.js SWC), and its small print is balls and runs alone to fit
+    the card's Sweeps filter (hub_cards.js SWC, one set everywhere since 09-12-2026), and its small print is balls and runs alone to fit
     eight across."""
     kinds, balls = (shot or {}).get("kinds") or {}, (shot or {}).get("balls") or 0
     if not kinds or not balls:
         return []
     if group in _SPIN_GROUPS:
         return [(f'{100 * k["n"] / balls:.1f}%<small class="ln">{_many(k["n"], "ball")} · {_many(k["runs"], "run")}</small>',
-                 _SHOT_LABEL[kind], _CARD_SWEEP.get(kind, "")) for kind, k in kinds.items()]
+                 _SHOT_LABEL[kind], _SHOT_COLOUR.get(kind, "")) for kind, k in kinds.items()]
     return [(f'{100 * k["n"] / balls:.1f}%<small class="ln">{_many(k["n"], "ball")} · {_many(k["runs"], "run")}'
              f' · {k["outs"]} out</small>', _SHOT_LABEL[kind]) for kind, k in kinds.items()]
 
@@ -306,7 +305,7 @@ CARDS_JS = os.path.join(HERE, "hub_cards.js")
 _BALLS = {"dir": None, "v": "0"}        # set by build(): the series' card_balls folder, and cards.js's hash
 
 
-def _balls_block(name, title, wk, of, runs, sweeps=False):
+def _balls_block(name, title, wk, of, runs, sweeps=False, spin=False):
     """The round 3 pictures (Tom, atq 08-12-2026): the pitch map, beehive and wagon wheel drawn in the
     page by hub_cards.js from the card's own balls (build_card_balls.py). Empty when that file has
     not been built for this card, and the card then keeps the pictures it had."""
@@ -314,7 +313,7 @@ def _balls_block(name, title, wk, of, runs, sweeps=False):
         return ""
     return (f'<div class="pband"><div class="bw o7" id="bw" data-src="balls/{E(name)}?v={_hash(os.path.join(_BALLS["dir"], name))}" '
             f'data-title="{E(title)}" data-wk="{E(wk)}" data-of="{E(of)}" data-runs="{E(runs)}" '
-            f'data-sweeps="{"1" if sweeps else "0"}"></div></div>')
+            f'data-sweeps="{"1" if sweeps else "0"}" data-spin="{"1" if spin or sweeps else "0"}"></div></div>')
 
 
 def _card_v3(anchor, head, notes, plan, nums, band):
@@ -586,7 +585,7 @@ def bowler_card(bid, meta, plan, x, hand, clips, img, pics_url, tier, new_ball_m
         nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"to {word}")}] if fc else [])
                            + list(x.get("facts") or [])))
     band = _balls_block(f"bowl_{bid}_{hand.lower()}.json", f"Their bowling to {word}", "Wickets", f"bowled to {word}",
-                        "Where the runs go") if (x or {}).get("n_balls") else ""
+                        "Where the runs go", spin=spin) if (x or {}).get("n_balls") else ""
     if (x or {}).get("n_balls") and not band:
         nums.append(_pics("Their wicket balls", x, "", pics_url))
     opts = _bowler_field_opts((plan.get("hands") or {}).get(hand))
