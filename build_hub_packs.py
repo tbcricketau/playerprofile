@@ -143,10 +143,12 @@ def _facts(facts):
 
 
 def _figures(items, more=()):
-    items = [(v, k) for v, k in items if v is not None][:6] + list(more)
+    # `more` follows the six: (value, label) or (value, label, swatch colour)
+    items = [(v, k, "") for v, k in items if v is not None][:6] + [(m[0], m[1], m[2] if len(m) > 2 else "") for m in more]
     if not items:
         return ""
-    cells = "".join(f'<div class="fg"><div class="v">{v}</div><div class="k">{E(k)}</div></div>' for v, k in items)
+    cells = "".join(f'<div class="fg"><div class="v">{v}</div><div class="k">'
+                    + (f'<i style="background:{c}"></i>' if c else "") + f'{E(k)}</div></div>' for v, k, c in items)
     return f'<div class="figs o4">{cells}</div>'
 
 
@@ -191,6 +193,7 @@ _SPIN_GROUPS = {"off_spin", "leg_spin", "left_orthodox", "left_unorthodox", "spi
 _SHOT_LABEL = {"sweep": "Sweep", "reverse": "Reverse sweep", "slog": "Slog sweep",
                "ramp": "Ramp", "reverse_ramp": "Reverse ramp"}
 _SHOT_COLOUR = {"sweep": "#2a78d6", "reverse": "#eb6834", "slog": "#1baf7a"}
+_CARD_SWEEP = {"sweep": "#31c1f2", "reverse": "#f0a830", "slog": "#8f2fe0"}     # hub_cards.js SWC
 _SHOT_KEY = {"sweep": "swp", "reverse": "rsw", "slog": "slg", "ramp": "rmp", "reverse_ramp": "rrm"}
 _SHOT_TITLE = {"sweep": "Sweeps", "reverse": "Reverse sweeps", "slog": "Slog sweeps",
                "ramp": "Ramps", "reverse_ramp": "Reverse ramps"}
@@ -201,32 +204,19 @@ def _many(n, word):
 
 
 def _ramp_figs(shot, group):
-    """Ramps against pace as figures for the card's first row (Tom, 09-12-2026: a row of their own
-    took the height of one). Sweeps keep their own row: three figures with a swatch each."""
+    """Ramps against pace and sweeps against spin as figures for the card's first row (Tom, atq
+    09-12-2026: a row of their own took the height of one). A sweep carries the colour it has on
+    the card's Sweeps filter (hub_cards.js SWC), and its small print is balls and runs alone to fit
+    eight across."""
     kinds, balls = (shot or {}).get("kinds") or {}, (shot or {}).get("balls") or 0
-    if not kinds or not balls or group in _SPIN_GROUPS:
+    if not kinds or not balls:
         return []
+    if group in _SPIN_GROUPS:
+        return [(f'{100 * k["n"] / balls:.1f}%<small class="ln">{_many(k["n"], "ball")} · {_many(k["runs"], "run")}</small>',
+                 _SHOT_LABEL[kind], _CARD_SWEEP.get(kind, "")) for kind, k in kinds.items()]
     return [(f'{100 * k["n"] / balls:.1f}%<small class="ln">{_many(k["n"], "ball")} · {_many(k["runs"], "run")}'
              f' · {k["outs"]} out</small>', _SHOT_LABEL[kind]) for kind, k in kinds.items()]
 
-
-def _shots(shot, group):
-    """How often they play each sweep, as a share of their balls against the type, with what it
-    brought them. Ramps against pace are in the first row of figures (_ramp_figs)."""
-    kinds, balls = (shot or {}).get("kinds") or {}, (shot or {}).get("balls") or 0
-    if not kinds or not balls or group not in _SPIN_GROUPS:
-        return ""
-    spin = group in _SPIN_GROUPS
-    cells = []
-    for kind, k in kinds.items():
-        sr = f" · SR {100 * k['runs'] / k['n']:.0f}" if k["n"] else ""
-        sw = f'<i style="background:{_SHOT_COLOUR[kind]}"></i>' if spin else ""
-        cells.append(f'<div class="fg"><div class="v">{100 * k["n"] / balls:.1f}%<small class="ln">'
-                     f'{_many(k["n"], "ball")} · {_many(k["runs"], "run")}{sr} · {k["outs"]} out</small></div>'
-                     f'<div class="k">{sw}{E(_SHOT_LABEL[kind])}</div></div>')
-    title = f"{'Sweeps' if spin else 'Ramps'} v {_GROUP_LABEL.get(group, group)}"
-    # no caption under the figures (Tom, 10-11-2026): the sample line already gives the balls
-    return f'<div class="shots o5">{_label(title)}<div class="figs">{"".join(cells)}</div></div>'
 
 
 def _sweeps_svg(lines, lhb):
@@ -665,7 +655,6 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
         nums.append(_figures(figs, _ramp_figs(shot, group)))
         nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"against {glabel}")}] if fc else [])
                            + list(x.get("facts") or [])))
-        nums.append(_shots(shot, group))
         band = _balls_block(f"bat_{bid}_{group}.json", f"Their batting against {glabel}", "Dismissals",
                             f"faced from {glabel}", "Where they score", sweeps=group in _SPIN_GROUPS)
         if not band:
