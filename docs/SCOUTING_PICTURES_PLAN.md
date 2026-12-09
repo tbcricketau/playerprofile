@@ -88,3 +88,30 @@ the India Test series (`PLAYER_PACK_REDESIGN.md` § round 4).
 Rules that hold throughout: a build starts with `fieldbackup.py backup` and ends with
 `fieldbackup.py diff`. A page that carries vision passes `vision_gate.py` or the upload refuses it.
 New Zealand is open to players, so a change to what a player sees is drafted and shown first.
+
+## State at the pause (09-12-2026, Tom restarting)
+
+Tom's later calls (atq 09-12): the Bowling plans mock is right, carry on. The band names and sweep
+colours reach the player pack cards **with the Bowling plans build**, in one upload. Sweeps are
+blue, orange, green everywhere (`#2a78d6`, `#eb6834`, `#1baf7a`), never a run colour.
+
+Done and pushed: task 1 (`hub_cards.js` mounts many to a page, `560810e`). Not uploaded.
+
+Drafted, shown to Tom on local pages, **uncommitted on the laptop on purpose** (a pack rebuild from
+the repo would carry the new band names to players before the whole build is agreed):
+- `hub_cards.js`: `LEN_PACE` and `LEN_SPIN`, the spin map to 10 m, `data-spin`, the sweep colours.
+- `coach_pack.js`: the Pictures button, `picsBlock` (one element per batter and technique, put back
+  after every redraw), the Field / Sweeps switch gone, `#pics=<id>` for a screenshot.
+- `build_hub_packs.py`: `_balls_block(spin=)`, sweeps on `_SHOT_COLOUR`.
+- cricket-core `video.inline_player_shell()`: the in-page player with no playlists of its own.
+- `docs/coach_pictures_draft.css`: the styles the plan pages need, as mocked.
+
+Waiting on Tom: a click-test of the second draft (Pictures, a cell, balls, Watch in the page), then
+"go". Then, in order: `build_coach_site` writes the script, styles and player into the Pace and Spin
+pages and the ball files where a coach page reads them (the mock read `/packs/<slug>/balls/`).
+`vision_gate.py` learns a plan page that plays clips from a ball file. The ball files are rebuilt,
+which drops the seven dead clips. Every gate, the results to Tom, then Bowling plans and the pack
+cards uploaded together.
+
+The mock pages were a local copy of the live Pace and Spin pages with the script, styles and player
+added by hand, in the session scratch folder. They do not survive a restart and are quick to remake.

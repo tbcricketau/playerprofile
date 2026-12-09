@@ -1,0 +1,97 @@
+/* DRAFT (09-12-2026): the styles the Scouting plan pages need for the pictures block, as mocked
+   locally. hub_pack.css's round 3 and 4 rules with .pc.v3 read as .pcard, plus the block's colours and
+   the Pictures button. To be written by build_coach_site into the Pace and Spin pages. */
+/* ── round 3 cards (Tom, atq 08-12-2026): one switch, three pictures drawn from the balls (hub_cards.js) ── */
+.bw { display:flex; flex-direction:column; gap:8px }
+.bw .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap }
+.bw .gr { display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1fr); gap:10px; align-items:start }
+.bw .gr > div { min-width:0 }
+.bw .gr .ww { grid-column:1 / -1 }
+.bw svg { width:100%; height:auto; display:block; border-radius:6px; font-family:var(--font-b) }
+.bw .ww svg { max-width:340px; margin:0 auto }
+.bw .ttl { font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:0 0 4px }
+.bw .ball { cursor:pointer }
+.bw circle.ball:hover { stroke:#122219; stroke-width:2.5 }
+/* the wheel's lines are sized in the wheel's own units (the field is 2 across), not pixels.
+   A line under the pointer, like a picked one, is the same line drawn bold in its own colour */
+.bw .ww line.ball:hover { stroke-width:.02; opacity:1 }
+.bw .cell { cursor:pointer }
+.bw .cell:hover { stroke:#122219 }
+.bw .now.zone { background:#fffaf0; border-color:#f5b800 }
+.bw .sel { stroke:#f5b800 !important; stroke-width:3.5 !important }
+.bw .mk { pointer-events:none; font-weight:700; fill:#fff }
+.bw .leg { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--muted) }
+.bw .leg i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px }
+.bw .leg i.h { background:#fff !important; border:2px solid #8a968f; box-sizing:border-box }
+.bw .now { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; border:1px solid var(--accent);
+           border-radius:6px; padding:8px 12px; font-size:13.5px; color:var(--ink) }
+.bw .now[hidden] { display:none }
+.bw .now b { color:var(--accent) }
+.bw .now .nb { min-width:0; flex:1 }
+.bw .now .nh { display:flex; gap:10px; align-items:baseline }
+.bw .now ul { margin:4px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:2px; font-size:13px }
+.bw .now .nv { color:var(--muted); font-weight:500 }
+.bw .now .na { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.bw .now .nov { font-weight:600; color:var(--muted); border:1px dashed var(--line-strong); border-radius:4px; padding:5px 10px }
+.hp .bw .now .play { font:700 13.5px var(--font-b); letter-spacing:0; text-transform:none; color:#fff; background:var(--accent); border:0;
+                     border-radius:4px; padding:7px 11px; min-height:0; width:auto; cursor:pointer }
+.hp .bw .now .clr { font:600 13px var(--font-b); letter-spacing:0; text-transform:none; color:var(--accent); background:#fff;
+                    border:1px solid rgba(13,59,42,.3); border-radius:4px; padding:6px 10px; min-height:0; width:auto; cursor:pointer }
+.bw .ctl { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:stretch }
+.bw .sg { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border:1px solid var(--accent); border-radius:6px; overflow:hidden; background:#fff }
+.hp .bw .sg button { font:600 13px/1.15 var(--font-b); letter-spacing:0; text-transform:none; color:var(--accent); background:#fff; border:0;
+  border-left:1px solid rgba(13,91,59,.3); border-radius:0; padding:7px 12px; min-height:44px; min-width:0; width:auto; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; white-space:nowrap }
+.hp .bw .sg button:first-child { border-left:0 }
+.hp .bw .sg button.on { background:var(--accent); color:#fff }
+.bw .sg button span { font-weight:500; font-size:11.5px; opacity:.8; font-variant-numeric:tabular-nums }
+.bw .more { display:contents }
+.hp .bw .fbtn { display:none }
+.hp .bw .sg.disp button { font-weight:700; padding:7px 18px }
+.pband { display:contents }
+@media (max-width:700px) {
+  /* a phone: the pitch map over the beehive, each full width. Side by side the map was 130 px
+     wide and its percentages could not be read (Tom, atq 09-12-2026) */
+  .bw .gr { grid-template-columns:minmax(0,1fr) }
+  .bw .gr > div:first-child svg { max-width:310px; margin:0 auto }
+  .bw .ctl { flex-direction:column; gap:6px }
+  .bw .sg { width:100% }
+  .hp .bw .sg button { padding:6px 4px; font-size:12.5px }
+  .hp .bw .fbtn { display:flex; justify-content:space-between; align-items:center; width:100%; font:600 13px var(--font-b); letter-spacing:0; text-transform:none;
+    color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:6px; padding:0 12px; min-height:44px; cursor:pointer }
+  .hp .bw .fbtn b { font-weight:500; color:var(--muted); margin-left:8px; flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .bw .more { display:flex; flex-direction:column; gap:6px }
+  .bw .more.shut { display:none }
+  /* the picked cell and the picked balls: the words over their buttons */
+  .bw .now { flex-direction:column; align-items:stretch }
+  .bw .now .nh { flex-wrap:wrap; gap:2px 10px }
+}
+@media (min-width:900px) {
+  /* the coach note runs the full width under the name. The pictures are a row the full width under both halves */
+  .pcard { grid-template-areas:"hd hd" "notes notes" "plan nums" "pband pband" }
+  .pcard > .cn { grid-area:notes }
+  .pcard .pband { display:block; grid-area:pband; border-top:1px solid var(--line); padding-top:16px }
+  .pcard .bw .gr { grid-template-columns:minmax(0,.66fr) minmax(0,1fr) minmax(0,.9fr); align-items:start }
+  .pcard .bw .ww { grid-column:auto }
+  .pcard .bw .ww svg { max-width:none }
+  /* round 4 (Tom, 09-12-2026): the display switch and every filter on one row */
+  .pcard .bw .ctl { flex-wrap:nowrap; gap:8px }
+  .pcard .bw .ctl .sg { flex:1 1 auto }
+  .hp .pcard .bw .sg button { padding:7px 6px; font-size:12.5px }
+  .hp .pcard .bw .sg.disp button { padding:7px 10px }
+  /* the figures in one row however many there are (ramps sit in it), the reels two across */
+  .pcard .figs { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr) }
+  .pcard .reels { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .pcard .rl:nth-child(-n+2) { border-top:0 }
+  .pcard .rl:nth-child(even) { border-left:1px solid var(--line) }
+  .pcard .rl:last-child:nth-child(odd) { grid-column:1 / -1 }
+}
+@media print { .bw .ctl, .bw .now { display:none } }
+.pcard .pband { grid-column:1 / -1; border-top:1px solid var(--line); padding-top:14px; margin-top:4px }
+.pcard .acts .pbtn { font:inherit; cursor:pointer }
+.pcard .pband { --accent:#0d5b3b; --accent-soft:#e6f0ea; --accent-deep:#0a4a30; --muted:#5a6b61; --line:#e5e7eb; --line-strong:#c9d6cd; --ink:#122219; --gold:#f5b800; --font-b:inherit; --font-d:inherit }
+.pband .bw .lbl { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.pband .bw .cap { font-size:12.5px; color:var(--muted); margin:0 }
+.pband .bw .ttl { margin:0 0 4px }
+.pcard .acts .pbtn { border:1px solid #0d5b3b; background:#fff; color:#0d5b3b; border-radius:4px; padding:8px 12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; font-size:12.5px }
+.pcard .acts .pbtn.on { background:#e6f0ea }
