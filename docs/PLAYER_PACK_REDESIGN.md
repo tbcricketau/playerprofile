@@ -599,3 +599,15 @@ To build: `build_card_balls.py` reads the first-class rows with Cricket-21's cop
 date matches (`c21_source.merge_with_warehouse` is the pattern), the vision gate learns the
 first-class clips on a card's ball file, `viewcopies_topup.py` covers them. Start with a per-player
 count on the build machine: balls today, tracked today, tracked with Cricket-21.
+### Round 4 live, and four more calls (Tom, atq 09-12-2026)
+
+- **Round 4 went live for coaches on 09-12** (`473299d`, then `41c3b71`), every gate clean, coaches'
+  fields and notes 0 lost and 0 changed. Clicking was not tested before the upload: Tom checks it
+  on the live pages.
+- **Sweeps join the first row of figures on a spin card**, as ramps on a pace card, picked from
+  two mock-ups. Small print is balls and runs alone. The swatch is the Sweeps filter's colour.
+- **Cricket-21 for untracked first-class balls: all of it waits for the India Test series.**
+  Nothing changes on the New Zealand cards.
+- **A clip with no video stream is drawn as no vision.** `data/dead_clips.json` lists the seven
+  found by the conversion, and `build_card_balls.py` reads it. It takes effect at the next build of
+  the ball files, which has not been run.
