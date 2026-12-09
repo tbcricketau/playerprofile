@@ -122,15 +122,30 @@ def _balls(rows, sweeps=False):
     return balls, refs
 
 
+def _dead_clips():
+    """Clips that are in storage and cannot play (no video stream in the file), by file name without
+    its extension. The probe finds them present, so they are listed by hand in data/dead_clips.json
+    (Tom, atq 09-12-2026). viewcopies_topup.py names any new one: it can make no copy of it."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dead_clips.json")
+    if not os.path.exists(p):
+        return set()
+    with open(p, encoding="utf-8") as f:
+        return {s.lower() for s in json.load(f).get("clips", [])}
+
+
 def _attach(balls, refs):
     """Probe every named clip and put the url on the balls whose clip plays. Returns the count."""
     import build_opponent_about as BOA
     from cricket_core.video import resolve_clip
     todo = [(i, ref) for i, ref in enumerate(refs) if ref]
     plays = BOA._playable_first([dict(ref, _i=i) for i, ref in todo], len(todo) + 1)
+    dead = _dead_clips()
     n = 0
     for ref in plays:
         url = ref.get("url") or resolve_clip(ref.get("clip_stem"))
+        # a file that is in storage and holds no video: the ball stays, drawn as no vision
+        if url and os.path.splitext(os.path.basename(url.split("?")[0]))[0].lower() in dead:
+            continue
         if url:
             balls[ref["_i"]]["u"] = url
             n += 1
