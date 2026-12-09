@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // view=players: the series as at its last publish, for a coach looking at a pack too (Tom, 10-11-2026)
   const api = p => `/fields/${encodeURIComponent(HP.series)}/api/fields?pack=${encodeURIComponent(p)}&view=players`;
-  const state = { cards: null, band: null, pick: {} };
+  const state = { cards: null, band: null, kf: null, pick: {} };
   // the planner's seeded slots, in order (playerpacks fieldstore.SEED_SLOTS)
   const SLOTS = ["option1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
 
@@ -45,7 +45,7 @@
   // a field the coaches set is marked as theirs: on its toggle and under the drawing (11-10-2026)
   const coachOpt = f => ({ name: f.name, plan: f.plan, set: true,
     cap: ["Set by the coaches"].concat(f.phase ? [f.phase] : [], f.tags || [], dayFirst(f.updated_utc) ? [dayFirst(f.updated_utc)] : []).join(" · ") });
-  const autoOpt = c => ({ name: c.name, plan: { fielders: c.fielders, arrows: [], spare: c.spare }, cap: EST });
+  const autoOpt = c => ({ name: c.name, plan: { fielders: c.fielders, arrows: [] }, cap: EST });   // no build-named spare (09-12-2026)
 
   /* Their bowlers' fields come in categories (new ball, old ball, bouncer…): a coaches' field saved
      in a category replaces the estimate, a category the coaches deleted stays gone, and any other
@@ -125,6 +125,23 @@
     el.innerHTML = lines.length ? `<div class="t"><b>${esc(HP.bandTitle)}</b></div>` + lines.map(l => `<p>${esc(l)}</p>`).join("") : "";
   }
 
+  /* The key fielders the coaches picked for a batter against this bowling type (Set Field Plans, the
+     notes store's pack `kf_<type>`: "S:3" slips, "K:" key, "O:" out, "P:" spare, Tom atq 09-12-2026),
+     as at the last Publish to players. Under that batter's field, and nothing when none are set. */
+  function drawKeyFielders() {
+    document.querySelectorAll('.fb[data-fb][data-kind="batter"]').forEach(box => {
+      const old = box.querySelector(".kfl"); if (old) old.remove();
+      const saved = ((state.kf || {}).notes || {})[box.dataset.fb], p = { slips: 0, K: [], O: [], P: [] };
+      ((saved && saved.notes) || []).forEach(l => { const m = /^([SKOP]):(.+)$/.exec(String(l)); if (!m) return;
+        if (m[1] === "S") p.slips = Math.max(0, Math.min(6, parseInt(m[2], 10) || 0)); else p[m[1]].push(m[2].toLowerCase()); });
+      const inn = (p.slips ? [p.slips + (p.slips === 1 ? " slip" : " slips")] : []).concat(p.K).join(", ");
+      if (!inn && !p.O.length && !p.P.length) return;
+      box.insertAdjacentHTML("beforeend", `<div class="kfl"><div class="lbl">Key fielders</div>`
+        + (inn ? `<p>${esc(inn.charAt(0).toUpperCase() + inn.slice(1))}</p>` : "")
+        + (p.O.length ? `<p><b>Out</b>${esc(p.O.join(", "))}</p>` : "") + (p.P.length ? `<p><b>Spare</b>${esc(p.P.join(", "))}</p>` : "") + `</div>`);
+    });
+  }
+
   // ── load ─────────────────────────────────────────────────────────────────────────────────
   async function load(pack, put) {
     try {
@@ -162,5 +179,6 @@
   if (HP.series && window.fetch) {
     load(HP.cardPack, d => { state.cards = d; }).then(() => { drawNotes(); drawFields(); });
     load(HP.bandPack, d => { state.band = d; }).then(drawBand);
+    if (document.querySelector('.fb[data-fb][data-kind="batter"]')) load("kf_" + HP.cardPack, d => { state.kf = d; }).then(drawKeyFielders);
   }
 })();

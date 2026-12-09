@@ -74,7 +74,7 @@
   }
   const coachOpt = f => ({ name: f.name, plan: f.plan, set: true,
     cap: ["Set by the coaches"].concat(f.phase ? [f.phase] : [], f.tags || [], dayFirst(f.updated_utc) ? [dayFirst(f.updated_utc)] : []).join(" · ") });
-  const autoOpt = c => ({ name: c.name, plan: { fielders: c.fielders, arrows: [], spare: c.spare }, cap: EST });
+  const autoOpt = c => ({ name: c.name, plan: { fielders: c.fielders, arrows: [] }, cap: EST });   // no build-named spare (09-12-2026)
 
   /* As the packs: a coaches' field saved in a category replaces the estimate, a category the
      coaches deleted stays gone, any other field they set follows. A batter's fields read the same

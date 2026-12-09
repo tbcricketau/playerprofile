@@ -29,6 +29,7 @@
     "Short cover", "Mid-off", "Mid-on", "Short midwicket", "Midwicket", "Catching midwicket", "Square leg"];
   const OUTP = ["Third man", "Deep backward point", "Deep point", "Deep cover", "Long-off", "Long-on", "Deep midwicket", "Deep square leg",
     "Deep backward square leg", "Deep fine leg"];
+  const SPAREP = KEYP.concat(OUTP);                     // a spare may be any of them, several allowed (Tom, atq 09-12-2026)
   const MAX_PICKS = 14;                                 // the notes store keeps fifteen lines, one is the slips
   const api = p => `/fields/${encodeURIComponent(PS.series)}/api/fields?pack=${encodeURIComponent(p)}` + (PS.players ? "&view=players" : "");
   const kfPack = g => "kf_" + g;
@@ -43,20 +44,23 @@
   // ── key fielders ────────────────────────────────────────────────────────────────────────
   function picksOf(g, bid) {
     const st = state.kf[g], saved = st && st.notes && st.notes[bid];
-    const p = { slips: 0, key: [], out: [], version: saved ? saved.version : 0 };
+    const p = { slips: 0, key: [], out: [], spare: [], version: saved ? saved.version : 0 };
     ((saved && saved.notes) || []).forEach(l => {
-      const m = /^([SKO]):(.+)$/.exec(String(l));
+      const m = /^([SKOP]):(.+)$/.exec(String(l));
       if (!m) return;
       if (m[1] === "S") p.slips = Math.max(0, Math.min(6, parseInt(m[2], 10) || 0));
       else if (m[1] === "K" && KEYP.includes(m[2])) p.key.push(m[2]);
       else if (m[1] === "O" && OUTP.includes(m[2])) p.out.push(m[2]);
+      else if (m[1] === "P" && SPAREP.includes(m[2])) p.spare.push(m[2]);
     });
     return p;
   }
-  const linesOf = p => (p.slips ? ["S:" + p.slips] : []).concat(KEYP.filter(k => p.key.includes(k)).map(k => "K:" + k), OUTP.filter(k => p.out.includes(k)).map(k => "O:" + k));
+  const linesOf = p => (p.slips ? ["S:" + p.slips] : []).concat(KEYP.filter(k => p.key.includes(k)).map(k => "K:" + k), OUTP.filter(k => p.out.includes(k)).map(k => "O:" + k),
+    SPAREP.filter(k => (p.spare || []).includes(k)).map(k => "P:" + k));
   function words(p) {
     const inn = (p.slips ? [p.slips + (p.slips === 1 ? " slip" : " slips")] : []).concat(KEYP.filter(k => p.key.includes(k)).map(k => k.toLowerCase())).join(", ");
-    return [inn ? inn[0].toUpperCase() + inn.slice(1) : "", OUTP.filter(k => p.out.includes(k)).map(k => k.toLowerCase()).join(", ")];
+    return [inn ? inn[0].toUpperCase() + inn.slice(1) : "", OUTP.filter(k => p.out.includes(k)).map(k => k.toLowerCase()).join(", "),
+      SPAREP.filter(k => p.spare.includes(k)).map(k => k.toLowerCase()).join(", ")];
   }
   const canEdit = g => !PS.players && !!(state.kf[g] && state.kf[g].canEdit);
 
@@ -86,11 +90,11 @@
   }
   function fieldCell(r, g) {
     if (state.edit && state.edit.g === g && state.edit.bid === r.bid) return editor(r);
-    const p = picksOf(g, r.bid), [inn, out] = words(p), edit = canEdit(g);
+    const p = picksOf(g, r.bid), [inn, out, spare] = words(p), edit = canEdit(g);
     // view only since 08-12-2026: a coach sets them on the batter's card in Set Field Plans
     const btn = label => edit ? `<a class="kset" href="/fields/${encodeURIComponent(PS.series)}/?pack=${encodeURIComponent(g)}#b${esc(r.bid)}">${label}</a>` : "";
-    if (!inn && !out) return `<p class="src">Not set yet</p>${btn("Set in Set Field Plans")}`;
-    return (inn ? `<p>${esc(inn)}</p>` : "") + (out ? `<p><b>Out:</b> ${esc(out)}</p>` : "") + btn("Change in Set Field Plans");
+    if (!inn && !out && !spare) return `<p class="src">Not set yet</p>${btn("Set in Set Field Plans")}`;
+    return (inn ? `<p>${esc(inn)}</p>` : "") + (out ? `<p><b>Out:</b> ${esc(out)}</p>` : "") + (spare ? `<p><b>Spare:</b> ${esc(spare)}</p>` : "") + btn("Change in Set Field Plans");
   }
   function table(g) {
     const grp = groups.find(x => x.key === g);
@@ -159,7 +163,7 @@
     if (b.dataset.g) { state.g = b.dataset.g; state.edit = null; state.msg = ""; draw(); load(state.g); }
     else if ("print" in b.dataset) window.print();
     else if (b.dataset.kf === "open") { const p = picksOf(state.g, b.dataset.bid);
-      state.edit = { g: state.g, bid: b.dataset.bid, slips: p.slips, key: p.key, out: p.out, version: p.version }; state.msg = ""; draw(); }
+      state.edit = { g: state.g, bid: b.dataset.bid, slips: p.slips, key: p.key, out: p.out, spare: p.spare, version: p.version }; state.msg = ""; draw(); }
     else if (b.dataset.kf === "cancel") { state.edit = null; state.msg = ""; draw(); }
     else if (b.dataset.kf === "save") save();
     else if (e && b.dataset.slip) { e.slips = Math.max(0, Math.min(6, e.slips + (+b.dataset.slip))); draw(); }

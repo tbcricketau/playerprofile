@@ -13,7 +13,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const n = v => v == null ? "" : Number(v).toLocaleString("en-AU");
   const PLAY = "&#9654;";
-  const state = { g: (PK.groups && PK.groups[0] || {}).key, chip: {}, view: {}, planner: {} };   // planner: group -> {saved, notes}
+  const state = { g: (PK.groups && PK.groups[0] || {}).key, chip: {}, view: {}, planner: {}, kf: {} };   // planner: group -> {saved, notes}
   const labelOf = g => ((PK.groups || []).find(x => x.key === g) || {}).long || g;
   const subs = () => (PK.groups || []).map(x => x.key);
   const SLOTS = ["option1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];   // the planner's seeded slots, in order
@@ -141,8 +141,8 @@
     const coachOpt = f => ({ name: f.name, plan: f.plan, tags: (f.phase ? [f.phase] : []).concat(f.tags || []),
       spare: spareOf(f.plan), coach: true,
       title: `Set by ${f.updated_by || f.owner_name || ""} · ${dayFirst(f.updated_utc)}${f.private ? " · private draft" : ""}` });
-    const autoOpt = c => ({ name: c.label, plan: { fielders: c.fielders, arrows: [], spare: c.spare }, tags: [],
-      spare: c.spare_name || spareOf({ fielders: c.fielders, spare: c.spare }), title: c.basis || "" });
+    // the build names no spare (Tom, atq 09-12-2026): a spare is the coach's, on a saved field or in the key fielders
+    const autoOpt = c => ({ name: c.label, plan: { fielders: c.fielders, arrows: [] }, tags: [], spare: "", title: c.basis || "" });
     if (autos.some(c => c.slot)) {
       /* White-ball (30-10-2026): every auto field was seeded into the planner in its own slot, so it
          reads as the planner does. A field saved in a slot replaces that one, a slot a coach deleted
@@ -212,6 +212,20 @@
     return out;
   }
 
+  /* The key fielders a coach picked for this batter and technique in Set Field Plans (the planner's
+     notes store, pack `kf_<type>`: "S:3" slips, "K:" a key fielder, "O:" one out, "P:" a spare, several
+     allowed, Tom atq 09-12-2026). Read as saved, in the order the planner wrote them. */
+  function keyFielders(id, g) {
+    const saved = ((state.kf[g] || {}).notes || {})[id], p = { slips: 0, K: [], O: [], P: [] };
+    ((saved && saved.notes) || []).forEach(l => { const m = /^([SKOP]):(.+)$/.exec(String(l)); if (!m) return;
+      if (m[1] === "S") p.slips = Math.max(0, Math.min(6, parseInt(m[2], 10) || 0)); else p[m[1]].push(m[2].toLowerCase()); });
+    const inn = (p.slips ? [p.slips + (p.slips === 1 ? " slip" : " slips")] : []).concat(p.K).join(", ");
+    if (!inn && !p.O.length && !p.P.length) return "";
+    return `<div class="kfl"><span class="lbl">Key fielders</span>`
+      + (inn ? `<p>${esc(inn.charAt(0).toUpperCase() + inn.slice(1))}</p>` : "")
+      + (p.O.length ? `<p><b>Out</b>${esc(p.O.join(", "))}</p>` : "") + (p.P.length ? `<p><b>Spare</b>${esc(p.P.join(", "))}</p>` : "") + `</div>`;
+  }
+
   function card(b) {
     const g = state.g, row = b.groups[g] || {}, thin = (row.balls || 0) < PK.minBalls;
     const notes = (notesFor(b.id, g) || []).map(x => String(x).replace(/^\s*[-•]\s*/, "").trim()).filter(Boolean);
@@ -236,7 +250,7 @@
         ${shotsBlock(row.shots, g)}
         <div class="acts">${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
-      <div class="fieldp">${rightPanel(b, g, row)}</div>
+      <div class="fieldp">${rightPanel(b, g, row)}${keyFielders(b.id, g)}</div>
     </article>`;
   }
 
@@ -293,6 +307,10 @@
       fetch(`/fields/${encodeURIComponent(PK.planner)}/api/fields?pack=${encodeURIComponent(g)}&carry=shown`, { credentials: "same-origin", cache: "no-store" })
         .then(r => r.ok ? r.json() : null)
         .then(d => { if (d) { state.planner[g] = d; render(); } })
+        .catch(() => {});
+      fetch(`/fields/${encodeURIComponent(PK.planner)}/api/fields?pack=${encodeURIComponent("kf_" + g)}`, { credentials: "same-origin", cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d) { state.kf[g] = d; render(); } })
         .catch(() => {});
     });
   }

@@ -44,8 +44,9 @@
       .sort((p, q) => rank(p) - rank(q));
     const coach = f => ({ name: f.name, plan: f.plan, tags: f.tags || [], spare: spareOf(f.plan), notes: [], coach: true,
       title: `Set by ${f.updated_by || f.owner_name || ""} · ${dayFirst(f.updated_utc)}${f.private ? " · private draft" : ""}` });
-    const auto = c => ({ name: c.label, plan: { fielders: c.fielders, arrows: [], spare: c.spare }, tags: [],
-      spare: c.spare_name || spareOf({ fielders: c.fielders, spare: c.spare }), notes: c.notes || [], adjusted: c.adjusted,
+    // the build names no spare (Tom, atq 09-12-2026): only one a coach set on a saved field shows
+    const auto = c => ({ name: c.label, plan: { fielders: c.fielders, arrows: [] }, tags: [],
+      spare: "", notes: c.notes || [], adjusted: c.adjusted,
       basis: c.basis || "", title: "" });
     const out = [];
     slots.forEach(s => {

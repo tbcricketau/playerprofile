@@ -110,6 +110,10 @@ h2.sec span { font-weight:600; letter-spacing:.04em; color:var(--muted); font-si
 .fb svg { width:100%; max-width:340px; aspect-ratio:1; display:block; margin:0 auto; font-family:var(--font-b) }
 .wb .zw, .wb .sp { width:100%; max-width:340px; aspect-ratio:1; display:block; margin:0 auto; font-family:var(--font-b) }
 .fnone { margin:0; font-size:14px; color:var(--muted) }
+/* the key, out and spare fielders a coach picked, under the field (09-12-2026) */
+.fb .kfl { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; font-size:14px; color:var(--ink) }
+.fb .kfl p { margin:2px 0 0 } .fb .kfl p:first-letter { text-transform:uppercase }
+.fb .kfl b { font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-right:6px }
 
 .figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 10px }
 .fg { border-top:2px solid var(--accent); padding-top:6px; min-width:0 }
