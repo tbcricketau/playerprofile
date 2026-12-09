@@ -13,13 +13,9 @@
    Colours are the CricViz wheel's: 1 to 3 white, four cyan, six purple, wicket red. */
 (function () {
   "use strict";
-  const root = document.getElementById("bw");
-  if (!root || !root.dataset.src) return;
-  const C = { title: root.dataset.title || "", wk: root.dataset.wk || "Wickets", of: root.dataset.of || "", runs: root.dataset.runs || "Where the runs go",
-    sweeps: root.dataset.sweeps === "1" };
   const NS = "http://www.w3.org/2000/svg";
   const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
-  const $ = id => document.getElementById(id);
+  let SEQ = 0;
   const K = 2.6, DENSE = 250, WATCH_MAX = 40;
   const COL = { w: "#ee4b4b", 4: "#31c1f2", 6: "#8f2fe0", run: "#ffffff", dot: "#7d8a82" }, SWC = { sweep: "#31c1f2", reverse: "#f0a830", slog: "#8f2fe0" },
     SWN = { sweep: "Sweep", reverse: "Reverse sweep", slog: "Slog sweep" };
@@ -37,13 +33,27 @@
   const inSect = (a, lo, hi) => a >= lo && a < hi || (hi === 180 && a === 180);
   const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();
 
-  root.innerHTML = '<p class="cap">Loading the balls…</p>';
-  fetch(root.dataset.src, { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).then(d => {
-    if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; return; }
-    start(d);
-  }).catch(() => { root.innerHTML = ""; root.hidden = true; });
+  /* A page may hold many of these (a card per batter on Scouting), and a card may be redrawn and
+     mounted again, so nothing here is looked up by id: every part is found inside its own root.
+     A pack card page carries one, id="bw", mounted when the script loads. Files are fetched once. */
+  const FILES = new Map();
+  const load = src => { if (!FILES.has(src)) FILES.set(src, fetch(src, { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).catch(() => null)); return FILES.get(src); };
+  function mount(root) {
+    if (!root || !root.dataset.src || root.dataset.mounted) return;
+    root.dataset.mounted = "1";
+    root.innerHTML = '<p class="cap">Loading the balls…</p>';
+    load(root.dataset.src).then(d => {
+      if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; return; }
+      start(root, d);
+    });
+  }
+  window.HubCards = { mount };
+  mount(document.getElementById("bw"));
 
-  function start(D) {
+  function start(root, D) {
+    const C = { title: root.dataset.title || "", wk: root.dataset.wk || "Wickets", of: root.dataset.of || "", runs: root.dataset.runs || "Where the runs go",
+      sweeps: root.dataset.sweeps === "1" };
+    const $ = k => root.querySelector('[data-k="' + k + '"]'), FLD = "fld" + (++SEQ);
     const B = D.balls, lhb = D.kind === "bowler" ? D.hand === "lhb" : !!D.lhb, byI = new Map(B.map(b => [String(b.i), b]));
     // tracked lines are negative on the off side for either hand. Off side on the right for a
     // left-hander and on the left for a right-hander, as every picture on these cards is drawn
@@ -71,13 +81,13 @@
     const setZone = z => { zone = zone && zone.key === z.key ? null : z; draw(); };
 
     root.innerHTML = `<div class="row"><div class="lbl">${C.title}</div></div>
-      <div class="ctl"><div class="sg disp" id="disp"></div><button type="button" class="fbtn" id="fbtn"></button>
-        <div class="more" id="more"><div class="sg" id="views"></div><div class="sg" id="angles"></div><div class="sg" id="periods"></div></div></div>
-      <div class="now zone" id="zone" hidden></div>
-      <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg id="pm" viewBox="-4.1 -1.9 9.4 16.3"></svg></div>
-        <div class="bh"><p class="ttl">At the stumps</p><svg id="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
-        <div class="ww"><p class="ttl" id="wwt"></p><svg id="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
-      <div class="leg" id="leg"></div><div class="now" id="now" hidden></div><div class="cap" id="cap"></div>`;
+      <div class="ctl"><div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
+        <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
+      <div class="now zone" data-k="zone" hidden></div>
+      <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 16.3"></svg></div>
+        <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
+        <div class="ww"><p class="ttl" data-k="wwt"></p><svg data-k="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
+      <div class="leg" data-k="leg"></div><div class="now" data-k="now" hidden></div><div class="cap" data-k="cap"></div>`;
     // balls that share a spot are one mark with a count: a click takes every ball there, or lets them all go
     const pickAll = list => { const all = list.every(b => sel.has(b.i)); list.forEach(b => all ? sel.delete(b.i) : sel.add(b.i)); draw(); };
     const pick = b => pickAll([b]);
@@ -161,10 +171,10 @@
     }
     function wheel() {
       const s = $("ww"); s.innerHTML = "";
-      const defs = el("defs", {}), gr = el("radialGradient", { id: "fld" });
+      const defs = el("defs", {}), gr = el("radialGradient", { id: FLD });
       gr.appendChild(el("stop", { offset: "0%", "stop-color": "#bad39a" })); gr.appendChild(el("stop", { offset: "100%", "stop-color": "#a3c47f" }));
       defs.appendChild(gr); s.appendChild(defs);
-      s.appendChild(el("circle", { r: 1, fill: "url(#fld)" }));
+      s.appendChild(el("circle", { r: 1, fill: "url(#" + FLD + ")" }));
       const rings = () => { s.appendChild(el("ellipse", { rx: ROPE * .42, ry: ROPE * .46, fill: "none", stroke: "#fff", "stroke-width": .006, opacity: .9, "pointer-events": "none" }));
         s.appendChild(el("circle", { r: ROPE, fill: "none", stroke: "#fff", "stroke-width": .006, "stroke-dasharray": ".018 .018", opacity: .95, "pointer-events": "none" })); };
       // the angle is the batter's own: 0 straight, positive the off side. Bowler at the bottom
@@ -244,8 +254,8 @@
         const pic = { pm: "pitch map", bh: "beehive", ww: "wheel" }[zone.pic], seen = Math.min(film, WATCH_MAX);
         zb.innerHTML = `<div class="nb"><div class="nh"><b>${zone.label}</b><span class="nv">picked on the ${pic}</span></div>
             <ul><li>${shown.length.toLocaleString()} of the ${F.length.toLocaleString()} ${view === "all" ? "balls" : vName.toLowerCase()} ·${heat ? "the other pictures show these balls alone" : "every picture shows these balls alone"}</li></ul></div>
-          <div class="na">${film ? `<button type="button" class="play" id="zplay">▶ Watch ${film > WATCH_MAX ? "the newest " + seen : seen === 1 ? "1 ball" : seen + " balls"}</button>` : '<span class="nov">No vision for these balls</span>'}
-            <button type="button" class="clr" id="zclr">Clear</button></div>`;
+          <div class="na">${film ? `<button type="button" class="play" data-k="zplay">▶ Watch ${film > WATCH_MAX ? "the newest " + seen : seen === 1 ? "1 ball" : seen + " balls"}</button>` : '<span class="nov">No vision for these balls</span>'}
+            <button type="button" class="clr" data-k="zclr">Clear</button></div>`;
         $("zclr").onclick = () => { zone = null; draw(); };
         if ($("zplay")) $("zplay").onclick = () => watch(shown.filter(b => b.u).sort((p, q) => when(q) - when(p)).slice(0, WATCH_MAX), zone.label);
       }
@@ -274,15 +284,15 @@
         const off = picked.filter(b => !shown.includes(b)).length;
         const head = (picked.length === 1 ? "1 ball selected" : picked.length + " balls selected") + (off ? " · " + off + " outside the filters now set" : "");
         const play = !seen ? `<span class="nov">No vision for ${picked.length === 1 ? "this ball" : "these balls"}</span>`
-          : `<button type="button" class="play" id="bwplay">▶ Watch ${seen === 1 ? (picked.length === 1 ? "this ball" : "1 ball") : seen + " balls"}</button>`;
+          : `<button type="button" class="play" data-k="bwplay">▶ Watch ${seen === 1 ? (picked.length === 1 ? "this ball" : "1 ball") : seen + " balls"}</button>`;
         now.innerHTML = `<div class="nb"><div class="nh"><b>${head}</b>${none && seen ? `<span class="nv">${none} with no vision</span>` : ""}</div><ul>${picked.slice(0, 6).map(li).join("")}${picked.length > 6 ? `<li>and ${picked.length - 6} more</li>` : ""}</ul></div>`
-          + `<div class="na">${play}<button type="button" class="clr" id="clr">Clear selection</button></div>`;
+          + `<div class="na">${play}<button type="button" class="clr" data-k="clr">Clear selection</button></div>`;
         $("clr").onclick = () => { sel.clear(); draw(); };
         if ($("bwplay")) $("bwplay").onclick = () => watch(picked);
       }
     }
     // for a screenshot: #bdy,heat,open,pm2-3 (a cell: column then row) or ww1 (a wheel area), pick5 (the first 5 scoring shots)
-    const h = location.hash.slice(1).split(",");
+    const h = root.id === "bw" ? location.hash.slice(1).split(",") : [];
     h.forEach(t => {
       if (["all", "bdy", "wkt", "swp"].includes(t)) view = t;
       if (t === "heat") disp = "heat";
