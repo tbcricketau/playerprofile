@@ -554,3 +554,48 @@ Tom: order the opposition batters by hand, set once, and have the player packs f
 - **Its own tab, Squad order**, first on the series. View only for anyone who is not a coach.
 
 Store: pack `sq`, one row per opposition player, lines `T:xi` or `T:squad`, `B:<batting position>`, `W:<bowling position>`. A player with no row keeps the config tier and the built order, after the players who have one.
+
+## Opposition cards, round 4: one display switch, everything else a filter (draft, 09-12-2026)
+
+Feedback on round 3 once it was live: it was not clear when a picture would be a heat map and
+when it would be balls, because the result buttons chose both the balls and the drawing.
+
+Tom's calls (atq 09-12-2026):
+
+- **A Display switch, Balls or Heat map**, for the pitch map, beehive and wheel together. It is the
+  only control that changes how they are drawn. A card opens on Balls.
+- **Result, over or round and period are filters** and work in either display. The wheel's own
+  "Runs by area / Wagon wheel" switch goes: it is the wheel's half of the Display switch.
+- **A cell picked in Heat map filters the other pictures** (a pitch map cell, a beehive cell or a
+  wheel area), holds when the display is switched to Balls, and carries Watch (newest 40 with
+  vision) and Clear.
+- **A picked wagon wheel line** is the same line in its own colour, drawn bold. Not black.
+- **All filters on one row** on a laptop. **Ramps sit in the first row of figures**, with no row
+  of their own. **The reels are two across** on a laptop, one per row on a phone.
+
+State on 09-12: drafted in `hub_cards.js`, `hub_pack.css` and `build_hub_packs.py` (`_ramp_figs`),
+shown to Tom on local pages, not built on the box and not live.
+
+### Balls with no ball tracking: Cricket-21, before the India Test series (Tom, atq 09-12-2026)
+
+55 of the 102 New Zealand ball files have tracking on under half their balls and 26 have none
+(Fisher, Foxcroft, most of Rae, Duffy and Nathan Smith): first-class balls the warehouse holds
+untracked. Cricket-21 has pitch coordinates on roughly half of them and vision on nearly all
+(rough name match on Plunket Shield and New Zealand A: Fisher 364 of 692 with coordinates, 692 with
+vision. Foxcroft 1,223 of 2,730 and 2,479). CricViz's coder labels are no substitute: a length on
+91% of balls, 65% of them "length ball", and a line on 23%, 85% of them "middle stump".
+
+Tom's calls:
+
+- **Same matches only.** Where a match is in both sources the pictures take Cricket-21's copy of
+  the same balls. No match is added, so no figure, plan or count on a card moves.
+- **First-class vision on the pictures only.** A first-class ball on the pitch map, beehive or
+  wheel can be picked and watched, captioned as first-class with its competition. The named reels
+  stay on Test footage.
+- **Viewing copies in Australia by default, asked per series.**
+- **Not for the New Zealand series in play.** Build it and test it before the India Test series.
+
+To build: `build_card_balls.py` reads the first-class rows with Cricket-21's copy where the match
+date matches (`c21_source.merge_with_warehouse` is the pattern), the vision gate learns the
+first-class clips on a card's ball file, `viewcopies_topup.py` covers them. Start with a per-player
+count on the build machine: balls today, tracked today, tracked with Cricket-21.

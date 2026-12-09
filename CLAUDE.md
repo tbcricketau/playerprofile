@@ -1557,6 +1557,32 @@ copies next, a store in Australia, and a top-up as the last step of every build.
 - **Every playlist from here gets copies, and ask Tom where the viewers will be each time**
   (cricket-core `docs/HOSTING.md` § Viewing copies).
 
+### Opposition cards round 3 live, and copies for every clip they link (09-12-2026)
+
+The round 3 cards (pitch map, beehive and wheel drawn in the page from `balls/<file>.json` by
+`hub_cards.js`, served as `/packs/cards.js`) went live for coaches on 09-12, 298 pages, every gate
+clean. `~/tmp/box_nz_v3up.sh` on the box is the build, gates, upload and copies check in one run.
+
+- **The cards link about three times the clips the reels do** (16,605 against 5,902), so a second
+  conversion made 12,269 more copies on the temporary machine (129.5 GB in, 67 GB out, about four
+  hours, the machine deleted after). The app reports 18,171 copies.
+- **Seven Fairplay clips have no video stream** and can have no copy (matches 4353027, 5181434,
+  5181439, 5460263). They stay linked and play nothing. `viewcopies_topup.py` lists them each run.
+- **A stroke width in CSS is pixels only on a non-scaling stroke.** The hover rule's 2.5 blacked
+  out the wheel, whose lines are sized in the wheel's own units. Wheel lines have their own rule.
+- **The player's close button** took the pack page's button padding. `_player_template.py` sets
+  its own (cricket-core `9bc8568`), so a page built from here on has the cross centred.
+- **Round 4 is drafted, not live**: one Display switch (Balls or Heat map), everything else a
+  filter, a picked cell filtering the other pictures, ramps in the first row of figures, reels two
+  across. And Cricket-21 coordinates and vision for untracked first-class balls, to be built and
+  tested before the India Test series, not for New Zealand. Tom's calls are in
+  `docs/PLAYER_PACK_REDESIGN.md` § round 4.
+- **Length bands differ across surfaces** (audit 09-12, nothing changed): only the card pitch map
+  uses Short 10 to 12 m and Bouncer 12 m and further. "Short ball" figures count from 10 m, the plan
+  lines use Back of a length 9 to 12 and Short 12 to 15, the bowler "Short balls %" counts from 8 m
+  over all balls, and the web report pitch maps use Hard 8 to 10 and Bouncer 10 and further. To be
+  put on one set in the Scouting redesign.
+
 ### The A-team first-class series was renamed in the warehouse (08-12-2026)
 
 `International 1st Class M` became `International First-Class M`, so the 07-12 rebuild read no
