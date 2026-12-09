@@ -274,6 +274,10 @@ details.archive:not(:has(a.tile)) { display:none }
 .bw .ww .sg { margin:0 0 6px } .hp .bw .ww .sg button { min-height:34px; padding:4px 10px; flex-direction:row; gap:6px }
 .pband { display:contents }
 @media (max-width:700px) {
+  /* a phone: the pitch map over the beehive, each full width. Side by side the map was 130 px
+     wide and its percentages could not be read (Tom, atq 09-12-2026) */
+  .bw .gr { grid-template-columns:minmax(0,1fr) }
+  .bw .gr > div:first-child svg { max-width:310px; margin:0 auto }
   .bw .ctl { flex-direction:column; gap:6px }
   .bw .sg { width:100% }
   .hp .bw .sg button { padding:6px 4px; font-size:12.5px }
