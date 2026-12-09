@@ -142,8 +142,8 @@ def _facts(facts):
     return f'<div class="fx o5"><div class="facts">{rows}</div></div>'
 
 
-def _figures(items):
-    items = [(v, k) for v, k in items if v is not None][:6]
+def _figures(items, more=()):
+    items = [(v, k) for v, k in items if v is not None][:6] + list(more)
     if not items:
         return ""
     cells = "".join(f'<div class="fg"><div class="v">{v}</div><div class="k">{E(k)}</div></div>' for v, k in items)
@@ -200,11 +200,21 @@ def _many(n, word):
     return f"{n:,} {word}{'' if n == 1 else 's'}"
 
 
-def _shots(shot, group):
-    """How often they play each sweep (spin) or ramp (pace), as a share of their balls against the
-    type, with what it brought them."""
+def _ramp_figs(shot, group):
+    """Ramps against pace as figures for the card's first row (Tom, 09-12-2026: a row of their own
+    took the height of one). Sweeps keep their own row: three figures with a swatch each."""
     kinds, balls = (shot or {}).get("kinds") or {}, (shot or {}).get("balls") or 0
-    if not kinds or not balls:
+    if not kinds or not balls or group in _SPIN_GROUPS:
+        return []
+    return [(f'{100 * k["n"] / balls:.1f}%<small class="ln">{_many(k["n"], "ball")} · {_many(k["runs"], "run")}'
+             f' · {k["outs"]} out</small>', _SHOT_LABEL[kind]) for kind, k in kinds.items()]
+
+
+def _shots(shot, group):
+    """How often they play each sweep, as a share of their balls against the type, with what it
+    brought them. Ramps against pace are in the first row of figures (_ramp_figs)."""
+    kinds, balls = (shot or {}).get("kinds") or {}, (shot or {}).get("balls") or 0
+    if not kinds or not balls or group not in _SPIN_GROUPS:
         return ""
     spin = group in _SPIN_GROUPS
     cells = []
@@ -652,7 +662,7 @@ def batter_card(bid, meta, x, row, group, clips, img, pics_url, tier, fmt, opp_s
                          "False v slower ball"))
         if len(figs) > 6:
             figs = figs[1:]       # Balls makes way, as mocked: the sample line under the name gives it
-        nums.append(_figures(figs))
+        nums.append(_figures(figs, _ramp_figs(shot, group)))
         nums.append(_facts(([{"label": "Record", "text": fc_topup.label(fc, f"against {glabel}")}] if fc else [])
                            + list(x.get("facts") or [])))
         nums.append(_shots(shot, group))
