@@ -1456,6 +1456,17 @@ from the Scouting copy.
 - **Key fielders are set in Set Field Plans, and the summary is a preview (Tom, 08-12-2026).** The picker moved to the batter's card in the planner, under the notes, batter side only (playerpacks `static/fields.js` `initKf`, same `kf_<type>` lines, same two position lists as `plan_summary.js`: change both together). The Scouting page is the last Bowling plans tab, **Preview plan summary**, view only, with a link on each row to that batter's card in the planner. A change to the picker needs the playerpacks app deployed (`cricket-core/scripts/deploy_container_app.py playerpacks --apply`, from the laptop with playerprofile's venv), not just an upload.
 - Tom is showing the coaches the other two options (tick fielders on a saved field, a typed line)
   from the draft in case they prefer one.
+- **Spare is the coach's to set, and no build names one (Tom, atq 09-12-2026).** A third row in the
+  picker beside Key and Out: several spares allowed, any position from either list, and a position
+  may be a spare and a key or out fielder at once. Every pick counts to the 14. Saved as `P:<position>`
+  lines in the same `kf_<type>` notes. The picks show on the plan summary, under the field on the
+  Bowling plans cards (`coach_pack.js keyFielders`) and under Your field on the pack cards
+  (`hub_pack.js drawKeyFielders`, as at the last Publish to players). The card readers parse the
+  lines as saved and hold no position list, so the two lists live only in `fields.js` and
+  `plan_summary.js`. The spare the build named on an estimated field (`spare`, `spare_name`,
+  `option1_spare`) is no longer read by any page, on either side. The builders still write it, to be
+  taken out at the next full rebuild. A spare a coach set on a saved field with the editor's
+  Spare fielder dropdown still shows under that field.
 
 ### Scouting's batter card tidied, and the short ball from 10 m (07-12-2026)
 
