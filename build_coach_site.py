@@ -162,6 +162,45 @@ _SWITCH = {"pace": ("All pace", "right- and left-arm"), "spin": ("All spin", "ev
            "left_unorthodox": ("Left-arm wrist spin", "")}
 PACK_JS = os.path.join(HERE, "coach_pack.js")
 PUBLISH_JS = os.path.join(HERE, "coach_publish.js")     # Publish to players (Tom, 10-11-2026)
+CARDS_JS = os.path.join(HERE, "hub_cards.js")           # the pictures, the player pack cards' own
+HUB_CSS = os.path.join(HERE, "hub_pack.css")
+
+
+def _pictures(slug, root):
+    """The pitch map, beehive and wheel a plan card opens (Tom, atq 09-12-2026): the series' ball
+    files (build_card_balls.py) copied to coach/<slug>/balls/, where the vision gate reads each one
+    against its own name. Returns {file name: content hash}, empty when none are built."""
+    src = os.path.join(DATA, f"card_balls_{_opp_key(slug)}")
+    if not os.path.isdir(src):
+        return {}
+    dst = os.path.join(root, "balls")
+    os.makedirs(dst, exist_ok=True)
+    out = {}
+    for fn in sorted(os.listdir(src)):
+        if re.match(r"^(bat|bowl)_\d+_[a-z_]+\.json$", fn):
+            shutil_copy(os.path.join(src, fn), os.path.join(dst, fn))
+            out[fn] = _file_version(os.path.join(src, fn))
+    return out
+
+
+def _pictures_css():
+    """The pictures' styles for a Scouting card: hub_pack.css's own rules for the block, read at
+    build time so there is one copy, with the pack card's laptop rules applied to a plan card and
+    the colours the hub's tokens give them there."""
+    css = open(HUB_CSS, encoding="utf-8").read()
+    i = css.find("/* \u2500\u2500 round 3 cards")
+    if i < 0:
+        raise SystemExit("build_coach_site: hub_pack.css has no round 3 cards section to take the pictures' styles from")
+    return (css[i:].replace(".pc.v3 ", ".pcard ")
+            + "\n.pcard .pband{grid-column:1 / -1;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:4px;"
+              "--accent:#0d5b3b;--accent-soft:#e6f0ea;--accent-deep:#0a4a30;--muted:#5a6b61;--line:#e5e7eb;"
+              "--line-strong:#c9d6cd;--ink:#122219;--gold:#f5b800;--font-b:inherit;--font-d:inherit}"
+            + "\n.pband .bw .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}"
+            + "\n.pband .bw .cap{font-size:12.5px;color:var(--muted);margin:0} .pband .bw .ttl{margin:0 0 4px}"
+            + "\n.pcard .acts .pbtn{font:inherit;cursor:pointer;border:1px solid #0d5b3b;background:#fff;color:#0d5b3b;border-radius:4px;"
+              "padding:8px 12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12.5px}"
+            + "\n.pcard .acts .pbtn.on{background:#e6f0ea}"
+            + "\n@media(max-width:700px){.pcard .bw .now{flex-direction:column;align-items:stretch}}")
 
 
 def _file_version(path):
@@ -470,7 +509,7 @@ def _batter_vision(root, pid, name, group, label):
     return f"../vision/bat_{pid}_{group}.html"
 
 
-def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planner, heads):
+def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planner, heads, pictures=None):
     """Write plans/<pack>.html from the group overviews. Returns False when the series has no
     overview for the pack's macro group (a white-ball squad with no spin plan, say)."""
     title, macro, sub_keys = _PACKS[pack]
@@ -538,6 +577,11 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
                         "balls": sum((rows[g].get(b["id"]) or {}).get("balls") or 0 for b in out)}
                        for g, _d in groups],
             "batters": out}
+    # the pictures a card can open: {"<batter>|<technique>": the ball file's hash}, for the techniques shown
+    pics = {f"{b['id']}|{g}": pictures[f"bat_{b['id']}_{g}.json"] for b in out for g, _d in groups
+            if (pictures or {}).get(f"bat_{b['id']}_{g}.json")}
+    if pics:
+        data["balls"] = pics
     all_balls = (sum((whole_rows.get(b["id"]) or {}).get("balls") or 0 for b in out)
                  or sum(g["balls"] for g in data["groups"]) or 1)
 
@@ -553,7 +597,12 @@ def _pack_page(slug, root, pack, entry, batters, tiers, smap, fmt, level, planne
             f'<div class="seg" role="tablist" aria-label="Bowling technique">{seg}</div><div id="pk-cards"></div>'
             f"<script>window.PK={json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')};</script>"
             f'<script src="/static/fields.js?v={_fields_js_version()}"></script>{squadorder_tag()}'
-            f'<script src="/coach/pack.js?v={_file_version(PACK_JS)}"></script>')
+            + (f'<style>{_pictures_css()}</style><script src="/coach/cards.js?v={_file_version(CARDS_JS)}"></script>' if pics else "")
+            + f'<script src="/coach/pack.js?v={_file_version(PACK_JS)}"></script>')
+    if pics:
+        # picked balls play over the page: the in-page player, with no reels of its own
+        from cricket_core.video import inline_player_shell
+        body += inline_player_shell()
     return body
 
 
@@ -687,6 +736,7 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     crumb = [("/coach/index.html", "Scouting"), (home, title)]
     if any(k in have for k in ("pace", "spin")):
         shutil_copy(PACK_JS, os.path.join(out, "coach", "pack.js"))
+        shutil_copy(CARDS_JS, os.path.join(out, "coach", "cards.js"))
     for f, side, key in (("matchups.html", "bat", "matchups"), ("shot-matrix.html", "bowl", "shots")):
         if f in have:
             _insert_tabs(os.path.join(root, "plans", f), nav_for(side, key))
@@ -804,8 +854,9 @@ def _plans(slug, root, entry, batters, tiers, smap, fmt, level, planner, heads):
     dest = os.path.join(root, "plans")
     os.makedirs(dest, exist_ok=True)
     have = {}
+    pictures = _pictures(slug, root)
     for key in ("pace", "spin"):
-        body = _pack_page(slug, root, key, entry, batters, tiers, smap, fmt, level, planner, heads)
+        body = _pack_page(slug, root, key, entry, batters, tiers, smap, fmt, level, planner, heads, pictures)
         if body:
             have[key] = body
         else:

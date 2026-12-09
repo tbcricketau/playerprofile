@@ -232,15 +232,17 @@
      demand (Tom, atq 09-12-2026). The page redraws every card on any switch, so a block is made once
      per batter and technique and the same element is put back after each redraw: the display, the
      filters, a picked cell and picked balls all survive. Sweeps are a filter on it for a spin type. */
-  const PICS = new Map(), SLUG = (location.pathname.match(/\/coach\/([^/]+)\//) || [])[1] || "";
+  // PK.balls names the ball files the build copied to ../balls/, by batter and technique, with each file's hash
+  const PICS = new Map(), BALLS = PK.balls || {};
+  const hasPics = (id, g) => !!BALLS[id + "|" + g];
   const SPIN = { off_spin: 1, leg_spin: 1, left_orthodox: 1, left_unorthodox: 1 };
-  const picsOpen = (id, g) => !!(state.pics && state.pics[id + "|" + g]);
+  const picsOpen = (id, g) => hasPics(id, g) && !!(state.pics && state.pics[id + "|" + g]);
   function picsBlock(id, g) {
     const k = id + "|" + g;
     if (!PICS.has(k)) {
       const type = TYPE[g] || labelOf(g), d = document.createElement("div");
       d.className = "bw";
-      d.dataset.src = `/packs/${SLUG}/balls/bat_${id}_${g}.json`;
+      d.dataset.src = `../balls/bat_${id}_${g}.json?v=${BALLS[k]}`;
       d.dataset.title = "Their batting against " + type; d.dataset.wk = "Dismissals";
       d.dataset.of = "faced from " + type; d.dataset.runs = "Where they score";
       if (SPIN[g]) d.dataset.sweeps = "1";
@@ -270,9 +272,9 @@
         <div class="notes"><span class="lbl">Coaches' notes${notesFrom(b.id, g)}</span>${notes.length ? `<ul>${notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">None yet${PK.planner ? " — add them in the planner." : "."}</p>`}</div>
         <div class="scout"><span class="lbl">Scouting notes</span>${plan}${foot}</div>
         ${shotsBlock(row.shots, g)}
-        <div class="acts">${row.balls ? `<button type="button" class="pbtn${picsOpen(b.id, g) ? " on" : ""}" data-pics="1">${picsOpen(b.id, g) ? "Hide pictures" : "Pictures"}</button>` : ""}${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
+        <div class="acts">${row.balls && hasPics(b.id, g) ? `<button type="button" class="pbtn${picsOpen(b.id, g) ? " on" : ""}" data-pics="1">${picsOpen(b.id, g) ? "Hide pictures" : "Pictures"}</button>` : ""}${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
-      <div class="fieldp">${fieldPanel(b, g, row)}${keyFielders(b.id, g)}</div>
+      <div class="fieldp">${hasPics(b.id, g) ? fieldPanel(b, g, row) : rightPanel(b, g, row)}${keyFielders(b.id, g)}</div>
       ${row.balls && picsOpen(b.id, g) ? `<div class="pband hp" data-pband="${esc(b.id + "|" + g)}"></div>` : ""}
     </article>`;
   }

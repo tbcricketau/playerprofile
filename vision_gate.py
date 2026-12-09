@@ -278,6 +278,28 @@ def _ptype(p):
     return {"pace": "pace", "spin": "spin"}.get(p)
 
 
+def _ball_file(text, fn):
+    """(clips, what they must be) for a pictures' ball file, or None when its name is not one the
+    gate reads or does not agree with what the file says it holds. A file with no clips returns an
+    empty list: nothing to check, and nothing wrong."""
+    m = re.match(r"^(bowl|bat)_(\d+)_([a-z_]+)\.json$", fn)
+    if not m:
+        return None
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return None
+    items = [{"url": b["u"]} for b in d.get("balls") or [] if b.get("u")]
+    if m.group(1) == "bowl":
+        want = {"bowler": m.group(2), "hand": m.group(3)}
+        ok = m.group(3) in ("lhb", "rhb") and str(d.get("id")) == m.group(2) and d.get("hand") == m.group(3)
+    else:
+        g = m.group(3)
+        want = {"striker": m.group(2), **({"family": g} if g in ("pace", "spin") else {"type": g})}
+        ok = (g in FAMILY or g in ("pace", "spin")) and str(d.get("id")) == m.group(2) and d.get("group") == g
+    return (items, want) if ok else None
+
+
 def collect_coach(root, slug, run):
     """Walk coach/<slug>/ and register every reel with what its place on the page says it must be."""
     base = os.path.join(root, "coach", slug)
@@ -296,6 +318,18 @@ def collect_coach(root, slug, run):
         text = _read(p)
         d, fn = os.path.dirname(r), os.path.basename(r)
         if not carries_vision(text, fn):
+            continue
+
+        # ── balls/<kind>_<id>_<scope>.json: the pictures' ball files (09-12-2026). A plan card opens
+        #    bat_<batter>_<technique>.json for the technique it is showing, so the file is held to
+        #    its own name: that batter against that exact type, or that bowler to that hand ──
+        if d == "balls" and fn.endswith(".json"):
+            run.read.add(p)
+            got = _ball_file(text, fn)
+            if got is None:
+                run.fail("card balls", r, "", fn, "NAME", 0, 0, "a ball file under a name no rule reads, or its name and what it says it holds do not agree")
+            elif got[0]:
+                run.reels.append(("card balls", r, "", fn, fn, got[0], got[1]))
             continue
 
         # ── web/<kind>_<pid>.html: scope panes ──
@@ -345,6 +379,16 @@ def collect_coach(root, slug, run):
                 run.unknown.append(r)
                 continue
             fam = _ptype(pk.get("pack"))
+            # the pictures a card can open: one ball file per batter and technique, each a technique
+            # of this pack, each a file the gate reads under balls/ (09-12-2026)
+            ids = {str(b.get("id")) for b in pk.get("batters", [])}
+            for key in (pk.get("balls") or {}):
+                pid, _s, g = key.partition("|")
+                bf = os.path.join(base, "balls", f"bat_{pid}_{g}.json")
+                if pid not in ids or g not in GROUPS or FAMILY[g] != fam:
+                    run.fail("plan pack", r, key, "", "UNKNOWN-SCOPE", 0, 0, f"pictures for {key} on the {pk.get('pack')} pack")
+                elif not os.path.exists(bf):
+                    run.fail("plan pack", r, key, "", "MISSING", 0, 0, f"ball file not built: balls/bat_{pid}_{g}.json")
             for b in pk.get("batters", []):
                 for g, row in (b.get("groups") or {}).items():
                     link = row.get("vision") if "vision" in row else b.get("vision")
