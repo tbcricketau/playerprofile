@@ -115,3 +115,30 @@ cards uploaded together.
 
 The mock pages were a local copy of the live Pace and Spin pages with the script, styles and player
 added by hand, in the session scratch folder. They do not survive a restart and are quick to remake.
+## Bowling plans live (10-12-2026)
+
+Tom's calls (atq 09-12 and 10-12): the mock is right, sweeps are blue, orange and green everywhere,
+the band names and sweep colours reach the player pack cards with the Bowling plans build, upload.
+
+Tasks 1 to 6 are done and live for coaches since 02:09 UTC on 10-12 (playerprofile `6a9e878`,
+cricket-core `1f6c195`). The pack cards took the new bands and colours in the same upload.
+
+- `build_coach_site._pictures` copies `data/card_balls_<opp>/` to `coach/<slug>/balls/`, and
+  `_pack_page` writes `PK.balls` (`"<batter>|<technique>"`: the file's hash), the picture script
+  (`/coach/cards.js`), its styles (`_pictures_css`, read from `hub_pack.css` at build time) and the
+  in-page player (`cricket_core.video.inline_player_shell`) into the Pace and Spin pages.
+- `coach_pack.js` offers Pictures only where `PK.balls` names a file, makes one block per batter
+  and technique and puts the same element back after every redraw. A card with no ball file keeps
+  its Field / Sweeps switch.
+- `vision_gate.collect_coach` reads each file under `coach/<slug>/balls/` against its own name
+  (`_ball_file`), and holds a plan page's `PK.balls` to its own batters and techniques.
+- Built on the branch and uploaded with no rebuild (`box_nz_pics.sh`, then `box_nz_picsup.sh` on
+  the box), so what went up is what the gates read: hand audit 2,378 reels, vision gate 1,466 reels
+  and 25,769 clips on the coach site, 0 findings, fieldplans 0 lost and 0 changed, 426 files sent.
+- The ball files were rebuilt on 10-12, which dropped the seven dead clips. Their counts are
+  10-12's and the cards' figures are 08-12's, so a few differ slightly (Foxcroft against off spin
+  419 balls on the picture, 450 on the card).
+- Clicking was not tested before the upload. Tom checks it on the live pages.
+
+Next, in order: task 7 Their bowlers, 8 Set Field Plans, 9 web reports (with the per-player ball
+files of call 7), 10 retire the old pictures, 11 the India build.
