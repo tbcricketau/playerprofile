@@ -105,8 +105,9 @@ html.ps-print .psum .phead{display:block;margin:0;color:#444;font-size:10px;text
 html.ps-print .psum table.sum th{font-size:9.5px;padding:3px 6px}
 html.ps-print .psum table.sum td{padding:3px 6px;line-height:1.25}
 html.ps-print .psum table.sum th:first-child{width:17%} html.ps-print .psum table.sum th:last-child{width:31%}
-html.ps-print .psum td.who .av,html.ps-print .psum td.who .xi{display:none}
-html.ps-print .psum td.who .a,html.ps-print .psum td.who a{gap:0}
+html.ps-print .psum td.who .xi{display:none}
+html.ps-print .psum td.who .a,html.ps-print .psum td.who a{gap:6px}
+html.ps-print .psum td.who .av{width:26px;height:26px;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html.ps-print .psum td.who b{font-size:11px} html.ps-print .psum td.who i{font-size:9px}
 html.ps-print .psum ul{padding-left:12px} html.ps-print .psum li{margin:0}
 html.ps-print .psum.ps-cols td.plan ul{columns:2;column-gap:16px} html.ps-print .psum.ps-cols td.plan li{break-inside:avoid}
