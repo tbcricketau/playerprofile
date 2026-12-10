@@ -190,3 +190,14 @@ playerprofile `603a8b4`, playerpacks `f032c59`.
 
 Next: task 9 web reports, 10 retire the old pictures (the planner's image builders now have no
 reader on a card with a ball file), 11 the India build.
+
+### Pitch visuals (10-12-2026, Tom)
+
+The Pictures button is **Pitch visuals** on Bowling plans, Their bowlers and Set Field Plans. The box
+for a picked area sits below the pictures with the box for picked balls, on every surface, the pack
+cards too (Tom, atq: on a phone as well, where the reader scrolls to it). The block opens by growing
+from its loading line and fading in, and closes by shrinking and fading out, about a third of a
+second, none under reduced motion (`hub_cards.js` `reveal`, `conceal`, `mount(root, {reveal})`). A
+timer finishes either when the animation event does not come, which is how headless Edge behaves.
+playerprofile `94a6465`, playerpacks `b63062e`, box run `box_nz_pv.sh`: every gate clean, fieldplans
+0 lost and 0 changed, 338 files sent, app deployed.
