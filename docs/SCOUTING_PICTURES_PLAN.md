@@ -254,3 +254,8 @@ India build (call 8).
 - **Tests only for now.** `report_web_wb.py` gets parity at the next white-ball series.
 - **The links into the report go on the Scouting cards only** (Bowling plans and Their bowlers).
   Set Field Plans keeps its single link.
+- **The cut stays at 09-12 for the whole series** (atq 10-12): Perth and Adelaide join the record at
+  the first build for the next series, so figures and playlists don't shift between Tests.
+- **The three other builders that cut were fixed before any rebuild** (atq 10-12): `fc_topup.cutting`
+  in `build_batter_profile`, `render_batting_report` and `build_pack_extras`. The report parity
+  build gives `report_web` the same cut.

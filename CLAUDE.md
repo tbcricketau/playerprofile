@@ -2027,9 +2027,13 @@ Class M` (712), `International 1st Class M` (56).
 - ⚠ **A record cut (`--before`) must reach the loader, through `fc_topup.cut_before`** (10-12-2026).
   The rule runs in the loader on whatever the warehouse holds, so cutting the rows afterwards is too
   late: Perth's Test balls took Ravindra to 311 Test balls to left-handers, his first-class balls
-  were dropped, and a cut after the load left 237 and nothing else. `build_card_balls` calls it.
-  `build_pack_extras`, `build_overview` and the batting reports cut after the load and do not yet,
-  so their `before` is wrong for a player near the 300 line on a `first_class_topup` series.
+  were dropped, and a cut after the load left 237 and nothing else. `build_card_balls` sets it for
+  the process. `build_batter_profile` (so `build_overview`), `render_batting_report` and
+  `build_pack_extras`' entries load inside `fc_topup.cutting(before)` (Tom, atq 10-12-2026: fixed
+  before any rebuild). Checked: Ravindra to left-handers 311 Test balls uncut, 237 Test and 1,188
+  first-class cut at 09-12. A new builder that cuts loads inside `cutting` too. `report_web` takes
+  no cut yet: the report parity build adds one. The cut stays at 09-12 for the whole New Zealand
+  series (Tom, atq 10-12).
 
 **Not read with first-class cricket:** the match-up store (matchupmodel's Test profiles), head-to-
 head, the shot matrix, attack cards, batter role, and the A4 reports (not re-rendered).
