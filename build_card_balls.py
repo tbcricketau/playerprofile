@@ -28,6 +28,7 @@ pages, `vision_gate.py` holds each file's clips to its bowler and hand or its ba
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -206,7 +207,7 @@ def batter_files(bid, meta, groups, fmt, level, before, source, odir):
     return " · ".join(said)
 
 
-def build(slug, only=None, bowlers=True, batters=True):
+def build(slug, only=None, bowlers=True, batters=True, before=None):
     import build_opponent_about as BOA
     from build_coach_site import _series, _fmt_level, _opp_key, _about
     from build_pack_extras import _our_groups
@@ -220,7 +221,10 @@ def build(slug, only=None, bowlers=True, batters=True):
     odir = out_dir(opp)
     os.makedirs(odir, exist_ok=True)
     px = os.path.join(DATA, f"pack_extras_{opp}.json")
-    before = (json.load(open(px, encoding="utf-8")).get("before") if os.path.exists(px) else None)
+    # the record's cut: --before, else the pack figures' own (Tom, atq 10-12-2026: during a series the
+    # pictures read the record before its first Test, so the game just played does not fill them)
+    if not before:
+        before = (json.load(open(px, encoding="utf-8")).get("before") if os.path.exists(px) else None)
     print(f"{slug}: {len(their_bowlers)} bowlers, {len(their_batters)} batters, {fmt}, our types {', '.join(groups)}"
           + (f", record before {before}" if before else ""), flush=True)
     BOA._require_fairplay()          # probed with no credential every clip would read as missing
@@ -257,9 +261,13 @@ def main(argv=None):
     ap.add_argument("--only", nargs="*", help="these player ids only")
     ap.add_argument("--bowlers", action="store_true", help="their bowlers only")
     ap.add_argument("--batters", action="store_true", help="their batters only")
+    ap.add_argument("--before", help="ISO date: drop every match on or after it (the series' first Test)")
     a = ap.parse_args(argv)
+    if a.before and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.before):
+        ap.error("--before takes an ISO date, YYYY-MM-DD")
     both = not (a.bowlers or a.batters)
-    build(a.slug, only=set(a.only) if a.only else None, bowlers=both or a.bowlers, batters=both or a.batters)
+    build(a.slug, only=set(a.only) if a.only else None, bowlers=both or a.bowlers, batters=both or a.batters,
+          before=a.before)
 
 
 if __name__ == "__main__":
