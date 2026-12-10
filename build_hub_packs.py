@@ -811,6 +811,14 @@ def build(slug, out_root, only=None, clips_root=None):
     shutil.copy2(PSUM.JS, os.path.join(out_root, "packs", "plans.js"))
     # the round 3 cards: the script, and each card's balls beside the pack pages (build_card_balls.py)
     shutil.copy2(CARDS_JS, os.path.join(out_root, "packs", "cards.js"))
+    # the pictures' styles on their own, for a page that is not a pack page (Set Field Plans,
+    # 10-12-2026): hub_pack.css from its round 3 section on, one copy of the rules
+    css = open(os.path.join(HERE, "hub_pack.css"), encoding="utf-8").read()
+    i = css.find("/* ── round 3 cards")
+    if i < 0:
+        raise SystemExit("build_hub_packs: hub_pack.css has no round 3 cards section for packs/cards.css")
+    with open(os.path.join(out_root, "packs", "cards.css"), "w", encoding="utf-8") as fh:
+        fh.write(css[i:])
     import build_card_balls as BCB
     _BALLS.update({"dir": BCB.out_dir(opp) if os.path.isdir(BCB.out_dir(opp)) else None, "v": _hash(CARDS_JS)})
     if _BALLS["dir"]:

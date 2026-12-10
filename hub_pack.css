@@ -283,6 +283,20 @@ details.archive:not(:has(a.tile)) { display:none }
 .hp .bw .fbtn { display:none }
 .hp .bw .sg.disp button { font-weight:700; padding:7px 18px }
 .pband { display:contents }
+/* a narrow column (Set Field Plans' card and field editor, Tom atq 10-12-2026): the phone's controls
+   at any width, and the wheel alone when the pitch map and beehive sit in a band of their own */
+.bw.compact .ctl { flex-direction:column; gap:6px }
+.bw.compact .sg { width:100% }
+.hp .bw.compact .sg button { padding:6px 4px; font-size:12.5px; min-height:38px }
+.hp .bw.compact .fbtn { display:flex; justify-content:space-between; align-items:center; width:100%; font:600 13px var(--font-b); letter-spacing:0;
+  text-transform:none; color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:6px; padding:0 12px; min-height:38px; cursor:pointer }
+.hp .bw.compact .fbtn b { font-weight:500; color:var(--muted); margin-left:8px; flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.bw.compact .more { display:flex; flex-direction:column; gap:6px }
+.bw.compact .more.shut { display:none }
+.bw.compact .now { flex-direction:column; align-items:stretch }
+.bw.compact .leg { font-size:12px; gap:4px 10px }
+.bw.split .gr { grid-template-columns:minmax(0,1fr) }
+.bw.split .ww svg { max-width:none }
 @media (max-width:700px) {
   /* a phone: the pitch map over the beehive, each full width. Side by side the map was 130 px
      wide and its percentages could not be read (Tom, atq 09-12-2026) */

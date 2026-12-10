@@ -40,22 +40,34 @@
      A pack card page carries one, id="bw", mounted when the script loads. Files are fetched once. */
   const FILES = new Map();
   const load = src => { if (!FILES.has(src)) FILES.set(src, fetch(src, { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).catch(() => null)); return FILES.get(src); };
-  function mount(root) {
+  /* opts (Set Field Plans, Tom atq 10-12-2026), all optional:
+       band   an element elsewhere on the page that takes the pitch map and beehive, so the wheel
+              stays where the block is. The page shows or hides it. Give it the class "bw".
+       state  the view to open on: {disp, view, ang, per, zone}, as another block's root.hubCards.get()
+              returns it. The field editor opens on what the card shows.
+       empty  called when the file holds no balls or cannot be read, so the page can show what it
+              had before.
+     A mounted root carries root.hubCards.get(), the view it is showing now. */
+  function mount(root, opts) {
     if (!root || !root.dataset.src || root.dataset.mounted) return;
     root.dataset.mounted = "1";
+    opts = opts || {};
     root.innerHTML = '<p class="cap">Loading the balls…</p>';
     load(root.dataset.src).then(d => {
-      if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; return; }
-      start(root, d);
+      if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; if (opts.empty) opts.empty(); return; }
+      start(root, d, opts);
     });
   }
   window.HubCards = { mount };
   mount(document.getElementById("bw"));
 
-  function start(root, D) {
+  function start(root, D, opts) {
+    opts = opts || {};
     const C = { title: root.dataset.title || "", wk: root.dataset.wk || "Wickets", of: root.dataset.of || "", runs: root.dataset.runs || "Where the runs go",
       sweeps: root.dataset.sweeps === "1" };
-    const $ = k => root.querySelector('[data-k="' + k + '"]'), FLD = "fld" + (++SEQ);
+    // the parts are found once, after they are drawn, so a part moved elsewhere on the page (opts.band)
+    // is still this block's. Buttons drawn later are found inside the block.
+    const R = {}, $ = k => R[k] || root.querySelector('[data-k="' + k + '"]'), FLD = "fld" + (++SEQ);
     // the bands follow the bowling: a batter's file names its type, a bowler's card says so (data-spin)
     const spin = root.dataset.spin === "1" || !!SPIN_GROUPS[D.group], LEN = spin ? LEN_SPIN : LEN_PACE, FAR = spin ? 10 : 14;
     const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();
@@ -68,6 +80,12 @@
     const offSide = lhb ? "Off side on the right." : "Off side on the left.";
     const TODAY = new Date();
     let disp = "balls", view = "all", ang = "any", per = "all", open = false, zone = null, legal, wk, bd, sw, F;
+    const S0 = opts.state || {};
+    if (S0.disp === "heat" || S0.disp === "balls") disp = S0.disp;
+    if (["all", "bdy", "wkt", "swp"].includes(S0.view) && (S0.view !== "swp" || C.sweeps)) view = S0.view;
+    if (["any", "over", "round"].includes(S0.ang)) ang = S0.ang;
+    if (["all", "2", "5"].includes(S0.per)) per = S0.per;
+    if (S0.zone && S0.zone.pic) zone = Object.assign({}, S0.zone);
     const sel = new Set();      // several balls can be picked and watched together
     const since = y => new Date(TODAY.getFullYear() - y, TODAY.getMonth(), TODAY.getDate());
     const when = b => { const [d, m, y] = String(b.d || "").split("-").map(Number); return new Date(y || 1900, (m || 1) - 1, d || 1); };
@@ -93,6 +111,15 @@
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
         <div class="ww"><p class="ttl" data-k="wwt"></p><svg data-k="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
       <div class="leg" data-k="leg"></div><div class="now" data-k="now" hidden></div><div class="cap" data-k="cap"></div>`;
+    root.querySelectorAll("[data-k]").forEach(e => { R[e.dataset.k] = e; });
+    if (opts.band) {
+      // the wheel stays here, the pitch map and beehive go to the band (Set Field Plans' card and editor)
+      const g = document.createElement("div"); g.className = "gr";
+      g.appendChild(root.querySelector(".gr .pm")); g.appendChild(root.querySelector(".gr .bh"));
+      opts.band.innerHTML = ""; opts.band.appendChild(g);
+      root.classList.add("split");
+    }
+    root.hubCards = { get: () => ({ disp, view, ang, per, zone: zone ? Object.assign({}, zone) : null }) };
     // balls that share a spot are one mark with a count: a click takes every ball there, or lets them all go
     const pickAll = list => { const all = list.every(b => sel.has(b.i)); list.forEach(b => all ? sel.delete(b.i) : sel.add(b.i)); draw(); };
     const pick = b => pickAll([b]);
