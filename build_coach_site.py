@@ -366,7 +366,7 @@ def _bowler_vision(root, bid, name, about, variations=None):
     return counts if playlists else {}
 
 
-def _bowlers_page(slug, root, entry, plans, about, tiers, heads, reports, planner):
+def _bowlers_page(slug, root, entry, plans, about, tiers, heads, reports, planner, pictures=None):
     """batting/index.html: a card per bowler for the chosen hand — how to play them, the coaches'
     notes, the figures, their reels and report, and the field they are likely to set by category.
     The cards are drawn by coach_bowlers.js from window.BK; the planner's notes and saved fields
@@ -408,6 +408,11 @@ def _bowlers_page(slug, root, entry, plans, about, tiers, heads, reports, planne
             "hands": [{"key": "RHB", "label": "vs right-handers", "page": "vs_rhb", "balls": tot["RHB"]},
                       {"key": "LHB", "label": "vs left-handers", "page": "vs_lhb", "balls": tot["LHB"]}],
             "bowlers": out}
+    # the pictures a card can open, a ball file per bowler and hand (Tom, atq 10-12-2026)
+    pics = {f"{b['id']}|{h}": pictures[f"bowl_{b['id']}_{h}.json"] for b in out for h in ("rhb", "lhb")
+            if (pictures or {}).get(f"bowl_{b['id']}_{h}.json")}
+    if pics:
+        data["balls"] = pics
     seg = "".join(f'<button type="button" data-h="{h["key"]}"{" class=\"on\"" if k == 0 else ""}>{h["label"]}'
                   f'<small>{h["balls"]:,} balls from their {len(out)} bowlers</small></button>'
                   for k, h in enumerate(data["hands"]))
@@ -421,8 +426,13 @@ def _bowlers_page(slug, root, entry, plans, about, tiers, heads, reports, planne
             f'<div class="seg" role="tablist" aria-label="Batter\'s hand">{seg}</div><div id="bk-cards"></div>'
             f"<script>window.BK={json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')};</script>"
             f'<script src="/static/fields.js?v={_fields_js_version()}"></script>{squadorder_tag()}'
-            f'<script src="/coach/bowlers.js?v={_file_version(BOWLERS_JS)}"></script>')
-    print(f"  their bowlers: {len(out)} cards, vision for {n_vis}, variations for {n_var}")
+            + (f'<style>{_pictures_css()}</style><script src="/coach/cards.js?v={_file_version(CARDS_JS)}"></script>' if pics else "")
+            + f'<script src="/coach/bowlers.js?v={_file_version(BOWLERS_JS)}"></script>')
+    if pics:
+        # picked balls play over the page: the in-page player, with no reels of its own
+        from cricket_core.video import inline_player_shell
+        body += inline_player_shell()
+    print(f"  their bowlers: {len(out)} cards, vision for {n_vis}, variations for {n_var}, pictures for {len(pics)} bowler-hands")
     return body
 
 
@@ -761,7 +771,8 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     os.makedirs(os.path.join(root, "batting"), exist_ok=True)
     if plans:
         shutil_copy(BOWLERS_JS, os.path.join(out, "coach", "bowlers.js"))
-        body = _bowlers_page(slug, root, entry, plans, bowlers, tiers, heads, report_of, planner)
+        shutil_copy(CARDS_JS, os.path.join(out, "coach", "cards.js"))
+        body = _bowlers_page(slug, root, entry, plans, bowlers, tiers, heads, report_of, planner, _pictures(slug, root))
     else:
         print(f"  no bowler plans (data/bowler_plans_{_opp_key(slug)}.json) — Their bowlers is the report grid")
         note = ("The coach report on each of them"

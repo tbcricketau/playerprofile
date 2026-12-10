@@ -420,6 +420,16 @@ def collect_coach(root, slug, run):
             if bk is None:
                 run.unknown.append(r)
                 continue
+            # the pictures a card can open: one ball file per bowler and hand, each a bowler on
+            # this page, each a file the gate reads under balls/ (10-12-2026)
+            ids = {str(b.get("id")) for b in bk.get("bowlers", [])}
+            for key in (bk.get("balls") or {}):
+                bid, _s, h = key.partition("|")
+                bf = os.path.join(base, "balls", f"bowl_{bid}_{h}.json")
+                if bid not in ids or h not in ("rhb", "lhb"):
+                    run.fail("their bowlers", r, key, "", "UNKNOWN-SCOPE", 0, 0, f"pictures for {key} on Their bowlers")
+                elif not os.path.exists(bf):
+                    run.fail("their bowlers", r, key, "", "MISSING", 0, 0, f"ball file not built: balls/bowl_{bid}_{h}.json")
             for b in bk.get("bowlers", []):
                 if not b.get("vision"):
                     continue

@@ -15,7 +15,7 @@
   const rich = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
   const n = v => v == null ? "—" : Number(v).toLocaleString("en-AU");
   const PLAY = "&#9654;";
-  const state = { h: (BK.hands && BK.hands[0] || {}).key || "RHB", chip: {}, planner: {} };   // planner: page -> {saved, notes}
+  const state = { h: (BK.hands && BK.hands[0] || {}).key || "RHB", chip: {}, planner: {}, pics: {} };   // planner: page -> {saved, notes}
   const handOf = h => (BK.hands || []).find(x => x.key === h) || {};
   const word = h => h === "LHB" ? "left-handers" : "right-handers";
 
@@ -133,6 +133,30 @@
     return byHand + vbtn;
   }
 
+  /* The pitch map, beehive and wheel of their bowling to the hand on show (Tom, atq 10-12-2026), the
+     Bowling plans cards' block (hub_cards.js). BK.balls names the ball files the build copied to
+     ../balls/ ("<bowler>|rhb": the file's hash). The page redraws every card on any switch, so a
+     block is made once per bowler and hand and the same element is put back after each redraw. */
+  const PICS = new Map(), BALLS = BK.balls || {};
+  const pkey = (id, h) => id + "|" + String(h).toLowerCase();
+  const hasPics = (id, h) => !!BALLS[pkey(id, h)];
+  const picsOpen = (id, h) => hasPics(id, h) && !!(state.pics && state.pics[pkey(id, h)]);
+  function picsBlock(b, h) {
+    const k = pkey(b.id, h);
+    if (!PICS.has(k)) {
+      const d = document.createElement("div"), w = word(h);
+      d.className = "bw";
+      d.dataset.src = `../balls/bowl_${b.id}_${String(h).toLowerCase()}.json?v=${BALLS[k]}`;
+      d.dataset.title = "Their bowling to " + w; d.dataset.wk = "Wickets";
+      d.dataset.of = "bowled to " + w; d.dataset.runs = "Where the runs go";
+      if (!b.pace) d.dataset.spin = "1";
+      PICS.set(k, d);
+    }
+    return PICS.get(k);
+  }
+  // for a screenshot: #pics=<bowler id> opens that bowler's pictures for the first hand
+  { const m = /pics=(\d+)/.exec(location.hash); if (m) state.pics = { [pkey(m[1], state.h)]: true }; }
+
   function card(b) {
     const x = (b.hands || {})[state.h] || {}, balls = x.n_balls || 0, notes = notesFor(b.id);
     const head = b.head ? `<img src="${esc(b.head)}" alt="" loading="lazy">` : `<span class="rav">${esc(b.initials)}</span>`;
@@ -148,9 +172,10 @@
         ${balls ? figures(b, x) : ""}
         <div class="notes"><span class="lbl">Coaches' notes · vs ${word(state.h)}${notesFrom(b.id)}</span>${notes ? `<ul>${notes.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<p class="none">None yet${BK.planner ? " — add them in the planner." : "."}</p>`}</div>
         <div class="scout"><span class="lbl">Scouting notes</span>${read}</div>
-        <div class="acts">${reels(b)}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
+        <div class="acts">${balls && hasPics(b.id, state.h) ? `<button type="button" class="pbtn${picsOpen(b.id, state.h) ? " on" : ""}" data-pics="1">${picsOpen(b.id, state.h) ? "Hide pictures" : "Pictures"}</button>` : ""}${reels(b)}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
       <div class="fieldp">${fieldPanel(b, x)}</div>
+      ${balls && picsOpen(b.id, state.h) ? `<div class="pband hp" data-pband="${esc(b.id)}"></div>` : ""}
     </article>`;
   }
 
@@ -167,6 +192,11 @@
     });
     box.querySelectorAll("[data-chip]").forEach(x => x.addEventListener("click", () => {
       state.chip[x.closest(".pcard").dataset.b + "|" + state.h] = +x.dataset.chip; render(); }));
+    box.querySelectorAll("[data-pband]").forEach(el => { const b = (BK.bowlers || []).find(y => String(y.id) === el.dataset.pband), d = b && picsBlock(b, state.h);
+      if (!d) return;
+      el.appendChild(d); if (window.HubCards) HubCards.mount(d); else el.innerHTML = '<p class="fnone">The pictures could not be drawn (their script did not load).</p>'; });
+    box.querySelectorAll("[data-pics]").forEach(x => x.addEventListener("click", () => {
+      const k = pkey(x.closest(".pcard").dataset.b, state.h); state.pics = state.pics || {}; state.pics[k] = !state.pics[k]; render(); }));
     document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.h === state.h));
   }
 
