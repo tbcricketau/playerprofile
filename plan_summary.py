@@ -44,7 +44,7 @@ CSS = """
   color:var(--a);background:#fff;border:1px solid var(--line-strong,#cbd5e1);border-radius:4px;padding:7px 11px}
 .psum button.on{color:#fff;background:var(--a);border-color:var(--a)}
 .psum button.print{border-color:var(--a)}
-.psum .phead{display:none}
+.psum .phead{display:none} .psum .shead h2{flex:1 1 auto}
 .psum table.sum{width:100%;border-collapse:collapse;table-layout:fixed}
 .psum table.sum th{text-align:left;background:var(--b);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px}
 .psum table.sum td{border-bottom:1px solid var(--l);padding:10px 12px;vertical-align:top;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
@@ -88,15 +88,46 @@ a.sumrow:hover{background:var(--accent-deep,#0a4a30)}
   .psum td.plan::before{content:"Bowling plan"} .psum td.fld::before{content:"Key field placements"}
   .psum td.plan::before,.psum td.fld::before{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:2px}
 }
+.psum tr.xih{display:none}
+/* Print (Tom, 10-12-2026: the preamble was printing and the XI ran over two pages). plan_summary.js
+   puts `ps-print` on <html> before any print (the Print button or Ctrl+P), marks everything outside
+   the table's own chain `ps-hide`, and zooms the table so the likely XI fits one A4 landscape page.
+   These rules are under the class, not `@media print`, so the script can measure the print layout
+   on the screen first. "Also in the squad" starts a new page. */
+html.ps-print .ps-hide{display:none !important}
+html.ps-print .ps-anc{margin:0 !important;padding:0 !important;max-width:none !important;min-height:0 !important;
+  border:0 !important;box-shadow:none !important;background:#fff !important;transform:none !important}
+html.ps-print body{background:#fff !important;margin:0 !important;padding:0 !important}
+html.ps-print .psum{border:0;border-radius:0;padding:0;font-size:10.5px;box-sizing:border-box}
+html.ps-print .psum .shead{flex-wrap:nowrap;align-items:baseline;margin:0 0 4px}
+html.ps-print .psum .ctl{display:none} html.ps-print .psum h2{font-size:15px}
+html.ps-print .psum .phead{display:block;margin:0;color:#444;font-size:10px;text-align:right}
+html.ps-print .psum table.sum th{font-size:9.5px;padding:3px 6px}
+html.ps-print .psum table.sum td{padding:3px 6px;line-height:1.25}
+html.ps-print .psum table.sum th:first-child{width:17%} html.ps-print .psum table.sum th:last-child{width:31%}
+html.ps-print .psum td.who .av,html.ps-print .psum td.who .xi{display:none}
+html.ps-print .psum td.who .a,html.ps-print .psum td.who a{gap:0}
+html.ps-print .psum td.who b{font-size:11px} html.ps-print .psum td.who i{font-size:9px}
+html.ps-print .psum ul{padding-left:12px} html.ps-print .psum li{margin:0}
+html.ps-print .psum.ps-cols td.plan ul{columns:2;column-gap:16px} html.ps-print .psum.ps-cols td.plan li{break-inside:avoid}
+html.ps-print .psum .tag{font-size:8.5px;padding:0 3px}
+html.ps-print .psum tr.brk td{font-size:9px;padding:3px 6px}
+html.ps-print .psum tr.xih{display:table-row}
+html.ps-print .psum tr.brk.more{break-before:page}
+html.ps-print .psum .kset,html.ps-print .psum .cap,html.ps-print .psum .src{display:none}
 @media print{
-  @page{size:A4 landscape;margin:10mm}
+  @page{size:A4 landscape;margin:8mm}
   body{background:#fff !important;max-width:none !important;padding:0 !important}
   header.top,.crumb,.snav,header.ph,.psum .ctl,.psum .kset,.psum .cap{display:none !important}
-  .psum{border:0;padding:0;font-size:11.5px} .psum .phead{display:block;margin:0 0 6px;color:#444}
-  .psum h2{font-size:18px} .psum table.sum th,.psum table.sum td{padding:5px 8px}
+  .psum{border:0;padding:0}
   .psum table.sum th,.psum tr.brk td,.psum td.who .xi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .psum tr{break-inside:avoid} .psum thead{display:table-header-group}
-  .psum .src{display:none} .psum td.who .av{width:26px;height:26px;font-size:10px}
+  /* the pack copy (no Print button, so no ps-print) prints as it did before 10-12-2026 */
+  html:not(.ps-print) .psum{font-size:11.5px} html:not(.ps-print) .psum .phead{display:block;margin:0 0 6px;color:#444}
+  html:not(.ps-print) .psum h2{font-size:18px}
+  html:not(.ps-print) .psum table.sum th,html:not(.ps-print) .psum table.sum td{padding:5px 8px}
+  html:not(.ps-print) .psum .src{display:none}
+  html:not(.ps-print) .psum td.who .av{width:26px;height:26px;font-size:10px}
 }
 """
 

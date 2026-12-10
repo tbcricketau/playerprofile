@@ -1453,6 +1453,19 @@ from the Scouting copy.
 - **Scouting**: `build_coach_site._summary_page` writes `plans/summary.html`, a Plan summary tab
   under Bowling plans (in `nav.json` too, so the planner shows it), every type with an overview,
   the coaches' saves as they stand, and a Print button, A4 landscape.
+- **Print: the table alone, the likely XI on page 1 (Tom, 10-12-2026: the preamble printed and the
+  XI ran over two pages).** Before any print (the button or Ctrl+P, `beforeprint`), `plan_summary.js`
+  `prepare()` puts `ps-print` on `<html>`, hides everything outside the table's own chain (hub bar,
+  crumbs, tabs, heading, lead, publish bar), and lays the table out at the page's width (1062 x 723
+  CSS px, A4 landscape less 8 mm margins). It then zooms so the XI fits one page, between 0.75
+  (about 6 pt, the floor) and 1.2 (a short XI prints larger). If only shrinking fits it, the notes
+  try two columns inside each cell and keep them when that prints larger. "Likely XI" heads the XI
+  in print in place of the chips, and "Also in the squad" starts page 2. The print rules sit under
+  `html.ps-print`, not `@media print`, so the script can measure them on screen first. The pack copy
+  has no Print button, so it never gets `ps-print` and prints as before. Measured on New Zealand
+  with the live notes: 3 pages became 2, right-arm pace's XI fits at zoom 0.995, left-arm pace's
+  prints larger, and doubled notes fit in two columns. The check is a local harness (the real page
+  builder, the hub's dressing, the planner's notes read-only, headless Edge `--print-to-pdf`).
 - **Key fielders are set in Set Field Plans, and the summary is a preview (Tom, 08-12-2026).** The picker moved to the batter's card in the planner, under the notes, batter side only (playerpacks `static/fields.js` `initKf`, same `kf_<type>` lines, same two position lists as `plan_summary.js`: change both together). The Scouting page is the last Bowling plans tab, **Preview plan summary**, view only, with a link on each row to that batter's card in the planner. A change to the picker needs the playerpacks app deployed (`cricket-core/scripts/deploy_container_app.py playerpacks --apply`, from the laptop with playerprofile's venv), not just an upload.
 - Tom is showing the coaches the other two options (tick fielders on a saved field, a typed line)
   from the draft in case they prefer one.

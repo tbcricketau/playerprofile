@@ -101,29 +101,90 @@
     if (!grp) return "";
     if (PS.series && !state.done[g]) return '<p class="wait">Loading the coaches\' plans…</p>';
     const st = state.planner[g];
-    const row = r => `<tr><td class="who">${who(r)}</td><td class="plan">${planCell(st, r)}</td><td class="fld">${fieldCell(r, g)}</td></tr>`;
+    const row = (r, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td class="who">${who(r)}</td><td class="plan">${planCell(st, r)}</td><td class="fld">${fieldCell(r, g)}</td></tr>`;
     // the coaches' order and Likely XI tags, where they have set them (Squad order tab)
     const SO = window.SquadOrder, so = state.order;
     const tierOf = r => (SO && so) ? SO.tier(so, r.bid, r.tier) : r.tier;
     const inOrder = (SO && so) ? (by => SO.sort(so, grp.rows.map(r => String(r.bid)), "bat").map(id => by[id]))(Object.fromEntries(grp.rows.map(r => [String(r.bid), r]))) : grp.rows;
     const xi = inOrder.filter(r => tierOf(r) === "xi"), more = inOrder.filter(r => tierOf(r) !== "xi");
-    const brk = xi.length && more.length ? '<tr class="brk"><td colspan="3">Also in the squad</td></tr>' : "";
+    const both = xi.length && more.length;
+    // "Likely XI" heads the XI in print only, where the rows carry no XI chip; the squad starts a page
+    const xih = both ? '<tr class="brk xih"><td colspan="3">Likely XI</td></tr>' : "";
+    const brk = both ? '<tr class="brk more"><td colspan="3">Also in the squad</td></tr>' : "";
     const noted = grp.rows.filter(r => notesOf(st, r.bid).length).length;
     const set = grp.rows.filter(r => { const p = picksOf(g, r.bid); return p.slips || p.key.length || p.out.length; }).length;
     const cap = `${noted} of ${grp.rows.length} batters have coaches' notes against ${esc(grp.long)}, ${set} have key fielders set.`
       + (noted < grp.rows.length ? " A row with no notes shows the plan from the data, marked." : "")
       + (PS.players ? " Notes and key fielders are as the coaches last published them." : "");
     return `<table class="sum"><thead><tr><th>Batter</th><th>Bowling plan</th><th>Key field placements</th></tr></thead>`
-      + `<tbody>${xi.map(row).join("")}${brk}${more.map(row).join("")}</tbody></table><p class="cap">${cap}</p>`;
+      + `<tbody>${xih}${xi.map(r => row(r, "xirow")).join("")}${brk}${more.map(r => row(r, "")).join("")}</tbody></table><p class="cap">${cap}</p>`;
   }
   function draw() {
     const grp = groups.find(x => x.key === state.g) || {};
     const tabs = groups.length > 1
       ? `<div class="types" role="tablist" aria-label="Bowling type">${groups.map(x => `<button type="button" data-g="${esc(x.key)}" class="${x.key === state.g ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>` : "";
     const print = PS.print ? '<button type="button" class="print" data-print>Print</button>' : "";
-    root.innerHTML = `<div class="shead"><h2>Bowling plan summary <span>v ${esc(grp.long || "")}</span></h2><div class="ctl">${tabs}${print}</div></div>`
-      + `<p class="phead">${esc(PS.title || "")}</p>` + table(state.g);
+    root.innerHTML = `<div class="shead"><h2>Bowling plan summary <span>v ${esc(grp.long || "")}</span></h2>`
+      + `<p class="phead">${esc(PS.title || "")}</p><div class="ctl">${tabs}${print}</div></div>` + table(state.g);
   }
+
+  // ── print (Tom, 10-12-2026): the table alone, the likely XI on one A4 landscape page ─────────────
+  // Only where the page prints (Scouting): its CSS carries the `html.ps-print` rules this relies on.
+  const PAGE_W = 1062, PAGE_H = 733 - 10;   // 297 x 210 mm less 8 mm margins, in CSS px, less a little
+  const MIN_ZOOM = 0.75;                    // about 6 pt: below this the notes are too small to read on paper
+  const MAX_ZOOM = 1.2;                     // a short XI prints larger rather than leaving the page half empty
+  // the zoom at which everything down to `last` fits the page: lay it out at the page's width for a
+  // trial zoom, measure, and repeat, since a wider layout wraps less
+  function fit(last) {
+    let z = 1;
+    for (let i = 0; i < 5; i++) {
+      root.style.width = Math.round(PAGE_W / z) + "px";
+      const h = last.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
+      const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, PAGE_H / h));
+      const done = Math.abs(next - z) < 0.005;
+      z = next;
+      if (done) break;
+    }
+    return z;
+  }
+  function prepare() {
+    if (!PS.print) return;
+    const doc = document.documentElement;
+    doc.classList.add("ps-print");
+    // everything outside the table's own chain goes: the hub bar, crumbs, tabs, the heading and lead
+    for (let el = root; el && el !== document.body; el = el.parentElement) {
+      const up = el.parentElement;
+      if (!up) break;
+      if (up !== document.body) up.classList.add("ps-anc");
+      for (const sib of up.children) if (sib !== el) sib.classList.add("ps-hide");
+    }
+    // scale so the XI (or, with no XI tagged, the whole table) fits one page
+    root.style.zoom = "";
+    root.classList.remove("ps-cols");
+    const rows = root.querySelectorAll("table.sum tbody tr.xirow");
+    const last = rows.length ? rows[rows.length - 1] : root.querySelector("table.sum tbody tr:last-child");
+    if (!last) return;
+    let z = fit(last);
+    // Only shrinking makes it fit: try the notes in two columns inside each cell (the plan column is
+    // mostly white space at the page's width), and keep that only if it prints larger
+    if (z < 0.98) {
+      root.classList.add("ps-cols");
+      const z2 = fit(last);
+      if (z2 > z + 0.02) z = z2;
+      else { root.classList.remove("ps-cols"); z = fit(last); }
+    }
+    root.style.width = Math.round(PAGE_W / z) + "px";
+    root.style.zoom = String(Math.floor(z * 1000) / 1000);
+  }
+  function reset() {
+    document.documentElement.classList.remove("ps-print");
+    root.classList.remove("ps-cols");
+    root.style.zoom = "";
+    root.style.width = "";
+  }
+  window.addEventListener("beforeprint", prepare);
+  window.addEventListener("afterprint", reset);
+  window.psumPrint = { prepare, reset };     // the print check (a local harness) calls these
 
   async function save() {
     const e = state.edit;
@@ -161,7 +222,7 @@
     if (!b) return;
     const e = state.edit;
     if (b.dataset.g) { state.g = b.dataset.g; state.edit = null; state.msg = ""; draw(); load(state.g); }
-    else if ("print" in b.dataset) window.print();
+    else if ("print" in b.dataset) { prepare(); window.print(); }
     else if (b.dataset.kf === "open") { const p = picksOf(state.g, b.dataset.bid);
       state.edit = { g: state.g, bid: b.dataset.bid, slips: p.slips, key: p.key, out: p.out, spare: p.spare, version: p.version }; state.msg = ""; draw(); }
     else if (b.dataset.kf === "cancel") { state.edit = null; state.msg = ""; draw(); }
