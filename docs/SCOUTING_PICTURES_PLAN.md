@@ -152,3 +152,13 @@ card opens the block for the hand on show, from `balls/bowl_<bowler>_<rhb|lhb>.j
 links play from a 720p copy, and the copies' read policy was extended to 08-12-2027.
 
 Next: task 8 Set Field Plans, 9 web reports, 10 retire the old pictures, 11 the India build.
+### Set Field Plans, Tom's calls (atq 10-12-2026, task 8)
+
+- **The card**: one live wheel where the two fixed images were, opening on Heat map (runs by area)
+  with the Balls switch and filters. A Pictures button opens the pitch map and beehive full width
+  under the card. The spider image goes: Balls on the wheel shows every scoring shot.
+- **Both sides**: the bowler cards (a page per hand) get the same, from the bowler's ball file
+  for that hand.
+- **The field editor carries the card's view in**: its wheel opens on whatever the card's wheel
+  shows (display, filters, a picked cell), can be changed there, and closing the editor leaves the
+  card as it was.
