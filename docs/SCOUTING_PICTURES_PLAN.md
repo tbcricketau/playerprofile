@@ -142,3 +142,13 @@ cricket-core `1f6c195`). The pack cards took the new bands and colours in the sa
 
 Next, in order: task 7 Their bowlers, 8 Set Field Plans, 9 web reports (with the per-player ball
 files of call 7), 10 retire the old pictures, 11 the India build.
+## Their bowlers live (10-12-2026, task 7)
+
+Tom's calls (atq 10-12-2026): Their bowlers next, build and upload. A Pictures button on each bowler's
+card opens the block for the hand on show, from `balls/bowl_<bowler>_<rhb|lhb>.json` (`BK.balls`,
+`coach_bowlers.js picsBlock`, a spinner's card carries `data-spin`). Live 03:01 UTC on 10-12
+(`4cdf13a`, `box_nz_bkpics.sh`): 22 bowler-hands, every gate clean, fieldplans 0 lost and 0 changed,
+2 files sent. The same day the 334 clips with no copy were converted, so all 18,413 clips the series
+links play from a 720p copy, and the copies' read policy was extended to 08-12-2027.
+
+Next: task 8 Set Field Plans, 9 web reports, 10 retire the old pictures, 11 the India build.
