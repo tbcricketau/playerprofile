@@ -234,6 +234,7 @@
      filters, a picked cell and picked balls all survive. Sweeps are a filter on it for a spin type. */
   // PK.balls names the ball files the build copied to ../balls/, by batter and technique, with each file's hash
   const PICS = new Map(), BALLS = PK.balls || {};
+  let opening = null;            // the block a click has just asked to open, which opens smoothly
   const hasPics = (id, g) => !!BALLS[id + "|" + g];
   const SPIN = { off_spin: 1, leg_spin: 1, left_orthodox: 1, left_unorthodox: 1 };
   const picsOpen = (id, g) => hasPics(id, g) && !!(state.pics && state.pics[id + "|" + g]);
@@ -272,7 +273,7 @@
         <div class="notes"><span class="lbl">Coaches' notes${notesFrom(b.id, g)}</span>${notes.length ? `<ul>${notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">None yet${PK.planner ? " — add them in the planner." : "."}</p>`}</div>
         <div class="scout"><span class="lbl">Scouting notes</span>${plan}${foot}</div>
         ${shotsBlock(row.shots, g)}
-        <div class="acts">${row.balls && hasPics(b.id, g) ? `<button type="button" class="pbtn${picsOpen(b.id, g) ? " on" : ""}" data-pics="1">${picsOpen(b.id, g) ? "Hide pictures" : "Pictures"}</button>` : ""}${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
+        <div class="acts">${row.balls && hasPics(b.id, g) ? `<button type="button" class="pbtn${picsOpen(b.id, g) ? " on" : ""}" data-pics="1">${picsOpen(b.id, g) ? "Hide pitch visuals" : "Pitch visuals"}</button>` : ""}${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
       <div class="fieldp">${hasPics(b.id, g) ? fieldPanel(b, g, row) : rightPanel(b, g, row)}${keyFielders(b.id, g)}</div>
       ${row.balls && picsOpen(b.id, g) ? `<div class="pband hp" data-pband="${esc(b.id + "|" + g)}"></div>` : ""}
@@ -303,10 +304,19 @@
     });
     box.querySelectorAll("[data-chip]").forEach(x => x.addEventListener("click", () => {
       state.chip[x.closest(".pcard").dataset.b + "|" + state.g] = +x.dataset.chip; render(); }));
-    box.querySelectorAll("[data-pband]").forEach(h => { const [id, g] = h.dataset.pband.split("|"), d = picsBlock(id, g);
-      h.appendChild(d); if (window.HubCards) HubCards.mount(d); else h.innerHTML = '<p class="fnone">The pictures could not be drawn (their script did not load).</p>'; });
+    // the block opens and closes smoothly on its button (Tom, 10-12-2026), and is kept as it was
+    // through a redraw of the cards
+    box.querySelectorAll("[data-pband]").forEach(h => { const [id, g] = h.dataset.pband.split("|"), d = picsBlock(id, g), fresh = opening === id + "|" + g;
+      h.appendChild(d);
+      if (!window.HubCards) { h.innerHTML = '<p class="fnone">The pitch visuals could not be drawn (their script did not load).</p>'; return; }
+      if (!d.dataset.mounted) HubCards.mount(d, { reveal: fresh });
+      else if (!d.dataset.empty) { d.hidden = false; if (fresh && HubCards.reveal) HubCards.reveal(d); } });
+    opening = null;
     box.querySelectorAll("[data-pics]").forEach(x => x.addEventListener("click", () => {
-      const k = x.closest(".pcard").dataset.b + "|" + state.g; state.pics = state.pics || {}; state.pics[k] = !state.pics[k]; render(); }));
+      const k = x.closest(".pcard").dataset.b + "|" + state.g, d = PICS.get(k); state.pics = state.pics || {};
+      if (!state.pics[k]) { state.pics[k] = true; opening = k; render(); return; }
+      const shut = () => { state.pics[k] = false; render(); };
+      if (d && window.HubCards && HubCards.conceal) { x.disabled = true; HubCards.conceal(d, shut); } else shut(); }));
     document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.g === state.g));
   }
 

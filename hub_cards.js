@@ -47,6 +47,7 @@
               returns it. The field editor opens on what the card shows.
        empty  called when the file holds no balls or cannot be read, so the page can show what it
               had before.
+       reveal open the block smoothly once it is drawn (a page that opens it on a click).
      A mounted root carries root.hubCards.get(), the view it is showing now. */
   function mount(root, opts) {
     if (!root || !root.dataset.src || root.dataset.mounted) return;
@@ -54,11 +55,53 @@
     opts = opts || {};
     root.innerHTML = '<p class="cap">Loading the balls…</p>';
     load(root.dataset.src).then(d => {
-      if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; if (opts.empty) opts.empty(); return; }
+      if (!d || !(d.balls || []).length) { root.innerHTML = ""; root.hidden = true; root.dataset.empty = "1"; if (opts.empty) opts.empty(); return; }
+      const h0 = opts.reveal ? root.offsetHeight : 0;
       start(root, d, opts);
+      if (opts.reveal) reveal(root, h0);
     });
   }
-  window.HubCards = { mount };
+
+  /* Open and close a block smoothly (Tom, 10-12-2026: the pictures opened too abruptly): its height
+     and a fade over about a third of a second, and none for a reader whose system asks for less
+     motion. reveal(el, from) opens from `from` px (the loading line it replaces), conceal(el, done)
+     closes and then hides it. */
+  const CALM = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const BOX = ["paddingTop", "paddingBottom", "marginTop", "marginBottom", "borderTopWidth"];
+  function frames(el, h) {
+    const cs = getComputedStyle(el), full = { height: h + "px", opacity: 1 }, none = { height: "0px", opacity: 0 };
+    BOX.forEach(k => { full[k] = cs[k]; none[k] = "0px"; });
+    return [none, full];
+  }
+  function reveal(el, from) {
+    if (!el) return;
+    el.hidden = false;
+    if (CALM() || !el.animate) return;
+    const to = el.offsetHeight;
+    const [none, full] = frames(el, to);
+    if (from) { none.height = from + "px"; BOX.forEach(k => { none[k] = full[k]; }); none.opacity = .3; }
+    if (to <= (from || 0)) return;
+    const box = el.style.boxSizing, flow = el.style.overflow;
+    el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
+    const a = el.animate([none, full], { duration: 360, easing: "cubic-bezier(.2,.7,.2,1)" });
+    // a timer as well as the event: a page drawing no frames (a background tab) never sends the event
+    let over = false;
+    const tidy = () => { if (over) return; over = true; a.cancel(); el.style.boxSizing = box; el.style.overflow = flow; };
+    a.onfinish = tidy; setTimeout(tidy, 360 + 150);
+  }
+  function conceal(el, done) {
+    const end = () => { if (el) el.hidden = true; if (done) done(); };
+    if (!el || el.hidden || CALM() || !el.animate) return end();
+    const [none, full] = frames(el, el.offsetHeight);
+    const box = el.style.boxSizing, flow = el.style.overflow;
+    el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
+    // held at nothing until it is hidden, so the full block never shows for a frame in between
+    const a = el.animate([full, none], { duration: 240, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+    let over = false;
+    const tidy = () => { if (over) return; over = true; el.hidden = true; a.cancel(); el.style.boxSizing = box; el.style.overflow = flow; if (done) done(); };
+    a.onfinish = tidy; setTimeout(tidy, 240 + 150);
+  }
+  window.HubCards = { mount, reveal, conceal };
   mount(document.getElementById("bw"));
 
   function start(root, D, opts) {
@@ -106,11 +149,10 @@
     root.innerHTML = `<div class="row"><div class="lbl">${C.title}</div></div>
       <div class="ctl"><div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
         <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
-      <div class="now zone" data-k="zone" hidden></div>
       <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 ${FAR + 2.3}"></svg></div>
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
         <div class="ww"><p class="ttl" data-k="wwt"></p><svg data-k="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
-      <div class="leg" data-k="leg"></div><div class="now" data-k="now" hidden></div><div class="cap" data-k="cap"></div>`;
+      <div class="leg" data-k="leg"></div><div class="now zone" data-k="zone" hidden></div><div class="now" data-k="now" hidden></div><div class="cap" data-k="cap"></div>`;
     root.querySelectorAll("[data-k]").forEach(e => { R[e.dataset.k] = e; });
     if (opts.band) {
       // the wheel stays here, the pitch map and beehive go to the band (Set Field Plans' card and editor)
@@ -287,7 +329,7 @@
       if (zone) {
         const pic = { pm: "pitch map", bh: "beehive", ww: "wheel" }[zone.pic], seen = Math.min(film, WATCH_MAX);
         zb.innerHTML = `<div class="nb"><div class="nh"><b>${zone.label}</b><span class="nv">picked on the ${pic}</span></div>
-            <ul><li>${shown.length.toLocaleString()} of the ${F.length.toLocaleString()} ${view === "all" ? "balls" : vName.toLowerCase()} ·${heat ? "the other pictures show these balls alone" : "every picture shows these balls alone"}</li></ul></div>
+            <ul><li>${shown.length.toLocaleString()} of the ${F.length.toLocaleString()} ${view === "all" ? "balls" : vName.toLowerCase()} · ${heat ? "the other pictures show these balls alone" : "every picture shows these balls alone"}</li></ul></div>
           <div class="na">${film ? `<button type="button" class="play" data-k="zplay">▶ Watch ${film > WATCH_MAX ? "the newest " + seen : seen === 1 ? "1 ball" : seen + " balls"}</button>` : '<span class="nov">No vision for these balls</span>'}
             <button type="button" class="clr" data-k="zclr">Clear</button></div>`;
         $("zclr").onclick = () => { zone = null; draw(); };

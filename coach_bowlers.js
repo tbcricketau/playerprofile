@@ -138,6 +138,7 @@
      ../balls/ ("<bowler>|rhb": the file's hash). The page redraws every card on any switch, so a
      block is made once per bowler and hand and the same element is put back after each redraw. */
   const PICS = new Map(), BALLS = BK.balls || {};
+  let opening = null;            // the block a click has just asked to open, which opens smoothly
   const pkey = (id, h) => id + "|" + String(h).toLowerCase();
   const hasPics = (id, h) => !!BALLS[pkey(id, h)];
   const picsOpen = (id, h) => hasPics(id, h) && !!(state.pics && state.pics[pkey(id, h)]);
@@ -172,7 +173,7 @@
         ${balls ? figures(b, x) : ""}
         <div class="notes"><span class="lbl">Coaches' notes · vs ${word(state.h)}${notesFrom(b.id)}</span>${notes ? `<ul>${notes.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<p class="none">None yet${BK.planner ? " — add them in the planner." : "."}</p>`}</div>
         <div class="scout"><span class="lbl">Scouting notes</span>${read}</div>
-        <div class="acts">${balls && hasPics(b.id, state.h) ? `<button type="button" class="pbtn${picsOpen(b.id, state.h) ? " on" : ""}" data-pics="1">${picsOpen(b.id, state.h) ? "Hide pictures" : "Pictures"}</button>` : ""}${reels(b)}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
+        <div class="acts">${balls && hasPics(b.id, state.h) ? `<button type="button" class="pbtn${picsOpen(b.id, state.h) ? " on" : ""}" data-pics="1">${picsOpen(b.id, state.h) ? "Hide pitch visuals" : "Pitch visuals"}</button>` : ""}${reels(b)}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
       <div class="fieldp">${fieldPanel(b, x)}</div>
       ${balls && picsOpen(b.id, state.h) ? `<div class="pband hp" data-pband="${esc(b.id)}"></div>` : ""}
@@ -194,9 +195,18 @@
       state.chip[x.closest(".pcard").dataset.b + "|" + state.h] = +x.dataset.chip; render(); }));
     box.querySelectorAll("[data-pband]").forEach(el => { const b = (BK.bowlers || []).find(y => String(y.id) === el.dataset.pband), d = b && picsBlock(b, state.h);
       if (!d) return;
-      el.appendChild(d); if (window.HubCards) HubCards.mount(d); else el.innerHTML = '<p class="fnone">The pictures could not be drawn (their script did not load).</p>'; });
+      const fresh = opening === pkey(b.id, state.h);
+      el.appendChild(d);
+      if (!window.HubCards) { el.innerHTML = '<p class="fnone">The pitch visuals could not be drawn (their script did not load).</p>'; return; }
+      if (!d.dataset.mounted) HubCards.mount(d, { reveal: fresh });
+      else if (!d.dataset.empty) { d.hidden = false; if (fresh && HubCards.reveal) HubCards.reveal(d); } });
+    opening = null;
+    // the block opens and closes smoothly on its button (Tom, 10-12-2026)
     box.querySelectorAll("[data-pics]").forEach(x => x.addEventListener("click", () => {
-      const k = pkey(x.closest(".pcard").dataset.b, state.h); state.pics = state.pics || {}; state.pics[k] = !state.pics[k]; render(); }));
+      const k = pkey(x.closest(".pcard").dataset.b, state.h), d = PICS.get(k); state.pics = state.pics || {};
+      if (!state.pics[k]) { state.pics[k] = true; opening = k; render(); return; }
+      const shut = () => { state.pics[k] = false; render(); };
+      if (d && window.HubCards && HubCards.conceal) { x.disabled = true; HubCards.conceal(d, shut); } else shut(); }));
     document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x.dataset.h === state.h));
   }
 
