@@ -201,3 +201,37 @@ second, none under reduced motion (`hub_cards.js` `reveal`, `conceal`, `mount(ro
 timer finishes either when the animation event does not come, which is how headless Edge behaves.
 playerprofile `94a6465`, playerpacks `b63062e`, box run `box_nz_pv.sh`: every gate clean, fieldplans
 0 lost and 0 changed, 338 files sent, app deployed.
+
+## The web report as the deep dive, Tom's calls (atq 10-12-2026, task 9 widened)
+
+Tom: the report links from Scouting and repeats the cards, so it should be the deep dive, at parity
+with the cards and with more to decide from. Checked against the code before asking: the web report
+already shows the coaches' notes on every tab. It lacks key fielders and spares, sweeps and ramps,
+the swing split, and the boundaries, Variations and Front on reels.
+
+1. **Order: parity, then consolidation, then the new sections.** The new sections are drafted on
+   one batter and one bowler and shown before any build.
+2. **Video**: the live pitch visuals block on every tab (any ball, cell or area watchable), and a
+   Watch button on each table row (a length, a line, a dismissal type, a bowler type). The reel
+   list stays at the foot.
+3. **Parity brings across all four**: sweeps and ramps on batter tabs (sweeps also a filter on the
+   pitch visuals) · key fielders and spares, read-only, linking to Set Field Plans · the swing
+   split on bowler tabs · the boundaries, Variations and Front on reels. With the two faults of
+   call 9 and call 4's picture swap.
+4. **Consolidation: the card stays as it is and links into the report.** Each scouting line and
+   figure on a card links to the report section that explains it. Nothing comes off the card.
+5. **New batter sections, all seven**: dismissal log (every dismissal a row with its clip) · early
+   against set (first 30 balls against after) · heat map by measure (share, false shot %, average,
+   strike rate) · catches drawn on the field · shot by length (from the shot matrix) · recent
+   against career (last 2 years, a line only where the change is larger than chance) · pace bands
+   (140 km/h and faster, under 130, the slower ball).
+6. **New bowler sections, three**: the set-up (the ball before each wicket ball, with clips of the
+   pair) · by spell and ball age · after a boundary. Not "against our squad".
+7. **The A4 reports stop rendering once the deep dive is live.** Until then they are built as now.
+   From then a new series renders none, and the ones in storage stay for the archive.
+8. **The draft is built on Tom Latham and Matt Henry.**
+
+Underneath: the per-player ball file of call 7 (type, hand, over, phase) gains shot, speed,
+movement, balls faced in the innings and match date. The vision gate and hand audit learn it in the
+same change, and clips the report adds get viewing copies. Figures stay on today's bands until the
+India build (call 8).
