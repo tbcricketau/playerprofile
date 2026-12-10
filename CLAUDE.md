@@ -1466,6 +1466,8 @@ from the Scouting copy.
   with the live notes: 3 pages became 2, right-arm pace's XI fits at zoom 0.995, left-arm pace's
   prints larger, and doubled notes fit in two columns. The check is a local harness (the real page
   builder, the hub's dressing, the planner's notes read-only, headless Edge `--print-to-pdf`).
+  Live 10-12 (`~/tmp/box_nz_psprint.sh`: coach view only, 5 files, vision gate clean, fieldplans
+  0 lost and 0 changed).
 - **Key fielders are set in Set Field Plans, and the summary is a preview (Tom, 08-12-2026).** The picker moved to the batter's card in the planner, under the notes, batter side only (playerpacks `static/fields.js` `initKf`, same `kf_<type>` lines, same two position lists as `plan_summary.js`: change both together). The Scouting page is the last Bowling plans tab, **Preview plan summary**, view only, with a link on each row to that batter's card in the planner. A change to the picker needs the playerpacks app deployed (`cricket-core/scripts/deploy_container_app.py playerpacks --apply`, from the laptop with playerprofile's venv), not just an upload.
 - Tom is showing the coaches the other two options (tick fielders on a saved field, a typed line)
   from the draft in case they prefer one.
