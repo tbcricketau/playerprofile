@@ -237,3 +237,20 @@ Underneath: the per-player ball file of call 7 (type, hand, over, phase) gains s
 movement, balls faced in the innings and match date. The vision gate and hand audit learn it in the
 same change, and clips the report adds get viewing copies. Figures stay on today's bands until the
 India build (call 8).
+
+### Four more calls (atq 10-12-2026, later)
+
+- **Parity goes live as soon as it is ready**, during the Perth Test if it is ready before the 13th.
+- **The record is cut at 09-12 during the series**, for the report and the card pictures alike (they
+  read the same ball files), so the game just played does not fill the figures or lead the Watch
+  buttons. The 10-12 rebuild had no cut and took 544 balls of Perth day 1 into 12 of the 102 files.
+  Tom: take them out now. `build_card_balls.py --before 2026-12-09`, live 09:28 UTC on 10-12 (box run
+  `box_nz_cut2.sh`, the 10-12 files in `~/tmp/before_cut`): 87,371 balls to 86,827, the 544 exactly,
+  every gate clean. The first run (`box_nz_cut.sh`, live 09:09 to 09:28) also took 1,190 first-class
+  balls from Rachin Ravindra to left-handers: the first-class rule ran in the loader on the uncut count
+  (311 Test balls with Perth), and the cut then left 237 and nothing else. `fc_topup.cut_before` now
+  applies the cut before the rule, and the box run checks every pre-series ball is kept. Every ball
+  file build in this series passes `--before`.
+- **Tests only for now.** `report_web_wb.py` gets parity at the next white-ball series.
+- **The links into the report go on the Scouting cards only** (Bowling plans and Their bowlers).
+  Set Field Plans keeps its single link.

@@ -2024,6 +2024,12 @@ Class M` (712), `International 1st Class M` (56).
   step is lost. Check `free -m` and `vmstat` before reading a slow step as a database problem.
 - `fc_topup.one_copy` drops a pulled match within a day of one of the player's warehouse matches,
   for a match the warehouse holds without its CricViz id.
+- ⚠ **A record cut (`--before`) must reach the loader, through `fc_topup.cut_before`** (10-12-2026).
+  The rule runs in the loader on whatever the warehouse holds, so cutting the rows afterwards is too
+  late: Perth's Test balls took Ravindra to 311 Test balls to left-handers, his first-class balls
+  were dropped, and a cut after the load left 237 and nothing else. `build_card_balls` calls it.
+  `build_pack_extras`, `build_overview` and the batting reports cut after the load and do not yet,
+  so their `before` is wrong for a player near the 300 line on a `first_class_topup` series.
 
 **Not read with first-class cricket:** the match-up store (matchupmodel's Test profiles), head-to-
 head, the shot matrix, attack cards, batter role, and the A4 reports (not re-rendered).
