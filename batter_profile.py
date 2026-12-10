@@ -352,15 +352,18 @@ def build_batter_profile(batter_id: str, raw: list | None = None, group: str | N
     profile as it stood then. For re-rendering a live pack mid-series without pulling in the games
     just played (30-09-2026: the South Africa ODI packs, fixed for shot direction, cut at 24-09 so
     the 24-09 and 27-09 ODIs changed nothing else)."""
+    import fc_topup
     if raw is None:
-        raw = process_batting_rows(load_batter_deliveries(batter_id, fmt=fmt, level=level,
-                                                          source=source))
+        # the cut reaches the loader, so the first-class rule counts Test balls before the cut date
+        # (fc_topup.cut_before, 10-12-2026). A caller passing `raw` loads it inside fc_topup.cutting.
+        with fc_topup.cutting(before):
+            raw = process_batting_rows(load_batter_deliveries(batter_id, fmt=fmt, level=level,
+                                                              source=source))
     if before:
         raw = [r for r in raw if (r.get("match_date") or "") < before]
     # A batter whose short Test sections read first-class cricket (fc_topup). `fine_rows` is what
     # the loader gave: Tests, plus the first-class balls of each exact type that is under 300 Test
     # balls. Every section formed here is held to the same rule, starting with the whole record.
-    import fc_topup
     fine_rows = raw
     topped = any(fc_topup.is_fc(r) for r in raw)
     if topped:

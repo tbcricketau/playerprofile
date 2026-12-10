@@ -90,7 +90,9 @@ def bowler_entry(bid, meta, fmt, level, before, pic_dir, pics=True):
     import profile as PR
     from cricket_core import stumps
     from data_loaders import load_bowler_deliveries
-    raw = _cut(PR.process_rows(load_bowler_deliveries(bid, fmt=fmt, level=level)), before)
+    import fc_topup
+    with fc_topup.cutting(before):      # the cut before the first-class rule (10-12-2026)
+        raw = _cut(PR.process_rows(load_bowler_deliveries(bid, fmt=fmt, level=level)), before)
     e = {"name": meta.get("name") or bid, "hands": {}}
     for h, hand in (("RHB", "vs RHB"), ("LHB", "vs LHB")):
         P = PR.build_profile(bid, hand=hand, raw=raw, fmt=fmt, level=level)
@@ -119,7 +121,9 @@ def batter_entry(bid, meta, groups, fmt, level, before, pic_dir, source="warehou
     from batting_loaders import load_batter_deliveries
     from batting_report import plan_facts, early_line
     from cricket_core import charts
-    raw = _cut(process_batting_rows(load_batter_deliveries(bid, fmt=fmt, level=level, source=source)), before)
+    import fc_topup
+    with fc_topup.cutting(before):      # the cut before the first-class rule (10-12-2026)
+        raw = _cut(process_batting_rows(load_batter_deliveries(bid, fmt=fmt, level=level, source=source)), before)
     e = {"name": meta.get("name") or bid, "source": source, "groups": {}}
     baseline = None
     for g in groups:

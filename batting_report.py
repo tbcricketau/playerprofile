@@ -913,8 +913,10 @@ def render_batting_report(batter_id: str, out_dir: str = "reports", group: str |
         since = _dt.date.fromisoformat(str(since)).isoformat()      # ValueError on a bad date
     if before is not None:
         before = _dt.date.fromisoformat(str(before)).isoformat()
-    raw_all = process_batting_rows(load_batter_deliveries(batter_id, fmt=fmt, level=level,
-                                                          source=source))
+    import fc_topup
+    with fc_topup.cutting(before):          # the cut before the first-class rule (10-12-2026)
+        raw_all = process_batting_rows(load_batter_deliveries(batter_id, fmt=fmt, level=level,
+                                                              source=source))
     if since:
         n_all = len(raw_all)
         raw_all = [r for r in raw_all if (r.get("match_date") or "") >= since]

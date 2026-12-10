@@ -39,6 +39,7 @@ shape nothing here is a stand-in for somebody else.
 import json
 import os
 from collections import Counter
+from contextlib import contextmanager
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLOOR = 300                      # domestic_topup.FLOOR, build_opponent_about.TEST_FLOOR: the full-profile floor
@@ -147,6 +148,21 @@ def cut_before(date):
     cut then left 237 Test balls and nothing else, where the rule gives 237 plus first-class."""
     global _BEFORE
     _BEFORE = date or None
+
+
+@contextmanager
+def cutting(date):
+    """`cut_before` for the loads inside a with-block, then back to what it was. For a builder that
+    takes `before` per call (build_batter_profile, render_batting_report, build_pack_extras' entries)
+    rather than once per process. No date leaves the process's cut as it is."""
+    global _BEFORE
+    prev = _BEFORE
+    if date:
+        _BEFORE = date
+    try:
+        yield
+    finally:
+        _BEFORE = prev
 
 
 def prepare(rows, role):
