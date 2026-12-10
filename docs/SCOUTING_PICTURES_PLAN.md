@@ -162,3 +162,31 @@ Next: task 8 Set Field Plans, 9 web reports, 10 retire the old pictures, 11 the 
 - **The field editor carries the card's view in**: its wheel opens on whatever the card's wheel
   shows (display, filters, a picked cell), can be changed there, and closing the editor leaves the
   card as it was.
+
+## Set Field Plans live (10-12-2026, task 8)
+
+Drafted on a local planner and shown to Tom, then built and deployed on his OK (atq 10-12).
+playerprofile `603a8b4`, playerpacks `f032c59`.
+
+- `hub_cards.js` `mount(root, opts)`: `band` (an element the pitch map and beehive move into, the
+  block then `split`), `state` (the view to open on) and `empty` (called when the ball file is
+  missing or unreadable). `root.hubCards.get()` returns the view (display, filters, picked cell).
+  With no options it draws as before, checked on a pack card and a Scouting card before the build.
+- `hub_pack.css`: `.bw.compact`, the phone's controls at any width (Filters button, one column),
+  and `.bw.split`. `build_hub_packs` writes `packs/cards.css`, the stylesheet from its round 3
+  section on, for pages that are not pack pages.
+- playerpacks `fieldplanner._with_pictures`: a planner page whose manifest names a `coach_slug`
+  loads `/packs/cards.css`, `/packs/cards.js` and sets `FP.balls` to `/packs/<slug>/balls/`. A
+  bundle without the two files leaves the page as it was.
+- `static/fields.js` `initPictures`: the card's fixed wheel images give way to a live wheel on Heat
+  map, a Pictures button opens a band under the card. Batter side reads
+  `bat_<batter>_<pack>.json`, bowler side `bowl_<bowler>_<hand>.json`. A card whose file is missing
+  gets its images back. `openEditor` mounts its own block, opening on the card's view.
+- The squad order script is versioned by its own hash (`script_version(name)`), call 9's third fault.
+- Box run `box_nz_fp.sh` (hub packs only, no data rebuilt): hand audit 2,378 reels on 312 pages,
+  vision gate 84 ball files and 15,471 clips, fieldplans 0 lost and 0 changed, 334 files sent.
+  Scouting's `coach/cards.js` is the previous script until the next coach build, which it does not
+  need.
+
+Next: task 9 web reports, 10 retire the old pictures (the planner's image builders now have no
+reader on a card with a ball file), 11 the India build.

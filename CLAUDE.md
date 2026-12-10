@@ -1610,6 +1610,11 @@ clean. `~/tmp/box_nz_v3up.sh` on the box is the build, gates, upload and copies 
   lines use Back of a length 9 to 12 and Short 12 to 15, the bowler "Short balls %" counts from 8 m
   over all balls, and the web report pitch maps use Hard 8 to 10 and Bouncer 10 and further. To be
   put on one set in the Scouting redesign.
+- **One picture script, four surfaces (10-12-2026)**: the pack cards, Bowling plans, Their bowlers
+  and Set Field Plans all run `hub_cards.js`. The planner loads it from `/packs/cards.js` with
+  `/packs/cards.css`, which `build_hub_packs` cuts from `hub_pack.css`'s round 3 section, so a
+  change to either reaches the planner only with a hub pack upload. Scouting carries its own copy
+  (`/coach/cards.js`, from `build_coach_site`). `docs/SCOUTING_PICTURES_PLAN.md` has the rest.
 
 ### The A-team first-class series was renamed in the warehouse (08-12-2026)
 
