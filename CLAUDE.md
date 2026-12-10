@@ -1575,8 +1575,9 @@ copies next, a store in Australia, and a top-up as the last step of every build.
 - **One token per store**: `PACKVISION_SAS_AU` on the laptop, which `viewcopies.token()` and the
   deploy prefer over the plain `PACKVISION_SAS` when the region is `au`. The plain one on the laptop
   is the South African store's.
-- ⚠ The store's read policy runs 90 days from 08-12-2026 (to about 08-03-2027). Extend it with
-  `viewcopies.ensure_policy` before then or every copy link stops.
+- ⚠ The store's read policy runs to **08-12-2027** (extended on 10-12-2026, Tom atq, from 90 days).
+  Extend it again with `viewcopies.ensure_policy(days)` before then or every copy link stops. The
+  links reference the policy and carry no expiry of their own, so extending it changes no page.
 - ⚠ The temporary machine runs Ubuntu's unattended upgrades, which restarted the worker once
   mid-run. It resumed with nothing lost, but a watcher that reads "service not active" as
   "finished" is wrong for a few seconds.
