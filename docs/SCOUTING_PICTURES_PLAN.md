@@ -204,6 +204,8 @@ playerprofile `94a6465`, playerpacks `b63062e`, box run `box_nz_pv.sh`: every ga
 
 ## The web report as the deep dive, Tom's calls (atq 10-12-2026, task 9 widened)
 
+**Scope: the coaches' web report only** (`coach/<slug>/web/<kind>_<id>.html`, `report_web.py`). Tom, 10-12: the player packs are not changing. A change to the shared picture script is checked on the player cards so they draw as before.
+
 Tom: the report links from Scouting and repeats the cards, so it should be the deep dive, at parity
 with the cards and with more to decide from. Checked against the code before asking: the web report
 already shows the coaches' notes on every tab. It lacks key fielders and spares, sweeps and ramps,
