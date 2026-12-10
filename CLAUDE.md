@@ -1460,7 +1460,8 @@ from the Scouting copy.
   CSS px, A4 landscape less 8 mm margins). It then zooms so the XI fits one page, between 0.75
   (about 6 pt, the floor) and 1.2 (a short XI prints larger). If only shrinking fits it, the notes
   try two columns inside each cell and keep them when that prints larger. "Likely XI" heads the XI
-  in print in place of the chips, and "Also in the squad" starts page 2. The print rules sit under
+  in print in place of the chips, and "Also in the squad" starts page 2. The photos stay, at 26 px
+  (Tom, after printing it on 10-12: there is room across the page). The print rules sit under
   `html.ps-print`, not `@media print`, so the script can measure them on screen first. The pack copy
   has no Print button, so it never gets `ps-print` and prints as before. Measured on New Zealand
   with the live notes: 3 pages became 2, right-arm pace's XI fits at zoom 0.995, left-arm pace's
