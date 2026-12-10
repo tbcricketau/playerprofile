@@ -225,6 +225,9 @@ def build(slug, only=None, bowlers=True, batters=True, before=None):
     # pictures read the record before its first Test, so the game just played does not fill them)
     if not before:
         before = (json.load(open(px, encoding="utf-8")).get("before") if os.path.exists(px) else None)
+    # the cut has to reach the loaders before the first-class rule counts Test balls (fc_topup)
+    import fc_topup
+    fc_topup.cut_before(before)
     print(f"{slug}: {len(their_bowlers)} bowlers, {len(their_batters)} batters, {fmt}, our types {', '.join(groups)}"
           + (f", record before {before}" if before else ""), flush=True)
     BOA._require_fairplay()          # probed with no credential every clip would read as missing

@@ -135,9 +135,26 @@ def no_footage(rows):
     return rows
 
 
+_BEFORE = None
+
+
+def cut_before(date):
+    """Cut every read in this process at `date` (ISO, every match on or after it dropped) BEFORE
+    the under-FLOOR rule counts Test balls. A builder that cuts its record (`--before`) must call
+    this: cutting after the load is too late, since the rule has already chosen Tests alone or
+    Tests with first-class on the uncut count. Found 10-12-2026: Perth's Test balls took Rachin
+    Ravindra to 311 Test balls to left-handers, the loader dropped his first-class balls, and the
+    cut then left 237 Test balls and nothing else, where the rule gives 237 plus first-class."""
+    global _BEFORE
+    _BEFORE = date or None
+
+
 def prepare(rows, role):
-    """What a loader does to the rows it read at LEVEL: stamp, keep one copy of a match, take the
-    footage off the first-class rows, apply the under-FLOOR rule at the finest grain."""
+    """What a loader does to the rows it read at LEVEL: cut at the process's date if one is set,
+    stamp, keep one copy of a match, take the footage off the first-class rows, apply the
+    under-FLOOR rule at the finest grain."""
+    if _BEFORE:
+        rows = [r for r in rows if (r.get("match_date") or "") < _BEFORE]
     return fine(no_footage(one_copy(mark(rows))), role)
 
 
