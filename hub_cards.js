@@ -162,6 +162,12 @@
     if (["any", "over", "round"].includes(S0.ang)) ang = S0.ang;
     if (["all", "2", "5"].includes(S0.per)) per = S0.per;
     if (S0.zone && S0.zone.pic) zone = Object.assign({}, S0.zone);
+    /* What a heat-map cell shows, on a block that asks for it (data-measures, the web report: Tom, atq
+       11-12-2026). Share of the balls, as on the cards, or a batting measure of the legal balls pitched
+       there: BPD, average, false shots. The cards carry no switch and show the share. */
+    const MEAS = root.dataset.measures === "1";
+    let meas = MEAS && ["share", "bpd", "avg", "fs"].includes(S0.meas) ? S0.meas : "share";
+    const MEAS_NAME = { share: "Share", bpd: "BPD", avg: "Average", fs: "False shots" }, MINC = 20;
     const sel = new Set();      // several balls can be picked and watched together
     const since = y => new Date(TODAY.getFullYear() - y, TODAY.getMonth(), TODAY.getDate());
     const when = b => { const [d, m, y] = String(b.d || "").split("-").map(Number); return new Date(y || 1900, (m || 1) - 1, d || 1); };
@@ -180,7 +186,7 @@
     const setZone = z => { zone = zone && zone.key === z.key ? null : z; draw(); };
 
     root.innerHTML = `<div class="row"><div class="lbl">${C.title}</div></div>
-      <div class="ctl">${fams.length > 1 ? '<div class="sg fam" data-k="fam"></div>' : ""}<div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
+      <div class="ctl">${fams.length > 1 ? '<div class="sg fam" data-k="fam"></div>' : ""}<div class="sg disp" data-k="disp"></div>${MEAS ? '<div class="sg meas" data-k="meas"></div>' : ""}<button type="button" class="fbtn" data-k="fbtn"></button>
         <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
       <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 ${FAR + 2.3}"></svg></div>
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
@@ -194,7 +200,7 @@
       opts.band.innerHTML = ""; opts.band.appendChild(g);
       root.classList.add("split");
     }
-    root.hubCards = { get: () => ({ disp, view, ang, per, zone: zone ? Object.assign({}, zone) : null }) };
+    root.hubCards = { get: () => ({ disp, view, ang, per, meas, zone: zone ? Object.assign({}, zone) : null }) };
     // balls that share a spot are one mark with a count: a click takes every ball there, or lets them all go
     const pickAll = list => { const all = list.every(b => sel.has(b.i)); list.forEach(b => all ? sel.delete(b.i) : sel.add(b.i)); draw(); };
     const pick = b => pickAll([b]);
@@ -202,8 +208,11 @@
     const colourOf = b => view === "wkt" ? DC[kind(b)] : view === "swp" ? SWC[b.sw] : b.w ? COL.w : b.r >= 6 ? COL[6] : b.r >= 4 ? COL[4] : b.r > 0 ? COL.run : COL.dot;
     const what = ballWhat;
     ["pm", "bh"].forEach(id => $(id).addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-i]"); if (t && byI.has(t.dataset.i)) pick(byI.get(t.dataset.i)); }));
+    // a ball with no vision is hollow, ringed in its colour. A white one (1 to 3) is ringed grey, as the
+    // legend draws it: ringed in white it vanished on the pitch (Tom, 11-12-2026)
+    const ring = c => c === COL.run ? "#8a968f" : c;
     function dot(svg, x, y, r, b, colour) {
-      const c = el("circle", { cx: x, cy: y, r, fill: b.u ? colour : "#fff", stroke: b.u ? (colour === COL.run ? "#6f7d75" : "#fff") : colour, "stroke-width": b.u ? 1 : 2,
+      const c = el("circle", { cx: x, cy: y, r, fill: b.u ? colour : "#fff", stroke: b.u ? (colour === COL.run ? "#6f7d75" : "#fff") : ring(colour), "stroke-width": b.u ? 1 : 2,
         "vector-effect": "non-scaling-stroke", class: "ball" + (sel.has(b.i) ? " sel" : "") });
       c.appendChild(el("title", {}, what(b) + " · " + b.d + (b.u ? "" : " · no vision")));
       c.addEventListener("click", () => pick(b)); svg.appendChild(c);
@@ -223,7 +232,7 @@
       g.forEach(bs => { const x = bs.reduce((t, b) => t + fx(b), 0) / bs.length, y = bs.reduce((t, b) => t + fy(b), 0) / bs.length;
         if (bs.length === 1) return dot(svg, x, y, small, bs[0], colourOf(bs[0]));
         const top = bs.slice().sort((p, q) => rank(q) - rank(p))[0], film = bs.some(b => b.u), R = small * 1.45, col = colourOf(top), pale = col === COL.run;
-        const c = el("circle", { cx: x, cy: y, r: R, fill: film ? col : "#fff", stroke: film ? (pale ? "#6f7d75" : "#fff") : col, "stroke-width": film ? 1 : 2, "vector-effect": "non-scaling-stroke",
+        const c = el("circle", { cx: x, cy: y, r: R, fill: film ? col : "#fff", stroke: film ? (pale ? "#6f7d75" : "#fff") : ring(col), "stroke-width": film ? 1 : 2, "vector-effect": "non-scaling-stroke",
           class: "ball" + (bs.every(b => sel.has(b.i)) ? " sel" : "") });
         c.appendChild(el("title", {}, bs.length + " balls at this spot"));
         c.addEventListener("click", () => pickAll(bs)); svg.appendChild(c);
@@ -231,16 +240,37 @@
     }
     const outline = (svg, x, y, w, h) => svg.appendChild(el("rect", { x, y, width: w, height: h, fill: "none", stroke: GOLD, "stroke-width": 3.5, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
     // the cells are drawn first and their figures returned, so the caller can put the stumps under the figures
+    // a cell's measure from its legal balls: null under MINC balls, or with nothing to divide by
+    function measure(bs) {
+      if (bs.length < MINC) return null;
+      const outs = bs.filter(b => b.w).length, runs = bs.reduce((t, b) => t + b.r, 0), q = bs.filter(b => b.q).length;
+      if (meas === "bpd") return outs ? bs.length / outs : null;
+      if (meas === "avg") return outs ? runs / outs : null;
+      return q >= MINC ? 100 * bs.filter(b => b.fs).length / q : null;
+    }
+    const measText = v => meas === "fs" ? Math.round(v) + "%" : String(Math.round(v));
     function cells(svg, pic, list, xs, ys, fx, fy, flipY, fs, name) {
-      const n = list.length || 1; let mx = 0; const g = [], txt = [];
+      // with a measure: the legal tracked balls, through the over or round and period filters, and a
+      // cell picked on another picture. The view switch is a share's, not a measure's
+      const byMeas = meas !== "share";
+      const src = byMeas ? (zone && zone.pic !== pic ? legal.filter(zoneTest(zone)) : legal).filter(b => b.t) : list;
+      const n = src.length || 1; let mx = 0; const g = [], txt = [];
       ys.forEach((yr, j) => xs.forEach((xr, i) => { const [x0, x1] = xr, [y0, y1] = yr;
-        const c = list.filter(b => fx(b) >= x0 && fx(b) < x1 && fy(b) >= y0 && fy(b) < y1).length; mx = Math.max(mx, c); g.push([x0, x1, y0, y1, c, i, j]); }));
-      g.forEach(([x0, x1, y0, y1, c, i, j]) => { const t = c / (mx || 1), Y = flipY ? -y1 : y0, key = pic + i + "-" + j;
-        const r = el("rect", { x: x0, y: Y, width: x1 - x0, height: y1 - y0, fill: mix(.06 + .94 * t), stroke: "#fff", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", class: "cell" });
-        r.appendChild(el("title", {}, name(i, j) + " · " + c.toLocaleString() + (c === 1 ? " ball" : " balls")));
+        const bs = src.filter(b => fx(b) >= x0 && fx(b) < x1 && fy(b) >= y0 && fy(b) < y1), c = bs.length;
+        mx = Math.max(mx, c); g.push([x0, x1, y0, y1, c, i, j, byMeas ? measure(bs) : null, bs]); }));
+      // a measure's shade runs from the batter's best cell to their worst: darker is lower BPD or
+      // average, or more false shots
+      const vals = g.map(c => c[7]).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals);
+      const shade = v => v == null ? 0 : hi === lo ? .6 : meas === "fs" ? (v - lo) / (hi - lo) : (hi - v) / (hi - lo);
+      g.forEach(([x0, x1, y0, y1, c, i, j, v, bs]) => { const t = byMeas ? shade(v) : c / (mx || 1), Y = flipY ? -y1 : y0, key = pic + i + "-" + j;
+        const r = el("rect", { x: x0, y: Y, width: x1 - x0, height: y1 - y0, fill: byMeas && v == null ? mix(.02) : mix(.06 + .94 * t), stroke: "#fff", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", class: "cell" });
+        const tip = byMeas ? `${c.toLocaleString()} ${c === 1 ? "ball" : "balls"}, ${bs.filter(b => b.w).length} out` + (v == null ? (c < MINC ? `, under ${MINC} balls` : "") : `, ${MEAS_NAME[meas]} ${measText(v)}`)
+          : c.toLocaleString() + (c === 1 ? " ball" : " balls");
+        r.appendChild(el("title", {}, name(i, j) + " · " + tip));
         r.addEventListener("click", () => setZone({ pic, key, x0, x1, y0, y1, label: name(i, j) })); svg.appendChild(r);
-        if (c) txt.push(el("text", { x: (x0 + x1) / 2, y: Y + (y1 - y0) / 2 + fs * .35, "font-size": fs, "text-anchor": "middle", "font-weight": 700, fill: t > .55 ? "#fff" : "#122219",
-          stroke: t > .55 ? "none" : "rgba(255,255,255,.75)", "stroke-width": fs * .18, "paint-order": "stroke", "pointer-events": "none" }, Math.round(100 * c / n) + "%")); });
+        const label = byMeas ? (v == null ? null : measText(v)) : (c ? Math.round(100 * c / n) + "%" : null);
+        if (label) txt.push(el("text", { x: (x0 + x1) / 2, y: Y + (y1 - y0) / 2 + fs * .35, "font-size": fs, "text-anchor": "middle", "font-weight": 700, fill: t > .55 ? "#fff" : "#122219",
+          stroke: t > .55 ? "none" : "rgba(255,255,255,.75)", "stroke-width": fs * .18, "paint-order": "stroke", "pointer-events": "none" }, label)); });
       return txt;
     }
     const pmName = (i, j) => LEN[j][2] + ", " + LINEK[i][2].toLowerCase();
@@ -341,6 +371,10 @@
           g.appendChild(b); });
       }
       row("disp", [["balls", "Balls"], ["heat", "Heat map"]], disp, k => { disp = k; });
+      if (MEAS) {
+        row("meas", Object.keys(MEAS_NAME).map(k => [k, MEAS_NAME[k]]), meas, k => { meas = k; });
+        $("meas").hidden = disp !== "heat";
+      }
       const V = [["all", "All balls", legal.length], ["bdy", "Boundaries", bd.length], ["wkt", C.wk, wk.length]].concat(C.sweeps ? [["swp", "Sweeps", sw.length]] : []);
       row("views", V, view, k => { view = k; });
       const A = [["any", "Over and round"], ["over", "Over"], ["round", "Round"]], PR = [["2", "Last 2 years"], ["5", "Last 5 years"], ["all", "All"]];
@@ -370,7 +404,8 @@
       const dense = shown.filter(b => b.t).length > DENSE;
       const tail = (dense ? "<span>Paler is no vision</span>" : '<span><i class="h"></i>No vision</span><span>A number is that many balls at one spot</span>') + "<span>Click balls to select them, then watch them together</span>";
       const present = DK.filter(([k]) => shown.some(b => kind(b) === k));
-      leg.innerHTML = heat ? "<span>Darker is more</span><span>Click a cell or a wheel area to see its balls in the other pictures</span>"
+      const measWords = { bpd: "Darker is out more often (fewer balls per dismissal)", avg: "Darker is a lower average", fs: "Darker is more false shots" };
+      leg.innerHTML = heat ? `<span>${meas === "share" ? "Darker is more" : measWords[meas] + ". A blank cell has under " + MINC + " balls or no dismissal"}</span><span>Click a cell or a wheel area to see its balls in the other pictures</span>`
         : (view === "wkt" ? present.map(([k, n, c]) => sw1(c, n + " " + shown.filter(b => kind(b) === k).length)).join("")
           : view === "swp" ? Object.keys(SWN).filter(k => shown.some(b => b.sw === k)).map(k => sw1(SWC[k], SWN[k])).join("")
           : view === "bdy" ? sw1(COL[4], "Four") + sw1(COL[6], "Six")
@@ -382,7 +417,8 @@
         : `${F.length.toLocaleString()} ${vName.toLowerCase()}`;
       cap.textContent = `${whatSet}${scopeWords ? ", " + scopeWords : ""}. ${zone ? shown.length.toLocaleString() + " in " + zone.label + ". " : ""}`
         + `${trk.toLocaleString()} with ball tracking are on the pitch map and beehive, ${film.toLocaleString()} have vision. `
-        + (heat ? "Each cell is its share of the tracked balls shown. " : "") + (view === "wkt" && !heat ? "Bowled and LBW have no mark on the wheel. " : "") + offSide + fcNote;
+        + (heat ? (meas === "share" ? "Each cell is its share of the tracked balls shown. "
+          : `Each cell on the pitch map and beehive is the ${meas === "bpd" ? "BPD (balls per dismissal)" : meas === "avg" ? "batting average" : "false-shot rate"} of the legal tracked balls there, over or round and period as set. The wheel shows runs by area. `) : "") + (view === "wkt" && !heat ? "Bowled and LBW have no mark on the wheel. " : "") + offSide + fcNote;
       const picked = B.filter(x => sel.has(x.i)), seen = picked.filter(x => x.u).length, none = picked.length - seen;
       now.hidden = !picked.length;
       if (picked.length) {

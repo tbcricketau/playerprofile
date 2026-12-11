@@ -145,7 +145,8 @@ table.t.grid td:first-child { min-width:0 }
   .pcts { grid-template-columns:1fr 1fr }
   .zc { grid-template-columns:repeat(3,1fr) }
   .zc.two-up { grid-template-columns:1fr 1fr }
-  .notes2 { grid-template-columns:1fr 1fr }
+  /* one box spans the width, two or more share it (Tom, 11-12-2026: a lone box left half the row empty) */
+  .notes2 { grid-template-columns:repeat(auto-fit,minmax(340px,1fr)) }
   .ftiles { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)) }
   .angle { gap:24px }
 }
@@ -158,9 +159,10 @@ table.t.grid td:first-child { min-width:0 }
 }
 
 /* ── the deep dive (Tom, atq 10-12-2026) ─────────────────────────────────────────────────── */
-/* pitch visuals: the cards' block. A bowler's All tab shows each hand's beside the other */
-.pvs { display:grid; grid-template-columns:minmax(0,1fr); gap:24px }
-@media (min-width:1100px) { .pvs.two-pv { grid-template-columns:minmax(0,1fr) minmax(0,1fr) } }
+/* pitch visuals: the cards' block at the cards' size (.bw.wide, hub_pack.css). A bowler's All tab shows each
+   hand's block one under the other, never the hands on one pitch map */
+.pvs { display:grid; grid-template-columns:minmax(0,1fr); gap:28px }
+.pvs.two-pv > .bw + .bw { border-top:1px solid var(--line); padding-top:20px }
 .pvs .bw { min-width:0 }
 /* a table row plays its own balls: a play mark before the row's label */
 table.t td .wbtn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; min-height:0;

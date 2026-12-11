@@ -273,6 +273,7 @@ details.archive:not(:has(a.tile)) { display:none }
                     border:1px solid rgba(13,59,42,.3); border-radius:4px; padding:6px 10px; min-height:0; width:auto; cursor:pointer }
 .bw .ctl { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:stretch }
 .bw .sg { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border:1px solid var(--accent); border-radius:6px; overflow:hidden; background:#fff }
+.bw .sg[hidden] { display:none }
 .hp .bw .sg button { font:600 13px/1.15 var(--font-b); letter-spacing:0; text-transform:none; color:var(--accent); background:#fff; border:0;
   border-left:1px solid rgba(13,91,59,.3); border-radius:0; padding:7px 12px; min-height:44px; min-width:0; width:auto; cursor:pointer;
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; white-space:nowrap }
@@ -319,14 +320,16 @@ details.archive:not(:has(a.tile)) { display:none }
   .pc.v3 { grid-template-areas:"hd hd" "notes notes" "plan nums" "pband pband" }
   .pc.v3 > .cn { grid-area:notes }
   .pc.v3 .pband { display:block; grid-area:pband; border-top:1px solid var(--line); padding-top:16px }
-  .pc.v3 .bw .gr { grid-template-columns:minmax(0,.66fr) minmax(0,1fr) minmax(0,.9fr); align-items:start }
-  .pc.v3 .bw .ww { grid-column:auto }
-  .pc.v3 .bw .ww svg { max-width:none }
+  /* `.bw.wide`: the same layout on any page, the web report's included (Tom, 11-12-2026: the three
+     surfaces must match), so one set of rules draws the pictures at one size everywhere */
+  .pc.v3 .bw .gr, .bw.wide .gr { grid-template-columns:minmax(0,.66fr) minmax(0,1fr) minmax(0,.9fr); align-items:start }
+  .pc.v3 .bw .ww, .bw.wide .ww { grid-column:auto }
+  .pc.v3 .bw .ww svg, .bw.wide .ww svg { max-width:none }
   /* round 4 (Tom, 09-12-2026): the display switch and every filter on one row */
-  .pc.v3 .bw .ctl { flex-wrap:nowrap; gap:8px }
-  .pc.v3 .bw .ctl .sg { flex:1 1 auto }
-  .hp .pc.v3 .bw .sg button { padding:7px 6px; font-size:12.5px }
-  .hp .pc.v3 .bw .sg.disp button { padding:7px 10px }
+  .pc.v3 .bw .ctl, .bw.wide .ctl { flex-wrap:nowrap; gap:8px }
+  .pc.v3 .bw .ctl .sg, .bw.wide .ctl .sg { flex:1 1 auto }
+  .hp .pc.v3 .bw .sg button, .hp .bw.wide .sg button { padding:7px 6px; font-size:12.5px }
+  .hp .pc.v3 .bw .sg.disp button, .hp .bw.wide .sg.disp button { padding:7px 10px }
   /* the figures in one row however many there are (ramps sit in it), the reels two across */
   .pc.v3 .figs { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr) }
   .pc.v3 .reels { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }

@@ -1090,8 +1090,11 @@ def _pv_block(src, only, title, of, wk, runs, spin=False, sweeps=False):
     """One pitch visuals block: hub_cards.js draws it from the page's ball file, `only` picking the
     tab's part ({"g": type}, {"h": hand}, {"all": 1}, or a hand within the whole record)."""
     import json as _j
-    return (f"<div class='bw pvb' data-src='{E(src)}' data-only='{E(_j.dumps(only))}' data-title='{E(title)}' "
-            f"data-of='{E(of)}' data-wk='{E(wk)}' data-runs='{E(runs)}'" + (" data-spin='1'" if spin else "")
+    # `wide`: the cards' one-row layout and size (hub_pack.css), so the report matches Scouting and the
+    # packs. `data-measures`: the heat map's cells can show BPD, average or false shots as well as the
+    # share (Tom, atq 11-12-2026: Line, length and pace drawn as the cards draw)
+    return (f"<div class='bw wide pvb' data-src='{E(src)}' data-only='{E(_j.dumps(only))}' data-title='{E(title)}' "
+            f"data-of='{E(of)}' data-wk='{E(wk)}' data-runs='{E(runs)}' data-measures='1'" + (" data-spin='1'" if spin else "")
             + (" data-sweeps='1'" if sweeps else "") + "></div>")
 
 
@@ -1379,7 +1382,7 @@ def _line_length(key, P, ctx, isg, against):
     # and never the other is the point (Duckett's six in ODIs all came from spin)
     sets = ([("pace", [r for r in legal if r.get("vs_pace")]), ("spin", [r for r in legal if not r.get("vs_pace")])]
             if key == "all" else [(against, rows)])
-    trs, his, notes = [], [], []
+    trs, his, notes, ws = [], [], [], []
     for word, rs in sets:
         hit = [r for r in rs if _hits_stumps(r) is True]
         miss = [r for r in rs if _hits_stumps(r) is False]
@@ -1394,17 +1397,17 @@ def _line_length(key, P, ctx, isg, against):
         elif _bpd(b):
             his.append(len(trs) + 1)
         trs += [_bat_row(f"{pre}hitting", a), _bat_row(f"{pre}missing", b)]
+        fam = {"fm": "p" if word == "pace" else "s"} if key == "all" else {}
+        ws += [dict(fam, hs="y"), dict(fam, hs="n")]
         outs = (f"{bm} of the {a['outs']} dismissals off them bowled or LBW" if a["outs"]
                 else "no dismissals off them")
         notes.append(f"v {word}, {len(hit) / tracked * 100:.0f}% of {tracked:,} tracked balls were hitting the stumps, {outs}")
     if trs:
-        import report_visuals as RV
-        tab = (table(["Stumps"] + _BAT_HEADS, trs, hi=his)
-               + f"<p class='note'>{'. '.join(_cap(n) for n in notes)}. Hitting = through the stumps' width and under the bails "
-                 "at the stumps, from ball tracking. The shaded row in each pair has the lower BPD.</p>")
-        pic = RV.stumps_view([(f"v {w}", rs) for w, rs in sets], bool(P.get("is_lhb")))
-        blocks.append(panes(["Chart", "Table"], [pic, tab], "Hitting the stumps") if pic
-                      else label("Hitting the stumps") + tab)
+        # the stumps chart went (Tom, atq 11-12-2026): the beehive in Pitch visuals draws these balls,
+        # and its Heat map shows BPD, average or false shots by where they passed the stumps
+        blocks.append(label("Hitting the stumps") + table(["Stumps"] + _BAT_HEADS, trs, hi=his, w=ws)
+                      + f"<p class='note'>{'. '.join(_cap(n) for n in notes)}. Hitting = through the stumps' width and under the bails "
+                        "at the stumps, from ball tracking. The shaded row in each pair has the lower BPD.</p>")
     # length x pitching line
     lengths = [d["bucket"] for d in (P.get("dims") or {}).get("length") or []]
     lines = [d["bucket"] for d in (P.get("dims") or {}).get("line") or []]
@@ -1433,13 +1436,13 @@ def _line_length(key, P, ctx, isg, against):
                 sub = f"avg {_n(s.get('avg'), 0)} · {s['balls']} balls" if s["outs"] else f"{s['balls']} balls"
                 tds += f"<td{cls}><b>{f'BPD {_bpd(s):.0f}' if s['outs'] else 'no outs'}</b><small>{sub}</small></td>"
             body += f"<tr><th>{E(_cap(str(BR._blabel(lb, 'length_band', isg)).lower()))}</th>{tds}</tr>"
-        import report_visuals as RV
-        tab = (f"<div class='tw'><table class='t grid'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
-               + "<p class='note'>BPD (balls per dismissal), then the average and the balls, on 20 balls or more. "
-                 "The shaded cell has the lowest BPD on two dismissals or more.</p>")
-        pic = RV.danger_map(rows, bool(P.get("is_lhb")), isg)
-        title = f"By length and pitching line · v {against}"
-        grid = panes(["Chart", "Table"], [pic, tab], title) if pic else label(title) + tab
+        # the BPD map went (Tom, atq 11-12-2026): Pitch visuals' pitch map in Heat map shows BPD, average
+        # or false shots for each cell, drawn as Scouting and the packs draw it
+        grid = (label(f"By length and pitching line · v {against}")
+                + f"<div class='tw'><table class='t grid'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
+                + "<p class='note'>BPD (balls per dismissal), then the average and the balls, on 20 balls or more. "
+                  "The shaded cell has the lowest BPD on two dismissals or more. The pitch map in Pitch visuals, in Heat "
+                  "map, shows BPD, average or false shots for each cell on its own length bands.</p>")
     # the slower ball (pace)
     if not isg:
         ref = _off_pace(ctx.get("fmt", "Test"))
@@ -1822,6 +1825,14 @@ def _keep(d):
     return {k: v for k, v in d.items() if v not in (None, "", False)}
 
 
+def _shot_flags(r):
+    """A ball's shot quality for the heat map's false-shot measure (`q` recorded, `fs` false), and
+    whether it was hitting the stumps (`hs` "y" or "n", none untracked) for the stumps table's rows."""
+    h = _hits_stumps(r)
+    return {"q": 1 if r.get("has_shot_q") else None, "fs": 1 if r.get("is_false_shot") else None,
+            "hs": None if h is None else ("y" if h else "n")}
+
+
 def _ball_file(rows, extra, head, sweeps):
     """(file dict, clip count): the rows as card balls, oldest first, each with `extra(row)`."""
     import build_card_balls as BCB
@@ -1856,7 +1867,7 @@ def bat_ball_file(pid, Pb, before=None):
                 "fm": "p" if r.get("vs_pace") else "s" if r.get("vs_spin") else None,
                 "lb": r.get("length_band"), "lr": r.get("line_region"), "sd": r.get("seam_dir"), "spb": r.get("speed_band"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
-                "sp": round(sp) if sp else None}
+                "sp": round(sp) if sp else None, **_shot_flags(r)}
     P = Pb["All"]
     counts = {g: sum(1 for r in rows if g_of.get(id(r)) == g and r.get("is_legal")) for g, _l in BAT_GROUPS}
     head = {"kind": "batter", "id": str(pid), "name": P.get("name"), "format": P.get("fmt") or "Test",
@@ -1880,7 +1891,8 @@ def bowl_ball_file(bid, Ps, before=None):
         sp = r.get("ball_speed_n")
         return {"h": h_of.get(id(r)) or ("lhb" if r.get("is_lhb") else "rhb"), "na": 0 if id(r) in in_all else 1,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
-                "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3")}
+                "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
+                **_shot_flags(r)}
     P = Ps["All"]
     head = {"kind": "bowler", "id": str(bid), "name": P.get("name"), "format": "Test", "spin": bool(P.get("is_spin")),
             "before": before, "hands": {h.lower(): Ps[h].get("n_balls") for h in ("RHB", "LHB") if Ps.get(h)}}

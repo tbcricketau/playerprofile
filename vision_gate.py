@@ -375,7 +375,12 @@ def collect_coach(root, slug, run):
                 # the tab's pitch visuals (11-12-2026): drawn from the page's own ball file, the tab's part
                 # of it and no wider. A type tab shows that type, a hand tab that hand, the All tab the
                 # whole record (a bowler's as one block per hand)
-                for bsrc, only in re.findall(r"<div class='bw pvb' data-src='([^']+)' data-only='([^']+)'", html_):
+                # the class carries the layout too (`bw wide pvb`), so it is matched by its last word: a
+                # pattern on the exact class would stop matching and check nothing
+                blocks_ = re.findall(r"<div class='bw[^']*\bpvb' data-src='([^']+)' data-only='([^']+)'", html_)
+                if "pvb" in html_ and not blocks_:
+                    run.fail("web report", r, f"tab {scope}", "", "PICTURES-SCOPE", 0, 0, "pitch visuals this gate could not read")
+                for bsrc, only in blocks_:
                     own = f"balls/{'bat' if kind == 'batting' else 'bowl'}_{pid}.json"
                     try:
                         o = json.loads(html.unescape(only))
