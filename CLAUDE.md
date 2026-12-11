@@ -1968,6 +1968,27 @@ the open points: `docs/PLAYER_PACK_REDESIGN.md` § "The web reports".
 - **Locally**, serve `coach_build` with `PACKS_DIR`, `PACKS_CACHE_MB=0` and `FIELDPLANNER_DEV_USER=coach`.
   Until 12-10 the app's gzip cache was keyed on the path alone, so a rebuilt page reached a browser
   in its old form while curl saw the new one.
+- **The deep dive, parity step (Tom, atq 10-12-2026, built 11-12)**: the coaches' report only, never the
+  player packs. Calls and order in `docs/SCOUTING_PICTURES_PLAN.md` § The web report as the deep dive.
+  - **One ball file a player**, `web/balls/<bat|bowl>_<pid>.json` (`bat_ball_file`, `bowl_ball_file`),
+    written from the page's own profiles, so a picture, a table row and its play mark count the same
+    balls. Each ball says which tab holds it (`g` a batter's type, `h` a bowler's hand, `na` not in All:
+    a first-class ball the whole record's 300-ball rule leaves out) and carries the tables' buckets
+    (`lb`, `lr`, `sd`, `spb`, `sf`, `ho`, `bt`, `fm`, `ov`, `bp`). Proven on Latham and Henry: every
+    table count matched the file. Latham's is 2.2 MB, 236 KB gzipped.
+  - **Pitch visuals on every tab** (`_pv_sec`): the cards' `hub_cards.js` (served as `/coach/cards.js`),
+    `data-only` picking the tab's part. A batter's All tab gets a Pace | Spin switch, a bowler's All tab
+    one block a hand side by side. The dismissal and wicket pictures, scoring wheels and over and round
+    maps are gone (`_bat_wicket_pics`, `_bat_wheel`, `wicket_pics`, `_angle_block` are no longer called).
+  - **A play mark before each table row's label** (`table(w=…)`, `report_web.js`): the row's balls with
+    vision, newest 40. In the label, not a column: a last column ran off the narrow tables.
+  - `--before` cuts every record inside the loaders (`fc_topup.cutting`). New Zealand builds pass
+    `--before 2026-12-09` for the whole series. `--out` writes a draft elsewhere.
+  - Tabs follow our squad's types (`build_pack_extras._our_groups`), left-arm wrist spin included.
+  - `vision_gate` holds each ball file's clips to the ball's own type or hand, a tab's pitch visuals to
+    the tab's part of the page's own file (`PICTURES-SCOPE`), and Front on as hand-supplied.
+  - A cell's wrapping text is `<span class='wr'>`. It was `wrap`, the hub's page container, whose padding
+    made every Ball types row several lines tall on the live pages.
 
 ### A short Test record reads first-class cricket, section by section (fc_topup, Tom 01-12-2026)
 

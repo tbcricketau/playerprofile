@@ -259,3 +259,21 @@ India build (call 8).
 - **The three other builders that cut were fixed before any rebuild** (atq 10-12): `fc_topup.cutting`
   in `build_batter_profile`, `render_batting_report` and `build_pack_extras`. The report parity
   build gives `report_web` the same cut.
+
+## The deep dive, parity built (11-12-2026)
+
+Drafted on Latham and Henry on the `report-deep-dive` branch, shown to Tom, then built for the series
+on his OK (atq 11-12: build the series and upload). Box runs `box_rw_draft.sh` (the draft, into
+`~/tmp/draft_rw`) and `box_nz_rw.sh` (the series, `--before 2026-12-09`, the old pages in
+`~/tmp/before_rw`). What it is: playerprofile `CLAUDE.md` § The web reports, "The deep dive, parity step".
+
+- Pitch visuals on every tab, a play mark on each table row, sweeps and ramps, key fielders, the swing
+  split, Boundaries and Front on, the left-arm wrist spin tab, and the Ball types rows one line again.
+- Checked on the draft: every table count matched the ball file (Latham's lengths 2,012 · 3,614 · 688
+  · 61, Henry's new ball 2,946 and old 3,687), a play mark opens the player, Pace | Spin redraws on the
+  spin bands, vision gate clean (101 reels, 4,324 clips).
+- Not in this step: play marks on the Ball types rows and the Threat cards (their buckets are not on
+  the balls), dot balls carry no clip (as on the cards).
+
+Next: consolidation (each scouting line and figure on a Scouting card links to its report section),
+then the new sections drafted on Latham and Henry.
