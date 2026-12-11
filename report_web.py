@@ -514,27 +514,31 @@ _FIELD_NAME = {"Bouncer plan": "Bouncer"}
 
 
 def _zone_cards(P):
+    """The Threat cards. Each plays its own balls (Tom, atq 11-12-2026): the cell, line or length it
+    names, by the zone tags on the ball file (`lz`, `nz`, bowl_ball_file), the zones the card uses."""
+    import json as _j
     out = []
     w, r = P.get("wkt_zone"), P.get("run_zone")
     if w:
         out.append(("w", "Most wickets", _zone(w["length"], w["line"]),
-                    f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)"))
+                    f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)", {"lz": w["line"], "nz": w["length"]}))
     if r:
         out.append(("", "Most runs", _zone(r["length"], r["line"]),
-                    f"{int(r['value']):,} of {int(r['total']):,} ({r['share'] * 100:.0f}%)"))
+                    f"{int(r['value']):,} of {int(r['total']):,} ({r['share'] * 100:.0f}%)", {"lz": r["line"], "nz": r["length"]}))
     if P.get("danger_cell"):
         d = P["danger_cell"]
-        out.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d)))
+        out.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d), {"lz": d["line"], "nz": d["length"]}))
     if P.get("danger_line"):
         d = P["danger_line"]
         from profile import _LINE_PHRASE
-        out.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), _rate_line(d)))
+        out.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), _rate_line(d), {"lz": d["line"]}))
     if P.get("danger_length"):
         d = P["danger_length"]
-        out.append(("w", "Danger length", _cap(_len_word(d["length"])), _rate_line(d)))
+        out.append(("w", "Danger length", _cap(_len_word(d["length"])), _rate_line(d), {"nz": d["length"]}))
     return "<div class='zc two-up'>" + "".join(
-        f"<div class='z {c}'><div class='k'>{E(k)}</div><div class='v'>{E(v)}</div><div class='s'>{E(s)}</div></div>"
-        for c, k, v, s in out) + "</div>" if out else ""
+        f"<div class='z {c}' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>{E(k)}</div><div class='v'>{E(v)}</div>"
+        f"<div class='s'>{E(s)}</div></div>"
+        for c, k, v, s, f in out) + "</div>" if out else ""
 
 
 def _how_out(P):
@@ -803,9 +807,11 @@ def _bowler_scope(key, P, Ps, ctx):
         desc = R._ball_type_desc(bt["stock"], P["is_spin"], R._swing_cell_word(sv) if sv else None, hand=P["filters"]["hand"])
         stock = (f"<p class='lead'><b>Stock ball:</b> {E(desc)}, {bt['stock']['pct']:.0f}% of balls"
                  + (f" at {bt['stock']['econ']:.2f} an over" if bt['stock'].get("econ") is not None else "") + ".</p>")
+    # each ball type plays its own balls: classify_balls tags each row (band, region), the file carries it
+    bty = [f"{t['band']}|{t['region']}" for t in (bt.get("types") or [])[:len(btr)]]
     tb = table(["Pitch length and line", "Movement", "Balls", "Economy", "Wkts", "Beaten"],
                [[E(_cap(r["phrase"])), f"<span class='wr'>{E(r['move'])}</span>", r["pct"], r["econ"], r["wkts"], r["beat"]] for r in btr],
-               hi=0) if btr else ""
+               hi=0, w=[{"bty": k} for k in bty]) if btr else ""
     ba = R._ball_age_data(P) or {}
     age = []
     raw_age = P.get("ball_age") or {}
@@ -1836,12 +1842,19 @@ def _shot_flags(r):
 def _ball_file(rows, extra, head, sweeps):
     """(file dict, clip count): the rows as card balls, oldest first, each with `extra(row)`."""
     import build_card_balls as BCB
+    import c21_source
+    from cricket_core.video import clip_stem
     rows = sorted(rows, key=lambda r: (str(r.get("match_date") or ""), str(r.get("delivery_id") or "")))
     balls, refs = BCB._balls(rows, sweeps=sweeps)       # sorts on the same key, so the order holds
-    for b, r in zip(balls, rows):
+    for i, (b, r) in enumerate(zip(balls, rows)):
         b.update(_keep(extra(r)))
         if r.get("fc") == "1":
             b["fc"] = 1
+        # the report plays false shots too (Tom, atq 11-12-2026): an edge or a play and miss carries its
+        # clip, so a row or a picked cell plays the balls behind its false-shot figure. The cards do not
+        elif refs[i] is None and r.get("is_false_shot"):
+            refs[i] = c21_source.clip_ref(r, clip_stem(r.get("season"), r.get("gender_id"), r.get("match_length_id"),
+                                                       r.get("match_id"), r.get("video_file_name")))
     n = BCB._attach(balls, refs)
     for i, b in enumerate(balls):
         b["i"] = i
@@ -1887,9 +1900,21 @@ def bowl_ball_file(bid, Ps, before=None):
                 seen.add(id(r))
                 rows.append(r)
 
+    # the Threat cards' zones (profile.build_profile's own: hand-agnostic line zones, the type's
+    # length zones) and the ball type classify_balls tagged the row with, for their play marks
+    import profile as PR
+    LZ = PR.build_line_zones()
+    NZ = PR.LENGTH_ZONES_PACE if Ps["All"].get("is_pace") else PR.LENGTH_ZONES_SPIN
+
+    def zone(v, zs):
+        return None if v is None else next((lbl for a, b, lbl in zs if a <= v < b), None)
+
     def extra(r):
         sp = r.get("ball_speed_n")
+        bt = r.get("ball_type")
         return {"h": h_of.get(id(r)) or ("lhb" if r.get("is_lhb") else "rhb"), "na": 0 if id(r) in in_all else 1,
+                "lz": zone(r.get("pitch_line_m"), LZ), "nz": zone(r.get("pitch_length_m"), NZ),
+                "bty": f"{bt[0]}|{bt[1]}" if isinstance(bt, tuple) else None,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
                 **_shot_flags(r)}

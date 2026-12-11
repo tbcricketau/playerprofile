@@ -209,11 +209,12 @@
     const colourOf = b => view === "wkt" ? DC[kind(b)] : view === "swp" ? SWC[b.sw] : b.w ? COL.w : b.r >= 6 ? COL[6] : b.r >= 4 ? COL[4] : b.r > 0 ? COL.run : COL.dot;
     const what = ballWhat;
     ["pm", "bh"].forEach(id => $(id).addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-i]"); if (t && byI.has(t.dataset.i)) pick(byI.get(t.dataset.i)); }));
-    // a ball with no vision is hollow, ringed in its colour. A white one (1 to 3) is ringed grey, as the
-    // legend draws it: ringed in white it vanished on the pitch (Tom, 11-12-2026)
-    const ring = c => c === COL.run ? "#8a968f" : c;
+    /* a ball with no vision is drawn in its own colour, paler, with a thin dark edge, as the busy pictures
+       draw it (Tom, atq 11-12-2026). Hollow, a dot and a no-vision single looked alike, and a white one
+       ringed in white vanished on the pitch. Full colour plays */
+    const edge = (c, film) => c === COL.run ? "#6f7d75" : film ? "#fff" : "rgba(18,34,25,.5)";
     function dot(svg, x, y, r, b, colour) {
-      const c = el("circle", { cx: x, cy: y, r, fill: b.u ? colour : "#fff", stroke: b.u ? (colour === COL.run ? "#6f7d75" : "#fff") : ring(colour), "stroke-width": b.u ? 1 : 2,
+      const c = el("circle", { cx: x, cy: y, r, fill: colour, "fill-opacity": b.u ? 1 : .5, stroke: edge(colour, b.u), "stroke-width": 1,
         "vector-effect": "non-scaling-stroke", class: "ball" + (sel.has(b.i) ? " sel" : "") });
       c.appendChild(el("title", {}, what(b) + " · " + b.d + (b.u ? "" : " · no vision")));
       c.addEventListener("click", () => pick(b)); svg.appendChild(c);
@@ -233,11 +234,11 @@
       g.forEach(bs => { const x = bs.reduce((t, b) => t + fx(b), 0) / bs.length, y = bs.reduce((t, b) => t + fy(b), 0) / bs.length;
         if (bs.length === 1) return dot(svg, x, y, small, bs[0], colourOf(bs[0]));
         const top = bs.slice().sort((p, q) => rank(q) - rank(p))[0], film = bs.some(b => b.u), R = small * 1.45, col = colourOf(top), pale = col === COL.run;
-        const c = el("circle", { cx: x, cy: y, r: R, fill: film ? col : "#fff", stroke: film ? (pale ? "#6f7d75" : "#fff") : ring(col), "stroke-width": film ? 1 : 2, "vector-effect": "non-scaling-stroke",
+        const c = el("circle", { cx: x, cy: y, r: R, fill: col, "fill-opacity": film ? 1 : .5, stroke: edge(col, film), "stroke-width": 1, "vector-effect": "non-scaling-stroke",
           class: "ball" + (bs.every(b => sel.has(b.i)) ? " sel" : "") });
         c.appendChild(el("title", {}, bs.length + " balls at this spot"));
         c.addEventListener("click", () => pickAll(bs)); svg.appendChild(c);
-        svg.appendChild(el("text", { x, y: y + R * .38, "font-size": R * 1.15, "text-anchor": "middle", class: "mk", fill: film && !pale ? "#fff" : (pale ? "#122219" : col) }, bs.length)); });
+        svg.appendChild(el("text", { x, y: y + R * .38, "font-size": R * 1.15, "text-anchor": "middle", class: "mk", fill: film && !pale ? "#fff" : "#122219" }, bs.length)); });
     }
     const outline = (svg, x, y, w, h) => svg.appendChild(el("rect", { x, y, width: w, height: h, fill: "none", stroke: GOLD, "stroke-width": 3.5, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
     // the cells are drawn first and their figures returned, so the caller can put the stumps under the figures
@@ -403,7 +404,7 @@
       const leg = $("leg"), cap = $("cap"), now = $("now");
       const sw1 = (c, n, ring) => `<span><i style="background:${c};${ring ? "border:1.5px solid #9a9a9a;box-sizing:border-box" : ""}"></i>${n}</span>`;
       const dense = shown.filter(b => b.t).length > DENSE;
-      const tail = (dense ? "<span>Paler is no vision</span>" : '<span><i class="h"></i>No vision</span><span>A number is that many balls at one spot</span>') + "<span>Click balls to select them, then watch them together</span>";
+      const tail = "<span>Paler is no vision</span>" + (dense ? "" : "<span>A number is that many balls at one spot</span>") + "<span>Click balls to select them, then watch them together</span>";
       const present = DK.filter(([k]) => shown.some(b => kind(b) === k));
       const measWords = { bpd: "Darker is out more often (fewer balls per dismissal)", avg: "Darker is a lower average", fs: "Darker is more false shots" };
       leg.innerHTML = heat ? `<span>${meas === "share" ? "Darker is more" : measWords[meas] + ". A blank cell has under " + MINC + " balls or no dismissal"}</span><span>Click a cell or a wheel area to see its balls in the other pictures</span>`

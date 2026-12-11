@@ -74,19 +74,22 @@
   });
   const day = b => { const [d, m, y] = String(b.d || "").split("-").map(Number); return (y || 0) * 10000 + (m || 0) * 100 + (d || 0); };
   const tabWord = k => { const b = document.querySelector(`.seg [data-scope="${k}"]`); return b ? b.textContent.trim() : ""; };
-  if (HP.balls && window.HubCards && document.querySelector("tr[data-w]")) {
+  if (HP.balls && window.HubCards && document.querySelector("[data-w]")) {
     window.HubCards.load(HP.balls).then(D => {
       if (!D || !D.balls) return;
       const MAX = window.HubCards.WATCH_MAX || 40;
-      document.querySelectorAll("tr[data-w]").forEach(tr => {
-        const cell = tr.cells[0];
+      // a table row's mark goes before its label, a Threat card's before its heading
+      document.querySelectorAll("tr[data-w], .z[data-w]").forEach(tr => {
+        const cell = tr.tagName === "TR" ? tr.cells[0] : tr.querySelector(".k");
         if (!cell) return;
         let f = {};
         try { f = JSON.parse(tr.dataset.w || "{}"); } catch (e) { return; }
         const sc = tr.closest(".scope"), k = sc ? sc.dataset.scope : "all", only = scopeOnly(k);
         const film = D.balls.filter(b => b.u && fits(b, only) && fits(b, f)).sort((p, q) => day(q) - day(p));
         if (!film.length) return;
-        const n = Math.min(film.length, MAX), what = cell.textContent.trim() + (k === "all" ? "" : " · " + tabWord(k));
+        const label = tr.tagName === "TR" ? cell.textContent.trim()
+          : cell.textContent.trim() + ": " + ((tr.querySelector(".v") || {}).textContent || "").trim();
+        const n = Math.min(film.length, MAX), what = label + (k === "all" ? "" : " · " + tabWord(k));
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "wbtn"; btn.textContent = "▶";
         btn.title = "Watch " + (n < film.length ? `the newest ${n} of ${film.length}` : `${film.length}`) + " with vision";

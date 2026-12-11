@@ -165,11 +165,11 @@ table.t.grid td:first-child { min-width:0 }
 .pvs.two-pv > .bw + .bw { border-top:1px solid var(--line); padding-top:20px }
 .pvs .bw { min-width:0 }
 /* a table row plays its own balls: a play mark before the row's label */
-table.t td .wbtn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; min-height:0;
+table.t td .wbtn, .z .k .wbtn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; min-height:0;
   margin:-2px 7px 0 0; padding:0 0 0 1px; vertical-align:middle; font:700 10px var(--font-b); line-height:1; color:#fff;
   background:var(--accent); border:0; border-radius:4px; cursor:pointer }
-table.t td .wbtn:hover { filter:brightness(1.15) }
-@media print { table.t td .wbtn, .pvs { display:none } }
+table.t td .wbtn:hover, .z .k .wbtn:hover { filter:brightness(1.15) }
+@media print { table.t td .wbtn, .z .k .wbtn, .pvs { display:none } }
 /* the coaches' key fielders under a field, read-only */
 .hpw .kfl { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:13.5px }
 .hpw .kfl .lbl { display:block; margin-bottom:2px }
