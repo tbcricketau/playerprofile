@@ -274,6 +274,12 @@ details.archive:not(:has(a.tile)) { display:none }
 .bw .ctl { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:stretch }
 .bw .sg { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border:1px solid var(--accent); border-radius:6px; overflow:hidden; background:#fff }
 .bw .sg[hidden] { display:none }
+/* what a heat-map cell shows, on the web report's blocks: a row of its own, in Heat map only */
+.bw .mrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.bw .mrow[hidden] { display:none }
+.bw .mrow .mlbl { font-size:12.5px; color:var(--muted); font-weight:600 }
+.bw .mrow .sg { flex:0 1 460px }
+.hp .bw .mrow .sg button { min-height:36px; padding:6px 10px }
 .hp .bw .sg button { font:600 13px/1.15 var(--font-b); letter-spacing:0; text-transform:none; color:var(--accent); background:#fff; border:0;
   border-left:1px solid rgba(13,91,59,.3); border-radius:0; padding:7px 12px; min-height:44px; min-width:0; width:auto; cursor:pointer;
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; white-space:nowrap }

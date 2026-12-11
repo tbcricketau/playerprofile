@@ -186,8 +186,9 @@
     const setZone = z => { zone = zone && zone.key === z.key ? null : z; draw(); };
 
     root.innerHTML = `<div class="row"><div class="lbl">${C.title}</div></div>
-      <div class="ctl">${fams.length > 1 ? '<div class="sg fam" data-k="fam"></div>' : ""}<div class="sg disp" data-k="disp"></div>${MEAS ? '<div class="sg meas" data-k="meas"></div>' : ""}<button type="button" class="fbtn" data-k="fbtn"></button>
+      <div class="ctl">${fams.length > 1 ? '<div class="sg fam" data-k="fam"></div>' : ""}<div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
         <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
+      ${MEAS ? '<div class="mrow" data-k="mrow" hidden><span class="mlbl">Each cell shows</span><div class="sg meas" data-k="meas"></div></div>' : ""}
       <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 ${FAR + 2.3}"></svg></div>
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
         <div class="ww"><p class="ttl" data-k="wwt"></p><svg data-k="ww" viewBox="-1.08 -1.08 2.16 2.16"></svg></div></div>
@@ -373,7 +374,7 @@
       row("disp", [["balls", "Balls"], ["heat", "Heat map"]], disp, k => { disp = k; });
       if (MEAS) {
         row("meas", Object.keys(MEAS_NAME).map(k => [k, MEAS_NAME[k]]), meas, k => { meas = k; });
-        $("meas").hidden = disp !== "heat";
+        $("mrow").hidden = disp !== "heat";
       }
       const V = [["all", "All balls", legal.length], ["bdy", "Boundaries", bd.length], ["wkt", C.wk, wk.length]].concat(C.sweeps ? [["swp", "Sweeps", sw.length]] : []);
       row("views", V, view, k => { view = k; });
