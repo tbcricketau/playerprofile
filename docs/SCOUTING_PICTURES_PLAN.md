@@ -286,3 +286,17 @@ surfaces (`.bw.wide`) · a no-vision ball scoring 1 to 3 is ringed grey · Line,
 the cards draw (atq): its two old pictures went and the heat map's cells show Share, BPD, Average or
 False shots. That is the new section "heat map by measure" brought forward. 392 files sent, every gate
 clean, fieldplans 0 lost.
+
+### Four more calls (atq 11-12-2026, after the review)
+
+1. **A ball with no vision is drawn in its colour, paler, with a thin edge**, as the busy pictures already
+   did. Full colour plays. All three surfaces, the player packs included. It was hollow, so in a small
+   selection a dot and a no-vision single looked alike.
+2. **The report's ball files carry clips for false shots** (edges, play-and-misses), so a row or a picked
+   cell plays them too. The report only: the pack cards stay as they are. About a fifth more clips.
+3. **Play marks on a bowler's Ball types rows and Threat cards, in the next build.** Each ball is tagged
+   with its ball type and the Threat cards' cells.
+4. **The new sections sit inside the sections they belong to**: the dismissal log and catches under Where
+   they get out, early against set and recent against career in the Summary, shot by length under How
+   they score, pace bands under Line, length and pace; a bowler's set-up under Threat, spell and ball age
+   under Pace, after a boundary under Ball types. The jump strip stays as it is.
