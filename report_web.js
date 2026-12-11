@@ -79,16 +79,21 @@
       if (!D || !D.balls) return;
       const MAX = window.HubCards.WATCH_MAX || 40;
       document.querySelectorAll("tr[data-w]").forEach(tr => {
-        const cell = tr.querySelector("td.wc");
+        const cell = tr.cells[0];
         if (!cell) return;
         let f = {};
         try { f = JSON.parse(tr.dataset.w || "{}"); } catch (e) { return; }
         const sc = tr.closest(".scope"), k = sc ? sc.dataset.scope : "all", only = scopeOnly(k);
         const film = D.balls.filter(b => b.u && fits(b, only) && fits(b, f)).sort((p, q) => day(q) - day(p));
-        if (!film.length) { cell.innerHTML = ""; return; }
-        const n = Math.min(film.length, MAX), what = (tr.cells[0] ? tr.cells[0].textContent.trim() : "") + (k === "all" ? "" : " · " + tabWord(k));
-        cell.innerHTML = `<button type="button" class="wbtn" title="${esc(n < film.length ? "The newest " + n + " of " + film.length + " with vision" : film.length + " with vision")}">▶ ${n}</button>`;
-        cell.querySelector("button").addEventListener("click", () => window.HubCards.play(film.slice(0, n), what));
+        if (!film.length) return;
+        const n = Math.min(film.length, MAX), what = cell.textContent.trim() + (k === "all" ? "" : " · " + tabWord(k));
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "wbtn"; btn.textContent = "▶";
+        btn.title = "Watch " + (n < film.length ? `the newest ${n} of ${film.length}` : `${film.length}`) + " with vision";
+        btn.setAttribute("aria-label", btn.title + ": " + what);
+        btn.addEventListener("click", () => window.HubCards.play(film.slice(0, n), what));
+        cell.insertBefore(btn, cell.firstChild);
+        tr.classList.add("wr");
       });
     });
   }

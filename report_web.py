@@ -158,17 +158,17 @@ def sec(sid, title, sub, inner, extra=""):
 def table(heads, rows, hi=None, cls="", w=None):
     """rows are lists of cell HTML (escape before passing); `hi` = row indexes to shade.
     `w`, one filter a row (or None): the row's balls in the page's ball file, which report_web.js
-    plays from a Watch button in a last column (Tom, atq 10-12-2026). Keys are ball fields, a value
-    is matched as written and a [low, high] pair as a range."""
+    plays from a play mark in front of the row's label (Tom, atq 10-12-2026). In the label, not a
+    column of its own: a last column ran off the narrow tables. Keys are ball fields, a value is
+    matched as written and a [low, high] pair as a range."""
     import json as _j
     his = set() if hi is None else (set(hi) if isinstance(hi, (set, list, tuple)) else {hi})
-    watch = bool(w) and any(w)
-    th = "".join(f"<th>{E(h)}</th>" for h in heads) + ("<th class='wc'></th>" if watch else "")
+    th = "".join(f"<th>{E(h)}</th>" for h in heads)
 
     def attrs(i):
-        f = w[i] if watch and i < len(w) else None
+        f = w[i] if w and i < len(w) else None
         return (" class=hi" if i in his else "") + (f" data-w='{E(_j.dumps(f, ensure_ascii=False))}'" if f else "")
-    trs = "".join(f"<tr{attrs(i)}>" + "".join(f"<td>{c}</td>" for c in r) + ("<td class='wc'></td>" if watch else "") + "</tr>"
+    trs = "".join(f"<tr{attrs(i)}>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
                   for i, r in enumerate(rows))
     return f"<div class='tw'><table class='t {cls}'><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>"
 
@@ -804,7 +804,7 @@ def _bowler_scope(key, P, Ps, ctx):
         stock = (f"<p class='lead'><b>Stock ball:</b> {E(desc)}, {bt['stock']['pct']:.0f}% of balls"
                  + (f" at {bt['stock']['econ']:.2f} an over" if bt['stock'].get("econ") is not None else "") + ".</p>")
     tb = table(["Pitch length and line", "Movement", "Balls", "Economy", "Wkts", "Beaten"],
-               [[E(_cap(r["phrase"])), f"<span class='wrap'>{E(r['move'])}</span>", r["pct"], r["econ"], r["wkts"], r["beat"]] for r in btr],
+               [[E(_cap(r["phrase"])), f"<span class='wr'>{E(r['move'])}</span>", r["pct"], r["econ"], r["wkts"], r["beat"]] for r in btr],
                hi=0) if btr else ""
     ba = R._ball_age_data(P) or {}
     age = []
@@ -1605,7 +1605,7 @@ def _batter_scope(key, P, Pb, ctx):
         for r in a.get("series") or []:
             rows.append([f"v {E(str(r.get('opp') or ''))}<small style='display:block;color:var(--muted)'>{_day(r.get('d0'))}</small>",
                          str(r.get("tests") or ""), _n(r.get("balls")), _n(r.get("runs")), _n(r.get("avg"), 1),
-                         f"<span class='wrap'>{E(str(r.get('summary') or ''))}</span>"])
+                         f"<span class='wr'>{E(str(r.get('summary') or ''))}</span>"])
         if rows:
             s.append(sec(sid("att"), "How attacks bowled to them", "last 3 series",
                          table(["Series", "Tests", "Balls", "Runs", "Average", "What they bowled"], rows)))

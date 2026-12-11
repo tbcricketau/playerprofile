@@ -162,14 +162,16 @@ table.t.grid td:first-child { min-width:0 }
 .pvs { display:grid; grid-template-columns:minmax(0,1fr); gap:24px }
 @media (min-width:1100px) { .pvs.two-pv { grid-template-columns:minmax(0,1fr) minmax(0,1fr) } }
 .pvs .bw { min-width:0 }
-/* a table row plays its own balls */
-table.t th.wc, table.t td.wc { width:1%; padding-left:4px; padding-right:4px; text-align:right }
-table.t td.wc .wbtn { font:600 12.5px var(--font-b); color:#fff; background:var(--accent); border:0; border-radius:4px;
-  padding:4px 9px; min-height:0; cursor:pointer; white-space:nowrap; font-variant-numeric:tabular-nums }
-table.t td.wc .wbtn:hover { filter:brightness(1.12) }
-@media print { table.t th.wc, table.t td.wc, .pvs { display:none } }
+/* a table row plays its own balls: a play mark before the row's label */
+table.t td .wbtn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; min-height:0;
+  margin:-2px 7px 0 0; padding:0 0 0 1px; vertical-align:middle; font:700 10px var(--font-b); line-height:1; color:#fff;
+  background:var(--accent); border:0; border-radius:4px; cursor:pointer }
+table.t td .wbtn:hover { filter:brightness(1.15) }
+@media print { table.t td .wbtn, .pvs { display:none } }
 /* the coaches' key fielders under a field, read-only */
 .hpw .kfl { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:13.5px }
 .hpw .kfl .lbl { display:block; margin-bottom:2px }
 .hpw .kfl p { margin:2px 0 }
-.hpw .kfl b { font-family:var(--font-d); font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-right:6px }
+.hpw .kfl b { font-family:var(--font-d); font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-right:6px }/* a cell's wrapping text. Not `.wrap`: that is the hub's page container, whose padding made each Ball
+   types row several lines tall (found 11-12-2026) */
+table.t td .wr { display:block; white-space:normal; text-align:left; min-width:160px }
