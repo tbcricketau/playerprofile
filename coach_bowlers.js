@@ -81,8 +81,10 @@
   const WEB = /(^|\/)web\/bowling_\d+\.html$/;
   const SEC = { sum: "Summary", thr: "Threat", bt: "Ball types", sc: "Scoring", pace: "Pace", ang: "Angle and release",
     mv: "Movement" };
-  const FACT_SEC = { "Record": "sum", "Wicket ball": "thr", "Set-up": "thr", "Most expensive": "bt", "Short ball": "bt",
-    "Runs": "sc", "New-ball swing": "mv" };
+  // the section holding the detail behind each fact (the Summary repeats every one of them): the
+  // wicket ball set-up is in the over construction, under Angle and release
+  const FACT_SEC = { "Record": "sum", "Wicket ball": "thr", "Set-up": "ang", "Most expensive": "bt", "Short ball": "bt",
+    "Runs": "sc", "New-ball swing": "sum" };
   const secHref = (b, s) => {
     const k = String(state.h).toLowerCase();
     return b.report && WEB.test(b.report) && SEC[s] ? `${b.report}?scope=${k}#${k}-${s}` : "";
