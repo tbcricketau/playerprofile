@@ -28,6 +28,7 @@ page that carries vision. Needs the warehouse, and fails closed without it.
 import argparse
 import csv
 import hashlib
+import html
 import json
 import os
 import re
@@ -90,7 +91,7 @@ def resolve(urls, quiet=False):
             fair[u] = (m.group(1), m.group(2).upper())
         elif "cricket-21.com" in u:
             c21.add(u)
-        elif "packvision" in u or "/variations/" in u or "cricketmedia" in u:
+        elif "packvision" in u or "/variations/" in u or "/fronton/" in u or "cricketmedia" in u:
             out[u] = {"src": "handcut"}
         else:
             out[u] = None
@@ -365,7 +366,65 @@ def collect_coach(root, slug, run):
                     if not pl:
                         run.fail("web report", r, f"tab {scope}", k, "MISSING", 0, 0, "the button's reel is not in the page's clips file")
                         continue
+                    if kind == "bowling" and s == "all" and k in ("variations", "fronton"):
+                        # hand-free and hand-supplied (the analyst's set, the supplied front-on video), on
+                        # the All tab only: every clip must be one of ours, with no delivery behind it
+                        run.reel("web report", r, f"tab {scope}", k, pl["title"], pl["items"], {"handcut": True})
+                        continue
                     run.reel("web report", r, f"tab {scope}", k, pl["title"], pl["items"], want)
+                # the tab's pitch visuals (11-12-2026): drawn from the page's own ball file, the tab's part
+                # of it and no wider. A type tab shows that type, a hand tab that hand, the All tab the
+                # whole record (a bowler's as one block per hand)
+                for bsrc, only in re.findall(r"<div class='bw pvb' data-src='([^']+)' data-only='([^']+)'", html_):
+                    own = f"balls/{'bat' if kind == 'batting' else 'bowl'}_{pid}.json"
+                    try:
+                        o = json.loads(html.unescape(only))
+                    except ValueError:
+                        o = None
+                    ok = (bsrc.split("?")[0] == own and isinstance(o, dict)
+                          and (o.get("g") == s if kind == "batting" and s != "all" else
+                               o.get("h") == s if kind == "bowling" and s != "all" else
+                               o.get("all") == 1 and set(o) <= {"all", "h"}))
+                    if not ok:
+                        run.fail("web report", r, f"tab {scope}", bsrc, "PICTURES-SCOPE", 0, 0,
+                                 f"pitch visuals showing {html.unescape(only)} from {bsrc} on the {scope} tab")
+            continue
+
+        # ── web/balls/<bat|bowl>_<pid>.json: a report's ball file (11-12-2026). One file a player, each
+        #    ball saying which tab holds it, so each clip is held to its own ball: a batter's to that
+        #    batter and the ball's type, a bowler's to that bowler and the ball's hand ──
+        if d == "web/balls" and fn.endswith(".json"):
+            run.read.add(p)
+            m2 = re.match(r"^(bat|bowl)_(\d+)\.json$", fn)
+            try:
+                bd = json.loads(text) if m2 else None
+            except ValueError:
+                bd = None
+            if not bd or str(bd.get("id")) != m2.group(2) or bd.get("kind") != ("batter" if m2.group(1) == "bat" else "bowler"):
+                run.fail("report balls", r, "", fn, "NAME", 0, 0, "a report ball file under a name no rule reads, or its name and what it says it holds do not agree")
+                continue
+            groups_ = {}
+            for b in bd.get("balls") or []:
+                if not b.get("u"):
+                    continue
+                if m2.group(1) == "bat":
+                    g = b.get("g")
+                    if g and g not in GROUPS:
+                        run.fail("report balls", r, "", fn, "UNKNOWN-SCOPE", 0, 0, f"a ball under type {g}")
+                        continue
+                    key = g or ""
+                else:
+                    key = b.get("h") or ""
+                groups_.setdefault(key, []).append({"url": b["u"]})
+            for key, items in sorted(groups_.items()):
+                if m2.group(1) == "bat":
+                    want = {"striker": m2.group(2), **({"type": key} if key else {})}
+                else:
+                    if key not in ("rhb", "lhb"):
+                        run.fail("report balls", r, "", fn, "UNKNOWN-SCOPE", 0, len(items), "balls with no hand")
+                        continue
+                    want = {"bowler": m2.group(2), "hand": key}
+                run.reels.append(("report balls", r, key or "untyped", fn, fn, items, want))
             continue
         if d == "web" and fn.endswith(".clips.json"):
             containers.add(p)

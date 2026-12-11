@@ -28,6 +28,7 @@
     }
     scope = k;
     scopes.forEach(s => { s.hidden = s.dataset.scope !== k; });
+    mountScope(k);
     document.querySelectorAll(".seg [data-scope]").forEach(b => {
       b.classList.toggle("on", b.dataset.scope === k);
       b.setAttribute("aria-selected", b.dataset.scope === k ? "true" : "false");
@@ -49,6 +50,47 @@
   else if (location.hash) {                       // an old link to a section of another scope
     const m = location.hash.slice(1).split("-")[0];
     if (m !== scope) show(m, false);
+  }
+
+  mountScope(scope);
+
+  /* ── pitch visuals: the cards' own block (hub_cards.js, /coach/cards.js), mounted when its tab is
+     first shown, from the page's ball file (Tom, atq 10-12-2026) ── */
+  function mountScope(k) {
+    const HC = window.HubCards;
+    if (!HC) return;
+    document.querySelectorAll(`.scope[data-scope="${k}"] .bw[data-src]`).forEach(el => HC.mount(el));
+  }
+
+  /* ── a table row's balls, played from the same file (Tom, atq 10-12-2026). Each row carries its
+     filter (`data-w`: ball fields, a [low, high] pair a range); the tab adds its own part of the
+     record, as its pitch visuals do. The newest balls with vision play, up to the cards' limit. ── */
+  const scopeOnly = k => k === "all" ? { all: 1 } : HP.kind === "bowler" ? { h: k } : { g: k };
+  const fits = (b, f) => Object.keys(f).every(key => {
+    const v = f[key], x = b[key];
+    if (key === "all") return !b.na;
+    if (Array.isArray(v)) return x != null && x >= v[0] && x <= v[1];
+    return String(x == null ? "" : x) === String(v);
+  });
+  const day = b => { const [d, m, y] = String(b.d || "").split("-").map(Number); return (y || 0) * 10000 + (m || 0) * 100 + (d || 0); };
+  const tabWord = k => { const b = document.querySelector(`.seg [data-scope="${k}"]`); return b ? b.textContent.trim() : ""; };
+  if (HP.balls && window.HubCards && document.querySelector("tr[data-w]")) {
+    window.HubCards.load(HP.balls).then(D => {
+      if (!D || !D.balls) return;
+      const MAX = window.HubCards.WATCH_MAX || 40;
+      document.querySelectorAll("tr[data-w]").forEach(tr => {
+        const cell = tr.querySelector("td.wc");
+        if (!cell) return;
+        let f = {};
+        try { f = JSON.parse(tr.dataset.w || "{}"); } catch (e) { return; }
+        const sc = tr.closest(".scope"), k = sc ? sc.dataset.scope : "all", only = scopeOnly(k);
+        const film = D.balls.filter(b => b.u && fits(b, only) && fits(b, f)).sort((p, q) => day(q) - day(p));
+        if (!film.length) { cell.innerHTML = ""; return; }
+        const n = Math.min(film.length, MAX), what = (tr.cells[0] ? tr.cells[0].textContent.trim() : "") + (k === "all" ? "" : " · " + tabWord(k));
+        cell.innerHTML = `<button type="button" class="wbtn" title="${esc(n < film.length ? "The newest " + n + " of " + film.length + " with vision" : film.length + " with vision")}">▶ ${n}</button>`;
+        cell.querySelector("button").addEventListener("click", () => window.HubCards.play(film.slice(0, n), what));
+      });
+    });
   }
 
   // ── the toggles inside a section (hands, Dots / Density) ─────────────────────────────────
@@ -150,6 +192,22 @@
     });
   }
 
+  /* the key fielders, out fielders and spares the coaches set in Set Field Plans, saved as notes
+     under kf_<type> (S:3, K:Gully, O:Deep fine leg, P:Cover), shown read-only under the field */
+  function drawKf() {
+    document.querySelectorAll("[data-kf]").forEach(el => {
+      const st = state.packs[el.dataset.pack], saved = st && st.notes && st.notes[el.dataset.kf];
+      const p = { slips: 0, K: [], O: [], P: [] };
+      ((saved && saved.notes) || []).forEach(l => { const m = /^([SKOP]):(.+)$/.exec(String(l)); if (!m) return;
+        if (m[1] === "S") p.slips = Math.max(0, Math.min(6, parseInt(m[2], 10) || 0)); else p[m[1]].push(m[2].toLowerCase()); });
+      const inn = (p.slips ? [p.slips + (p.slips === 1 ? " slip" : " slips")] : []).concat(p.K).join(", ");
+      if (!inn && !p.O.length && !p.P.length) { el.hidden = true; return; }
+      el.innerHTML = `<span class="lbl">Key fielders</span>` + (inn ? `<p>${esc(inn.charAt(0).toUpperCase() + inn.slice(1))}</p>` : "")
+        + (p.O.length ? `<p><b>Out</b> ${esc(p.O.join(", "))}</p>` : "") + (p.P.length ? `<p><b>Spare</b> ${esc(p.P.join(", "))}</p>` : "");
+      el.hidden = false;
+    });
+  }
+
   async function load(pack) {
     try {
       const r = await fetch(`/fields/${encodeURIComponent(HP.series)}/api/fields?pack=${encodeURIComponent(pack)}${HP.readOnly ? "" : "&carry=shown"}`,
@@ -162,6 +220,6 @@
   if (HP.series && window.fetch) {
     const packs = new Set();
     document.querySelectorAll("[data-pack]").forEach(el => packs.add(el.dataset.pack));
-    Promise.all(Array.from(packs).map(load)).then(() => { drawNotes(); drawFields(); });
+    Promise.all(Array.from(packs).map(load)).then(() => { drawNotes(); drawFields(); drawKf(); });
   }
 })();

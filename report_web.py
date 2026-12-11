@@ -155,11 +155,20 @@ def sec(sid, title, sub, inner, extra=""):
     return f"<section class='sx' id='{sid}'><header><h2>{E(title)}{s}</h2>{extra}</header>{inner}</section>"
 
 
-def table(heads, rows, hi=None, cls=""):
-    """rows are lists of cell HTML (escape before passing); `hi` = row indexes to shade."""
+def table(heads, rows, hi=None, cls="", w=None):
+    """rows are lists of cell HTML (escape before passing); `hi` = row indexes to shade.
+    `w`, one filter a row (or None): the row's balls in the page's ball file, which report_web.js
+    plays from a Watch button in a last column (Tom, atq 10-12-2026). Keys are ball fields, a value
+    is matched as written and a [low, high] pair as a range."""
+    import json as _j
     his = set() if hi is None else (set(hi) if isinstance(hi, (set, list, tuple)) else {hi})
-    th = "".join(f"<th>{E(h)}</th>" for h in heads)
-    trs = "".join(f"<tr{' class=hi' if i in his else ''}>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+    watch = bool(w) and any(w)
+    th = "".join(f"<th>{E(h)}</th>" for h in heads) + ("<th class='wc'></th>" if watch else "")
+
+    def attrs(i):
+        f = w[i] if watch and i < len(w) else None
+        return (" class=hi" if i in his else "") + (f" data-w='{E(_j.dumps(f, ensure_ascii=False))}'" if f else "")
+    trs = "".join(f"<tr{attrs(i)}>" + "".join(f"<td>{c}</td>" for c in r) + ("<td class='wc'></td>" if watch else "") + "</tr>"
                   for i, r in enumerate(rows))
     return f"<div class='tw'><table class='t {cls}'><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>"
 
@@ -529,7 +538,7 @@ def _zone_cards(P):
 
 
 def _how_out(P):
-    rows = []
+    rows, w = [], []
     for d in P.get("dismissal_index") or []:
         if d["count"] < 2:
             continue
@@ -537,9 +546,23 @@ def _how_out(P):
         rows.append([E(d["type"]), f"{d['count']}", f"{d['share']:.0f}%",
                      f"{d['base_share']:.0f}%" if d.get("base_share") is not None else "–",
                      (f"<b>{idx:.2f}×</b>" if idx and idx >= 1.15 else f"{idx:.2f}×") if idx is not None else "–"])
+        w.append({"ho": d["type"]})
     if not rows:
         return ""
-    return table(["How out", "Wickets", "Share", "Type", "Index"], rows, cls="narrow")
+    return table(["How out", "Wickets", "Share", "Type", "Index"], rows, cls="narrow", w=w)
+
+
+def _mu_filter(label_):
+    """The balls behind a match-up row (profile._matchups' own splits): the new ball is overs 1-30."""
+    s = str(label_)
+    if s.startswith("New ball"):
+        return {"ov": [1, 30]}
+    if s.startswith("Old ball"):
+        return {"ov": [31, 999]}
+    for word, lo, hi in (("Top order", 1, 3), ("Middle", 4, 7), ("Tail", 8, 11)):
+        if s.startswith(word):
+            return {"bp": [lo, hi]}
+    return None
 
 
 def _catches(P):
@@ -738,21 +761,27 @@ def _bowler_scope(key, P, Ps, ctx):
         fg.append((f"{P['avg_spd']:.0f}" + (f"<small> /{top}</small>" if top else ""), "km/h · top"))
     fp = pct_rows(P.get("fingerprint"))
     peer = next((f.get("peer") for f in P.get("fingerprint") or [] if f.get("peer")), "bowlers of the type")
+    # new-ball swing in and away to each hand, as on Their bowlers (build_swing_split.py)
+    sw = (ctx.get("swing") or {})
+    swf = [("New-ball swing" + (f" · {hword[h].lower()}" if key == "all" else ""), E(sw[h])) for h in hands if sw.get(h)]
     s.append(sec(sid("sum"), "Summary", who,
                  notes + _fc_line(P, "" if key == "all" else ("to left-handers" if key == "lhb" else "to right-handers"))
-                 + figs(fg) + facts(_summary_facts(P, Ps, key)) + _form_table(P, "" if key == "all" else " · all batters")
+                 + figs(fg) + facts(_summary_facts(P, Ps, key) + swf) + _form_table(P, "" if key == "all" else " · all batters")
                  + ((label(f"Against other {type_word(P.get('primary_type')).lower()} bowlers, career and last 3 years" + ("" if key == "all" else ", all batters")) + fp
                      + "<p class='note'>The solid mark is the career, the dotted gold mark the last three years. Bands: 80 and above "
                        "among the highest, 60-80 above average, 40-60 around average, 20-40 below average, under 20 among the lowest. "
                        "Repeatability is the spread of length, so a higher percentile is a tighter spread.</p>") if fp else "")))
     del peer
 
-    # ── threat ──
-    pics = []
-    for h in hands:
-        html_, n = ctx["wicket_pics"][h]
-        pics.append((f"{hword[h]} · {n}", html_))
-    left = (panes([p[0] for p in pics], [p[1] for p in pics], "Wicket balls") if pics else "")
+    # ── pitch visuals: the cards' own pictures, from this page's ball file. The All tab shows the two
+    #    hands side by side, never on one pitch map (SCOUTING_PICTURES_PLAN call 7) ──
+    if ctx.get("balls_src"):
+        s.append(_pv_sec(sid, [_pv_block(ctx["balls_src"], {"h": h.lower(), "all": 1} if key == "all" else {"h": h.lower()},
+                                         f"Their bowling to {hword[h].lower()}", f"bowled to {hword[h].lower()}", "Wickets",
+                                         "Where the runs go", spin=bool(P.get("is_spin")))
+                               for h in hands]))
+
+    # ── threat (the wicket balls' pictures are in Pitch visuals, Wickets) ──
     tracked = P.get("n_tracked") or 0
     from cricket_core import stumps
     st_ = stumps.bowler_vs_type(P["df"], fmt="Test")
@@ -760,11 +789,8 @@ def _bowler_scope(key, P, Ps, ctx):
     if st_:
         tfig.append((f"{st_['rate']:.1f}%<small class='ln'>type {st_['expected']:.1f}</small>", "Hit the stumps"))
     s.append(sec(sid("thr"), "Threat", who,
-                 "<div class='two wide-l'><div>" + left
-                 + "<p class='note'>Where the wicket balls pitched and where they passed the stumps, from behind the bowler: "
-                   "a right-hander's off side on the left.</p></div><div class='col'>"
-                 + _zone_cards(P) + figs(tfig)
-                 + f"<p class='note'>Beaten and false shots on {tracked:,} balls with a recorded shot.</p>"
+                 "<div class='two'><div class='col'>" + _zone_cards(P) + figs(tfig)
+                 + f"<p class='note'>Beaten and false shots on {tracked:,} balls with a recorded shot.</p></div><div class='col'>"
                  + _how_out(P) + _catches(P) + "</div></div>"))
 
     # ── ball types ──
@@ -800,9 +826,11 @@ def _bowler_scope(key, P, Ps, ctx):
     heads = ["", "Balls", "Wkts", "Avg", "Econ", "Bowl SR", "False", "Length"]
     mu = "<div class='two'>"
     if mt.get("ball"):
-        mu += "<div>" + label("New ball and old ball") + table(heads, [[E(c) for c in r] for r in mt["ball"]]) + "</div>"
+        mu += "<div>" + label("New ball and old ball") + table(heads, [[E(c) for c in r] for r in mt["ball"]],
+                                                               w=[_mu_filter(r[0]) for r in mt["ball"]]) + "</div>"
     if mt.get("position"):
-        mu += "<div>" + label("By batting position") + table(heads, [[E(c) for c in r] for r in mt["position"]]) + "</div>"
+        mu += "<div>" + label("By batting position") + table(heads, [[E(c) for c in r] for r in mt["position"]],
+                                                             w=[_mu_filter(r[0]) for r in mt["position"]]) + "</div>"
     mu += "</div>"
     vs = ctx.get("vs_squad")
     if vs and key == "all":
@@ -822,16 +850,8 @@ def _bowler_scope(key, P, Ps, ctx):
     # ── scoring ──
     sc = P.get("scoring")
     if sc:
-        zones = {}
-        from cricket_core import charts
-        for r in P["df"]:
-            runs = r.get("bat_score_n") or 0
-            if runs and r.get("is_legal"):
-                k = charts.wagon_sector(r, bool(r.get("is_lhb")))
-                if k:
-                    zones[k] = zones.get(k, 0) + runs
-        from build_hub_packs import _zones_svg
-        wheel = _zones_svg(zones, False) if zones else ""
+        # the scoring wheel is in Pitch visuals, drawn for each hand the right way round (until
+        # 11-12-2026 a left-hander's runs were drawn a right-hander's way here, call 9's second fault)
         d = sc.get("dir_pct") or {}
         sfig = [(f"{sc['bdry_pct']:.0f}%", "Runs in boundaries"), (f"{sc['milked_pct']:.0f}%", "Rotated"),
                 (_n(sc.get("balls_per_bdry"), 0), "Balls per boundary")]
@@ -839,11 +859,10 @@ def _bowler_scope(key, P, Ps, ctx):
             sfig.append((f"{d['off']:.0f}%", "Runs off side"))
         fam = [[E(f["name"].replace("/", " / ").lower().capitalize()), f"{f['balls']:,}", f"{f['runs']:,.0f}", f"{f['runs_pct']:.0f}%",
                 str(f["bdry"]), f"{f['rpb']:.2f}"] for f in sc.get("families") or []]
+        fw = [{"sf": f["name"]} for f in sc.get("families") or []]
         s.append(sec(sid("sc"), "Scoring", who,
-                     "<div class='two'><div class='wheelbox'>" + wheel
-                     + f"<p class='note' style='text-align:center'>{int(sum(zones.values())):,} runs · off side on the left"
-                     + (", left-handers mirrored" if key == "all" else "") + "</p></div><div class='col'>"
-                     + figs(sfig) + (table(["Shot", "Balls", "Runs", "% runs", "4s and 6s", "Per ball"], fam) if fam else "")
+                     "<div class='two'><div class='col'>" + figs(sfig) + "</div><div class='col'>"
+                     + (table(["Shot", "Balls", "Runs", "% runs", "4s and 6s", "Per ball"], fam, w=fw) if fam else "")
                      + "</div></div>"))
 
     # ── pace ──
@@ -874,14 +893,8 @@ def _bowler_scope(key, P, Ps, ctx):
                              _n(m.get("short_pct"), 0, "%"), _n(m.get("econ"), 2), str(m["wkts"])])
             else:
                 rows.append([nm, f"{n:,} ({share:.0f}%)", "–", "–", "–", "–", "0"])
-        ang += table(["", "Balls", "Pitching line", "Median length", "Short", "Econ", "Wkts"], rows)
-    maps = []
-    for h in hands:
-        maps.append((hword[h], ctx["angle_maps"][h]))
-    if maps:
-        ang += panes([m[0] for m in maps], [m[1] for m in maps], "Where they pitch it, by angle")
-        ang += ("<p class='note'>Every ball, from behind the bowler. The Dots view colours each ball by what came of it "
-                "(red a wicket, blue a four, purple a six). Density shades where most balls land.</p>")
+        ang += table(["", "Balls", "Pitching line", "Median length", "Short", "Econ", "Wkts"], rows, w=[{"o": 1}, {"o": 0}])
+        # the separate over and round maps went with call 4: Pitch visuals has Over and Round as a filter
     rel, nrel = ctx["release"]
     ang += ("<div class='two'><div>" + (label("Release point · from behind the bowler, all batters") + rel
             + f"<p class='note'>{min(nrel, 1400):,} of {nrel:,} tracked balls. Green over the wicket, gold round. Dashed white: "
@@ -904,7 +917,7 @@ def _bowler_scope(key, P, Ps, ctx):
     return "".join(s)
 
 
-_JUMP = (("sum", "Summary"), ("thr", "Threat"), ("bt", "Ball types"), ("mu", "Match-ups"), ("sc", "Scoring"),
+_JUMP = (("sum", "Summary"), ("pv", "Pitch visuals"), ("thr", "Threat"), ("bt", "Ball types"), ("mu", "Match-ups"), ("sc", "Scoring"),
          ("pace", "Pace"), ("ang", "Angle and release"), ("mv", "Movement"), ("fld", "Their field"), ("vis", "Vision"))
 
 
@@ -932,7 +945,7 @@ def bowler_page(bid, Ps, ctx):
     body = "".join(f"<div class='scope' data-scope='{k}'{'' if i == 0 else ' hidden'}>"
                    f"{_bowler_scope(k, Ps[H], Ps, ctx)}</div>"
                    for i, (k, H, _l, _w) in enumerate(s for s in SCOPES if Ps.get(s[1]) and Ps[s[1]].get("n_balls")))
-    hp = {"series": ctx.get("planner") or "", "pid": str(bid), "kind": "bowler"}
+    hp = {"series": ctx.get("planner") or "", "pid": str(bid), "kind": "bowler", "balls": ctx.get("balls_src") or ""}
     return head + nav + f"<main class='hpw'>{body}</main>" + ctx["defs"].html(), hp, f"{name} · bowling"
 
 
@@ -966,12 +979,10 @@ def bowler_ctx(bid, Ps, pics_dir, *, plan=None, clips=None, img="", planner="", 
     os.makedirs(pics_dir, exist_ok=True)
     P = Ps["All"]
     ctx = {"plan": plan or {}, "clips": clips or {}, "img": img, "planner": planner, "built": built,
-           "back_href": back[0], "back_label": back[1], "wicket_pics": {}, "angle_maps": {}, "defs": Defs()}
+           "back_href": back[0], "back_label": back[1], "defs": Defs()}
     d = ctx["defs"]
-    for h in ("RHB", "LHB"):
-        if Ps.get(h) and Ps[h].get("n_balls"):
-            ctx["wicket_pics"][h] = wicket_pics(Ps[h], h == "LHB", d, f"wk-{h.lower()}")
-            ctx["angle_maps"][h] = _angle_block(Ps[h], h, pics_dir, bid, d)
+    # the wicket balls' pictures and the over and round maps are the Pitch visuals block now (Tom, atq
+    # 10-12-2026). The release point, pace chart and beaten-bat grid stay (call 4)
     rel, n = release_svg(P["raw"], left_arm=str(P.get("primary_type") or "").lower().startswith("left"))
     ctx["release"] = (d.use("rel", rel, "chart") if rel else "", n)
     ctx["vs_squad"] = _vs_squad(bid, _store(opp))
@@ -979,27 +990,37 @@ def bowler_ctx(bid, Ps, pics_dir, *, plan=None, clips=None, img="", planner="", 
 
 
 # ── the page ──────────────────────────────────────────────────────────────────────────────────
-def page(title, body, hp, *, fields_v="0", snippet=""):
+def page(title, body, hp, *, fields_v="0", snippet="", cards_v=None):
+    """`cards_v`: the page carries pitch visuals, drawn by the cards' script (/coach/cards.js, which
+    build_coach_site copies from hub_cards.js), and needs the in-page player whether or not it has
+    reels of its own, since a picked ball or a table row plays there."""
     import json, os
     from cricket_core import webcharts as wc
-    from cricket_core.video import click_guard
+    from cricket_core.video import click_guard, inline_player_shell
     here = os.path.dirname(os.path.abspath(__file__))
     css = wc.CSS + "".join(open(os.path.join(here, f), encoding="utf-8").read() for f in ("hub_pack.css", "report_web.css"))
     js = open(os.path.join(here, "report_web.js"), encoding="utf-8").read()
+    if cards_v and not snippet:
+        snippet = inline_player_shell()
+    cards = f"<script src='/coach/cards.js?v={cards_v}'></script>" if cards_v else ""
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width, initial-scale=1'>"
             f"<title>{E(title)}</title>{wc.head_links()}<style>{css}</style>{click_guard() if snippet else ''}</head>"
             f"<body class='hp'><!--hub-bar-->{body}"
             f"<script>window.HP={json.dumps(hp, ensure_ascii=False)};</script>"
-            f"<script src='/static/fields.js?v={fields_v}'></script><script>{js}</script>{snippet}</body></html>")
+            f"<script src='/static/fields.js?v={fields_v}'></script>{cards}<script>{js}</script>{snippet}</body></html>")
 
 
-def bowler_profiles(bid, raw=None, fmt="Test", level="international"):
-    """All batters, then each hand, from one load of the rows."""
+def bowler_profiles(bid, raw=None, fmt="Test", level="international", before=None):
+    """All batters, then each hand, from one load of the rows. `before` (ISO) cuts the record there,
+    inside the loader so the first-class rule counts the cut record (fc_topup.cutting)."""
+    import fc_topup
     import profile as PR
-    import report as R
     from data_loaders import load_bowler_deliveries
-    raw = PR.process_rows(raw if raw is not None else load_bowler_deliveries(bid, fmt=fmt, level=level))
+    with fc_topup.cutting(before):
+        raw = PR.process_rows(raw if raw is not None else load_bowler_deliveries(bid, fmt=fmt, level=level))
+    if before:
+        raw = [r for r in raw if (r.get("match_date") or "") < before]
     Ps = {}
     for H, hand in (("All", "All"), ("RHB", "vs RHB"), ("LHB", "vs LHB")):
         P = PR.build_profile(bid, hand=hand, raw=raw, fmt=fmt, level=level)
@@ -1012,8 +1033,13 @@ def bowler_profiles(bid, raw=None, fmt="Test", level="international"):
 # The scopes: all bowling, then each type our attack carries. Our side's types, not every type the
 # batter has faced: the page is for planning against them.
 # Leg spin since 09-11-2026 (Tom): Root had 570 ODI balls against it and no tab.
+# Left-arm wrist spin since 11-12-2026 (the third fault of SCOUTING_PICTURES_PLAN call 9): the list
+# had no tab for it, so a series whose attack carries one had nowhere for its notes. The page shows
+# the types our squad bowls (`groups=` from build_pack_extras._our_groups), so a series without one
+# carries no tab for it.
 BAT_GROUPS = (("right_pace", "Right-arm pace"), ("left_pace", "Left-arm pace"), ("off_spin", "Off spin"),
-              ("left_orthodox", "Left-arm orthodox"), ("leg_spin", "Leg spin"))
+              ("left_orthodox", "Left-arm orthodox"), ("leg_spin", "Leg spin"), ("left_unorthodox", "Left-arm wrist spin"))
+_FIVE = ("right_pace", "left_pace", "off_spin", "left_orthodox", "leg_spin")
 # A tab needs this many legal balls against the type: build_overview's MIN_BALLS, so every Bowling
 # plans card with a plan has a tab (Tom, 09-11-2026). It was 300, which left most of the England
 # ODI XI with a right-arm pace tab alone. A type tab's summary leads with its ball count.
@@ -1042,15 +1068,66 @@ def _bat_row(label_html, d):
 _BAT_HEADS = ["Average", "Strike rate", "False shots", "BPD", "Balls"]
 
 
-def _dim_table(dim, key, title, is_spin=False):
-    """A dimension of the record as a table, the lowest average (on 40 balls or more) shaded."""
+# a batter's table key -> the ball field the report's ball file carries it in (bat_ball_file)
+_DIM_FIELD = {"length_band": "lb", "line_region": "lr", "seam_dir": "sd", "speed_band": "spb", "stroke_family": "sf"}
+
+
+def _dim_table(dim, key, title, is_spin=False, wbase=None):
+    """A dimension of the record as a table, the lowest average (on 40 balls or more) shaded. Each
+    row plays its own balls (`wbase` is the scope's own filter: the family on the All tab)."""
     import batting_report as BR
     if not dim:
         return ""
     scored = [i for i, d in enumerate(dim) if d.get("avg") is not None and d["balls"] >= 40]
     hi = min(scored, key=lambda i: dim[i]["avg"]) if scored else None
     rows = [_bat_row(E(_cap(BR._blabel(d["bucket"], key, is_spin))), d) for d in dim]
-    return table([title] + _BAT_HEADS, rows, hi=hi)
+    fld = _DIM_FIELD.get(key)
+    w = [dict(wbase or {}, **{fld: d["bucket"]}) for d in dim] if fld else None
+    return table([title] + _BAT_HEADS, rows, hi=hi, w=w)
+
+
+def _pv_block(src, only, title, of, wk, runs, spin=False, sweeps=False):
+    """One pitch visuals block: hub_cards.js draws it from the page's ball file, `only` picking the
+    tab's part ({"g": type}, {"h": hand}, {"all": 1}, or a hand within the whole record)."""
+    import json as _j
+    return (f"<div class='bw pvb' data-src='{E(src)}' data-only='{E(_j.dumps(only))}' data-title='{E(title)}' "
+            f"data-of='{E(of)}' data-wk='{E(wk)}' data-runs='{E(runs)}'" + (" data-spin='1'" if spin else "")
+            + (" data-sweeps='1'" if sweeps else "") + "></div>")
+
+
+def _pv_sec(sid, blocks):
+    """Pitch visuals (Tom, atq 10-12-2026): the cards' pitch map, beehive and wheel, with the
+    filters and Watch. Two blocks (a bowler's All tab: one per hand) sit side by side."""
+    return sec(sid("pv"), "Pitch visuals", "",
+               f"<div class='pvs{' two-pv' if len(blocks) > 1 else ''}'>" + "".join(blocks) + "</div>")
+
+
+_SHOT_WORD = {"sweep": "Sweep", "reverse": "Reverse sweep", "slog": "Slog sweep", "ramp": "Ramp", "rramp": "Reverse ramp",
+              "reverse_ramp": "Reverse ramp"}
+
+
+def _shot_figs(entry):
+    """A batter's sweeps (spin) or ramps (pace) against one type, from build_shot_types.py: the
+    cards' own figures, a row a shot (share of balls, runs, strike rate, outs), and false shots
+    against slower balls on a pace type."""
+    if not entry or not entry.get("balls") or not entry.get("kinds"):
+        return ""
+    n = entry["balls"]
+    rows = []
+    for k, v in entry["kinds"].items():
+        if not v.get("n"):
+            continue
+        sr = v["runs"] / v["n"] * 100 if v["n"] else None
+        rows.append([E(_SHOT_WORD.get(k, k.replace("_", " ").capitalize())), f"{v['n']:,}", f"{v['n'] / n * 100:.1f}%",
+                     f"{v['runs']:,}", _n(sr, 0), str(v.get("outs") or 0)])
+    if not rows:
+        return ""
+    sweeps = any(k in ("sweep", "reverse", "slog") for k in entry["kinds"])
+    slow = entry.get("slow")
+    note = (f"<p class='note'>False shots v the slower ball: {slow['false_pct']:.0f}% of {slow['balls']:,} balls.</p>"
+            if slow and slow.get("balls") else "")
+    return (label("Sweeps" if sweeps else "Ramps") + table(["Shot", "Balls", "Share", "Runs", "Strike rate", "Outs"], rows, cls="narrow")
+            + f"<p class='note'>Of {n:,} balls against the type.</p>" + note)
 
 
 def _bat_facts(P, key):
@@ -1391,10 +1468,13 @@ def _batter_scope(key, P, Pb, ctx):
     pid = str(P["batter_id"])
     # every type our attack carries, whatever the sample: a coach's notes and fields against a type
     # must have somewhere to show (Tom, 01-12-2026)
-    groups = [g for g, _l in BAT_GROUPS] if key == "all" else [key]
+    groups = list(ctx.get("groups") or _FIVE) if key == "all" else [key]
     gword = dict(BAT_GROUPS)
     who = "all bowling" if key == "all" else gword[key].lower()
     isg = bool(P.get("is_spin_group"))
+    # the tables' rows play their own balls (report_web.js): the All tab's length, line and
+    # movement tables are v pace (or v spin), so their rows carry the family too
+    wbase = {"fm": "s" if isg else "p"} if key == "all" else {}
     s = []
 
     # ── summary ──
@@ -1425,20 +1505,30 @@ def _batter_scope(key, P, Pb, ctx):
                        "is the career, the dotted gold mark the last three years. Bands: 80 and above among the highest, 60-80 above "
                        "average, 40-60 around average, 20-40 below average, under 20 among the lowest.</p>") if fp else "")))
 
+    # ── pitch visuals: the cards' own pictures, from this page's ball file ──
+    if ctx.get("balls_src"):
+        t = "all bowling" if key == "all" else gword[key].lower()
+        s.append(_pv_sec(sid, [_pv_block(ctx["balls_src"], {"all": 1} if key == "all" else {"g": key},
+                                         "Their batting, all bowling" if key == "all" else f"Their batting against {t}",
+                                         "faced" if key == "all" else f"faced from {t}", "Dismissals", "Where they score",
+                                         sweeps=True)]))
+
     # ── by bowler type (all bowling only) ──
     if key == "all":
-        rows = []
+        rows, ws = [], []
         for lab, k in (("Pace", "pace"), ("Spin", "spin")):
             v = (P.get("vs") or {}).get(k)
             if v:
                 rows.append(_bat_row(f"<b>{lab}</b>", v))
+                ws.append({"fm": k[0]})
         det = sorted((P.get("vs_detail") or {}).items(), key=lambda kv: -kv[1]["balls"])
         for t, v in det:
             rows.append(_bat_row(E(_TYPE_WORD.get(t, t)), v))
+            ws.append({"bt": _BT_CODE[t]} if t in _BT_CODE else None)
         scored = [i for i, (t, v) in enumerate(det, start=len(rows) - len(det)) if v.get("avg") is not None and v["balls"] >= 300]
         lo = min(scored, key=lambda i: det[i - (len(rows) - len(det))][1]["avg"]) if scored else None
         import report_visuals as RV
-        tab = (table(["Bowler type"] + _BAT_HEADS, rows, hi=lo)
+        tab = (table(["Bowler type"] + _BAT_HEADS, rows, hi=lo, w=ws)
                + "<p class='note'>The shaded row is the lowest average on 300 balls or more. The switch at the top narrows the "
                  "whole page to one type.</p>")
         vs = P.get("vs") or {}
@@ -1446,8 +1536,7 @@ def _batter_scope(key, P, Pb, ctx):
                             + [(E(_TYPE_WORD.get(t, t)), v) for t, v in det], P.get("average"))
         s.append(sec(sid("type"), "By bowler type", who, panes(["Chart", "Table"], [bars, tab], "Average") if bars else tab))
 
-    # ── where they get out ──
-    pics, n_out = ctx["out_pics"][key]
+    # ── where they get out (the dismissal pictures are in Pitch visuals, Dismissals) ──
     dims = P.get("dims") or {}
     g = P.get("grid_danger")
     danger = (f"<div class='z w' style='margin-top:10px'><div class='k'>Out most often to"
@@ -1456,14 +1545,16 @@ def _batter_scope(key, P, Pb, ctx):
               f"{_n(g.get('avg'), 0)} · {g['balls']} balls · false shots {_n(g.get('false_pct'), 0, '%')}</div></div>"
               if g and g.get("outs") else "")
     against = "spin" if isg else "pace"
-    dtabs = (_dim_table(dims.get("length"), "length_band", "Length") + _dim_table(dims.get("line"), "line_region", "Pitching line")
-             + _dim_table(dims.get("seam"), "seam_dir", "Turn" if isg else "Seam movement", isg))
+    dtabs = (_dim_table(dims.get("length"), "length_band", "Length", wbase=wbase)
+             + _dim_table(dims.get("line"), "line_region", "Pitching line", wbase=wbase)
+             + _dim_table(dims.get("seam"), "seam_dir", "Turn" if isg else "Seam movement", isg, wbase=wbase))
     dis = P.get("dismissals")
     how = ""
     if dis:
         import report_visuals as RV
         n = sum(dis.values())
-        how = table(["How out", "Count", "Share"], [[E(k), str(v), f"{v / n * 100:.0f}%"] for k, v in dis.most_common()], cls="narrow")
+        how = table(["How out", "Count", "Share"], [[E(k), str(v), f"{v / n * 100:.0f}%"] for k, v in dis.most_common()], cls="narrow",
+                    w=[{"ho": k} for k, _v in dis.most_common()])
         ground = RV.catch_map(P["raw"], bool(P.get("is_lhb")))
         how = panes(["Ground", "Table"], [ground, how], "How out") if ground else how
     extra = []
@@ -1480,7 +1571,7 @@ def _batter_scope(key, P, Pb, ctx):
     used = set()
     s.append(sec(sid("vul"), "Where they get out", who,
                  _reels(clips, (f"dismissals{sx}", f"danger{sx}"), used)
-                 + "<div class='two wide-l'><div class='col'>" + label(f"Dismissals · {n_out}") + pics + danger + how + "</div>"
+                 + "<div class='two wide-l'><div class='col'>" + danger + how + "</div>"
                  f"<div class='col'>{label('By ball, v ' + against) if key == 'all' else ''}{dtabs}</div></div>"
                  f"<p class='note'>{' '.join(extra)} The shaded row in each table is the lowest average on 40 balls or more. "
                  "BPD is balls per dismissal.</p>"))
@@ -1491,11 +1582,15 @@ def _batter_scope(key, P, Pb, ctx):
     st = dims.get("stroke") or []
     shot = lambda b: "Pull" if isg and b == "Pull/Hook" else b.replace("/", " / ")
     worst_false = max(range(len(st)), key=lambda i: st[i].get("false_pct") or 0) if st else None
-    stab = (label("Shots v " + against) if key == "all" and st else "") + table(["Shot"] + _BAT_HEADS, [_bat_row(E(shot(d["bucket"])), d) for d in st], hi=worst_false) if st else ""
+    stab = (label("Shots v " + against) if key == "all" and st else "") + table(
+        ["Shot"] + _BAT_HEADS, [_bat_row(E(shot(d["bucket"])), d) for d in st], hi=worst_false,
+        w=[dict(wbase, sf=d["bucket"]) for d in st]) if st else ""
     rest = [k for k in (clips or {}) if k not in used and k not in (f"risky_stroke{sx}", f"false_shots{sx}")]
+    # sweeps against a spin type, ramps against pace (build_shot_types.py, the cards' own figures)
+    shots = _shot_figs((ctx.get("shot_types") or {}).get(key)) if key != "all" else ""
     s.append(sec(sid("score"), "How they score", who,
                  _reels(clips, (f"risky_stroke{sx}", f"false_shots{sx}", *rest), used)
-                 + f"<div class='two'><div>{ctx['wheels'][key]}</div><div class='col'>{figs(sfig)}{stab}"
+                 + f"<div class='two'><div class='col'>{figs(sfig)}{shots}</div><div class='col'>{stab}"
                  + ("<p class='note'>The shaded shot has the most false shots.</p>" if st else "") + "</div></div>"))
 
     # ── line, length and pace ──
@@ -1533,8 +1628,11 @@ def _batter_scope(key, P, Pb, ctx):
 def _field_sec(sid, pid, groups, gword, P, ctx):
     """Your field: a box per type, always (Tom, 01-12-2026). A type with no estimate still has its
     box, so a field the coaches set against it shows here."""
+    # the key fielders, spares and out fielders the coaches set in Set Field Plans (kf_<type> notes),
+    # read-only under the field, as on the plan summary (report_web.js)
     fb = [(gword[g], _bat_fields(pid, ctx["field_rows"], g, "v " + gword[g].lower(), "LHB" if P.get("is_lhb") else "RHB",
-                                 ctx.get("fmt") or "Test", always=True))
+                                 ctx.get("fmt") or "Test", always=True)
+           + (f"<div class='kfl' data-kf='{E(pid)}' data-pack='kf_{E(g)}' hidden></div>" if ctx.get("planner") else ""))
           for g in groups]
     body = (panes([f[0] for f in fb], [f[1] for f in fb], "Bowler type") if len(fb) > 1 else fb[0][1])
     return sec(sid("fld"), "Your field", "", f"<div class='two'><div>{body}</div><div><p class='note'>The planner's fields "
@@ -1566,7 +1664,9 @@ def _batter_thin_scope(key, P, Pb, ctx):
         body = (f"<p class='note'>{E(f'{nb:,} ball' + ('' if nb == 1 else 's'))} faced against {E(who)} in {E(cricket)}, "
                 f"under the {MIN_TAB_BALLS} a profile needs. The figures are shown as they stand.</p>"
                 + (_fc_line(P, f"against {who}") if rec and rec["test"] else "") + figs(fg))
-    return sec(sid("sum"), "Summary", who, notes + body) + _field_sec(sid, pid, [key], gword, Pb["All"], ctx)
+    pv = (_pv_sec(sid, [_pv_block(ctx["balls_src"], {"g": key}, f"Their batting against {who}", f"faced from {who}",
+                                  "Dismissals", "Where they score", sweeps=True)]) if nb and ctx.get("balls_src") else "")
+    return sec(sid("sum"), "Summary", who, notes + body) + pv + _field_sec(sid, pid, [key], gword, Pb["All"], ctx)
 
 
 def _fc_series(pid, ctx):
@@ -1575,21 +1675,29 @@ def _fc_series(pid, ctx):
     return fc_topup.reads(pid, "Test" if ctx.get("fmt", "Test") == "Test" else ctx.get("fmt"), "international")
 
 
-_BAT_JUMP = (("sum", "Summary"), ("type", "By bowler type"), ("vul", "Where they get out"), ("score", "How they score"),
+_BAT_JUMP = (("sum", "Summary"), ("pv", "Pitch visuals"), ("type", "By bowler type"), ("vul", "Where they get out"), ("score", "How they score"),
              ("llp", "Line, length and pace"), ("att", "How attacks bowled"), ("opt", "Our options"), ("fld", "Your field"))
 
 
-def batter_profiles(pid, raw=None, fmt="Test", level="international", source="warehouse"):
-    """All bowling, each of our attack's types, and the last three years for the fingerprint."""
+def batter_profiles(pid, raw=None, fmt="Test", level="international", source="warehouse", groups=None, before=None):
+    """All bowling, each of our attack's types (`groups`, the five of old when not given), and the
+    last three years for the fingerprint. `before` (ISO) cuts the record there, inside the loader."""
     import datetime as dt
+    import fc_topup
     from batting_loaders import load_batter_deliveries
     from batter_profile import build_batter_profile, process_batting_rows
-    raw = process_batting_rows(raw if raw is not None else load_batter_deliveries(pid, fmt=fmt, level=level, source=source))
+    with fc_topup.cutting(before):
+        raw = process_batting_rows(raw if raw is not None else load_batter_deliveries(pid, fmt=fmt, level=level, source=source))
+    if before:
+        raw = [r for r in raw if (r.get("match_date") or "") < before]
     Pb = {"All": build_batter_profile(pid, raw=raw, fmt=fmt, level=level, source=source), "_source": source,
           # the types under MIN_TAB_BALLS: a short tab each (the count, the notes, the field), so
           # every batter has a section against every type our attack carries (Tom, 01-12-2026)
           "_thin": {}}
+    want = set(groups or _FIVE)
     for g, _l in BAT_GROUPS:
+        if g not in want:
+            continue
         P = build_batter_profile(pid, raw=raw, group=g, fmt=fmt, level=level, source=source)
         nb = sum(1 for r in P["raw"] if r.get("is_legal"))
         if nb >= MIN_TAB_BALLS or (nb and (str(pid), g, fmt) in TAB_EXCEPTIONS):
@@ -1610,10 +1718,8 @@ def batter_ctx(pid, Pb, pics_dir, *, clips=None, img="", planner="", built="", b
     d = Defs()
     one, many = {"Test": ("Test", "Tests"), "ODI": ("ODI", "ODIs"), "T20": ("T20I", "T20Is")}.get(fmt, ("Test", "Tests"))
     ctx = {"clips": clips or {}, "img": img, "planner": planner, "built": built, "back_href": back[0], "back_label": back[1],
-           "defs": d, "out_pics": {}, "wheels": {}, "field_rows": field_rows or {}, "fmt": fmt, "one": one, "many": many}
-    for k, Pk in [("all", P)] + [(g, Pb[g]) for g, _l in BAT_GROUPS if Pb.get(g)]:
-        ctx["out_pics"][k] = _bat_wicket_pics(Pk, d, f"bo-{k}")
-        ctx["wheels"][k] = _bat_wheel(Pk, d, f"bw-{k}")
+           "defs": d, "field_rows": field_rows or {}, "fmt": fmt, "one": one, "many": many}
+    # the dismissal pictures and the scoring wheel are the Pitch visuals block now (Tom, atq 10-12-2026)
     fp_recent = {}
     Pr = Pb.get("_recent")
     if Pr and (Pr.get("n_out") or 0) >= 6:
@@ -1666,7 +1772,7 @@ def batter_page(pid, Pb, ctx):
         return _batter_scope(k, P if k == "all" else Pb[k], Pb, ctx)
     body = "".join(f"<div class='scope' data-scope='{k}'{'' if i == 0 else ' hidden'}>{pane(k)}</div>"
                    for i, (k, _l) in enumerate(scopes))
-    hp = {"series": ctx.get("planner") or "", "pid": str(pid), "kind": "batter"}
+    hp = {"series": ctx.get("planner") or "", "pid": str(pid), "kind": "batter", "balls": ctx.get("balls_src") or ""}
     return head + nav + f"<main class='hpw'>{body}</main>" + ctx["defs"].html(), hp, f"{name} · batting"
 
 
@@ -1700,6 +1806,101 @@ def scoped_clips(by_scope, titles=None):
     return by, flat
 
 
+# ── the report's ball file (Tom, atq 10-12-2026: the web report as the deep dive) ─────────────────
+# One file a player, web/balls/<bat|bowl>_<pid>.json, written from the same profiles as the page's
+# figures, so a picture, a table row and its Watch button count the same balls. Each ball says which
+# tab holds it: a batter's `g` (the type tab) and `na` (not in the All tab: a first-class ball the
+# whole record's 300-ball rule leaves out, fc_topup), a bowler's `h` (the hand tab) and `na`. And the
+# buckets the tables split by, so a row can play its own balls (report_web.js, `data-w`). The card
+# fields are build_card_balls._balls' own, so hub_cards.js draws it as it draws a card's file.
+_BT_CODE = {"Right Fast": "RF", "Right Medium": "RM", "Left Fast": "LF", "Left Medium": "LM", "Off Spin": "OS",
+            "Left Orthodox": "LO", "Leg Break": "LB", "Left Unorthodox": "LU", "Ambi Spin": "AS"}
+_SPELL_CODE = {"Spell 1": "1", "Spell 2": "2"}
+
+
+def _keep(d):
+    return {k: v for k, v in d.items() if v not in (None, "", False)}
+
+
+def _ball_file(rows, extra, head, sweeps):
+    """(file dict, clip count): the rows as card balls, oldest first, each with `extra(row)`."""
+    import build_card_balls as BCB
+    rows = sorted(rows, key=lambda r: (str(r.get("match_date") or ""), str(r.get("delivery_id") or "")))
+    balls, refs = BCB._balls(rows, sweeps=sweeps)       # sorts on the same key, so the order holds
+    for b, r in zip(balls, rows):
+        b.update(_keep(extra(r)))
+        if r.get("fc") == "1":
+            b["fc"] = 1
+    n = BCB._attach(balls, refs)
+    for i, b in enumerate(balls):
+        b["i"] = i
+    return dict(head, fc=any(b.get("fc") for b in balls), balls=balls), n
+
+
+def bat_ball_file(pid, Pb, before=None):
+    """A batter's whole record as the page shows it: the All tab's balls and every type tab's."""
+    in_all = {id(r) for r in Pb["All"]["raw"]}
+    g_of, rows, seen = {}, [], set()
+    scopes = [("all", Pb["All"])] + [(g, Pb.get(g) or (Pb.get("_thin") or {}).get(g)) for g, _l in BAT_GROUPS]
+    for g, P in scopes:
+        for r in (P or {}).get("raw") or []:
+            if g != "all":
+                g_of[id(r)] = g
+            if id(r) not in seen:
+                seen.add(id(r))
+                rows.append(r)
+
+    def extra(r):
+        sp = r.get("ball_speed_n")
+        return {"g": g_of.get(id(r)), "na": 0 if id(r) in in_all else 1, "bt": _BT_CODE.get(r.get("bowler_type_simple")),
+                "fm": "p" if r.get("vs_pace") else "s" if r.get("vs_spin") else None,
+                "lb": r.get("length_band"), "lr": r.get("line_region"), "sd": r.get("seam_dir"), "spb": r.get("speed_band"),
+                "sf": r.get("stroke_family"), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
+                "sp": round(sp) if sp else None}
+    P = Pb["All"]
+    counts = {g: sum(1 for r in rows if g_of.get(id(r)) == g and r.get("is_legal")) for g, _l in BAT_GROUPS}
+    head = {"kind": "batter", "id": str(pid), "name": P.get("name"), "format": P.get("fmt") or "Test",
+            "lhb": bool(P.get("is_lhb")), "before": before, "groups": {g: n for g, n in counts.items() if n}}
+    return _ball_file(rows, extra, head, sweeps=True)
+
+
+def bowl_ball_file(bid, Ps, before=None):
+    """A bowler's whole record as the page shows it: the All tab's balls and each hand tab's."""
+    in_all = {id(r) for r in Ps["All"]["df"]}
+    h_of, rows, seen = {}, [], set()
+    for H in ("All", "RHB", "LHB"):
+        for r in (Ps.get(H) or {}).get("df") or []:
+            if H != "All":
+                h_of[id(r)] = H.lower()
+            if id(r) not in seen:
+                seen.add(id(r))
+                rows.append(r)
+
+    def extra(r):
+        sp = r.get("ball_speed_n")
+        return {"h": h_of.get(id(r)) or ("lhb" if r.get("is_lhb") else "rhb"), "na": 0 if id(r) in in_all else 1,
+                "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
+                "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3")}
+    P = Ps["All"]
+    head = {"kind": "bowler", "id": str(bid), "name": P.get("name"), "format": "Test", "spin": bool(P.get("is_spin")),
+            "before": before, "hands": {h.lower(): Ps[h].get("n_balls") for h in ("RHB", "LHB") if Ps.get(h)}}
+    return _ball_file(rows, extra, head, sweeps=False)
+
+
+def write_balls(web, name, d):
+    """Write a ball file under web/balls/ and return its src with the content's hash, for the page."""
+    import hashlib
+    import json
+    import os
+    os.makedirs(os.path.join(web, "balls"), exist_ok=True)
+    body = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    tmp = os.path.join(web, "balls", name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    os.replace(tmp, os.path.join(web, "balls", name))
+    return f"balls/{name}?v={hashlib.sha1(body.encode('utf-8')).hexdigest()[:10]}"
+
+
 def write_clips(web, name, flat):
     """Write a page's clips file beside it and return the src the page fetches, or ('' when none)."""
     import json
@@ -1730,14 +1931,56 @@ def _index(title, sub, groups, back):
             f"<main class='hpw'>{''.join(tiles)}</main>")
 
 
-def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
+def _extra_reels(opp, slug):
+    """The cards' reels the report had not carried (Tom, atq 10-12-2026), from their sidecars, read
+    and never written: boundaries per hand and per exact type (build_boundary_reels.py), the
+    analyst's Variations and the supplied Front on video (publish_variations.py)."""
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    def load(name):
+        p = os.path.join(here, "data", name)
+        try:
+            return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        except ValueError:
+            return {}
+    out = {"bdy": load(f"boundaries_{opp}.json"), "fro": load(f"fronton_{opp}.json")}
+    try:
+        from build_coach_site import _variations
+        out["var"] = _variations(slug)
+    except Exception:                                                # noqa: BLE001
+        out["var"] = {}
+    return out
+
+
+def _sidecar_items(clips, caption=None):
+    """Resolved playlist items from a sidecar's clips (a Fairplay stem, or a url that plays as is)."""
+    from cricket_core.video import playlist_item, resolve_playlist
+    items = []
+    for c in clips or []:
+        stem = c.get("clip_stem")
+        it = playlist_item(c.get("delivery_id"), stem, caption=c.get("caption") or caption or "")
+        if not stem and c.get("url"):
+            it["url"] = c["url"]
+        items.append(it)
+    resolved, avail, _n = resolve_playlist(items) if items else ([], 0, 0)
+    return resolved if avail else []
+
+
+def build(slug, out_root=None, only=None, kinds=("bowling", "batting"), before=None):
     """Write coach/<slug>/web/ into the coach build: a page per player and an index. The pictures
-    go in web/pics/. Reads the same series entry, roster and clip lists as build_coach_site."""
+    go in web/pics/. Reads the same series entry, roster and clip lists as build_coach_site.
+    `before` (ISO) cuts every record there (Tom, atq 10-12-2026: during a series, the record before
+    its first Test), inside the loaders so the first-class rule counts the cut record."""
     import datetime
+    import hashlib
     import json
     import os
     import time
+    import fc_topup
     from build_coach_site import _series, _fmt_level, _about, _bowler_plans, _opp_key
+    fc_topup.cut_before(before)
     here = os.path.dirname(os.path.abspath(__file__))
     out_root = out_root or os.path.join(here, "coach_build")
     try:
@@ -1788,6 +2031,21 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         raise SystemExit("report_web: no way to probe clips here (no SAS and no identity). "
                          "Build on the build machine, or sign in first.")
     target = entry.get("target_country")
+    # the types our squad bowls: a batter's page has a tab for each (left-arm wrist spin only where
+    # the attack carries one)
+    try:
+        from build_pack_extras import _our_groups
+        ours = set(_our_groups(slug))
+    except Exception:                                                # noqa: BLE001
+        ours = set()
+    groups = [g for g, _l in BAT_GROUPS if g in ours] or list(_FIVE)
+    # the pitch visuals' script (build_coach_site copies hub_cards.js to coach/cards.js)
+    cards_v = hashlib.sha1(open(os.path.join(here, "hub_cards.js"), "rb").read()).hexdigest()[:10]
+    import build_swing_split as SW
+    swings = SW.load(opp)
+    shot_p = os.path.join(here, "data", f"shot_types_{opp}.json")
+    shot_types = (json.load(open(shot_p, encoding="utf-8")).get("batters") or {}) if os.path.exists(shot_p) else {}
+    extra = _extra_reels(opp, slug)
 
     order = lambda people: sorted(people.items(), key=lambda kv: (int(kv[1].get("order") or 99), kv[1].get("name") or ""))
     # Scouting links these pages in place of the A4 reports (Tom, 13-10-2026), so the way back is
@@ -1821,7 +2079,7 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
             open(os.path.join(web, f"bowling_{pid}.html"), "w", encoding="utf-8").write(
                 page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
             return "bowling"
-        Ps = bowler_profiles(pid, fmt=fmt, level=level)
+        Ps = bowler_profiles(pid, fmt=fmt, level=level, before=before)
         if not Ps.get("All"):
             return f"no {fmt} bowling"
         from playlists import build_playlists
@@ -1829,16 +2087,30 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         for H in ("All", "RHB", "LHB"):          # each hand's reels from that hand's own profile
             if Ps.get(H):
                 b = build_playlists(Ps[H], cap=8, target_country=target)
-                pls[H.lower()], titles[H.lower()] = b["playlists"], (b["meta"].get("titles") or {})
+                pls[H.lower()], titles[H.lower()] = b["playlists"], dict(b["meta"].get("titles") or {})
+        # the cards' other reels: boundaries to each hand, and the hand-free Variations and Front on
+        # on the All tab (the gate holds the first to the bowler and hand, the others as hand-cut)
+        hw = {"rhb": "right-handers", "lhb": "left-handers"}
+        for h in ("rhb", "lhb"):
+            items = _sidecar_items((((extra["bdy"].get("bowlers") or {}).get(pid) or {}).get(h) or {}).get("clips"))
+            if items and h in pls:
+                pls[h]["boundaries"], titles[h]["boundaries"] = items, f"Boundaries to {hw[h]}"
+        for k, src_, word in (("variations", extra["var"], "Variations"), ("fronton", extra["fro"].get("bowlers") or {}, "Front on")):
+            items = _sidecar_items(((src_ or {}).get(pid) or {}).get("clips"), word)
+            if items and "all" in pls:
+                pls["all"][k], titles["all"][k] = items, word
         by, flat = scoped_clips(pls, titles)
         src = write_clips(web, f"bowling_{pid}.clips.json", flat)
         ctx = bowler_ctx(pid, Ps, os.path.join(web, "pics"), plan=plans.get(pid), img=img(pid),
                          planner=planner, built=built, back=back_bowl, opp=opp)
         ctx["scope_clips"] = by
+        ctx["swing"] = swings.get(str(pid)) or {}
+        bf, nclip = bowl_ball_file(pid, Ps, before)
+        ctx["balls_src"] = write_balls(web, f"bowl_{pid}.json", bf)
         body, hp, title = bowler_page(pid, Ps, ctx)
         open(os.path.join(web, f"bowling_{pid}.html"), "w", encoding="utf-8").write(
-            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
-        return "bowling"
+            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src), cards_v=cards_v))
+        return f"bowling, {len(bf['balls']):,} balls, {nclip:,} with vision"
 
     def one_batter(pid):
         # as the packs decide it (build_pack_extras): a batter whose clips are scoped to Cricket-21
@@ -1846,7 +2118,8 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         meta = batters.get(pid) or {}
         source = "both" if any(str(v).startswith("C21:") for k, v in meta.items() if k.startswith("clip_scope_")) else "warehouse"
         dom = no_odi(pid, "bat")
-        Pb = batter_profiles(pid, fmt=fmt, level=DT.LEVEL if dom else level, source=source)
+        Pb = batter_profiles(pid, fmt=fmt, level=DT.LEVEL if dom else level, source=source,
+                             groups=groups if fmt == "Test" else None, before=before)
         if not Pb.get("All"):
             return f"no {fmt} batting"
         from playlists import build_batting_playlists
@@ -1854,18 +2127,35 @@ def build(slug, out_root=None, only=None, kinds=("bowling", "batting")):
         for g, _l in BAT_GROUPS:                 # each type tab's reels from that type's own rows
             if Pb.get(g):
                 pls[g] = build_batting_playlists(Pb[g], cap=8)
-        by, flat = scoped_clips(pls)
+        titles = {}
+        if fmt == "Test":
+            # boundaries against each exact type, as on the cards (build_boundary_reels.py). A reel the
+            # builder widened to the family is left off: a type tab plays that type alone
+            for g, e in ((((extra["bdy"].get("batters") or {}).get(pid) or {}).get("groups")) or {}).items():
+                if g in pls and e.get("scope") == g:
+                    items = _sidecar_items(e.get("clips"))
+                    if items:
+                        pls[g]["boundaries"] = items
+                        titles.setdefault(g, {})["boundaries"] = f"Boundaries v {dict(BAT_GROUPS).get(g, g).lower()}"
+        by, flat = scoped_clips(pls, titles)
         src = write_clips(web, f"batting_{pid}.clips.json", flat)
         ctx = batter_ctx(pid, Pb, os.path.join(web, "pics"), img=img(pid), planner=planner,
                          built=built, back=back_bat, opp=opp, fmt=fmt,
                          field_rows={g: rows[pid] for g, rows in overview.items() if pid in rows})
         ctx["scope_clips"] = by
+        ctx["groups"] = groups
+        ctx["shot_types"] = (shot_types.get(pid) or {}).get("groups") or {}
         if dom:
             ctx["rec_note"] = DT.label(dom)
+        said = "batting"
+        if fmt == "Test":
+            bf, nclip = bat_ball_file(pid, Pb, before)
+            ctx["balls_src"] = write_balls(web, f"bat_{pid}.json", bf)
+            said += f", {len(bf['balls']):,} balls, {nclip:,} with vision"
         body, hp, title = batter_page(pid, Pb, ctx)
         open(os.path.join(web, f"batting_{pid}.html"), "w", encoding="utf-8").write(
-            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src)))
-        return "batting"
+            page(title, body, hp, fields_v=fields_v, snippet=_snippet(flat, src), cards_v=cards_v if fmt == "Test" else None))
+        return said
 
     # A warehouse timeout part-way through a squad (seen 12-10-2026, after six bowlers) costs that
     # player one retry, then is reported at the end; it does not stop the rest of the squad.
@@ -1919,6 +2209,12 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*", help="player ids (skips the index)")
     ap.add_argument("--kinds", nargs="*", default=["bowling", "batting"])
     ap.add_argument("--reuse-pics", action="store_true", help="keep over/round pictures already drawn")
+    ap.add_argument("--before", help="ISO date: every record cut there (during a series, its first Test)")
+    ap.add_argument("--out", help="a coach build folder other than coach_build (a draft)")
     a = ap.parse_args()
     REUSE_PICS = a.reuse_pics
-    print(build(a.slug, only=set(a.only) if a.only else None, kinds=tuple(a.kinds)))
+    if a.before:
+        import re as _re
+        if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.before):
+            ap.error("--before takes an ISO date, YYYY-MM-DD")
+    print(build(a.slug, out_root=a.out, only=set(a.only) if a.only else None, kinds=tuple(a.kinds), before=a.before))

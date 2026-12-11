@@ -101,7 +101,24 @@
     const tidy = () => { if (over) return; over = true; el.hidden = true; a.cancel(); el.style.boxSizing = box; el.style.overflow = flow; if (done) done(); };
     a.onfinish = tidy; setTimeout(tidy, 240 + 150);
   }
-  window.HubCards = { mount, reveal, conceal };
+  /* What a ball is, and playing a list of balls in the page's own player (cricket_core.video's
+     inline snippet): its playlists are a page-level binding, so a list is put in beside the reels
+     and opened as one of them. Exported for the web report's table rows (10-12-2026), which play a
+     row's balls from the same file as the pictures. */
+  const ballWhat = b => b.w ? DN[kind(b)] : b.r === 6 ? "Six" : b.r === 4 ? "Four" : b.sw ? SWN[b.sw] + " · " + b.r + (b.r === 1 ? " run" : " runs")
+    : b.r ? b.r + (b.r === 1 ? " run" : " runs") : "No run";
+  function play(picked, title) {
+    const items = picked.filter(b => b.u).map(b => ({ caption: ballWhat(b) + " · " + b.d, url: b.u, angles: null }));
+    if (!items.length) return;
+    try {
+      if (typeof vmData === "function" && typeof vmOpen === "function") {
+        vmData(function () { VM_PLAYLISTS.__picked = { title: title || (items.length === 1 ? "Selected ball" : "Selected balls"), items }; vmOpen("__picked", 0); });
+        return;
+      }
+    } catch (e) { /* no player on this page: open the first clip */ }
+    window.open(items[0].url, "_blank", "noopener");
+  }
+  window.HubCards = { mount, reveal, conceal, load, play, what: ballWhat, WATCH_MAX };
   mount(document.getElementById("bw"));
 
   function start(root, D, opts) {
@@ -111,10 +128,26 @@
     // the parts are found once, after they are drawn, so a part moved elsewhere on the page (opts.band)
     // is still this block's. Buttons drawn later are found inside the block.
     const R = {}, $ = k => R[k] || root.querySelector('[data-k="' + k + '"]'), FLD = "fld" + (++SEQ);
+    /* A web report's file holds a player's whole record (Tom, atq 10-12-2026), and each ball says
+       which tab holds it. data-only picks the tab's part: {"g": "off_spin"} a batter's type,
+       {"h": "lhb"} a bowler's hand, {"all": 1} the whole record (a first-class ball the whole
+       record's 300-ball rule leaves out carries `na`). A batter's whole record holds pace and spin,
+       which are drawn on different length bands, so it gets a Pace | Spin switch. */
+    let ONLY = null;
+    try { ONLY = root.dataset.only ? JSON.parse(root.dataset.only) : null; } catch (e) { ONLY = null; }
+    let B = D.balls;
+    if (ONLY) B = B.filter(b => (!ONLY.g || b.g === ONLY.g) && (!ONLY.h || b.h === ONLY.h) && (!ONLY.all || !b.na));
+    const famN = { p: B.filter(b => b.fm === "p" && b.lg).length, s: B.filter(b => b.fm === "s" && b.lg).length }, nFam = f => famN[f];
+    const fams = ONLY && ONLY.all && D.kind === "batter" ? ["p", "s"].filter(f => nFam(f)) : [];
+    const fam = fams.length ? (fams.includes(opts.fam) ? opts.fam : fams.length > 1 && nFam("s") > nFam("p") ? "s" : fams[0]) : null;
+    if (fam) B = B.filter(b => b.fm === fam);
     // the bands follow the bowling: a batter's file names its type, a bowler's card says so (data-spin)
-    const spin = root.dataset.spin === "1" || !!SPIN_GROUPS[D.group], LEN = spin ? LEN_SPIN : LEN_PACE, FAR = spin ? 10 : 14;
+    const spin = root.dataset.spin === "1" || !!SPIN_GROUPS[D.group] || !!(ONLY && SPIN_GROUPS[ONLY.g]) || fam === "s";
+    const LEN = spin ? LEN_SPIN : LEN_PACE, FAR = spin ? 10 : 14;
+    if (fam || (ONLY && ONLY.g)) C.sweeps = C.sweeps && spin;      // sweeps are a spin view
     const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();
-    const B = D.balls, lhb = D.kind === "bowler" ? D.hand === "lhb" : !!D.lhb, byI = new Map(B.map(b => [String(b.i), b]));
+    const lhb = D.kind === "bowler" ? (ONLY && ONLY.h ? ONLY.h === "lhb" : D.hand === "lhb") : !!D.lhb;
+    const byI = new Map(B.map(b => [String(b.i), b]));
     // tracked lines are negative on the off side for either hand. Off side on the right for a
     // left-hander and on the left for a right-hander, as every picture on these cards is drawn
     const M = lhb ? 1 : -1, X = b => -b.pl * K * M, SX = b => -b.sl * M, PN = b => Math.max(-1.5, Math.min(FAR, b.pn)), SH = b => b.sh;
@@ -147,7 +180,7 @@
     const setZone = z => { zone = zone && zone.key === z.key ? null : z; draw(); };
 
     root.innerHTML = `<div class="row"><div class="lbl">${C.title}</div></div>
-      <div class="ctl"><div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
+      <div class="ctl">${fams.length > 1 ? '<div class="sg fam" data-k="fam"></div>' : ""}<div class="sg disp" data-k="disp"></div><button type="button" class="fbtn" data-k="fbtn"></button>
         <div class="more" data-k="more"><div class="sg" data-k="views"></div><div class="sg" data-k="angles"></div><div class="sg" data-k="periods"></div></div></div>
       <div class="gr"><div class="pm"><p class="ttl">Where it pitches</p><svg data-k="pm" viewBox="-4.1 -1.9 9.4 ${FAR + 2.3}"></svg></div>
         <div class="bh"><p class="ttl">At the stumps</p><svg data-k="bh" viewBox="-1.5 -2.05 3 2.3"></svg></div>
@@ -167,8 +200,7 @@
     const pick = b => pickAll([b]);
     const rank = b => b.w ? 4 : b.r >= 6 ? 3 : b.r >= 4 ? 2 : b.r > 0 ? 1 : 0;
     const colourOf = b => view === "wkt" ? DC[kind(b)] : view === "swp" ? SWC[b.sw] : b.w ? COL.w : b.r >= 6 ? COL[6] : b.r >= 4 ? COL[4] : b.r > 0 ? COL.run : COL.dot;
-    const what = b => b.w ? DN[kind(b)] : b.r === 6 ? "Six" : b.r === 4 ? "Four" : b.sw ? SWN[b.sw] + " · " + b.r + (b.r === 1 ? " run" : " runs")
-      : b.r ? b.r + (b.r === 1 ? " run" : " runs") : "No run";
+    const what = ballWhat;
     ["pm", "bh"].forEach(id => $(id).addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-i]"); if (t && byI.has(t.dataset.i)) pick(byI.get(t.dataset.i)); }));
     function dot(svg, x, y, r, b, colour) {
       const c = el("circle", { cx: x, cy: y, r, fill: b.u ? colour : "#fff", stroke: b.u ? (colour === COL.run ? "#6f7d75" : "#fff") : colour, "stroke-width": b.u ? 1 : 2,
@@ -293,23 +325,21 @@
       s.appendChild(el("rect", { x: -ROPE * .05, y: -ROPE * .016, width: ROPE * .1, height: ROPE * .2, rx: .004, fill: "#f2efbf", stroke: "#e8e4a8", "stroke-width": .005, "pointer-events": "none" }));
       $("wwt").textContent = ttl;
     }
-    function watch(picked, title) {
-      const items = picked.filter(b => b.u).map(b => ({ caption: what(b) + " · " + b.d, url: b.u, angles: null }));
-      if (!items.length) return;
-      /* the page's own player (cricket_core.video inline snippet): its playlists are a page-level
-         binding, so a selection is put in beside the reels and opened as one of them */
-      try {
-        if (typeof vmData === "function" && typeof vmOpen === "function") {
-          vmData(function () { VM_PLAYLISTS.__picked = { title: title || (items.length === 1 ? "Selected ball" : "Selected balls"), items }; vmOpen("__picked", 0); });
-          return;
-        }
-      } catch (e) { /* no player on this page: open the first clip */ }
-      window.open(items[0].url, "_blank", "noopener");
-    }
+    const watch = play;
     function draw() {
       const row = (id, list, cur, set) => { const g = $(id); g.innerHTML = "";
         list.forEach(([k, n, c]) => { const b = document.createElement("button"); b.type = "button"; b.className = cur === k ? "on" : ""; b.innerHTML = n + (c == null ? "" : "<span>" + c.toLocaleString() + "</span>");
           b.onclick = () => { set(k); scope(); draw(); }; g.appendChild(b); }); };
+      if (fams.length > 1) {
+        // pace or spin: drawn on their own bands, so the block starts again on the other set, keeping
+        // its display, view and filters (not a picked cell, which belongs to the other set's pictures)
+        const g = $("fam"); g.innerHTML = "";
+        [["p", "Pace"], ["s", "Spin"]].forEach(([k, n]) => { const b = document.createElement("button"); b.type = "button";
+          b.className = fam === k ? "on" : ""; b.innerHTML = n + "<span>" + nFam(k).toLocaleString() + "</span>";
+          b.onclick = () => { if (k === fam) return; const st = root.hubCards.get(); st.zone = null; if (st.view === "swp") st.view = "all";
+            start(root, D, Object.assign({}, opts, { fam: k, state: st })); };
+          g.appendChild(b); });
+      }
       row("disp", [["balls", "Balls"], ["heat", "Heat map"]], disp, k => { disp = k; });
       const V = [["all", "All balls", legal.length], ["bdy", "Boundaries", bd.length], ["wkt", C.wk, wk.length]].concat(C.sweeps ? [["swp", "Sweeps", sw.length]] : []);
       row("views", V, view, k => { view = k; });
