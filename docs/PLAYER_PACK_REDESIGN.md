@@ -431,11 +431,15 @@ carried field **takes the place of** the generated starting field in its slot ·
 - Nothing shows today: no series has an earlier one of its format. Read against the live store, a
   new ODI series would carry 24 fields and 9 batters' notes on right-arm pace, and 8 fields on 3
   bowlers to right-handers.
-- ⚠ **Open before the next ODI series**: England ODI's cards were seeded with the corrected field in
-  option1/c3/c5 and the most-set one in c2/c4/c6, and coaches saved in both. A new ODI card seeds
-  option1/c3/c5 only, so a field saved in c4 ("Middle overs") carries as an extra option beside the
-  generated c3 Middle overs, not in place of it. Decide with Tom whether c2/c4/c6 should map onto
-  option1/c3/c5 for that one series.
+- **England ODI's c2, c4 and c6 carry onto the phase slots** (Tom, atq 11-12-2026). England ODI's
+  cards were seeded with the corrected field in option1/c3/c5 and the most-set one in c2/c4/c6, and
+  coaches saved in both. A new ODI card seeds option1/c3/c5 only, so a field saved in c4 ("Middle
+  overs") would have carried as an extra option beside the generated Middle overs. Now
+  `fieldstore.carried` fills option1 from c2, c3 from c4 and c5 from c6 where the phase slot carries
+  nothing of its own (`_ALT_SEEDED`, `_PHASE_OF_ALT`), into ODI series only. Tested on a throwaway
+  store: a batter's own option1 wins over his c2, c4 fills c3, c6 fills c5, T20 carry unchanged.
+  playerpacks commit of 11-12, live at the next app deploy. England T20 may carry the same layout:
+  check before the next T20 series.
 
 ## Opposition cards, round 3: the pictures as a switch, clickable balls (draft, 06-12-2026)
 

@@ -1038,7 +1038,8 @@ and its coaches' notes. Only `squads.pack_roster` drops them, which `build_hub_p
 removes a page, so their old hub pages are moved aside before the build (`<player-slug>-*.html`).
 Bring one back by deleting their line and rebuilding the packs. New Zealand Tests start with 13 of
 the 20. Swepson is hidden and likely to play the third Test, and leg spin stays on Bowling plans,
-the planner and the web reports. Use `not_picked` when a player should leave the roster altogether.
+the planner and the web reports. His packs come back when Tom says he is named for Melbourne
+(atq 11-12-2026), not before. Use `not_picked` when a player should leave the roster altogether.
 
 **An opposition player out of a series is WITHDRAWN, never removed** (Tom, 13-11-2026: "a player can
 be in a squad, never play a game, be removed, but will still be part of that squad", as in
