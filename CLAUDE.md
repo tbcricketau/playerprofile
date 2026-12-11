@@ -1989,6 +1989,17 @@ the open points: `docs/PLAYER_PACK_REDESIGN.md` § "The web reports".
     the tab's part of the page's own file (`PICTURES-SCOPE`), and Front on as hand-supplied.
   - A cell's wrapping text is `<span class='wr'>`. It was `wrap`, the hub's page container, whose padding
     made every Ball types row several lines tall on the live pages.
+  - **Tom's review, same day (live 05:51 UTC)**: the block carries `wide`, which hub_pack.css draws with
+    the same rules as `.pc.v3 .bw` (the cards' one row of three pictures and one row of filters), so the
+    report, Scouting and the packs match in layout and size. A bowler's two hands stack. The coaches'
+    notes boxes fill the row (`repeat(auto-fit, minmax(340px, 1fr))`). A ball with no vision scoring 1
+    to 3 is ringed grey, on every surface (it was ringed white and vanished).
+  - **Line, length and pace drawn as the cards draw (Tom, atq)**: the stumps chart and the BPD map went.
+    The report's blocks carry `data-measures`, and in Heat map a row "Each cell shows" switches the
+    pitch map and beehive cells between Share, BPD, Average and False shots (legal tracked balls, 20 a
+    cell, darker the batter's worse cells). The cards carry no switch. Each ball carries `q`, `fs`, `hs`.
+  - `vision_gate` matches the block by its last class word (`bw[^']*\bpvb`) and refuses pitch visuals
+    it cannot read: a pattern on the exact class would have stopped matching when `wide` was added.
 
 ### A short Test record reads first-class cricket, section by section (fc_topup, Tom 01-12-2026)
 

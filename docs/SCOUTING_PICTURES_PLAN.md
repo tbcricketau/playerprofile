@@ -277,3 +277,12 @@ on his OK (atq 11-12: build the series and upload). Box runs `box_rw_draft.sh` (
 
 Next: consolidation (each scouting line and figure on a Scouting card links to its report section),
 then the new sections drafted on Latham and Henry.
+
+### Tom's review of the live report (11-12-2026)
+
+Four points, fixed and live 05:51 UTC (box runs `box_nz_rw2.sh` built and checked, `box_nz_rw3.sh` uploaded):
+the coaches' notes fill the row · the block takes the cards' one-row layout and size on all three
+surfaces (`.bw.wide`) · a no-vision ball scoring 1 to 3 is ringed grey · Line, length and pace drawn as
+the cards draw (atq): its two old pictures went and the heat map's cells show Share, BPD, Average or
+False shots. That is the new section "heat map by measure" brought forward. 392 files sent, every gate
+clean, fieldplans 0 lost.
