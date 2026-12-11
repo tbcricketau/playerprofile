@@ -45,14 +45,37 @@
   }
   document.querySelectorAll(".seg [data-scope]").forEach(b => b.addEventListener("click", () => show(b.dataset.scope, true)));
   document.querySelectorAll(".jump a[data-to]").forEach(a => { a.hidden = !document.getElementById(`${scope}-${a.dataset.to}`); });
+  const want = decodeURIComponent(location.hash.slice(1));
   const asked = new URLSearchParams(location.search).get("scope");
   if (asked) show(asked, false);
-  else if (location.hash) {                       // an old link to a section of another scope
-    const m = location.hash.slice(1).split("-")[0];
+  else if (want) {                                // an old link to a section of another scope
+    const m = want.split("-")[0];
     if (m !== scope) show(m, false);
   }
 
   mountScope(scope);
+
+  /* A link into a section (each figure and scouting line on a Scouting card, Tom atq 11-12-2026).
+     Switching scope above drops the hash, so it goes back and the page goes there. A section the tab
+     does not carry (a thin tab has a summary and little else) goes to the tab's summary. The pitch
+     visuals above it draw when their file arrives, so the section is kept in view while the page
+     settles, until the reader scrolls. */
+  if (want) {
+    let el = document.getElementById(want);
+    if (!el || el.closest(".scope[hidden]")) el = document.getElementById(`${scope}-sum`);
+    if (el && el.id !== `${scopes[0] && scopes[0].dataset.scope}-sum`) {
+      history.replaceState(null, "", location.pathname + location.search + "#" + el.id);
+      el.scrollIntoView();
+      let moved = false;
+      const stop = () => { moved = true; };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(e => addEventListener(e, stop, { once: true, passive: true }));
+      const t0 = Date.now(), main = document.querySelector("main") || document.body;
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => { if (moved || Date.now() - t0 > 5000) ro.disconnect(); else el.scrollIntoView(); });
+        ro.observe(main);
+      }
+    }
+  }
 
   /* ── pitch visuals: the cards' own block (hub_cards.js, /coach/cards.js), mounted when its tab is
      first shown, from the page's ball file (Tom, atq 10-12-2026) ── */

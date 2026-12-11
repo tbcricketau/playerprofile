@@ -61,31 +61,43 @@
   const shortBall = () => PK.pack !== "spin";
   // every figure one size, with a small line under it for its sample (Tom, 07-12-2026)
   const NA = '<span class="na">n/a</span>';
-  function fig(v, k, s) { return `<div class="fig"><div class="v">${v}</div><span class="k">${k}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`; }
+  /* Each figure and scouting line opens the report at its section, in this technique's tab (Tom, atq
+     11-12-2026: the card stays, and links into the report for the detail). Only a web report has
+     sections; an A4 report is linked whole from the card's button. */
+  const WEB = /(^|\/)web\/batting_\d+\.html$/;
+  const SEC = { sum: "Summary", vul: "Where they get out", score: "How they score", llp: "Line, length and pace" };
+  const secHref = (b, g, s) => b.report && WEB.test(b.report) && SEC[s] ? `${b.report}?scope=${encodeURIComponent(g)}#${g}-${s}` : "";
+  const goTitle = s => `${SEC[s]}, in the report`;
+  function fig(v, k, s, href, sec) {
+    const inner = `<div class="v">${v}</div><span class="k">${k}</span>${s ? `<span class="s">${s}</span>` : ""}`;
+    return href ? `<a class="fig go" href="${esc(href)}" title="${esc(goTitle(sec))}">${inner}</a>` : `<div class="fig">${inner}</div>`;
+  }
   const SIDE = { leg: "Runs on the leg side", off: "Runs on the off side", straight: "Runs straight", v: "Runs in the V" };
   const SLOW_MIN = 10;      // slower balls a false-shot rate needs before it is shown as a figure
   // Drawn however few the balls (Tom, 10-11-2026): the balls figure states the sample. Only the plan
   // line, a claim, still needs PK.minBalls.
   // False v slower ball sits beside the short ball on the Pace pack (Tom, 10-11-2026), from
   // build_shot_types.py: coded slower balls, the count under the rate.
-  function figures(t, sh) {
+  function figures(t, sh, to) {
     if (!t) return "";
     const slow = shortBall() && sh && sh.slow;
     const cls = !shortBall() ? "figs f5" : slow ? "figs fn" : "figs";
     const outs = `${n(t.n_out)} dismissal${t.n_out === 1 ? "" : "s"}`;
+    // a figure with a value links to the section it is read from; an n/a links nowhere
+    const f = (v, k, s, sec) => fig(v, k, s, v === NA ? "" : to(sec), sec);
     // the overview states these three as text ("leg (56% of runs)", "13% false (73 balls) — vs all
     // pace", "Caught (62%)"): the number is the figure, the rest its label and sample
     const area = /^(\S+) \((\d+)% of runs\)/.exec(t.area || "");
     const short = /^(\d+)% false \((\d+) balls\)(.*)$/.exec(t.short || "");
     const top = /^(.+) \((\d+)%\)$/.exec(t.top_out || "");
-    return `<div class="${cls}"${slow ? ' style="--n:7"' : ""}>${fig(n(t.balls), "balls")}`
-      + fig(t.bpd ? Math.round(t.bpd) : NA, "balls per dismissal", outs)
-      + fig(t.false_pct != null ? Number(t.false_pct).toFixed(1) + "%" : NA, "false shots")
-      + (area ? fig(area[2] + "%", SIDE[area[1].toLowerCase()] || "Runs " + esc(area[1])) : fig(NA, "scores mostly"))
-      + (shortBall() ? (short ? fig(short[1] + "%", "false v short ball", `${n(+short[2])} balls${/all pace/.test(short[3]) ? " · all pace" : ""}`)
+    return `<div class="${cls}"${slow ? ' style="--n:7"' : ""}>${f(n(t.balls), "balls", "", "sum")}`
+      + f(t.bpd ? Math.round(t.bpd) : NA, "balls per dismissal", outs, "vul")
+      + f(t.false_pct != null ? Number(t.false_pct).toFixed(1) + "%" : NA, "false shots", "", "score")
+      + (area ? f(area[2] + "%", SIDE[area[1].toLowerCase()] || "Runs " + esc(area[1]), "", "score") : fig(NA, "scores mostly"))
+      + (shortBall() ? (short ? f(short[1] + "%", "false v short ball", `${n(+short[2])} balls${/all pace/.test(short[3]) ? " · all pace" : ""}`, "llp")
         : fig(NA, "false v short ball", "under 40 balls")) : "")
-      + (slow ? fig(slow[0] >= SLOW_MIN ? Math.round(slow[1]) + "%" : NA, "false v slower ball", `${n(slow[0])} ball${slow[0] === 1 ? "" : "s"}`) : "")
-      + (top ? fig(top[2] + "%", "out " + esc(/^lbw$/i.test(top[1]) ? "LBW" : top[1].toLowerCase()), "of " + outs) : fig(NA, "most often out")) + `</div>`;
+      + (slow ? f(slow[0] >= SLOW_MIN ? Math.round(slow[1]) + "%" : NA, "false v slower ball", `${n(slow[0])} ball${slow[0] === 1 ? "" : "s"}`, "llp") : "")
+      + (top ? f(top[2] + "%", "out " + esc(/^lbw$/i.test(top[1]) ? "LBW" : top[1].toLowerCase()), "of " + outs, "vul") : fig(NA, "most often out")) + `</div>`;
   }
 
   // ── sweeps against spin, ramps against pace (build_shot_types.py, Tom 10-11-2026) ─────────
@@ -95,13 +107,14 @@
   const TYPE = { right_pace: "right-arm pace", left_pace: "left-arm pace", off_spin: "off spin", leg_spin: "leg spin",
     left_orthodox: "left-arm orthodox", left_unorthodox: "left-arm wrist spin" };
   const many = (v, w) => `${n(v)} ${w}${v === 1 ? "" : "s"}`;
-  function shotsBlock(sh, g) {
+  function shotsBlock(sh, g, href) {
     if (!sh || PK.pack !== "spin") return "";       // ramps are a line in the scouting notes (Tom, 07-12-2026)
     const kinds = Object.entries(sh.kinds || {});
     const cells = kinds.map(([k, [c, runs, outs]]) => {
       const sr = c ? ` · SR ${Math.round(100 * runs / c)}` : "";
       const sw = SHOT[k][1] ? `<i style="background:${SHOT[k][1]}"></i>` : "";
-      return `<div class="fig"><div class="v">${(100 * c / sh.balls).toFixed(1)}%<small class="ln">${many(c, "ball")} · ${many(runs, "run")}${sr} · ${outs} out</small></div><span class="k">${sw}${esc(SHOT[k][0])}</span></div>`;
+      return fig(`${(100 * c / sh.balls).toFixed(1)}%<small class="ln">${many(c, "ball")} · ${many(runs, "run")}${sr} · ${outs} out</small>`,
+        `${sw}${esc(SHOT[k][0])}`, "", href, "score");
     }).join("");
     return `<div class="shots"><span class="lbl">${PK.pack === "spin" ? "Sweeps" : "Ramps"} v ${esc(TYPE[g] || labelOf(g))}</span>`
       + `<div class="figs fn" style="--n:${kinds.length}">${cells}</div></div>`;   // no caption (Tom, 10-11-2026)
@@ -188,28 +201,31 @@
   /* The scouting notes, one fact per line (Tom, 07-12-2026). The build writes the plan as one
      sentence, "Lowest average: <b>full</b> 20.0 · <b>pitching on the stumps</b> 45.7 (overall 37.9) ·
      …": each part is a line here, the overall average its own, and a pace card's ramps the last. */
+  // Each line comes back with the report section it is read from: [line, section].
   function scoutLines(row, g) {
     let p = String(row.plan || "").trim().replace(/\.$/, "");
     const out = [];
     const lead = /^(ODI record, not Test \([^)]*\))\.\s*/.exec(p);
-    if (lead) { out.push(lead[1]); p = p.slice(lead[0].length); }
+    if (lead) { out.push([lead[1], ""]); p = p.slice(lead[0].length); }   // the ODI plan is not in the Test report
     const low = /^Lowest average: /.test(p);
     if (low) p = p.replace(/^Lowest average: /, "");
     let overall = "";
     p = p.replace(/ \(overall ([\d.]+)\)/, (m, v) => { overall = v; return ""; });
+    // the length and line tables, with the lowest average shaded, are in Where they get out
+    const at = lead ? "" : "vul";
     p.split(" · ").map(s => s.trim()).filter(Boolean).forEach((s, i) => {
       const fact = s.replace(/^(<b>.*?<\/b>) ([\d.]+)/, "$1, $2");
-      if (low && i === 0) out.push("Lowest average by length: " + fact);
-      else if (low && /^<b>pitching /.test(s)) out.push("Lowest average by line: " + fact);
-      else out.push(low ? "Average when " + fact : fact.charAt(0).toUpperCase() + fact.slice(1));
+      if (low && i === 0) out.push(["Lowest average by length: " + fact, at]);
+      else if (low && /^<b>pitching /.test(s)) out.push(["Lowest average by line: " + fact, at]);
+      else out.push([low ? "Average when " + fact : fact.charAt(0).toUpperCase() + fact.slice(1), at]);
     });
-    if (overall) out.push(`Average against ${esc(TYPE[g] || labelOf(g))}: ${overall}`);
+    if (overall) out.push([`Average against ${esc(TYPE[g] || labelOf(g))}: ${overall}`, lead ? "" : "sum"]);
     const sh = row.shots;
     if (sh && PK.pack !== "spin" && sh.kinds) {
       const part = (k, word) => { const x = sh.kinds[k]; if (!x) return "";
         return x[0] ? `${word}: ${many(x[0], "ball")} in ${n(sh.balls)}, ${x[1] ? many(x[1], "run") : "no runs"}${x[2] ? ", " + x[2] + " out" : ""}` : `No ${word.toLowerCase()}`; };
       const ramps = [part("ramp", "Ramps"), part("reverse_ramp", "Reverse ramps")].filter(Boolean).join(". ");
-      if (ramps) out.push(ramps);
+      if (ramps) out.push([ramps, "score"]);
     }
     return out;
   }
@@ -259,7 +275,9 @@
     else if (!row.balls) plan = `<p class="plan"><span class="thin">No record vs ${esc(labelOf(g))}.</span></p>`;
     else if (thin) plan = `<p class="plan"><span class="thin">Only ${n(row.balls)} balls faced vs ${esc(labelOf(g))} — too little to set a plan from.</span></p>`;
     else { const lines = scoutLines(row, g);
-      plan = lines.length ? `<ul class="sl">${lines.map(l => `<li>${l}</li>`).join("")}</ul>` : `<p class="plan"><span class="thin">No clear length or line target.</span></p>`; }
+      plan = lines.length ? `<ul class="sl">${lines.map(([l, s]) => { const h = secHref(b, g, s);
+        return `<li>${h ? `<a class="go" href="${esc(h)}" title="${esc(goTitle(s))}">${l}</a>` : l}</li>`; }).join("")}</ul>`
+        : `<p class="plan"><span class="thin">No clear length or line target.</span></p>`; }
     // what the figures are read from, after the notes and small (Tom, 07-12-2026): a short Test record
     // read with first-class cricket, a batter read from their domestic one-day cricket
     const foot = row.note && row.balls ? `<p class="foot">Sample: ${esc(row.note)}</p>` : "";
@@ -269,10 +287,10 @@
     return `<article class="pcard" data-b="${esc(b.id)}" id="b${esc(b.id)}">
       <div>
         <div class="who">${head}<div><h3>${esc(b.name)}${b.tier ? `<span class="tier ${esc(b.tier)}">${esc(b.chip)}</span>` : ""}</h3><div class="hand">${esc(b.hand)}${b.role ? " · " + esc(b.role) : ""}</div></div></div>
-        ${figures(row.threat, row.shots)}
+        ${figures(row.threat, row.shots, s => secHref(b, g, s))}
         <div class="notes"><span class="lbl">Coaches' notes${notesFrom(b.id, g)}</span>${notes.length ? `<ul>${notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">None yet${PK.planner ? " — add them in the planner." : "."}</p>`}</div>
         <div class="scout"><span class="lbl">Scouting notes</span>${plan}${foot}</div>
-        ${shotsBlock(row.shots, g)}
+        ${shotsBlock(row.shots, g, secHref(b, g, "score"))}
         <div class="acts">${row.balls && hasPics(b.id, g) ? `<button type="button" class="pbtn${picsOpen(b.id, g) ? " on" : ""}" data-pics="1">${picsOpen(b.id, g) ? "Hide pitch visuals" : "Pitch visuals"}</button>` : ""}${row.vision && row.balls && !thin ? `<a href="${esc(row.vision)}">${PLAY} Vision</a>` : ""}${b.report ? `<a class="solid" href="${esc(b.report)}">View report</a>` : ""}</div>
       </div>
       <div class="fieldp">${hasPics(b.id, g) ? fieldPanel(b, g, row) : rightPanel(b, g, row)}${keyFielders(b.id, g)}</div>

@@ -119,6 +119,10 @@ SHELL = """<!doctype html><meta charset=utf8><meta name=viewport content="width=
  .pcard .fig .s{display:block;color:#6b7280;font-size:11px;margin-top:1px} .pcard .fig .na{color:#9aa4b2}
  .pcard .scout ul.sl{margin:0;padding-left:18px} .pcard .scout ul.sl li{font-size:15px;line-height:1.45;margin:1px 0} .pcard .scout ul.sl b{color:#003087}
  .pcard .scout .foot{color:#6b7280;font-size:12px;line-height:1.4;margin:6px 0 0}
+ /* a figure, scouting line or fact that opens the report at its section (Tom, atq 11-12-2026) */
+ .pcard a.go{color:inherit;text-decoration:none} .pcard a.fig.go{display:block} .pcard a.fig.go:hover{border-top-color:#003087} .pcard a.fig.go:hover .k{color:#003087}
+ .pcard a.fig.go .k::after,.pcard .scout a.go::after,.pcard .htp a.go::after{content:" \\203A";color:#9aa4b2;font-weight:700}
+ .pcard .scout a.go:hover,.pcard .htp a.go:hover{text-decoration:underline;text-decoration-color:#9aa4b2;text-underline-offset:3px}
  .pcard .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0} .pcard .acts a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 13px;border-radius:7px;background:#eef1f6;color:#003087;border:1px solid #d5dced} .pcard .acts a.solid{background:#003087;color:#fff;border-color:#003087}
  .pcard .fieldp{border-left:1px solid #e5e7eb;padding-left:22px;min-width:0}
  .pcard .fhead{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px} .pcard .fhead .ftags{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 auto;min-width:0} .pcard .fhead .ftags .tag{font-size:11.5px;padding:2px 7px} .pcard .fhead a{margin-left:auto} .pcard .fhead .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#003087} .pcard .fhead .by{color:#6b7280;font-size:12px} .pcard .fhead a{font-size:12.5px;font-weight:600;white-space:nowrap}

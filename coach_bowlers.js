@@ -75,25 +75,42 @@
   }
 
   // ── the cards ───────────────────────────────────────────────────────────────────────────
-  function fig(v, k) { return `<div class="fig"><div class="v">${v}</div><span class="k">${k}</span></div>`; }
+  /* Each figure and fact opens the bowler's report at its section, in the tab of the hand on show
+     (Tom, atq 11-12-2026: the card stays, and links into the report for the detail). Only a web
+     report has sections; an A4 report is linked whole from the card's button. */
+  const WEB = /(^|\/)web\/bowling_\d+\.html$/;
+  const SEC = { sum: "Summary", thr: "Threat", bt: "Ball types", sc: "Scoring", pace: "Pace", ang: "Angle and release",
+    mv: "Movement" };
+  const FACT_SEC = { "Record": "sum", "Wicket ball": "thr", "Set-up": "thr", "Most expensive": "bt", "Short ball": "bt",
+    "Runs": "sc", "New-ball swing": "mv" };
+  const secHref = (b, s) => {
+    const k = String(state.h).toLowerCase();
+    return b.report && WEB.test(b.report) && SEC[s] ? `${b.report}?scope=${k}#${k}-${s}` : "";
+  };
+  function fig(v, k, href, s) {
+    const inner = `<div class="v">${v}</div><span class="k">${k}</span>`;
+    return href && v !== "—" ? `<a class="fig go" href="${esc(href)}" title="${esc(SEC[s])}, in the report">${inner}</a>` : `<div class="fig">${inner}</div>`;
+  }
   function figures(b, x) {
     const one = v => v == null ? "—" : Number(v).toFixed(1);
-    const parts = [fig(n(x.n_balls), "balls"), fig(n(x.n_wkts), "wickets"), fig(one(x.bowl_avg), "average"),
-      fig(x.economy == null ? "—" : Number(x.economy).toFixed(2), "economy"), fig(one(x.strike_rate), "Bowl SR")];
+    const f = (v, k, s) => fig(v, k, secHref(b, s), s);
+    const parts = [f(n(x.n_balls), "balls", "sum"), f(n(x.n_wkts), "wickets", "sum"), f(one(x.bowl_avg), "average", "sum"),
+      f(x.economy == null ? "—" : Number(x.economy).toFixed(2), "economy", "sum"), f(one(x.strike_rate), "Bowl SR", "sum")];
     // speed for every bowler, spin included (Tom, 06-11-2026); a file built before then has none for spin
     if (b.pace || x.avg_spd != null)
-      parts.push(fig(x.avg_spd == null ? "—" : `${Math.round(x.avg_spd)}<small>/${Math.round(x.max_spd_99)}</small>`, "km/h · top"));
-    if (b.pace) parts.push(fig(x.short_pct == null ? "—" : Math.round(x.short_pct) + "%", "short"));
-    parts.push(fig(x.round_pct == null ? "—" : Math.round(x.round_pct) + "%", "round the wicket"));
+      parts.push(f(x.avg_spd == null ? "—" : `${Math.round(x.avg_spd)}<small>/${Math.round(x.max_spd_99)}</small>`, "km/h · top", "pace"));
+    if (b.pace) parts.push(f(x.short_pct == null ? "—" : Math.round(x.short_pct) + "%", "short", "bt"));
+    parts.push(f(x.round_pct == null ? "—" : Math.round(x.round_pct) + "%", "round the wicket", "ang"));
     return `<div class="figs fn" style="--n:${parts.length}">${parts.join("")}</div>`;
   }
-  function htp(x) {
+  function htp(b, x) {
     // labelled facts since 06-10-2026 ("Wicket ball", "Runs", "Most expensive" …); a file built
     // before then carries the old Respect / Attack / Watch groups instead
     const facts = (x.how_to_play || {}).facts || [];
     if (facts.length)
-      return `<div class="htp">${facts.map(f => `<div class="row"><span class="k">${esc(f.label)}</span>`
-        + `<span class="v">${rich(f.text)}</span></div>`).join("")}</div>`;
+      return `<div class="htp">${facts.map(f => { const s = FACT_SEC[f.label], h = s ? secHref(b, s) : "";
+        return `<div class="row"><span class="k">${esc(f.label)}</span>`
+          + `<span class="v">${h ? `<a class="go" href="${esc(h)}" title="${esc(SEC[s])}, in the report">${rich(f.text)}</a>` : rich(f.text)}</span></div>`; }).join("")}</div>`;
     const rows = [["respect", "Respect"], ["attack", "Attack"], ["watch", "Watch"]].filter(([k]) => ((x.how_to_play || {})[k] || []).length);
     return rows.length ? `<div class="htp">${rows.map(([k, lab]) => `<div class="row"><span class="k">${lab}</span><ul>`
       + x.how_to_play[k].map(l => `<li>${rich(l)}</li>`).join("") + "</ul></div>").join("")}</div>` : "";
@@ -163,7 +180,7 @@
     const head = b.head ? `<img src="${esc(b.head)}" alt="" loading="lazy">` : `<span class="rav">${esc(b.initials)}</span>`;
     let read;
     if (!balls) read = `<p class="plan"><span class="thin">No ${esc(BK.fmt || "Test")} balls to ${word(state.h)}.</span></p>`;
-    else read = (balls < BK.minBalls ? `<p class="plan"><span class="thin">Only ${n(balls)} balls to ${word(state.h)} — read the figures with care.</span></p>` : "") + htp(x);
+    else read = (balls < BK.minBalls ? `<p class="plan"><span class="thin">Only ${n(balls)} balls to ${word(state.h)} — read the figures with care.</span></p>` : "") + htp(b, x);
     if (!read) read = '<p class="none">Nothing in their record to this hand stands out.</p>';
     // name, the figures, the coaches' notes, then the scouting notes the build writes - the same order
     // as the Pace and Spin cards (Tom, 04-10-2026)
