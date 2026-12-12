@@ -221,3 +221,10 @@ table.t.log td { white-space:normal }
 /* each field box: the label, its buttons under it, then the field, so the fields line up across a row */
 .fgrid .fb .row { flex-direction:column; align-items:flex-start }
 table.t.log.txt th:last-child, table.t.log.txt td:last-child { text-align:left }
+/* the Threat cards across the page, a set per angle, each with its three small pictures (12-12-2026) */
+.thz { display:grid; gap:12px; margin-top:6px }
+.zc.three { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px }
+.z .s.rel { margin-top:3px }
+.zm { display:flex; gap:10px; align-items:flex-start; margin-top:10px }
+.zm .zr { display:grid; gap:8px }
+.zm canvas { display:block; border-radius:4px }

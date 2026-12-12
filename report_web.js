@@ -143,6 +143,60 @@
         td.addEventListener("click", go);
         td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
+      /* the Threat cards' pictures (Tom, atq 12-12-2026): the card's balls on a small pitch map with its
+         zone outlined in gold, at the stumps, and at release from behind the bowler, wickets in red.
+         Canvas, since a card can hold two thousand balls. Off side on the left for a right-hander, as
+         the cards draw it, and an All tab is drawn the right-hander's way. */
+      const paint = (cv, W, H, fn) => {
+        if (!cv) return;
+        const r = window.devicePixelRatio || 1;
+        cv.width = Math.round(W * r); cv.height = Math.round(H * r); cv.style.width = W + "px"; cv.style.height = H + "px";
+        const c = cv.getContext("2d"); c.scale(r, r); fn(c, W, H);
+      };
+      const spots = (c, list, fx, fy, rad) => list.forEach(b => {
+        c.beginPath(); c.arc(fx(b), fy(b), b.w ? rad * 1.55 : rad, 0, 2 * Math.PI);
+        c.fillStyle = b.w ? "rgba(238,75,75,.95)" : "rgba(24,66,46,.34)"; c.fill();
+        if (b.w) { c.lineWidth = .9; c.strokeStyle = "#fff"; c.stroke(); }
+      });
+      const box = (c, x, y, w, h, fill) => { c.fillStyle = fill; c.fillRect(x, y, w, h); };
+      const vline = (c, x, y0, y1, colour, width, dash) => { c.save(); c.beginPath(); c.setLineDash(dash || []); c.moveTo(x, y0); c.lineTo(x, y1);
+        c.strokeStyle = colour; c.lineWidth = width; c.stroke(); c.restore(); };
+      document.querySelectorAll(".z[data-w] .zm").forEach(zm => {
+        let f = {}, Z = {};
+        try { f = JSON.parse(zm.closest(".z").dataset.w || "{}"); Z = JSON.parse(zm.dataset.zone || "{}"); } catch (e) { return; }
+        const sc = zm.closest(".scope"), k = sc ? sc.dataset.scope : "all";
+        const flip = Number((zm.closest(".thz") || zm).dataset.rflip) || 1, M = k === "lhb" ? 1 : -1;
+        const bs = D.balls.filter(b => b.lg && fits(b, scopeOnly(k)) && fits(b, f)).sort((p, q) => (p.w ? 1 : 0) - (q.w ? 1 : 0));
+        const trk = bs.filter(b => b.t), rad = trk.length > 400 ? 1.15 : 1.6;
+        const far = Z.far || 15;
+        paint(zm.querySelector(".mpm"), 92, 172, (c, W, H) => {
+          const sx = m => W / 2 - m * M * (W / 2) / 1.75, sy = m => 6 + (Math.max(-.4, Math.min(far, m)) + .4) * (H - 10) / (far + .4);
+          box(c, 0, 0, W, H, "#b9d39a");
+          box(c, sx(M * 1.525) < sx(-M * 1.525) ? sx(M * 1.525) : sx(-M * 1.525), sy(-.4), Math.abs(sx(1.525) - sx(-1.525)), H, "#efecc0");
+          if (Z.x0 != null) { const a = sx(Z.x0), b = sx(Z.x1), x = Math.min(a, b), y = sy(Z.y0);
+            box(c, x, y, Math.abs(b - a), sy(Z.y1) - y, "rgba(245,184,0,.22)");
+            c.strokeStyle = "#f5b800"; c.lineWidth = 2; c.strokeRect(x, y, Math.abs(b - a), sy(Z.y1) - y); }
+          c.strokeStyle = "#fff"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(sx(1.525), sy(1.22)); c.lineTo(sx(-1.525), sy(1.22)); c.stroke();
+          [-.114, 0, .114].forEach(x => box(c, sx(x) - 1, sy(-.32), 2, sy(0) - sy(-.32), "#b8894f"));
+          spots(c, trk, b => sx(b.pl), b => sy(b.pn), rad);
+        });
+        paint(zm.querySelector(".mbh"), 150, 84, (c, W, H) => {
+          const sx = m => W / 2 - m * M * (W / 2) / 1.0, sy = m => H - 6 - Math.max(0, Math.min(1.7, m)) * (H - 10) / 1.7;
+          box(c, 0, 0, W, H, "#b9d39a"); box(c, 0, sy(0), W, H - sy(0), "#efecc0");
+          [-.114, 0, .114].forEach(x => box(c, sx(x) - 1.2, sy(.71), 2.4, sy(0) - sy(.71), "#b8894f"));
+          box(c, sx(.133) < sx(-.133) ? sx(.133) : sx(-.133), sy(.73), Math.abs(sx(.133) - sx(-.133)), 1.6, "#8a6332");
+          spots(c, trk, b => sx(b.sl), b => sy(b.sh), rad);
+        });
+        paint(zm.querySelector(".mrl"), 150, 78, (c, W, H) => {
+          const rel = bs.filter(b => b.rl != null && b.rh != null);
+          const sx = cm => W / 2 + flip * cm * (W / 2) / 160, sy = m => H - 6 - (Math.max(1.4, Math.min(2.5, m)) - 1.4) * (H - 10) / 1.1;
+          box(c, 0, 0, W, H, "#b9d39a");
+          [45, 75].forEach(cm => [-1, 1].forEach(s => vline(c, sx(s * cm), 0, H, "rgba(255,255,255,.95)", 1, [3, 3])));
+          [-1, 1].forEach(s => vline(c, sx(s * 132), 0, H, "#fff", 2));
+          vline(c, W / 2, H - 8, H, "#8a6332", 2);
+          spots(c, rel, b => sx(b.rl), b => sy(b.rh), rel.length > 400 ? 1.15 : 1.6);
+        });
+      });
       // the How out ground: a catch dot, a way out in the bar or in its key (Tom, 12-12-2026)
       document.querySelectorAll("g.pl[data-w], .hbar [data-w], .vkey [data-w]").forEach(el => {
         let f = {};

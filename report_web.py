@@ -523,32 +523,90 @@ SCOPES = (("all", "All", "All batters", "all batters"), ("rhb", "RHB", "Right-ha
 _FIELD_NAME = {"Bouncer plan": "Bouncer"}
 
 
-def _zone_cards(P):
-    """The Threat cards. Each plays its own balls (Tom, atq 11-12-2026): the cell, line or length it
-    names, by the zone tags on the ball file (`lz`, `nz`, bowl_ball_file), the zones the card uses."""
+_WIDTHS = (("close to the stumps", 0, 45), ("at a standard width", 45, 75), ("wide of the crease", 75, None))
+
+
+def _width_line(rows):
+    """'Released wide of the crease (beyond 75 cm from middle stump) on 64% of them', the release band
+    most of these balls came from (profile._crease_usage's bands), or '' under 20 balls with a release."""
+    cm = [abs(r["release_line_n"]) / 10 for r in rows if r.get("is_legal") and r.get("release_line_n") is not None
+          and abs(r["release_line_n"]) <= 1500]
+    if len(cm) < 20:
+        return ""
+    n, nm, a, b = max((sum(1 for c in cm if c >= a and (b is None or c < b)), nm, a, b) for nm, a, b in _WIDTHS)
+    rng = f"under {b} cm" if a == 0 else f"beyond {a} cm" if b is None else f"{a} to {b} cm"
+    return f"Released {nm} ({rng} from middle stump) on {n / len(cm) * 100:.0f}% of them."
+
+
+def _zone_cards(P, key="all"):
+    """The Threat cards, a set for each angle the bowler uses on 60 balls or more (Tom, atq 12-12-2026:
+    the danger line changes with the angle), each naming the release width its balls mostly came from
+    and carrying the zone its picture outlines. Each plays its own balls (atq 11-12-2026): the cell,
+    line or length it names, by the zone tags on the ball file (`lz`, `nz`, `ow`, bowl_ball_file)."""
     import json as _j
+    import profile as PR
+    from profile import _LINE_PHRASE
+    from cricket_core.charts import danger_cell, danger_length, danger_line, zone_concentration
+    LZ = PR.build_line_zones()
+    NZ = PR.LENGTH_ZONES_PACE if P.get("is_pace") else PR.LENGTH_ZONES_SPIN
+    zl = lambda v, zs: None if v is None else next((lbl for a, b, lbl in zs if a <= v < b), None)
+    span = lambda lab, zs: next(((a, b) for a, b, l in zs if l == lab), (None, None))
+    W, FAR = 1.525, NZ[-1][1]
+    df = P["df"]
+    sets = [("o", "Over the wicket", [r for r in df if r.get("is_round") is False]),
+            ("r", "Round the wicket", [r for r in df if r.get("is_round") is True])]
+    legal = {k: sum(1 for r in rs if r.get("is_legal")) for k, _l, rs in sets}
+    tot = sum(legal.values()) or 1
+    used = [s for s in sets if legal[s[0]] >= 60]
     out = []
-    w, r = P.get("wkt_zone"), P.get("run_zone")
-    if w:
-        out.append(("w", "Most wickets", _zone(w["length"], w["line"]),
-                    f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)", {"lz": w["line"], "nz": w["length"]}))
-    if r:
-        out.append(("", "Most runs", _zone(r["length"], r["line"]),
-                    f"{int(r['value']):,} of {int(r['total']):,} ({r['share'] * 100:.0f}%)", {"lz": r["line"], "nz": r["length"]}))
-    if P.get("danger_cell"):
-        d = P["danger_cell"]
-        out.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d), {"lz": d["line"], "nz": d["length"]}))
-    if P.get("danger_line"):
-        d = P["danger_line"]
-        from profile import _LINE_PHRASE
-        out.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), _rate_line(d), {"lz": d["line"]}))
-    if P.get("danger_length"):
-        d = P["danger_length"]
-        out.append(("w", "Danger length", _cap(_len_word(d["length"])), _rate_line(d), {"nz": d["length"]}))
-    return "<div class='zc two-up'>" + "".join(
-        f"<div class='z {c}' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>{E(k)}</div><div class='v'>{E(v)}</div>"
-        f"<div class='s'>{E(s)}</div></div>"
-        for c, k, v, s, f in out) + "</div>" if out else ""
+    for ow, lab, rows in used:
+        cards = []
+        w = zone_concentration(rows, LZ, NZ, "wickets")
+        r = zone_concentration(rows, LZ, NZ, "runs")
+        if w:
+            cards.append(("w", "Most wickets", _zone(w["length"], w["line"]),
+                          f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)", w["line"], w["length"]))
+        if r:
+            cards.append(("", "Most runs", _zone(r["length"], r["line"]),
+                          f"{int(r['value']):,} of {int(r['total']):,} ({r['share'] * 100:.0f}%)", r["line"], r["length"]))
+        d = danger_cell(rows, LZ, NZ)
+        if d:
+            cards.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d), d["line"], d["length"]))
+        d = danger_line(rows, LZ)
+        if d:
+            cards.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), _rate_line(d), d["line"], None))
+        d = danger_length(rows, NZ)
+        if d:
+            cards.append(("w", "Danger length", _cap(_len_word(d["length"])), _rate_line(d), None, d["length"]))
+        if not cards:
+            continue
+        html_ = []
+        for c, k, v, s, ln, lg in cards:
+            f = {"ow": ow, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
+            zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
+                         and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
+            x0, x1 = span(ln, LZ) if ln else (-W, W)
+            y0, y1 = span(lg, NZ) if lg else (0, FAR)
+            zb = {"x0": max(x0, -W), "x1": min(x1, W), "y0": y0, "y1": y1, "far": FAR}
+            rel = _width_line(zone_rows)
+            html_.append(f"<div class='z {c}' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>{E(k)}</div>"
+                         f"<div class='v'>{E(v)}</div><div class='s'>{E(s)}</div>"
+                         + (f"<div class='s rel'>{E(rel)}</div>" if rel else "")
+                         + f"<div class='zm' data-zone='{E(_j.dumps(zb))}'><canvas class='mpm' aria-label='Where these balls pitched'>"
+                           "</canvas><div class='zr'><canvas class='mbh' aria-label='Where they passed the stumps'></canvas>"
+                           "<canvas class='mrl' aria-label='Where they were released'></canvas></div></div></div>")
+        head = f"{lab} · {legal[ow]:,} balls ({legal[ow] / tot * 100:.0f}%)"
+        out.append(label(head) + "<div class='zc three'>" + "".join(html_) + "</div>")
+    few = [(lab, legal[k]) for k, lab, _r in sets if 0 < legal[k] < 60]
+    note = "".join(f"<p class='note'>{n} {'ball' if n == 1 else 'balls'} {lab.lower()}, too few for cards of their own (60).</p>"
+                   for lab, n in few)
+    if not out:
+        return note
+    return ("".join(out) + note
+            + "<p class='note'>Each card is picked from where the balls pitched, for one angle. Under it: where those balls "
+              "pitched, the zone outlined in gold, wickets in red · where they passed the stumps · where they were released, "
+              "from behind the bowler, the dashed lines 45 cm and 75 cm from middle stump. The release width is of every ball "
+              "in the zone.</p>")
 
 
 def _how_out(P):
@@ -798,9 +856,11 @@ def _bowler_scope(key, P, Ps, ctx):
         ctx["_seq"] = _seq(Ps)
     seq = ctx["_seq"]
     s.append(sec(sid("thr"), "Threat", who,
-                 "<div class='two'><div class='col'>" + _zone_cards(P) + figs(tfig)
+                 "<div class='two'><div class='col'>" + figs(tfig)
                  + f"<p class='note'>Beaten and false shots on {tracked:,} balls with a recorded shot.</p></div><div class='col'>"
                  + _how_out(P) + _catches(P) + "</div></div>"
+                 # the cards across the page, a set per angle, each with its pictures (Tom, atq 12-12-2026)
+                 + f"<div class='thz' data-rflip='{ctx.get('rflip', 1)}'>{_zone_cards(P, key)}</div>"
                  # the Their bowlers card's Set-up fact lands here (coach_bowlers.js FACT_SEC), set-up or not
                  + f"<div class='anc' id='{sid('su')}'></div>" + _setup_sec(P, seq, key)))
 
@@ -1008,8 +1068,17 @@ def bowler_ctx(bid, Ps, pics_dir, *, plan=None, clips=None, img="", planner="", 
     d = ctx["defs"]
     # the wicket balls' pictures and the over and round maps are the Pitch visuals block now (Tom, atq
     # 10-12-2026). The release point, pace chart and beaten-bat grid stay (call 4)
-    rel, n = release_svg(P["raw"], left_arm=str(P.get("primary_type") or "").lower().startswith("left"))
+    left_arm = str(P.get("primary_type") or "").lower().startswith("left")
+    rel, n = release_svg(P["raw"], left_arm=left_arm)
     ctx["release"] = (d.use("rel", rel, "chart") if rel else "", n)
+    # the Threat cards' release pictures turn the release as release_svg does: from behind the bowler,
+    # a right-armer's over-the-wicket release on the viewer's left
+    over = [r["release_line_n"] for r in P["raw"] if r.get("is_legal") and r.get("is_round") is False
+            and r.get("release_line_n") is not None and abs(r["release_line_n"]) <= 1500]
+    rnd = [r["release_line_n"] for r in P["raw"] if r.get("is_legal") and r.get("is_round") is True
+           and r.get("release_line_n") is not None and abs(r["release_line_n"]) <= 1500]
+    om = sum(over) / len(over) if over else (-(sum(rnd) / len(rnd)) if rnd else -1)
+    ctx["rflip"] = -1 if (om > 0) == (not left_arm) else 1
     ctx["vs_squad"] = _vs_squad(bid, _store(opp))
     return ctx
 
@@ -2453,7 +2522,13 @@ def bowl_ball_file(bid, Ps, before=None):
                 "bty": f"{bt[0]}|{bt[1]}" if isinstance(bt, tuple) else None,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
-                "bn": 1 if r.get("is_beaten") else None, **tags.get(id(r), {}), **_shot_flags(r)}
+                "bn": 1 if r.get("is_beaten") else None,
+                # the Threat cards: the angle each set is for (ow) and the release for their pictures
+                # (rl cm from middle stump as measured, rh m high) (Tom, atq 12-12-2026)
+                "ow": None if r.get("is_round") is None else ("r" if r["is_round"] else "o"),
+                "rl": round(r["release_line_n"] / 10) if r.get("release_line_n") is not None and abs(r["release_line_n"]) <= 1500 else None,
+                "rh": round(r["release_height_n"] / 1000, 2) if r.get("release_height_n") else None,
+                **tags.get(id(r), {}), **_shot_flags(r)}
     P = Ps["All"]
     head = {"kind": "bowler", "id": str(bid), "name": P.get("name"), "format": "Test", "spin": bool(P.get("is_spin")),
             "before": before, "hands": {h.lower(): Ps[h].get("n_balls") for h in ("RHB", "LHB") if Ps.get(h)}}
