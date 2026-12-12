@@ -1023,7 +1023,9 @@ def _sequencing_patterns(raw: list, is_pace: bool, is_spin: bool) -> dict | None
             cL = cur.get("pitch_length_m")
             cX = cur.get("pitch_line_m")
 
-            if prev is not None and pL is not None and cL is not None:
+            # both lengths measured: an untracked ball carries -20 m, which read as "pitched up" after
+            # a short ball and as "fuller" on a wicket ball until 12-12-2026
+            if prev is not None and is_tracked_length(pL) and is_tracked_length(cL):
                 n_pairs += 1
                 if pL >= SHORT:
                     after_short_n += 1
@@ -1040,7 +1042,7 @@ def _sequencing_patterns(raw: list, is_pace: bool, is_spin: bool) -> dict | None
                 wk_total += 1
                 if prev is None:
                     wk_first += 1
-                elif pL is not None and cL is not None:
+                elif is_tracked_length(pL) and is_tracked_length(cL):
                     wk_with_prev += 1
                     if cL - pL <= -DL:
                         wk_fuller += 1

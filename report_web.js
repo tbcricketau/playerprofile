@@ -121,6 +121,28 @@
         cell.insertBefore(btn, cell.firstChild);
         tr.classList.add("wr");
       });
+      // a grid's cell plays its own balls (shot by length, 12-12-2026): the row's length and the
+      // column's shot, named from the row heading and the column heading
+      document.querySelectorAll("td[data-w]").forEach(td => {
+        let f = {};
+        try { f = JSON.parse(td.dataset.w || "{}"); } catch (e) { return; }
+        const sc = td.closest(".scope"), k = sc ? sc.dataset.scope : "all", only = scopeOnly(k);
+        const film = D.balls.filter(b => b.u && fits(b, only) && fits(b, f)).sort((p, q) => day(q) - day(p));
+        if (!film.length) return;
+        const tbl = td.closest("table"), row = td.parentElement.cells[0];
+        const rl = row && row.firstChild ? String(row.firstChild.textContent || "").trim() : "";
+        const hc = tbl && tbl.tHead ? tbl.tHead.rows[0].cells[td.cellIndex] : null;
+        const n = Math.min(film.length, MAX);
+        const what = [rl, hc ? hc.textContent.trim() : ""].filter(Boolean).join(" · ") + (k === "all" ? "" : " · " + tabWord(k));
+        td.classList.add("wc");
+        td.tabIndex = 0;
+        td.setAttribute("role", "button");
+        td.title = "Watch " + (n < film.length ? `the newest ${n} of ${film.length}` : `${film.length}`) + " with vision";
+        td.setAttribute("aria-label", td.title + ": " + what);
+        const go = () => window.HubCards.play(film.slice(0, n), what);
+        td.addEventListener("click", go);
+        td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      });
     });
   }
 

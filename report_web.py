@@ -501,10 +501,12 @@ def _zone(length, line):
 
 
 def _rate_line(d):
-    """'28 wickets in 739 balls · 3.8 per 100' from a danger dict."""
+    """'28 wickets in 739 balls · a wicket every 26 balls' from a danger dict (a rate is balls per
+    wicket, never per 100 balls: Tom, 11-11-2026)."""
     if not d or not d.get("balls"):
         return ""
-    return f"{d['wickets']} wickets in {d['balls']:,} balls · {d['wickets'] / d['balls'] * 100:.1f} per 100"
+    every = f" · a wicket every {d['balls'] / d['wickets']:.0f} balls" if d.get("wickets") else ""
+    return f"{d['wickets']} wickets in {d['balls']:,} balls{every}"
 
 
 # ── a bowler's page ───────────────────────────────────────────────────────────────────────────
@@ -637,20 +639,11 @@ def _over_construction(P):
     if sq.get("length_sd") is not None:
         fx.append(("Length spread", f"±{sq['length_sd']:.1f} m"))
     sp = P.get("seq_patterns") or {}
-    ws = P.get("wicket_setup")
-    if ws and ws.get("n", 0) >= 12:
-        dl = ws["wk_len"] - ws["prev_len"]
-        bits = [f"{abs(dl) * 100:.0f} cm {'fuller' if dl < 0 else 'shorter'}" if abs(dl) >= 0.25 else "the same length"]
-        if ws.get("wk_spd") and ws.get("prev_spd"):
-            dv = ws["wk_spd"] - ws["prev_spd"]
-            bits.append(f"{abs(dv):.0f} km/h {'quicker' if dv > 0 else 'slower'}" if abs(dv) >= 2 else "the same pace")
-        fx.append(("Wicket ball", f"against the ball before it: {' and '.join(bits)} ({ws['n']} dismissals)"))
+    # the wicket ball against the ball before it is in Threat (The set-up), and the ball after a
+    # boundary in Ball types, since the new sections of 11-12-2026 (call 4)
     if sp.get("after_short_fuller_pct") is not None and (sp.get("after_short_n") or 0) >= 30:
         fx.append(("After a short ball", f"pitches up {sp['after_short_fuller_pct']:.0f}% of the time "
                    f"({sp['after_short_n']:,} short balls)"))
-    if sp.get("after_bdry_shorter_pct") is not None and (sp.get("after_bdry_n") or 0) >= 30:
-        fx.append(("After a boundary", f"goes shorter {sp['after_bdry_shorter_pct']:.0f}% of the time "
-                   f"({sp['after_bdry_n']:,} boundaries)"))
     return (label("Over construction")
             + "<div class='two'><div>" + table(["Ball", "Median length", "Short", "Econ", "Wicket %"], rows, hi=best, cls="narrow")
             + "</div><div>" + facts(fx, "Through the over") + "</div></div>")
@@ -792,10 +785,16 @@ def _bowler_scope(key, P, Ps, ctx):
     tfig = [(_n(P.get("beaten_pct"), 1, "%"), "Beaten"), (_n(P.get("false_pct"), 1, "%"), "False shots")]
     if st_:
         tfig.append((f"{st_['rate']:.1f}%<small class='ln'>type {st_['expected']:.1f}</small>", "Hit the stumps"))
+    # the set-up pairs and the balls after a boundary, from every ball the page holds (call 6)
+    if "_seq" not in ctx:
+        ctx["_seq"] = _seq(Ps)
+    seq = ctx["_seq"]
     s.append(sec(sid("thr"), "Threat", who,
                  "<div class='two'><div class='col'>" + _zone_cards(P) + figs(tfig)
                  + f"<p class='note'>Beaten and false shots on {tracked:,} balls with a recorded shot.</p></div><div class='col'>"
-                 + _how_out(P) + _catches(P) + "</div></div>"))
+                 + _how_out(P) + _catches(P) + "</div></div>"
+                 # the Their bowlers card's Set-up fact lands here (coach_bowlers.js FACT_SEC), set-up or not
+                 + f"<div class='anc' id='{sid('su')}'></div>" + _setup_sec(P, seq, key)))
 
     # ── ball types ──
     bt = P.get("ball_types") or {}
@@ -825,7 +824,8 @@ def _bowler_scope(key, P, Ps, ctx):
                        f"{E(_zone(dc['length'], dc['line']).lower())}</div>"
                        f"<div class='s'>{E(_rate_line(dc))} · all {b['wkts']} wickets in {b['n']} balls · "
                        f"economy {b['econ']}</div></div>")
-    s.append(sec(sid("bt"), "Ball types", who, stock + tb + (f"<div class='zc two-up'>{''.join(age)}</div>" if age else "")))
+    s.append(sec(sid("bt"), "Ball types", who, stock + tb + (f"<div class='zc two-up'>{''.join(age)}</div>" if age else "")
+                 + _after_boundary(P, seq, key)))
 
     # ── match-ups ──
     mt = R._matchup_split_tables(P)
@@ -873,19 +873,21 @@ def _bowler_scope(key, P, Ps, ctx):
 
     # ── pace ──
     chart, groups = speed_chart(P["df"])
-    if chart:
-        g = dict(groups)
+    sa = _spell_age(P)                   # by spell and by the age of the ball (call 6)
+    if chart or sa:
+        g = dict(groups or [])
         lead = ""
         sp = g.get("By spell")
-        if sp and len(sp) >= 2:
+        if chart and sp and len(sp) >= 2:
             lead = f"Median {sp[0][1]:.1f} km/h in the first spell, {sp[-1][1]:.1f} in {sp[-1][0].lower()}"
             dy = g.get("By day")
             if dy and len(dy) >= 2:
                 lead += f" — {dy[0][1]:.1f} on {dy[0][0].lower()}, {dy[-1][1]:.1f} on {dy[-1][0].lower()}"
             lead += "."
         s.append(sec(sid("pace"), "Pace", who, (f"<p class='lead'>{E(lead)}</p>" if lead else "")
-                     + f"<div class='speed'>{chart}</div><p class='note'>Median speed in km/h, legal balls with a recorded speed. "
-                       f"Top speed (99th percentile of every recorded ball) {_n(P.get('max_spd_99'), 1)} km/h.</p>"))
+                     + (f"<div class='speed'>{chart}</div><p class='note'>Median speed in km/h, legal balls with a recorded speed. "
+                        f"Top speed (99th percentile of every recorded ball) {_n(P.get('max_spd_99'), 1)} km/h.</p>" if chart else "")
+                     + sa))
 
     # ── angle and release ──
     orr = P.get("over_round")
@@ -1449,26 +1451,465 @@ def _line_length(key, P, ctx, isg, against):
                 + "<p class='note'>BPD (balls per dismissal), then the average and the balls, on 20 balls or more. "
                   "The shaded cell has the lowest BPD on two dismissals or more. The pitch map in Pitch visuals, in Heat "
                   "map, shows BPD, average or false shots for each cell on its own length bands.</p>")
-    # the slower ball (pace)
+    # pace bands and the slower ball (call 5: 140 km/h and faster, under 130, the slower ball). They
+    # replace the two-row slower-ball table: a slower ball is its own row and in no speed band
     if not isg:
         ref = _off_pace(ctx.get("fmt", "Test"))
-        known = [r for r in rows if r.get("ball_speed_n") and ref.get(str(r.get("bowler_id")))]
-        slow = [r for r in known if r["ball_speed_n"] < ref[str(r["bowler_id"])]]
-        stock = [r for r in known if r["ball_speed_n"] >= ref[str(r["bowler_id"])]]
-        if len(slow) >= 25 and stock:
-            a, b = _split_stats(slow), _split_stats(stock)
-            lo = 0 if (_bpd(a) or 1e9) < (_bpd(b) or 1e9) else 1
-            blocks.append(label("Slower balls · v pace") + table(
-                [""] + _BAT_HEADS, [_bat_row("Slower balls", a), _bat_row("Stock pace", b)], hi=lo)
-                + f"<p class='note'>A slower ball is one well off that bowler's own stock pace, set from their tracked "
-                  f"speeds in {_SPEED_WORD.get(ctx.get('fmt', 'Test'), 'first-class')} cricket — {len(slow) / len(known) * 100:.0f}% of the "
-                  f"{len(known):,} tracked balls from pace. The shaded row has the lower BPD.</p>")
+        sped = [r for r in rows if r.get("ball_speed_n")]
+        grp = {c: [r for r in sped if _pace_band(r, ref) == c] for _l, c in _PACE_BANDS}
+        prs, pws = [], []
+        for lab, c in _PACE_BANDS:
+            if len(grp[c]) >= 25:
+                prs.append((lab, _split_stats(grp[c])))
+                pws.append({"pb": c})
+        if len(prs) >= 2:
+            low = [(_bpd(d), i) for i, (_l, d) in enumerate(prs) if d["outs"] >= 2]
+            nslow = len(grp["x"])
+            blocks.append(label(f"Pace bands · v {against}") + table(
+                ["Speed"] + _BAT_HEADS, [_bat_row(lab, d) for lab, d in prs], hi=min(low)[1] if low else None, w=pws)
+                + f"<p class='note'>Speeds from ball tracking, on {len(sped):,} of the {len(rows):,} balls. A slower ball is "
+                  f"one well off that bowler's own stock pace, set from their tracked speeds in "
+                  f"{_SPEED_WORD.get(ctx.get('fmt', 'Test'), 'first-class')} cricket ({nslow:,} balls, "
+                  f"{nslow / len(sped) * 100:.0f}%), and is in no speed band. The shaded row has the lowest BPD on two "
+                  "dismissals or more. A row plays its balls.</p>")
     # the stumps and the slower ball down the left, the length-by-line grid on the right
     if not (blocks or grid):
         return ""
     if not (blocks and grid):
         return "".join(blocks) + grid
     return f"<div class='two'><div class='col'>{''.join(blocks)}</div><div class='col'>{grid}</div></div>"
+
+
+# ── the deep dive's new sections (SCOUTING_PICTURES_PLAN calls 5 and 6, placed by call 4 of 11-12) ──
+_NAMES = {}
+
+
+def _names(players=(), teams=()):
+    """A lookup of display names for player and team ids, one query each, kept for the process."""
+    want = {"p": sorted({str(i) for i in players if str(i).isdigit()} - {i for k, i in _NAMES if k == "p"}),
+            "t": sorted({str(i) for i in teams if str(i).isdigit()} - {i for k, i in _NAMES if k == "t"})}
+    if want["p"] or want["t"]:
+        from cricket_core.warehouse import run_query, set_conn_cursor
+        from config import DATA_SCHEMA
+        conn, cur = set_conn_cursor()
+        try:
+            for kind, tab, col, nm in (("p", "Players", "player_id", "name"), ("t", "Teams", "team_id", "team_name")):
+                ids = want[kind]
+                for i in range(0, len(ids), 300):
+                    part = ",".join(f"'{x}'" for x in ids[i:i + 300])
+                    for r in run_query(f"SELECT [{col}] AS i, [{nm}] AS n FROM [{DATA_SCHEMA}].[{tab}] WHERE [{col}] IN ({part})",
+                                       conn, cur):
+                        _NAMES[(kind, str(r["i"]))] = person(r["n"]) if kind == "p" else team_word(r["n"])
+                for x in ids:
+                    _NAMES.setdefault((kind, x), "")
+        finally:
+            conn.close()
+    return lambda kind, i: _NAMES.get((kind, str(i)), "")
+
+
+def _two_years_before(iso):
+    """The day two years before an ISO date (28 February for a 29 February)."""
+    import datetime as dt
+    d = dt.date.fromisoformat(str(iso)[:10])
+    try:
+        return d.replace(year=d.year - 2).isoformat()
+    except ValueError:
+        return d.replace(year=d.year - 2, day=28).isoformat()
+
+
+def _z_prop(a, n1, b, n2):
+    """Two proportions a/n1 and b/n2: the gap over its standard error, pooled."""
+    if not n1 or not n2:
+        return 0.0
+    p = (a + b) / (n1 + n2)
+    se = math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2)) if 0 < p < 1 else 0
+    return (a / n1 - b / n2) / se if se else 0.0
+
+
+def _z_mean(x, y):
+    """Two samples' means: the gap over its standard error (Welch)."""
+    if len(x) < 2 or len(y) < 2:
+        return 0.0
+    import statistics as st
+    se = math.sqrt(st.variance(x) / len(x) + st.variance(y) / len(y))
+    return (st.fmean(x) - st.fmean(y)) / se if se else 0.0
+
+
+_CHANCE = 2.0           # a change is listed when it is more than twice the variation the samples alone give
+
+
+def _recent_lines(P, last):
+    """The last two years of the record against the rest of it, a line only where the gap is larger
+    than chance (SCOUTING_PICTURES_PLAN call 5): strike rate, balls per dismissal, false shots."""
+    from batter_profile import _split_stats
+    if not last:
+        return ""
+    cut = _two_years_before(last)
+    rec = [r for r in P["raw"] if str(r.get("match_date") or "") >= cut]
+    old = [r for r in P["raw"] if str(r.get("match_date") or "") < cut]
+    a, b = _split_stats(rec), _split_stats(old)
+    head = label(f"The last two years against the rest of the record · from {_day(cut)}")
+    if a["balls"] < 120 or b["balls"] < 120:
+        return "" if not a["balls"] else head + (
+            f"<p class='note'>{a['balls']:,} balls in the last two years and {b['balls']:,} before, too few to set one "
+            "against the other.</p>")
+    lines = []
+    z = _z_mean([r["runs"] for r in rec if r["is_legal"]], [r["runs"] for r in old if r["is_legal"]])
+    if abs(z) >= _CHANCE and a.get("sr") and b.get("sr"):
+        lines.append(f"Strike rate {a['sr']:.0f} in the last two years against {b['sr']:.0f} before.")
+    z = _z_prop(a["outs"], a["balls"], b["outs"], b["balls"])
+    if abs(z) >= _CHANCE and a["outs"] and b["outs"]:
+        lines.append(f"Out every {_bpd(a):.0f} balls in the last two years against every {_bpd(b):.0f} before.")
+    fa = sum(1 for r in rec if r.get("has_shot_q") and r.get("is_false_shot"))
+    fb = sum(1 for r in old if r.get("has_shot_q") and r.get("is_false_shot"))
+    z = _z_prop(fa, a["n_shotq"], fb, b["n_shotq"])
+    if abs(z) >= _CHANCE and a.get("false_pct") is not None and b.get("false_pct") is not None:
+        lines.append(f"False shots on {a['false_pct']:.0f}% of balls in the last two years against {b['false_pct']:.0f}% before.")
+    if not lines:
+        lines = [f"No change in strike rate, balls per dismissal or false shots too large to be chance, on {a['balls']:,} balls "
+                 f"in the last two years against {b['balls']:,} before."]
+    tab = table(["", "Average", "Strike rate", "False shots", "BPD", "Balls"],
+                [_bat_row("Last two years", a), _bat_row("Before", b)])
+    return (head + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines) + tab
+            + "<p class='note'>A change is written out only when the gap is more than twice what the luck of the two samples "
+              "would give.</p>")
+
+
+def _early_set(P):
+    """The first 30 balls of an innings against the rest. A ball's place counts every ball faced in
+    that innings, whatever the bowling, so a type tab splits that type's balls inside and after them."""
+    from batter_profile import EARLY_BALLS, _split_stats
+    a = _split_stats([r for r in P["raw"] if r.get("is_early")])
+    b = _split_stats([r for r in P["raw"] if r.get("is_early") is False])
+    if a["balls"] < 60 or b["balls"] < 60:
+        return ""
+    lo = 0 if (_bpd(a) or 1e9) < (_bpd(b) or 1e9) else 1
+    outs = a["outs"] + b["outs"]
+    note = f"{a['outs']} of the {outs} dismissals came in the first {EARLY_BALLS} balls of an innings. " if outs else ""
+    return (label(f"Early in the innings and set · the first {EARLY_BALLS} balls against the rest")
+            + table([""] + _BAT_HEADS, [_bat_row(f"First {EARLY_BALLS} balls", a), _bat_row(f"After {EARLY_BALLS} balls", b)],
+                    hi=lo, w=[{"bi": [1, EARLY_BALLS]}, {"bi": [EARLY_BALLS + 1, 100000]}])
+            + f"<p class='note'>{note}A ball's place counts every ball faced in that innings. The shaded row has the lower "
+              "BPD.</p>")
+
+
+def _dismissal_key(r):
+    """A dismissal's key in the ball file: a batter is out at most once an innings."""
+    return f"{r.get('match_id')}.{r.get('match_innings')}"
+
+
+def _innings_scores(Pb):
+    """{(match, innings): (runs, balls)} over every ball the page holds, for the dismissal log."""
+    seen, out = set(), {}
+    for P in [Pb.get("All")] + [Pb.get(g) for g, _l in BAT_GROUPS] + list((Pb.get("_thin") or {}).values()):
+        for r in (P or {}).get("raw") or []:
+            if id(r) in seen:
+                continue
+            seen.add(id(r))
+            k = (r.get("match_id"), r.get("match_innings"))
+            runs, balls = out.get(k, (0, 0))
+            out[k] = (runs + (r.get("runs") or 0), balls + (1 if r.get("is_legal") else 0))
+    return out
+
+
+def _dismissal_log(P, Pb, ctx):
+    """Every dismissal in this scope, newest first, each row playing its own ball."""
+    import batting_report as BR
+    from cricket_core.lookups import country_code
+    outs = sorted((r for r in P["raw"] if r.get("is_out")),
+                  key=lambda r: (str(r.get("match_date") or ""), str(r.get("match_innings") or "")), reverse=True)
+    if not outs:
+        return ""
+    nm = _names([r.get("bowler_id") for r in outs], [r.get("team_bowling_id") for r in outs])
+    inn = ctx.setdefault("_innings", _innings_scores(Pb))
+    rows, ws = [], []
+    for r in outs:
+        team = nm("t", r.get("team_bowling_id"))
+        who = nm("p", r.get("bowler_id")) or "–"
+        typ = _TYPE_WORD.get(r.get("bowler_type_simple"), "")
+        lb, lr = r.get("length_band"), r.get("line_region")
+        ball = (_cap(f"{BR._blabel(lb, 'length_band', bool(r.get('vs_spin')))} {lr}".lower()) if lb and lr else "–")
+        sp = r.get("ball_speed_n")
+        runs, faced = inn.get((r.get("match_id"), r.get("match_innings")), (None, None))
+        fc = " · first-class" if r.get("fc") == "1" else ""
+        rows.append([f"{_day(r.get('match_date'))}<small class='sub'>{E((country_code(team) if team else '') + fc)}</small>",
+                     f"{E(who)}<small class='sub'>{E(typ)}</small>", E(r.get("how_out") or "–"),
+                     f"<span class='wr'>{E(ball)}</span>" + (f"<small class='sub'>{sp:.0f} km/h</small>" if sp and r.get("vs_pace") else ""),
+                     E(_cap((r.get("stroke_txt") or "–").lower())),
+                     f"{runs:.0f} ({faced})" if runs is not None else "–"])
+        ws.append({"mi": _dismissal_key(r)})
+    n = len(outs)
+    return (label(f"Every dismissal · {n}, newest first")
+            + f"<div class='scr'>{table(['Date', 'Bowler', 'How out', 'Ball', 'Shot', 'Score (balls)'], rows, w=ws)}</div>"
+            + "<p class='note'>Score is the innings' runs and balls faced. The play mark on a row plays that dismissal.</p>")
+
+
+_SHOT_ORDER = ("Leave", "Defend", "Drive", "Cut", "Pull/Hook", "Work/Nudge", "Sweep", "Slog", "Ramp/Scoop")
+_SHOT_WORD = {"Pull/Hook": "Pull or hook", "Work/Nudge": "Work or nudge", "Ramp/Scoop": "Ramp or scoop"}
+_LEAVES = {"Leave", "No Shot", "Padded"}
+_DEFENDS = {"Forward defence", "Backward defence"}
+
+
+def _shot_group(r):
+    """The shot a ball was played with: the stroke family, or a leave or a defensive stroke, which
+    carry no family."""
+    f = r.get("stroke_family")
+    if f:
+        return f
+    t = r.get("stroke_txt")
+    return "Leave" if t in _LEAVES else "Defend" if t in _DEFENDS else None
+
+
+def _shot_by_length(key, P, isg, wbase, against):
+    """What they play at each length: the share of that length's balls played with each shot.
+    Each cell plays its own balls."""
+    import json
+    import batting_report as BR
+    from batter_profile import _ORDER
+    legal = [r for r in P["raw"] if r.get("is_legal") and r.get("length_band") and _shot_group(r)]
+    rows = [r for r in legal if bool(r.get("vs_pace")) != isg] if key == "all" else legal
+    if len(rows) < 120:
+        return ""
+    lengths = [lb for lb in _ORDER["length_band"] if sum(1 for r in rows if r["length_band"] == lb) >= 40]
+    tot = {c: sum(1 for r in rows if _shot_group(r) == c) for c in _SHOT_ORDER}
+    cols = [c for c in _SHOT_ORDER if tot[c] / len(rows) >= 0.02]
+    if len(lengths) < 2 or len(cols) < 2:
+        return ""
+    head = "<tr><th></th>" + "".join(f"<th>{E(_SHOT_WORD.get(c, c))}</th>" for c in cols) + "</tr>"
+    body = ""
+    for lb in lengths:
+        at = [r for r in rows if r["length_band"] == lb]
+        tds = ""
+        for c in cols:
+            sub = [r for r in at if _shot_group(r) == c]
+            if not sub:
+                tds += "<td class='thin'>–</td>"
+                continue
+            pct = len(sub) / len(at) * 100
+            outs = sum(1 for r in sub if r.get("is_out"))
+            f = E(json.dumps(dict(wbase, lb=lb, sf=c), ensure_ascii=False))
+            tds += (f"<td data-w='{f}' style='--s:{min(pct / 50, 1):.2f}'><b>{pct:.0f}%</b>"
+                    + (f"<small>{outs} out</small>" if outs else "") + "</td>")
+        body += (f"<tr><th>{E(_cap(str(BR._blabel(lb, 'length_band', isg)).lower()))}<small>{len(at):,} balls</small></th>"
+                 f"{tds}</tr>")
+    return (label(f"Shot by length · v {against}")
+            + f"<div class='tw'><table class='t grid mx'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
+            + "<p class='note'>Each row is the share of balls at that length played with each shot, on balls with a recorded "
+              "length and shot, and the dismissals off it. A cell plays its own balls.</p>")
+
+
+def _pace_band(r, ref):
+    """A ball from pace in its speed band: f 140 km/h and faster, m 130 to 139, s under 130, x a slower
+    ball (well off that bowler's own stock pace), None without a speed."""
+    sp = r.get("ball_speed_n")
+    if not r.get("vs_pace") or not sp:
+        return None
+    off = ref.get(str(r.get("bowler_id")))
+    if off and sp < off:
+        return "x"
+    return "f" if sp >= 140 else "m" if sp >= 130 else "s"
+
+
+_PACE_BANDS = (("140 km/h and faster", "f"), ("130 to 139 km/h", "m"), ("Under 130 km/h", "s"), ("Slower balls", "x"))
+
+
+# ── a bowler's new sections ──
+def _bowl_rows(Ps):
+    """Every ball the page holds, once (the All tab's and each hand tab's)."""
+    seen, rows = set(), []
+    for H in ("All", "RHB", "LHB"):
+        for r in (Ps.get(H) or {}).get("df") or []:
+            if id(r) not in seen:
+                seen.add(id(r))
+                rows.append(r)
+    return rows
+
+
+def _ball_key(r):
+    return f"{r.get('match_id')}.{r.get('match_innings')}.{r.get('over')}.{r.get('ball_in_over')}"
+
+
+def _length_zone(r, NZ):
+    from cricket_core.charts import is_tracked_length
+    v = r.get("pitch_length_m")
+    if v is None or not is_tracked_length(v):
+        return None
+    return next((lbl for a, b, lbl in NZ if a <= v < b), None)
+
+
+def _seq(Ps):
+    """The set-up pairs (a wicket ball and the ball before it in the over, to the same batter) and the
+    balls after a boundary, from every ball the page holds: an over is bowled to whoever is on strike."""
+    import profile as PR
+    NZ = PR.LENGTH_ZONES_PACE if Ps["All"].get("is_pace") else PR.LENGTH_ZONES_SPIN
+    pairs, after, first, other = [], [], [], []
+    for over in PR._build_overs(_bowl_rows(Ps)):
+        for i, cur in enumerate(over):
+            prev = over[i - 1] if i else None
+            if cur.get("is_wicket"):
+                if prev is None:
+                    first.append(cur)
+                elif str(prev.get("striker_id")) != str(cur.get("striker_id")):
+                    other.append(cur)
+                else:
+                    pairs.append((prev, cur))
+            if prev is not None and (prev.get("bat_score_n") or 0) in (4.0, 6.0):
+                after.append((prev, cur))
+    tags = {}
+    for prev, cur in pairs:
+        k, z = _ball_key(cur), _length_zone(prev, NZ)
+        for r in (prev, cur):
+            tags.setdefault(id(r), {}).update({"su": k, "sz": z})
+    for _b, cur in after:
+        tags.setdefault(id(cur), {})["ab"] = 1
+    return {"pairs": pairs, "after": after, "first": first, "other": other, "tags": tags, "NZ": NZ}
+
+
+def _in_hand(r, key):
+    return key == "all" or bool(r.get("is_lhb")) == (key == "lhb")
+
+
+def _ball_words(r, NZ, LZ):
+    """'Back of a length on the stumps · 138' for a ball, '–' untracked."""
+    z = _length_zone(r, NZ)
+    x = r.get("pitch_line_m")
+    ln = next((lbl for a, b, lbl in LZ if a <= x < b), None) if x is not None else None
+    sp = r.get("ball_speed_n")
+    w = _zone(z, ln) if z and ln else (_len_word(z) if z else "–")
+    return E(w) + (f"<small class='sub'>{sp:.0f} km/h</small>" if sp else "")
+
+
+def _setup_sec(P, seq, key):
+    """The set-up: the ball before each wicket ball, as a pair with its clips (call 6, under Threat)."""
+    import statistics as st
+    import profile as PR
+    from cricket_core.charts import is_tracked_length
+    pairs = [p for p in seq["pairs"] if _in_hand(p[1], key)]
+    nw = sum(1 for r in P["df"] if r.get("is_wicket"))
+    if len(pairs) < 8:
+        return ""
+    first = sum(1 for r in seq["first"] if _in_hand(r, key))
+    other = sum(1 for r in seq["other"] if _in_hand(r, key))
+    lines = [f"{len(pairs)} of the {nw} wickets had a ball before them in the over to the same batter. "
+             f"{first} came first ball of an over and {other} after a ball to the other batter."]
+    tr = [(p, c) for p, c in pairs if is_tracked_length(p.get("pitch_length_m")) and is_tracked_length(c.get("pitch_length_m"))]
+    if len(tr) >= 12:
+        dl = st.median(c["pitch_length_m"] - p["pitch_length_m"] for p, c in tr)
+        bits = [f"{abs(dl) * 100:.0f} cm {'fuller' if dl < 0 else 'shorter'}" if abs(dl) >= 0.25 else "the same length"]
+        sv = [c["ball_speed_n"] - p["ball_speed_n"] for p, c in tr if c.get("ball_speed_n") and p.get("ball_speed_n")]
+        if len(sv) >= 12:
+            dv = st.median(sv)
+            bits.append(f"{abs(dv):.0f} km/h {'quicker' if dv > 0 else 'slower'}" if abs(dv) >= 2 else "the same pace")
+        lines.append(f"On the middle pair the wicket ball was {' and '.join(bits)} than the ball before it "
+                     f"({len(tr)} pairs with both lengths tracked).")
+    NZ = seq["NZ"]
+    allz = [z for z in (_length_zone(r, NZ) for r in P["df"] if r.get("is_legal")) if z]
+    prevz = [z for z in (_length_zone(p, NZ) for p, _c in pairs) if z]
+    rows, ws, gaps = [], [], []
+    for _a, _b, lab in NZ:
+        k = prevz.count(lab)
+        if not k and not allz.count(lab):
+            continue
+        sp, sa = k / len(prevz) * 100 if prevz else 0, allz.count(lab) / len(allz) * 100 if allz else 0
+        gaps.append((sp - sa if k >= 5 else -1e9, len(rows)))
+        rows.append([E(_len_word(lab).capitalize()), str(k), f"{sp:.0f}%", f"{sa:.0f}%"])
+        ws.append({"sz": lab})
+    best = max(gaps)[1] if gaps and max(gaps)[0] > 0 else None
+    LZ = PR.build_line_zones()
+    nm = _names([c.get("striker_id") for _p, c in pairs])
+    log = sorted(pairs, key=lambda pc: (str(pc[1].get("match_date") or ""), _ball_key(pc[1])), reverse=True)
+    lrows = [[_day(c.get("match_date")), E(nm("p", c.get("striker_id")) or "–"), _ball_words(p, NZ, LZ), _ball_words(c, NZ, LZ),
+              E(c.get("how_out") or "–")] for p, c in log]
+    return (label("The set-up · the ball before the wicket ball")
+            + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines)
+            + "<div class='two wide-l'><div class='col'>"
+            + (table(["Ball before, length", "Wickets after it", "Of the pairs", "Of all balls"], rows, hi=best, w=ws)
+               + "<p class='note'>The ball before each wicket ball by its length, against how often the bowler pitches there. "
+                 "The shaded row is the length most over-used before a wicket, on five pairs or more. A row plays its pairs.</p>"
+               if prevz else "")
+            + "</div><div class='col'>"
+            + f"<div class='scr'>{table(['Date', 'Batter', 'Ball before', 'Wicket ball', 'How out'], lrows, w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
+            + "<p class='note'>Newest first. The play mark on a row plays the ball before, then the wicket ball.</p></div></div>")
+
+
+_AGES = (("Overs 1-10", 1, 10), ("Overs 11-30", 11, 30), ("Overs 31-60", 31, 60), ("Overs 61-80", 61, 80), ("Overs 81 on", 81, 999))
+
+
+def _spell_age(P):
+    """By spell and by the age of the ball (the over of the innings), under Pace (call 6)."""
+    import profile as PR
+    df = P["df"]
+    heads = ["", "Balls", "Wkts", "Avg", "Econ", "Bowl SR", "False shots", "km/h"]
+
+    def row(lab, s):
+        return [E(lab), _n(s["balls"]), _n(s["wkts"]), _n(s["avg"], 1), _n(s["econ"], 2), _n(s["sr"], 1),
+                _n(s["false_pct"], 0, "%"), _n(s["speed"], 1)]
+
+    def block(title, groups):
+        rows, ws, srs = [], [], []
+        for lab, sub, w in groups:
+            s = PR._form_stats(sub)
+            if s["balls"] < 60:
+                continue
+            if s["sr"] and s["balls"] >= 120:
+                srs.append((s["sr"], len(rows)))
+            rows.append(row(lab, s))
+            ws.append(w)
+        if len(rows) < 2:
+            return ""
+        return label(title) + table(heads, rows, hi=min(srs)[1] if srs else None, w=ws)
+
+    sp = block("By spell", [("First spell", [r for r in df if r.get("spell_group") == "Spell 1"], {"spl": "1"}),
+                            ("Second spell", [r for r in df if r.get("spell_group") == "Spell 2"], {"spl": "2"}),
+                            ("Third spell on", [r for r in df if r.get("spell_group") not in ("Spell 1", "Spell 2")], {"spl": "3"})])
+    ag = block("By the age of the ball", [(lab, [r for r in df if lo <= (r.get("over_n") or 0) <= hi], {"ov": [lo, hi]})
+                                          for lab, lo, hi in _AGES])
+    if not (sp or ag):
+        return ""
+    return (f"<div class='two'><div class='col'>{sp}</div><div class='col'>{ag}</div></div>"
+            "<p class='note'>The age of the ball is the over of the innings: a second new ball can be taken after 80 overs. "
+            "The shaded row in each table has the lowest Bowl SR (balls per wicket) on 120 balls or more. km/h is the mean "
+            "of the balls with a recorded speed.</p>")
+
+
+def _after_boundary(P, seq, key):
+    """The ball after a boundary, in the same over, against the bowler's balls as a whole (call 6,
+    under Ball types)."""
+    import profile as PR
+    from cricket_core.charts import is_tracked_length
+    after = [(b, c) for b, c in seq["after"] if _in_hand(c, key)]
+    if len(after) < 30:
+        return ""
+    nxt = [c for _b, c in after]
+    s, al = PR._form_stats(nxt), PR._form_stats(P["df"])
+    tr = [(b, c) for b, c in after if is_tracked_length(b.get("pitch_length_m")) and is_tracked_length(c.get("pitch_length_m"))]
+    shorter = sum(1 for b, c in tr if c["pitch_length_m"] - b["pitch_length_m"] >= 1.0)
+    fuller = sum(1 for b, c in tr if c["pitch_length_m"] - b["pitch_length_m"] <= -1.0)
+    NZ = seq["NZ"]
+    allz = [z for z in (_length_zone(r, NZ) for r in P["df"] if r.get("is_legal")) if z]
+    nz = [z for z in (_length_zone(c, NZ) for c in nxt) if z]
+    rows, ws = [], []
+    for _a, _b, lab in NZ:
+        if not nz.count(lab) and not allz.count(lab):
+            continue
+        wk = sum(1 for c in nxt if c.get("is_wicket") and _length_zone(c, NZ) == lab)
+        rows.append([E(_len_word(lab).capitalize()), f"{nz.count(lab) / len(nz) * 100:.0f}%" if nz else "–",
+                     f"{allz.count(lab) / len(allz) * 100:.0f}%" if allz else "–", str(wk)])
+        ws.append({"ab": 1, "nz": lab})
+    fg = [(f"{len(nxt):,}", "Balls after a boundary"), (str(s["wkts"]), "Wickets on them"),
+          (_n(s["econ"], 2) + f"<small class='ln'>all {_n(al['econ'], 2)}</small>", "Economy")]
+    if tr:
+        fg.append((f"{shorter / len(tr) * 100:.0f}%", "Shorter by a metre or more"))
+        fg.append((f"{fuller / len(tr) * 100:.0f}%", "Fuller by a metre or more"))
+    return (label("After a boundary · the next ball in the over")
+            + "<div class='two'><div class='col'>" + figs(fg)
+            + (f"<p class='note'>Shorter and fuller against the boundary ball, on {len(tr):,} pairs with both lengths tracked. "
+               "Economy is the next ball's runs per six balls.</p>" if tr else "")
+            + "</div><div class='col'>"
+            + (table(["Length", "After a boundary", "All balls", "Wickets"], rows, w=ws)
+               + "<p class='note'>Where the next ball pitched against where all their balls pitch. A row plays those balls.</p>"
+               if nz else "")
+            + "</div></div>")
 
 
 def _batter_scope(key, P, Pb, ctx):
@@ -1502,9 +1943,13 @@ def _batter_scope(key, P, Pb, ctx):
     if key == "all" and sh.get("team_share_median") is not None:
         fg.append((f"{sh['team_share_median']:.1f}%", "Typical share of team runs"))
     fp = _bat_pct(ctx["fp"]) if key == "all" else ""
+    # early against set and the last two years, in the Summary (call 4 of 11-12-2026)
+    last = ctx.setdefault("_last", max((str(r.get("match_date") or "") for r in Pb["All"].get("raw") or []), default=""))
+    es, rc = _early_set(P), _recent_lines(P, last)
+    form = f"<div class='two'><div class='col'>{es}</div><div class='col'>{rc}</div></div>" if es and rc else es + rc
     s.append(sec(sid("sum"), "Summary", who,
                  notes + _fc_line(P, "" if key == "all" else f"against {gword[key].lower()}")
-                 + figs(fg) + fact_tiles(_bat_facts(P, key))
+                 + figs(fg) + fact_tiles(_bat_facts(P, key)) + form
                  + ((label(f"Against {ctx.get('one', 'Test')} batters, career and last 3 years" if ctx.get("fmt", "Test") == "Test"
                           else f"Against {'T20I' if ctx.get('fmt') == 'T20' else ctx.get('one')} batters: internationals between "
                                "full members since 2015") + fp
@@ -1583,7 +2028,7 @@ def _batter_scope(key, P, Pb, ctx):
                  + "<div class='two wide-l'><div class='col'>" + danger + how + "</div>"
                  f"<div class='col'>{label('By ball, v ' + against) if key == 'all' else ''}{dtabs}</div></div>"
                  f"<p class='note'>{' '.join(extra)} The shaded row in each table is the lowest average on 40 balls or more. "
-                 "BPD is balls per dismissal.</p>"))
+                 "BPD is balls per dismissal.</p>" + _dismissal_log(P, Pb, ctx)))
 
     # ── how they score ──
     off, leg = _sides(P)
@@ -1600,7 +2045,8 @@ def _batter_scope(key, P, Pb, ctx):
     s.append(sec(sid("score"), "How they score", who,
                  _reels(clips, (f"risky_stroke{sx}", f"false_shots{sx}", *rest), used)
                  + f"<div class='two'><div class='col'>{figs(sfig)}{shots}</div><div class='col'>{stab}"
-                 + ("<p class='note'>The shaded shot has the most false shots.</p>" if st else "") + "</div></div>"))
+                 + ("<p class='note'>The shaded shot has the most false shots.</p>" if st else "") + "</div></div>"
+                 + _shot_by_length(key, P, isg, wbase, against if key == "all" else gword[key].lower())))
 
     # ── line, length and pace ──
     llp = _line_length(key, P, ctx, isg, against if key == "all" else gword[key].lower())
@@ -1874,12 +2320,17 @@ def bat_ball_file(pid, Pb, before=None):
                 seen.add(id(r))
                 rows.append(r)
 
+    ref = _off_pace(Pb["All"].get("fmt") or "Test")
+
     def extra(r):
         sp = r.get("ball_speed_n")
+        # sf carries a leave and a defensive stroke as well as the families, for the shot-by-length
+        # grid; mi the dismissal's key, pb the pace band (the deep dive's new sections, 12-12-2026)
         return {"g": g_of.get(id(r)), "na": 0 if id(r) in in_all else 1, "bt": _BT_CODE.get(r.get("bowler_type_simple")),
                 "fm": "p" if r.get("vs_pace") else "s" if r.get("vs_spin") else None,
                 "lb": r.get("length_band"), "lr": r.get("line_region"), "sd": r.get("seam_dir"), "spb": r.get("speed_band"),
-                "sf": r.get("stroke_family"), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
+                "sf": _shot_group(r), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
+                "mi": _dismissal_key(r) if r.get("is_out") else None, "pb": _pace_band(r, ref),
                 "sp": round(sp) if sp else None, **_shot_flags(r)}
     P = Pb["All"]
     counts = {g: sum(1 for r in rows if g_of.get(id(r)) == g and r.get("is_legal")) for g, _l in BAT_GROUPS}
@@ -1909,6 +2360,9 @@ def bowl_ball_file(bid, Ps, before=None):
     def zone(v, zs):
         return None if v is None else next((lbl for a, b, lbl in zs if a <= v < b), None)
 
+    # the set-up pairs (su, sz) and the balls after a boundary (ab), as Threat and Ball types read them
+    tags = _seq(Ps)["tags"]
+
     def extra(r):
         sp = r.get("ball_speed_n")
         bt = r.get("ball_type")
@@ -1917,7 +2371,7 @@ def bowl_ball_file(bid, Ps, before=None):
                 "bty": f"{bt[0]}|{bt[1]}" if isinstance(bt, tuple) else None,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
-                **_shot_flags(r)}
+                **tags.get(id(r), {}), **_shot_flags(r)}
     P = Ps["All"]
     head = {"kind": "bowler", "id": str(bid), "name": P.get("name"), "format": "Test", "spin": bool(P.get("is_spin")),
             "before": before, "hands": {h.lower(): Ps[h].get("n_balls") for h in ("RHB", "LHB") if Ps.get(h)}}

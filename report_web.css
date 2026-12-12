@@ -177,3 +177,17 @@ table.t td .wbtn:hover, .z .k .wbtn:hover { filter:brightness(1.15) }
 .hpw .kfl b { font-family:var(--font-d); font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-right:6px }/* a cell's wrapping text. Not `.wrap`: that is the hub's page container, whose padding made each Ball
    types row several lines tall (found 11-12-2026) */
 table.t td .wr { display:block; white-space:normal; text-align:left; min-width:160px }
+/* ── the deep dive's new sections (12-12-2026) ───────────────────────────────────────────── */
+/* a long log scrolls inside its own box, the column heads held at the top */
+.scr .tw { max-height:440px; overflow:auto }
+.scr table.t thead th { position:sticky; top:0; z-index:1; background:#fff }
+table.t td small.sub { display:block; font-size:11.5px; color:var(--muted); white-space:normal }
+.sx .lbl + .lead, .sx .lead + .lead { margin-top:4px }
+/* shot by length: a cell shaded by its share, and a cell that plays its own balls */
+table.t.grid th small { display:block; font-weight:400; font-size:11px; color:var(--muted); text-transform:none; letter-spacing:0 }
+table.t.mx td { background:color-mix(in srgb, var(--accent) calc(var(--s, 0) * 28%), #fff) }
+table.t.mx td.thin { background:#fff }
+table.t td.wc { cursor:pointer }
+table.t td.wc:hover, table.t td.wc:focus-visible { box-shadow:inset 0 0 0 2px var(--accent); outline:none }
+table.t td.wc b::before { content:"\25B6"; font-size:8px; margin-right:4px; color:var(--accent); vertical-align:2px }
+@media print { .scr .tw { max-height:none; overflow:visible } table.t td.wc b::before { content:none } }.anc { scroll-margin-top:56px }
