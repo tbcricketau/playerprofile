@@ -384,3 +384,21 @@ white space · Where they beat the bat as our pitch map on a Beaten heat map mea
    since the danger line changes with the angle. **Each card names the release width its balls mostly
    came from** (close to the stumps under 45 cm from middle stump, standard 45 to 75, wide beyond 75).
    Zones are still picked from where the balls pitched.
+
+Drafted the same day (`box_rw12_draft.sh`, vision gate clean). Henry to left-handers: 1,266 balls over
+the wicket, mostly at a standard width, danger line the stumps, and 1,100 round, wide of the crease on
+93 to 99%, danger line the 6th stump.
+
+### Three changes to the draft (atq 12-12-2026)
+
+1. **The All batters tab's Threat shows one set of cards per hand**, not an over and round split. An
+   angle pooled across both hands is two different angles to the batter. The over and round split stays
+   on the hand tabs.
+2. **A batter's Summary tile names the table's types** (right-arm pace, left-arm pace, the spin types),
+   not fast and medium. Fast and medium came from the coded bowling style on each ball (1 or 2 fast, 3
+   medium), and the batting side does not apply `lookups.BOWLER_TYPE_OVERRIDE`, so Jamieson, Bosch and
+   Nahid Rana read medium there.
+3. **An over or round row in By bowler type shows from 30 balls**, in the table and the chart. The type's
+   own row still counts every ball.
+
+Then the draft is shown again before anything goes live.
