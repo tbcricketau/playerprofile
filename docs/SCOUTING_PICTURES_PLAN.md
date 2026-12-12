@@ -332,3 +332,13 @@ are the report's shaded rows. Uploaded 11-12 (`box_nz_rw5.sh` built and gated, `
 
 Next: the new sections drafted on Latham and Henry, placed as call 4 says. The set-up link moves to
 Threat with them.
+
+### Four calls (atq 12-12-2026)
+
+1. **The new sections come before the Cricket-21 work** for untracked first-class balls
+   (`docs/PLAYER_PACK_REDESIGN.md` § round 4), which follows, still ahead of the India Tests.
+2. **Swepson is not named yet.** He stays hidden from the player packs.
+3. **The playerpacks carry-forward of England ODI's c2, c4 and c6 (`60784c9`) waits for the next
+   playerpacks deploy.** No ODI series is live, so it does nothing until one starts.
+4. **The two report clips with no video stream are dropped at the next report build**, so those balls
+   are drawn paler as no vision. They go up with the new sections, no separate upload.
