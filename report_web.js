@@ -232,7 +232,8 @@
       const old = row.querySelector(".tg"); if (old) old.remove();
       if (!opts.length) { body.innerHTML = '<p class="fnone">No field yet.</p>'; return; }
       const key = `${box.dataset.pack}|${n}`, i = Math.min(state.pick[key] || 0, opts.length - 1), o = opts[i];
-      if (opts.length > 1) {
+      // the buttons show with one field too: it names the field, and the boxes in a row line up (12-12-2026)
+      if (opts.length) {
         const tg = document.createElement("div"); tg.className = "tg";
         tg.innerHTML = opts.map((c, k) => `<button type="button" class="${k === i ? "on" : ""}${c.set ? " set" : ""}" data-k="${k}">${esc(c.name)}</button>`).join("");
         tg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state.pick[key] = +b.dataset.k; drawFields(); }));

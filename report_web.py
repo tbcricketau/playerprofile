@@ -1874,7 +1874,7 @@ def _setup_sec(P, seq, key):
                  "The shaded row is the length most over-used before a wicket, on five pairs or more. A row plays its pairs.</p>"
                if prevz else "")
             + f"</div><div class='col'>{label(f'Every pair · {len(log)}, newest first')}"
-            + f"<div class='scr short'>{table(['Date and batter', 'Ball before', 'Wicket ball'], lrows, cls='log', w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
+            + f"<div class='scr short'>{table(['Date and batter', 'Ball before', 'Wicket ball'], lrows, cls='log txt', w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
             + "<p class='note'>The play mark on a row plays the ball before, then the wicket ball.</p></div></div>")
 
 
