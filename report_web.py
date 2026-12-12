@@ -941,7 +941,9 @@ def _bowler_scope(key, P, Ps, ctx):
         dsets = rb.get("danger_sets")
         if dsets is None and rb.get("danger_cell"):
             dsets = [("", None, None, "cell", rb["danger_cell"])]
-        for words, hk, ak, kind, d in dsets or []:
+        # right-handers then left-handers, over then round, so the new and old ball rows line up
+        dsets = sorted(dsets or [], key=lambda t: (t[1] == "lhb", t[2] == "r"))
+        for words, hk, ak, kind, d in dsets:
             f = {"ov": [1, so] if k == "new" else [so + 1, 999], **({"ow": ak} if ak else {}),
                  **({"h": hk} if hk else {}), "nz": d["length"], **({"lz": d["line"]} if kind == "cell" else {})}
             age.append(f"<div class='z w' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>"
@@ -2084,15 +2086,16 @@ def _after_boundary(P, seq, key):
     if tr:
         fg.append((f"{shorter / len(tr) * 100:.0f}%", "Shorter by a metre or more"))
         fg.append((f"{fuller / len(tr) * 100:.0f}%", "Fuller by a metre or more"))
+    # the figures across the top and the table under them: beside it they left a column of white
+    # space (Tom, 12-12-2026, on How they score)
     return (label("After a boundary · the next ball in the over")
-            + "<div class='two'><div class='col'>" + figs(fg)
+            + "<div class='blk'>" + figs(fg)
             + (f"<p class='note'>Shorter and fuller against the boundary ball, on {len(tr):,} pairs with both lengths tracked. "
                "Economy is the next ball's runs per six balls.</p>" if tr else "")
-            + "</div><div class='col'>"
             + (table(["Length", "After a boundary", "All balls", "Wickets"], rows, w=ws)
                + "<p class='note'>Where the next ball pitched against where all their balls pitch. A row plays those balls.</p>"
                if nz else "")
-            + "</div></div>")
+            + "</div>")
 
 
 def _batter_scope(key, P, Pb, ctx):
