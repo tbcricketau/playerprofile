@@ -1365,12 +1365,22 @@ def shift_p(ga: list, gb: list, line_zones: list, length_zones: list, strata=Non
     return min(1.0, 2 * min(ps))
 
 
-def _angle_mix(rows: list) -> str:
-    known = [r for r in rows if r.get("is_legal") and r.get("is_round") is not None]
-    if not known:
+def _angle_mix(rows: list, kind: str, d: dict, line_zones: list, length_zones: list) -> str:
+    """The angle of the threat ball's OWN balls, not the hand's: Jamieson to right-handers is 96% over
+    the wicket, and his 38-ball leg-side cell is his round-the-wicket plan. 'mostly round the wicket
+    (95% of these balls)' past 80%, else 'both angles (60% of these balls over the wicket, 40% round)'."""
+    zl = lambda v, zs: None if v is None else next((lbl for lo, hi, lbl in zs if lo <= v < hi), None)
+    zone = [r for r in rows if r.get("is_legal") and r.get("is_round") is not None
+            and zl(r.get("pitch_length_m"), length_zones) == d["length"]
+            and (kind != "cell" or zl(r.get("pitch_line_m"), line_zones) == d["line"])]
+    if not zone:
         return ""
-    rp = sum(1 for r in known if r["is_round"]) / len(known) * 100
-    return f"{100 - rp:.0f}% over the wicket, {rp:.0f}% round"
+    rp = sum(1 for r in zone if r["is_round"]) / len(zone) * 100
+    if rp >= 80:
+        return f"mostly round the wicket ({rp:.0f}% of these balls)"
+    if rp <= 20:
+        return f"mostly over the wicket ({100 - rp:.0f}% of these balls)"
+    return f"both angles ({100 - rp:.0f}% of these balls over the wicket, {rp:.0f}% round)"
 
 
 def threat_balls(df: list, hand: str, line_zones: list, length_zones: list, dsets=None) -> list | None:
@@ -1396,8 +1406,8 @@ def threat_balls(df: list, hand: str, line_zones: list, length_zones: list, dset
             dl = None if (dc and dc.get("adj_rate")) else danger_length(rows, length_zones)
             pick = ("cell", dc) if (dc and dc.get("adj_rate")) else ("length", dl) if (dl and dl.get("adj_rate")) else None
             if pick:
-                out.append({"words": hw, "tail": f"both angles ({_angle_mix(rows)})", "hand": hk,
-                            "angle": None, "kind": pick[0], "d": pick[1]})
+                out.append({"words": hw, "tail": _angle_mix(rows, pick[0], pick[1], line_zones, length_zones),
+                            "hand": hk, "angle": None, "kind": pick[0], "d": pick[1]})
             continue
         for words, h, a, kind, d in mine:
             out.append({"words": words, "tail": "", "hand": h, "angle": a, "kind": kind, "d": d})
