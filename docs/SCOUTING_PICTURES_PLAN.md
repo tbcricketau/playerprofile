@@ -293,10 +293,42 @@ clean, fieldplans 0 lost.
    did. Full colour plays. All three surfaces, the player packs included. It was hollow, so in a small
    selection a dot and a no-vision single looked alike.
 2. **The report's ball files carry clips for false shots** (edges, play-and-misses), so a row or a picked
-   cell plays them too. The report only: the pack cards stay as they are. About a fifth more clips.
+   cell plays them too. The report only: the pack cards stay as they are. Estimated at a fifth more
+   clips, it was 5,293 more, about 30% (22,611 linked against 17,318).
 3. **Play marks on a bowler's Ball types rows and Threat cards, in the next build.** Each ball is tagged
    with its ball type and the Threat cards' cells.
 4. **The new sections sit inside the sections they belong to**: the dismissal log and catches under Where
    they get out, early against set and recent against career in the Summary, shot by length under How
    they score, pace bands under Line, length and pace; a bowler's set-up under Threat, spell and ball age
    under Pace, after a boundary under Ball types. The jump strip stays as it is.
+
+Calls 1 to 3 built and live 08:30 UTC 11-12 (`box_nz_rw4.sh` built and checked, `box_nz_rw4up.sh`
+uploaded 357 files). Vision gate 1,712 reels and 49,086 clips on 245 coach pages, 15,341 clips in 84
+card ball files, hand audit 2,378 reels, all 0 findings, fieldplans 0 lost. Viewing copies for the 5,293
+new clips made on the temporary machine the same day (Tom, atq). Call 4 waits on consolidation.
+
+### Consolidation: the cards link into the report (11-12-2026)
+
+Each figure and scouting line on a Bowling plans card, and each figure and fact on a Their bowlers card,
+opens the report at its section in the card's technique or hand tab, marked with a small grey ›.
+
+| Card | Links to |
+|---|---|
+| Bowling plans: balls, the average against the type | Summary |
+| BPD, out caught, lowest average by length and line, average when seaming | Where they get out |
+| false shots, runs on a side, sweeps, ramps | How they score |
+| false v short ball, false v slower ball | Line, length and pace |
+| Their bowlers: balls, wickets, average, economy, Bowl SR, Record, New-ball swing | Summary |
+| Wicket ball | Threat |
+| Most expensive, Short ball, short % | Ball types |
+| Runs | Scoring |
+| km/h | Pace |
+| round the wicket %, Set-up | Angle and release |
+
+A figure reading n/a links nowhere, and an ODI plan line (Phillips) links nowhere, since the report is
+the Test record. A tab without the section opens at its Summary. Checked on Latham and Henry: four links
+each landed at the top of their section with the pitch visuals drawn above, and the card's lowest averages
+are the report's shaded rows. Uploaded 11-12 (`box_nz_rw5.sh` built and gated, `box_nz_rw5up.sh`).
+
+Next: the new sections drafted on Latham and Henry, placed as call 4 says. The set-up link moves to
+Threat with them.

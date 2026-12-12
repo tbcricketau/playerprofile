@@ -1583,6 +1583,12 @@ copies next, a store in Australia, and a top-up as the last step of every build.
 - ⚠ The temporary machine runs Ubuntu's unattended upgrades, which restarted the worker once
   mid-run. It resumed with nothing lost, but a watcher that reads "service not active" as
   "finished" is wrong for a few seconds.
+- ⚠ **Delete the temporary machine from the build machine, never from a laptop watcher.** On 11-12
+  the run finished in 1.5 hours and the machine sat idle for about 15 more (roughly AUD 40), because
+  the watcher polling `status` from the laptop stopped overnight. Start it with the deletion queued
+  on the box: `nohup bash -c 'until provision_viewcopies.py status | grep -q "finished True"; do sleep
+  300; done; provision_viewcopies.py delete-vm'` (with the env and `PACKVISION_REGION` set), and check
+  `status` says "encoder: not present" before calling the run done.
 - **Every playlist from here gets copies, and ask Tom where the viewers will be each time**
   (cricket-core `docs/HOSTING.md` § Viewing copies).
 
@@ -2000,6 +2006,21 @@ the open points: `docs/PLAYER_PACK_REDESIGN.md` § "The web reports".
     cell, darker the batter's worse cells). The cards carry no switch. Each ball carries `q`, `fs`, `hs`.
   - `vision_gate` matches the block by its last class word (`bw[^']*\bpvb`) and refuses pitch visuals
     it cannot read: a pattern on the exact class would have stopped matching when `wide` was added.
+  - **Three more calls, live 08:30 UTC 11-12 (Tom, atq)**: a ball with no vision is drawn in its colour,
+    paler, on every surface (`hub_cards.js` `edge`, fill-opacity .5). The report's ball files carry
+    clips for false shots as well as runs and wickets (`_ball_file`), so a row or a picked cell plays
+    edges and play-and-misses. A bowler's Ball types rows and Threat cards have play marks (`bty`, `lz`,
+    `nz` on each ball). The false-shot clips took the links from 17,318 to 22,611 with 5,293 lacking a
+    viewing copy, made on the temporary machine the same day.
+  - **The Scouting cards link into the report (consolidation, Tom atq 11-12)**: on Bowling plans each
+    figure and scouting line, on Their bowlers each figure and fact, opens the report at its section in
+    the card's technique or hand tab (`?scope=<tab>#<tab>-<section>`). The maps are `SEC` and the
+    `figures` calls in `coach_pack.js`, `FACT_SEC` in `coach_bowlers.js`. **Move a section in the
+    report and change the map with it**: the set-up fact points at Angle and release, where the over
+    construction is, until call 4 moves it under Threat. `report_web.js` puts the hash back after the
+    scope switch, falls back to the tab's Summary, and holds the section in view while the pitch visuals
+    above it draw. A web report only, an A4 report is linked whole. Headless Edge screenshots a scrolled
+    report page blank: check with a copy that records where the section landed (scratch harness).
 
 ### A short Test record reads first-class cricket, section by section (fc_topup, Tom 01-12-2026)
 
