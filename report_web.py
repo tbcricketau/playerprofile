@@ -926,7 +926,7 @@ def _bowler_scope(key, P, Ps, ctx):
     if ctx.get("balls_src"):
         beat = (label("Where they beat the bat") + f"<div class='pvs{' two-pv' if len(hands) > 1 else ''}'>" + "".join(
             _pv_block(ctx["balls_src"], {"h": h.lower(), "all": 1} if key == "all" else {"h": h.lower()},
-                      f"Beaten · {hword[h].lower()}", f"bowled to {hword[h].lower()}", "Wickets", "Where the runs go",
+                      f"To {hword[h].lower()}", f"bowled to {hword[h].lower()}", "Wickets", "Where the runs go",
                       spin=bool(P.get("is_spin")), state={"disp": "heat", "meas": "bn"}) for h in hands) + "</div>"
                 + "<p class='note'>Opens on Heat map, each cell the share of balls with a recorded shot that the batter played "
                   "and missed. Balls shows the balls themselves.</p>")

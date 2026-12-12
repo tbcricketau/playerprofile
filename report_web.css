@@ -217,3 +217,6 @@ g.pl.wk:focus { outline:none }
 .vkey .k.wk::before { content:"\25B6"; font-size:8px; margin-right:4px; color:var(--accent); vertical-align:1px }
 .vkey .k.wk:hover { text-decoration:underline; text-underline-offset:3px }
 .scr.short .tw { max-height:360px }
+table.t.log td { white-space:normal }
+/* each field box: the label, its buttons under it, then the field, so the fields line up across a row */
+.fgrid .fb .row { flex-direction:column; align-items:flex-start }
