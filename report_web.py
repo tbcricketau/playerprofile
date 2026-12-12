@@ -385,9 +385,11 @@ def speed_chart(df):
         v = r.get("ball_speed_n")
         if not r.get("is_legal") or v is None or v < 60:
             continue
-        sp = str(r.get("bowler_spell") or "").strip()
-        if sp.isdigit() and int(sp) >= 1:
-            by.setdefault(("By spell", "Spell 5+" if int(sp) >= 5 else f"Spell {sp}"), []).append(v)
+        # the spell profile.process_rows put on the row (cricket_core.spells.assign): the column read
+        # raw put every ball of an innings it does not number in Spell 1 (12-12-2026)
+        sp = r.get("spell_n")
+        if sp and sp >= 1:
+            by.setdefault(("By spell", "Spell 5+" if sp >= 5 else f"Spell {sp}"), []).append(v)
         ig = r.get("innings_group")
         if ig in ("1st Innings", "2nd Innings"):
             by.setdefault(("By innings", ig.replace("Innings", "innings")), []).append(v)
@@ -1468,8 +1470,9 @@ def _line_length(key, P, ctx, isg, against):
                 ["Speed"] + _BAT_HEADS, [_bat_row(lab, d) for lab, d in prs], hi=min(low)[1] if low else None, w=pws)
                 + f"<p class='note'>Speeds from ball tracking, on {len(sped):,} of the {len(rows):,} balls. A slower ball is "
                   f"one the coders marked as a variation (slower ball, off or leg cutter, back of the hand, knuckle ball), "
-                  f"as on the cards' False v slower ball: {nslow:,} balls, in no speed band. The shaded row has the lowest "
-                  "BPD on two dismissals or more. A row plays its balls.</p>")
+                  f"as on the cards' False v slower ball: {nslow:,} balls, in no speed band"
+                  + ("" if len(grp["x"]) >= 25 else ", and too few for a row of their own (25)")
+                  + ". The shaded row has the lowest BPD on two dismissals or more. A row plays its balls.</p>")
     # the stumps and the slower ball down the left, the length-by-line grid on the right
     if not (blocks or grid):
         return ""
