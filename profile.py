@@ -1209,9 +1209,61 @@ def _wicket_every(cell: dict) -> str:
     return f"a wicket every {cell['balls'] / cell['wickets']:.0f} balls ({cell['wickets']} in {cell['balls']})"
 
 
+# A threat ball is picked within one angle to one hand (Tom, 12-12-2026: "when creating threat
+# balls, we make sure we split over/round"). The danger line moves with the angle: Henry to
+# left-handers is the stumps over the wicket and the 6th stump round it. An angle needs this many
+# legal balls to name a threat ball of its own.
+ANGLE_MIN = 60
+
+
+def angle_sets(df: list, hand: str = "All") -> list:
+    """The balls as a threat ball is picked from them: by over and round the wicket, and where the
+    scope holds both hands, by hand as well. [(words, hand_key, angle_key, rows)] for each set with
+    ANGLE_MIN legal balls or more, the most bowled first. hand_key is 'rhb' or 'lhb' across both
+    hands and None within one; angle_key is 'o' or 'r' (the ball file's `ow`)."""
+    one = hand in ("vs LHB", "vs RHB")
+    hands = ([(None, "", df)] if one
+             else [("rhb", " to right-handers", [r for r in df if not r.get("is_lhb")]),
+                   ("lhb", " to left-handers", [r for r in df if r.get("is_lhb")])])
+    out = []
+    for hk, hw, rows in hands:
+        for ak, aw, flag in (("o", "over the wicket", False), ("r", "round the wicket", True)):
+            rs = [r for r in rows if r.get("is_round") is flag]
+            n = sum(1 for r in rs if r.get("is_legal"))
+            if n >= ANGLE_MIN:
+                out.append((n, aw + hw, hk, ak, rs))
+    out.sort(key=lambda t: -t[0])
+    return [t[1:] for t in out]
+
+
+def danger_sets(df: list, hand: str, line_zones: list, length_zones: list) -> list | None:
+    """Each angle set's threat ball: its danger cell, else its danger length.
+    [(words, hand_key, angle_key, kind, d)], kind 'cell' or 'length'. None when no angle has
+    ANGLE_MIN balls (a thin record, read whole), [] when the angles have the balls and no threat."""
+    sets = angle_sets(df, hand)
+    if not sets:
+        return None
+    out = []
+    for words, hk, ak, rs in sets:
+        dc = danger_cell(rs, line_zones, length_zones)
+        if dc and dc.get("adj_rate"):
+            out.append((words, hk, ak, "cell", dc))
+            continue
+        dl = danger_length(rs, length_zones)
+        if dl and dl.get("adj_rate"):
+            out.append((words, hk, ak, "length", dl))
+    return out
+
+
+def threat_phrase(kind: str, d: dict) -> str:
+    """'full on the stumps' for a danger cell, 'full' for a danger length."""
+    return (ball_phrase(d["length"], d["line"]) if kind == "cell"
+            else _LEN_PHRASE.get(d["length"], d["length"].lower()))
+
+
 def _how_to_play(*, is_pace, is_spin, danger_cell, danger_length, scoring, matchups,
                  seq_patterns, wicket_setup, ball_types, sb_econ, sb_wkts, sb_n,
-                 repeatability, common_len_band, n_wkts=None) -> dict:
+                 repeatability, common_len_band, n_wkts=None, danger_by_angle=None) -> dict:
     """What the record says about facing them, as labelled FACTS: `facts` is [{label, text}], each
     line a computed number and what it is of. It never tells a player what to do — instructions come
     from the coaches, in their notes (Tom, 06-10-2026: "our job is to be factual"). Only asserts
@@ -1227,8 +1279,13 @@ def _how_to_play(*, is_pace, is_spin, danger_cell, danger_length, scoring, match
         group.append(f"{label}: {text}")
 
     # where the wickets come from — the danger cell, else the danger length. Chosen on the adjusted
-    # rate, stated as the balls per wicket its own counts give (Tom, 11-11-2026: not per 100 balls)
-    if danger_cell and danger_cell.get("adj_rate"):
+    # rate, stated as the balls per wicket its own counts give (Tom, 11-11-2026: not per 100 balls).
+    # One per angle (and hand, across both), each naming it (Tom, 12-12-2026). A record too thin for
+    # any angle to hold ANGLE_MIN balls is read whole, as before
+    if danger_by_angle is not None:
+        for words, _h, _a, kind, d in danger_by_angle:
+            add(respect, "Wicket ball", f"{words}, <b>{threat_phrase(kind, d)}</b> · {_wicket_every(d)}")
+    elif danger_cell and danger_cell.get("adj_rate"):
         add(respect, "Wicket ball",
             f"<b>{ball_phrase(danger_cell['length'], danger_cell['line'])}</b> · {_wicket_every(danger_cell)}")
     elif danger_length and danger_length.get("adj_rate"):
@@ -1525,6 +1582,8 @@ def build_profile(
             "types": (bt or {}).get("types", [])[:4],
             "danger_cell": danger_cell(rows, line_zones, length_zones),
             "danger_length": danger_length(rows, length_zones),
+            # the threat ball within each angle (and hand, across both): Tom, 12-12-2026
+            "danger_sets": danger_sets(rows, hand, line_zones, length_zones),
         }
     ball_age = {"new": _age_block(_new_df), "old": _age_block(_old_df), "split_over": NEW_MAX_OVER}
     if not (ball_age["new"] or ball_age["old"]):
@@ -1576,6 +1635,7 @@ def build_profile(
     _repeat = load_repeatability_profiles().get(str(bowler_id))
     _danger_length = danger_length(df, length_zones)
     _danger_cell = danger_cell(df, line_zones, length_zones)
+    _danger_sets = danger_sets(df, hand, line_zones, length_zones)
     recent_form = _recent_form(raw)
     matchups = _matchups(df)   # within the report's hand context
     wicket_setup = _wicket_setup(raw)
@@ -1583,7 +1643,8 @@ def build_profile(
         is_pace=is_pace, is_spin=is_spin, danger_cell=_danger_cell, danger_length=_danger_length,
         scoring=_scoring, matchups=matchups, seq_patterns=_seq_patterns, wicket_setup=wicket_setup,
         ball_types=_ball_types, sb_econ=sb_econ, sb_wkts=sb_wkts, sb_n=len(short_balls),
-        repeatability=_repeat, common_len_band=common_len_band, n_wkts=n_wkts)
+        repeatability=_repeat, common_len_band=common_len_band, n_wkts=n_wkts,
+        danger_by_angle=_danger_sets)
 
     return {
         # identity
@@ -1640,6 +1701,7 @@ def build_profile(
         "danger_line": danger_line(df, line_zones),
         "danger_length": _danger_length,
         "danger_cell": _danger_cell,
+        "danger_sets": _danger_sets,       # the threat ball per angle (and hand), Tom 12-12-2026
         # short ball (pace)
         "sb_wkts": sb_wkts, "sb_runs": sb_runs, "sb_econ": sb_econ, "sb_n": len(short_balls),
     }

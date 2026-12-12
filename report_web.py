@@ -539,11 +539,41 @@ def _width_line(rows):
     return f"Released {nm} ({rng} from middle stump) on {n / len(cm) * 100:.0f}% of them."
 
 
+def _econ_cell(rows, LZ, NZ, floor=60, share=0.05):
+    """The area (pitching line and length) that cost the fewest runs an over: runs off the bat, wides
+    and no-balls per six legal balls, among areas holding `floor` legal balls and `share` of the set's.
+    Tom, 12-12-2026: the Threat cards are the bowler's strengths, so not where the runs go. None when
+    no area has the balls. {line, length, econ, balls, share (%), all (the set's economy)}."""
+    zl = lambda v, zs: None if v is None else next((lbl for a, b, lbl in zs if a <= v < b), None)
+    agg, n_all, runs_all = {}, 0, 0.0
+    for r in rows:
+        runs = (r.get("bat_score_n") or 0) + (r.get("wide_runs_n") or 0) + (r.get("noball_runs_n") or 0)
+        lg = 1 if r.get("is_legal") else 0
+        n_all += lg
+        runs_all += runs
+        ln, lz = zl(r.get("pitch_line_m"), LZ), zl(r.get("pitch_length_m"), NZ)
+        if ln is None or lz is None:                 # an untracked ball (-20 m) is in no area
+            continue
+        a = agg.setdefault((ln, lz), [0, 0.0])
+        a[0] += lg
+        a[1] += runs
+    if not n_all:
+        return None
+    need = max(floor, share * n_all)
+    ok = [(v[1] / v[0] * 6, k, v[0]) for k, v in agg.items() if v[0] >= need]
+    if not ok:
+        return None
+    econ, (ln, lz), balls = min(ok)
+    return {"line": ln, "length": lz, "econ": econ, "balls": balls, "share": balls / n_all * 100,
+            "all": runs_all / n_all * 6}
+
+
 def _zone_cards(P, key="all"):
-    """The Threat cards, a set for each angle the bowler uses on 60 balls or more (Tom, atq 12-12-2026:
-    the danger line changes with the angle), each naming the release width its balls mostly came from
-    and carrying the zone its picture outlines. Each plays its own balls (atq 11-12-2026): the cell,
-    line or length it names, by the zone tags on the ball file (`lz`, `nz`, `ow`, bowl_ball_file)."""
+    """The Threat cards, a set for each angle to each hand the bowler uses on 60 balls or more (Tom,
+    12-12-2026: a threat ball is always one angle to one hand, the danger line changes with both),
+    each naming the release width its balls mostly came from and carrying the zone its picture
+    outlines. Each plays its own balls (atq 11-12-2026): the cell, line or length it names, by the
+    zone tags on the ball file (`lz`, `nz`, `ow`, `h`, bowl_ball_file)."""
     import json as _j
     import profile as PR
     from profile import _LINE_PHRASE
@@ -554,31 +584,33 @@ def _zone_cards(P, key="all"):
     span = lambda lab, zs: next(((a, b) for a, b, l in zs if l == lab), (None, None))
     W, FAR = 1.525, NZ[-1][1]
     df = P["df"]
-    # the All tab splits by hand, since over the wicket to a right-hander and to a left-hander are two
-    # angles to the batter (Tom, atq 12-12-2026). A hand tab splits by angle.
+    # every set is one angle to one hand (Tom, 12-12-2026: "when creating threat balls, we make sure
+    # we split over/round"): a hand tab by angle, the All tab by hand and angle, since over the wicket
+    # to a right-hander and to a left-hander are two angles to the batter
     by_hand = key == "all"
+    angles = (("o", "over the wicket", False), ("r", "round the wicket", True))
     if by_hand:
-        fk = "h"
-        sets = [("rhb", "To right-handers", [r for r in df if not r.get("is_lhb")]),
-                ("lhb", "To left-handers", [r for r in df if r.get("is_lhb")])]
+        sets = [({"h": hk, "ow": ak}, f"To {hw}, {aw}", hk,
+                 [r for r in df if bool(r.get("is_lhb")) == (hk == "lhb") and r.get("is_round") is fl])
+                for hk, hw in (("rhb", "right-handers"), ("lhb", "left-handers")) for ak, aw, fl in angles]
     else:
-        fk = "ow"
-        sets = [("o", "Over the wicket", [r for r in df if r.get("is_round") is False]),
-                ("r", "Round the wicket", [r for r in df if r.get("is_round") is True])]
-    legal = {k: sum(1 for r in rs if r.get("is_legal")) for k, _l, rs in sets}
-    tot = sum(legal.values()) or 1
-    used = [s for s in sets if legal[s[0]] >= 60]
+        sets = [({"ow": ak}, _cap(aw), None, [r for r in df if r.get("is_round") is fl]) for ak, aw, fl in angles]
+    legal = [sum(1 for r in rs if r.get("is_legal")) for _f, _l, _h, rs in sets]
+    tot = sum(legal) or 1
     out = []
-    for ow, lab, rows in used:
+    for (fs, lab, hk, rows), n_set in zip(sets, legal):
+        if n_set < 60:
+            continue
         cards = []
         w = zone_concentration(rows, LZ, NZ, "wickets")
-        r = zone_concentration(rows, LZ, NZ, "runs")
+        r = _econ_cell(rows, LZ, NZ)
         if w:
             cards.append(("w", "Most wickets", _zone(w["length"], w["line"]),
                           f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)", w["line"], w["length"]))
         if r:
-            cards.append(("", "Most runs", _zone(r["length"], r["line"]),
-                          f"{int(r['value']):,} of {int(r['total']):,} ({r['share'] * 100:.0f}%)", r["line"], r["length"]))
+            cards.append(("", "Most economical", _zone(r["length"], r["line"]),
+                          f"{r['econ']:.1f} an over on {r['balls']:,} balls, {r['share']:.0f}% of the set · {r['all']:.1f} overall",
+                          r["line"], r["length"]))
         d = danger_cell(rows, LZ, NZ)
         if d:
             cards.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d), d["line"], d["length"]))
@@ -592,7 +624,7 @@ def _zone_cards(P, key="all"):
             continue
         html_ = []
         for c, k, v, s, ln, lg in cards:
-            f = {fk: ow, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
+            f = {**fs, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
             zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
             x0, x1 = span(ln, LZ) if ln else (-W, W)
@@ -606,21 +638,21 @@ def _zone_cards(P, key="all"):
                          + f"<div class='zm' data-zone='{E(_j.dumps(zb))}'><canvas class='mpm' aria-label='Where these balls pitched'>"
                            "</canvas><div class='zr'><canvas class='mbh' aria-label='Where they passed the stumps'></canvas>"
                            "<canvas class='mrl' aria-label='Where they were released'></canvas></div></div></div>")
-        head = f"{lab} · {legal[ow]:,} balls ({legal[ow] / tot * 100:.0f}%)"
-        # a hand set carries its hand, so the pictures draw a left-hander's off side on the right
-        hand = f" data-hand='{ow}'" if by_hand else ""
+        head = f"{lab} · {n_set:,} balls ({n_set / tot * 100:.0f}%)"
+        # a set across both hands carries its hand, so the pictures draw a left-hander's off side on the right
+        hand = f" data-hand='{hk}'" if hk else ""
         out.append(label(head) + f"<div class='zc three'{hand} data-set='{E(lab.lower())}'>" + "".join(html_) + "</div>")
-    few = [(lab, legal[k]) for k, lab, _r in sets if 0 < legal[k] < 60]
-    note = "".join(f"<p class='note'>{n} {'ball' if n == 1 else 'balls'} {lab.lower()}, too few for cards of their own (60).</p>"
-                   for lab, n in few)
+    few = [(lab, n) for (_f, lab, _h, _r), n in zip(sets, legal) if 0 < n < 60]
+    note = ("<p class='note'>Too few for cards of their own (60 balls): "
+            + " · ".join(f"{lab.lower()}, {n} {'ball' if n == 1 else 'balls'}" for lab, n in few) + ".</p>" if few else "")
     if not out:
         return note
     return ("".join(out) + note
-            + f"<p class='note'>Each card is picked from where the balls pitched, for one {'hand' if by_hand else 'angle'}"
-              f"{', and the hand tabs split each by over and round the wicket' if by_hand else ''}. Under it: where those balls "
-              "pitched, the zone outlined in gold, wickets in red · where they passed the stumps · where they were released, "
-              "from behind the bowler, the dashed lines 45 cm and 75 cm from middle stump. The release width is of every ball "
-              "in the zone.</p>")
+            + f"<p class='note'>Each card is picked from where the balls pitched, for one angle{' to one hand' if by_hand else ''}. "
+              "Most economical is the area that cost the fewest runs an over, of those holding 60 balls and 5% of the set. "
+              "Under each card: where those balls pitched, the zone outlined in gold, wickets in red · where they passed the "
+              "stumps · where they were released, from behind the bowler, the dashed lines 45 cm and 75 cm from middle stump. "
+              "The release width is of every ball in the zone.</p>")
 
 
 def _how_out(P):
@@ -896,15 +928,26 @@ def _bowler_scope(key, P, Ps, ctx):
     ba = R._ball_age_data(P) or {}
     age = []
     raw_age = P.get("ball_age") or {}
+    import json as _j
+    import profile as PR
     for k in ("new", "old"):
         b, rb = ba.get(k), raw_age.get(k) or {}
-        dc = rb.get("danger_cell")
-        if b and dc:
-            lab = (f"New ball · overs 1-{raw_age['split_over']}" if k == "new"
-                   else f"Old ball · overs {raw_age['split_over'] + 1} on")
-            age.append(f"<div class='z w'><div class='k'>{E(lab)}</div><div class='v'>Most wickets per ball: "
-                       f"{E(_zone(dc['length'], dc['line']).lower())}</div>"
-                       f"<div class='s'>{E(_rate_line(dc))} · all {b['wkts']} wickets in {b['n']} balls · "
+        if not b:
+            continue
+        so = raw_age["split_over"]
+        lab = f"New ball · overs 1-{so}" if k == "new" else f"Old ball · overs {so + 1} on"
+        # the threat ball within each angle (and hand, on the All tab): Tom, 12-12-2026. A block whose
+        # angles are too thin to read apart keeps the one card read whole, as before
+        dsets = rb.get("danger_sets")
+        if dsets is None and rb.get("danger_cell"):
+            dsets = [("", None, None, "cell", rb["danger_cell"])]
+        for words, hk, ak, kind, d in dsets or []:
+            f = {"ov": [1, so] if k == "new" else [so + 1, 999], **({"ow": ak} if ak else {}),
+                 **({"h": hk} if hk else {}), "nz": d["length"], **({"lz": d["line"]} if kind == "cell" else {})}
+            age.append(f"<div class='z w' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>"
+                       f"{E(lab + (' · ' + words if words else ''))}</div><div class='v'>Most wickets per ball: "
+                       f"{E(PR.threat_phrase(kind, d))}</div>"
+                       f"<div class='s'>{E(_rate_line(d))} · all {b['wkts']} wickets in {b['n']} balls · "
                        f"economy {b['econ']}</div></div>")
     s.append(sec(sid("bt"), "Ball types", who, stock + tb + (f"<div class='zc two-up'>{''.join(age)}</div>" if age else "")
                  + _after_boundary(P, seq, key)))
