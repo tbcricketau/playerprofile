@@ -342,3 +342,31 @@ Threat with them.
    playerpacks deploy.** No ODI series is live, so it does nothing until one starts.
 4. **The two report clips with no video stream are dropped at the next report build**, so those balls
    are drawn paler as no vision. They go up with the new sections, no separate upload.
+
+### The new sections, drafted on Latham and Henry (12-12-2026, not live)
+
+On the `report-new-sections` branch in playerprofile and cricket-core, built on the box into
+`~/tmp/draft_rw8` (`box_rw8_draft.sh`, vision gate clean, 102 reels), shown to Tom on local pages.
+Nothing uploaded. Placed as call 4 says:
+
+- **Batter**: Summary gains early against set (first 30 balls against the rest) and the last two years
+  against the rest of the record, a line only where the gap is more than twice the samples' own
+  variation. Where they get out gains every dismissal, newest first, each row playing its ball. How
+  they score gains shot by length (the share of each length's balls played with each shot, leaves and
+  defensive strokes included), every cell playing its balls. Line, length and pace's slower-ball table
+  became pace bands: 140 km/h and faster, 130 to 139, under 130, and coded slower balls (the cards'
+  False v slower ball definition), which are in no speed band.
+- **Bowler**: Threat gains the set-up, the ball before each wicket ball in the over to the same batter,
+  by its length against how often they pitch there, and every pair, played ball before then wicket
+  ball. Pace gains by spell and by the age of the ball. Ball types gains the ball after a boundary.
+  Their bowlers' Set-up fact links to the set-up (`#<hand>-su`).
+- **Catches drawn on the field** were already there: How out's Ground pane.
+- **Found on the way**: `bowler_spell` is one number for a whole innings in 33 of Henry's 60 Test
+  innings (2021 to 2025, five countries), so "Spell 1" held two thirds of his balls. cricket-core
+  `spells.assign` keeps the column where it is numbered and derives the rest from over gaps and day
+  changes, and `profile.process_rows` and the speed chart use it, so every builder that reads a
+  bowler's spells moves at its next build. The after-a-short-ball figure counted an untracked ball
+  (−20 m) as pitched up, and the Ball types age cards gave a wicket rate per 100 balls.
+
+To go live: merge both branches, rebuild the series' web reports and the coach view on the box with
+`--before 2026-12-09`, every gate, upload. Then the A4 reports stop rendering (call 7).
