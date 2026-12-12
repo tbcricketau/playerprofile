@@ -155,19 +155,20 @@ def sec(sid, title, sub, inner, extra=""):
     return f"<section class='sx' id='{sid}'><header><h2>{E(title)}{s}</h2>{extra}</header>{inner}</section>"
 
 
-def table(heads, rows, hi=None, cls="", w=None):
+def table(heads, rows, hi=None, cls="", w=None, rc=None):
     """rows are lists of cell HTML (escape before passing); `hi` = row indexes to shade.
     `w`, one filter a row (or None): the row's balls in the page's ball file, which report_web.js
     plays from a play mark in front of the row's label (Tom, atq 10-12-2026). In the label, not a
     column of its own: a last column ran off the narrow tables. Keys are ball fields, a value is
-    matched as written and a [low, high] pair as a range."""
+    matched as written and a [low, high] pair as a range. `rc`, a class string a row (or None)."""
     import json as _j
     his = set() if hi is None else (set(hi) if isinstance(hi, (set, list, tuple)) else {hi})
     th = "".join(f"<th>{E(h)}</th>" for h in heads)
 
     def attrs(i):
         f = w[i] if w and i < len(w) else None
-        return (" class=hi" if i in his else "") + (f" data-w='{E(_j.dumps(f, ensure_ascii=False))}'" if f else "")
+        c = " ".join(x for x in (("hi" if i in his else ""), (rc[i] if rc and i < len(rc) and rc[i] else "")) if x)
+        return (f" class='{c}'" if c else "") + (f" data-w='{E(_j.dumps(f, ensure_ascii=False))}'" if f else "")
     trs = "".join(f"<tr{attrs(i)}>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
                   for i, r in enumerate(rows))
     return f"<div class='tw'><table class='t {cls}'><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>"
@@ -188,6 +189,11 @@ def facts(rows, title="The facts"):
 
 def label(t):
     return f"<div class='lbl'>{E(t)}</div>"
+
+
+def _blocks(*parts):
+    """A Summary's blocks with a light rule between them (Tom, 12-12-2026); empty ones left out."""
+    return "".join(f"<div class='blk'>{p}</div>" for p in parts if p)
 
 
 def switch(items, on=0):
@@ -765,8 +771,8 @@ def _bowler_scope(key, P, Ps, ctx):
     swf = [("New-ball swing" + (f" · {hword[h].lower()}" if key == "all" else ""), E(sw[h])) for h in hands if sw.get(h)]
     s.append(sec(sid("sum"), "Summary", who,
                  notes + _fc_line(P, "" if key == "all" else ("to left-handers" if key == "lhb" else "to right-handers"))
-                 + figs(fg) + facts(_summary_facts(P, Ps, key) + swf) + _form_table(P, "" if key == "all" else " · all batters")
-                 + ((label(f"Against other {type_word(P.get('primary_type')).lower()} bowlers, career and last 3 years" + ("" if key == "all" else ", all batters")) + fp
+                 + _blocks(figs(fg), facts(_summary_facts(P, Ps, key) + swf), _form_table(P, "" if key == "all" else " · all batters"),
+                   (label(f"Against other {type_word(P.get('primary_type')).lower()} bowlers, career and last 3 years" + ("" if key == "all" else ", all batters")) + fp
                      + "<p class='note'>The solid mark is the career, the dotted gold mark the last three years. Bands: 80 and above "
                        "among the highest, 60-80 above average, 40-60 around average, 20-40 below average, under 20 among the lowest. "
                        "Repeatability is the spread of length, so a higher percentile is a tighter spread.</p>") if fp else "")))
@@ -914,9 +920,18 @@ def _bowler_scope(key, P, Ps, ctx):
     s.append(sec(sid("ang"), "Angle and release", who, ang))
 
     # ── movement ──
-    grids = [(hword[h], beaten_grid(Ps[h].get("beaten_df") or [], spin=bool(P.get("is_spin")))) for h in hands]
+    # where they beat the bat: our pitch map in Heat map on the Beaten measure, one block a hand, in
+    # place of the generic play-and-miss grid (Tom, 12-12-2026: always our visuals, never the generic)
+    beat = ""
+    if ctx.get("balls_src"):
+        beat = (label("Where they beat the bat") + f"<div class='pvs{' two-pv' if len(hands) > 1 else ''}'>" + "".join(
+            _pv_block(ctx["balls_src"], {"h": h.lower(), "all": 1} if key == "all" else {"h": h.lower()},
+                      f"Beaten · {hword[h].lower()}", f"bowled to {hword[h].lower()}", "Wickets", "Where the runs go",
+                      spin=bool(P.get("is_spin")), state={"disp": "heat", "meas": "bn"}) for h in hands) + "</div>"
+                + "<p class='note'>Opens on Heat map, each cell the share of balls with a recorded shot that the batter played "
+                  "and missed. Balls shows the balls themselves.</p>")
     s.append(sec(sid("mv"), "Movement", who + ", against the average " + ("spinner" if P["is_spin"] else "pace bowler"),
-                 _movement(P) + panes([g[0] for g in grids], [g[1] for g in grids], "Where they beat the bat")))
+                 _movement(P) + beat))
 
     # ── field and vision ──
     fb = "".join(f"<div>{_fields_block(P['bowler_id'], ctx['plan'], h, 'To ' + hword[h].lower())}</div>" for h in hands)
@@ -1096,16 +1111,17 @@ def _dim_table(dim, key, title, is_spin=False, wbase=None):
     return table([title] + _BAT_HEADS, rows, hi=hi, w=w)
 
 
-def _pv_block(src, only, title, of, wk, runs, spin=False, sweeps=False):
+def _pv_block(src, only, title, of, wk, runs, spin=False, sweeps=False, state=None):
     """One pitch visuals block: hub_cards.js draws it from the page's ball file, `only` picking the
-    tab's part ({"g": type}, {"h": hand}, {"all": 1}, or a hand within the whole record)."""
+    tab's part ({"g": type}, {"h": hand}, {"all": 1}, or a hand within the whole record). `state`, the
+    view it opens on ({"disp": "heat", "meas": "bn"})."""
     import json as _j
     # `wide`: the cards' one-row layout and size (hub_pack.css), so the report matches Scouting and the
     # packs. `data-measures`: the heat map's cells can show BPD, average or false shots as well as the
     # share (Tom, atq 11-12-2026: Line, length and pace drawn as the cards draw)
     return (f"<div class='bw wide pvb' data-src='{E(src)}' data-only='{E(_j.dumps(only))}' data-title='{E(title)}' "
             f"data-of='{E(of)}' data-wk='{E(wk)}' data-runs='{E(runs)}' data-measures='1'" + (" data-spin='1'" if spin else "")
-            + (" data-sweeps='1'" if sweeps else "") + "></div>")
+            + (" data-sweeps='1'" if sweeps else "") + (f" data-state='{E(_j.dumps(state))}'" if state else "") + "></div>")
 
 
 def _pv_sec(sid, blocks):
@@ -1845,17 +1861,21 @@ def _setup_sec(P, seq, key):
     LZ = PR.build_line_zones()
     nm = _names([c.get("striker_id") for _p, c in pairs])
     log = sorted(pairs, key=lambda pc: (str(pc[1].get("match_date") or ""), _ball_key(pc[1])), reverse=True)
-    lrows = [[_day(c.get("match_date")), E(nm("p", c.get("striker_id")) or "–"), _ball_words(p, NZ, LZ), _ball_words(c, NZ, LZ),
-              E(c.get("how_out") or "–")] for p, c in log]
+    lrows = [[f"{_day(c.get('match_date'))}<small class='sub'>{E(nm('p', c.get('striker_id')) or '–')}</small>",
+              _ball_words(p, NZ, LZ), _ball_words(c, NZ, LZ) + f"<small class='sub'>{E(c.get('how_out') or '')}</small>"]
+             for p, c in log]
+    # the lines across the page, then the length table and the pairs side by side, so neither column
+    # leaves a gap under it (Tom, 12-12-2026)
     return (label("The set-up · the ball before the wicket ball")
-            + "<div class='two'><div class='col'>" + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines) + "</div><div class='col'>"
+            + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines)
+            + "<div class='two'><div class='col'>"
             + (table(["Ball before, length", "Wickets after it", "Of the pairs", "Of all balls"], rows, hi=best, w=ws)
                + "<p class='note'>The ball before each wicket ball by its length, against how often the bowler pitches there. "
                  "The shaded row is the length most over-used before a wicket, on five pairs or more. A row plays its pairs.</p>"
                if prevz else "")
-            + "</div></div>" + label(f"Every pair · {len(log)}, newest first")
-            + f"<div class='scr'>{table(['Date', 'Batter', 'Ball before', 'Wicket ball', 'How out'], lrows, cls='log', w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
-            + "<p class='note'>The play mark on a row plays the ball before, then the wicket ball.</p>")
+            + f"</div><div class='col'>{label(f'Every pair · {len(log)}, newest first')}"
+            + f"<div class='scr short'>{table(['Date and batter', 'Ball before', 'Wicket ball'], lrows, cls='log', w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
+            + "<p class='note'>The play mark on a row plays the ball before, then the wicket ball.</p></div></div>")
 
 
 _AGES = (("Overs 1-10", 1, 10), ("Overs 11-30", 11, 30), ("Overs 31-60", 31, 60), ("Overs 61-80", 61, 80), ("Overs 81 on", 81, 999))
@@ -1975,8 +1995,8 @@ def _batter_scope(key, P, Pb, ctx):
     form = f"<div class='two'><div class='col'>{es}</div><div class='col'>{rc}</div></div>" if es and rc else es + rc
     s.append(sec(sid("sum"), "Summary", who,
                  notes + _fc_line(P, "" if key == "all" else f"against {gword[key].lower()}")
-                 + figs(fg) + fact_tiles(_bat_facts(P, key)) + form
-                 + ((label(f"Against {ctx.get('one', 'Test')} batters, career and last 3 years" if ctx.get("fmt", "Test") == "Test"
+                 + _blocks(figs(fg), fact_tiles(_bat_facts(P, key)), form,
+                   (label(f"Against {ctx.get('one', 'Test')} batters, career and last 3 years" if ctx.get("fmt", "Test") == "Test"
                           else f"Against {'T20I' if ctx.get('fmt') == 'T20' else ctx.get('one')} batters: internationals between "
                                "full members since 2015") + fp
                     + (f"<p class='note'>On {ctx['fp'][0]['n_balls']:,} balls, below the cohort's floor: ranked against the "
@@ -1995,26 +2015,56 @@ def _batter_scope(key, P, Pb, ctx):
 
     # ── by bowler type (all bowling only) ──
     if key == "all":
-        rows, ws = [], []
-        for lab, k in (("Pace", "pace"), ("Spin", "spin")):
-            v = (P.get("vs") or {}).get(k)
-            if v:
-                rows.append(_bat_row(f"<b>{lab}</b>", v))
-                ws.append({"fm": k[0]})
-        det = sorted((P.get("vs_detail") or {}).items(), key=lambda kv: -kv[1]["balls"])
-        for t, v in det:
-            rows.append(_bat_row(E(_TYPE_WORD.get(t, t)), v))
-            ws.append({"bt": _BT_CODE[t]} if t in _BT_CODE else None)
-        scored = [i for i, (t, v) in enumerate(det, start=len(rows) - len(det)) if v.get("avg") is not None and v["balls"] >= 300]
-        lo = min(scored, key=lambda i: det[i - (len(rows) - len(det))][1]["avg"]) if scored else None
+        # Pace, then right-arm and left-arm pace under it, then Spin and its types (Tom, 12-12-2026),
+        # each type split by over and round the wicket behind a tick box, so the better angle shows
+        from batter_profile import _split_stats
         import report_visuals as RV
-        tab = (table(["Bowler type"] + _BAT_HEADS, rows, hi=lo, w=ws)
-               + "<p class='note'>The shaded row is the lowest average on 300 balls or more. The switch at the top narrows the "
-                 "whole page to one type.</p>")
-        vs = P.get("vs") or {}
-        bars = RV.type_bars([(f"<b>{lab}</b>", vs[k]) for lab, k in (("Pace", "pace"), ("Spin", "spin")) if vs.get(k)]
-                            + [(E(_TYPE_WORD.get(t, t)), v) for t, v in det], P.get("average"))
-        s.append(sec(sid("type"), "By bowler type", who, panes(["Chart", "Table"], [bars, tab], "Average") if bars else tab))
+        fams = (("Pace", "pace", ("right_pace", "left_pace")),
+                ("Spin", "spin", ("off_spin", "left_orthodox", "leg_spin", "left_unorthodox")))
+        gword_ = dict(BAT_GROUPS)
+        rows, ws, rc, bars, typed, better = [], [], [], [], [], []
+        for fam_lab, fk, gs in fams:
+            v = (P.get("vs") or {}).get(fk)
+            if not v:
+                continue
+            rows.append(_bat_row(f"<b>{fam_lab}</b>", v))
+            ws.append({"fm": fk[0]})
+            rc.append("fam")
+            bars.append((f"<b>{fam_lab}</b>", v, ""))
+            for g in gs:
+                rs = [r for r in P["raw"] if _TYPE_GROUP.get(r.get("bowler_type_simple")) == g]
+                d = _split_stats(rs)
+                if not d["balls"]:
+                    continue
+                if d.get("avg") is not None and d["balls"] >= 300:
+                    typed.append((d["avg"], len(rows)))
+                rows.append(_bat_row(f"<span class='in1'>{E(gword_[g])}</span>", d))
+                ws.append({"tg": g})
+                rc.append("typ")
+                bars.append((f"<span class='in1'>{E(gword_[g])}</span>", d, ""))
+                pair = []
+                for nm, rnd in (("Over the wicket", False), ("Round the wicket", True)):
+                    s2 = _split_stats([r for r in rs if r.get("is_round") is rnd])
+                    if not s2["balls"]:
+                        continue
+                    if s2["balls"] >= 60 and s2.get("avg") is not None:
+                        pair.append((s2["avg"], len(rows)))
+                    rows.append(_bat_row(f"<span class='in2'>{nm}</span>", s2))
+                    ws.append({"tg": g, "ow": "r" if rnd else "o"})
+                    rc.append("orw")
+                    bars.append((f"<span class='in2'>{nm}</span>", s2, "orw"))
+                if len(pair) == 2 and pair[0][0] != pair[1][0]:
+                    better.append(min(pair)[1])
+        rc = [c + (" b2" if i in better else "") for i, c in enumerate(rc)]
+        tab = (table(["Bowler type"] + _BAT_HEADS, rows, hi=min(typed)[1] if typed else None, w=ws, rc=rc)
+               + "<p class='note'>The shaded row is the lowest average against a type, on 300 balls or more. Split by over "
+                 "and round the wicket, the green row in each pair has the lower average, on 60 balls or more each. The switch "
+                 "at the top narrows the whole page to one type.</p>")
+        chart = RV.type_bars(bars, P.get("average"))
+        tick = ("<label class='orsw'><input type='checkbox'> Split each type by over and round the wicket</label>"
+                if any(c.startswith("orw") for c in rc) else "")
+        body = panes(["Chart", "Table"], [chart, tab], "Average") if chart else tab
+        s.append(sec(sid("type"), "By bowler type", who, f"<div class='orwrap'>{tick}{body}</div>"))
 
     # ── where they get out (the dismissal pictures are in Pitch visuals, Dismissals) ──
     dims = P.get("dims") or {}
@@ -2115,10 +2165,11 @@ def _field_sec(sid, pid, groups, gword, P, ctx):
                                  ctx.get("fmt") or "Test", always=True)
            + (f"<div class='kfl' data-kf='{E(pid)}' data-pack='kf_{E(g)}' hidden></div>" if ctx.get("planner") else ""))
           for g in groups]
-    body = (panes([f[0] for f in fb], [f[1] for f in fb], "Bowler type") if len(fb) > 1 else fb[0][1])
-    return sec(sid("fld"), "Your field", "", f"<div class='two'><div>{body}</div><div><p class='note'>The planner's fields "
-               "for this batter, one per situation. A field the coaches set replaces the estimate and carries a gold dot.</p>"
-               "</div></div>")
+    # every type's field side by side across the page, the note above them: the note in a column of its
+    # own left that column empty under it (Tom, 12-12-2026)
+    return sec(sid("fld"), "Your field", "", "<p class='note'>The planner's fields for this batter, one per situation. A field "
+               "the coaches set replaces the estimate and carries a gold dot.</p>"
+               + "<div class='fgrid'>" + "".join(f"<div>{f[1]}</div>" for f in fb) + "</div>")
 
 
 def _batter_thin_scope(key, P, Pb, ctx):
@@ -2335,6 +2386,7 @@ def _ball_file(rows, extra, head, sweeps):
 
 def bat_ball_file(pid, Pb, before=None):
     """A batter's whole record as the page shows it: the All tab's balls and every type tab's."""
+    import report_visuals as RV
     in_all = {id(r) for r in Pb["All"]["raw"]}
     g_of, rows, seen = {}, [], set()
     scopes = [("all", Pb["All"])] + [(g, Pb.get(g) or (Pb.get("_thin") or {}).get(g)) for g, _l in BAT_GROUPS]
@@ -2355,6 +2407,12 @@ def bat_ball_file(pid, Pb, before=None):
                 "lb": r.get("length_band"), "lr": r.get("line_region"), "sd": r.get("seam_dir"), "spb": r.get("speed_band"),
                 "sf": _shot_group(r), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
                 "mi": _dismissal_key(r) if r.get("is_out") else None, "pb": _pace_band(r),
+                # the How out ground plays by catch position (cp) and way out (hw), By bowler type by type
+                # group (tg) and over or round (ow) (Tom, 12-12-2026)
+                "cp": r.get("catch_position") if r.get("is_out") and r.get("how_out") == "Caught" else None,
+                "hw": RV._how(r) if r.get("is_out") and r.get("how_out") else None,
+                "tg": _TYPE_GROUP.get(r.get("bowler_type_simple")),
+                "ow": None if r.get("is_round") is None else ("r" if r["is_round"] else "o"),
                 "sp": round(sp) if sp else None, **_shot_flags(r)}
     P = Pb["All"]
     counts = {g: sum(1 for r in rows if g_of.get(id(r)) == g and r.get("is_legal")) for g, _l in BAT_GROUPS}
@@ -2395,7 +2453,7 @@ def bowl_ball_file(bid, Ps, before=None):
                 "bty": f"{bt[0]}|{bt[1]}" if isinstance(bt, tuple) else None,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
-                **tags.get(id(r), {}), **_shot_flags(r)}
+                "bn": 1 if r.get("is_beaten") else None, **tags.get(id(r), {}), **_shot_flags(r)}
     P = Ps["All"]
     head = {"kind": "bowler", "id": str(bid), "name": P.get("name"), "format": "Test", "spin": bool(P.get("is_spin")),
             "before": before, "hands": {h.lower(): Ps[h].get("n_balls") for h in ("RHB", "LHB") if Ps.get(h)}}

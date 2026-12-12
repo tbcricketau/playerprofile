@@ -195,3 +195,25 @@ table.t td.wc b::before { content:"\25B6"; font-size:8px; margin-right:4px; colo
 table.t.log th, table.t.log td { text-align:left; vertical-align:top }
 table.t.log th:last-child, table.t.log td:last-child { text-align:right }
 table.t.log td .wr { min-width:0 }
+/* Tom's review of the draft (12-12-2026) */
+/* By bowler type: types indented under Pace and Spin, over and round under each type behind a tick box */
+.orsw { display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13.5px; cursor:pointer }
+.orsw input { width:16px; height:16px; accent-color:var(--accent); margin:0 }
+.orwrap:not(.split) .orw { display:none }
+.in1 { display:inline-block; margin-left:12px }
+.in2 { display:inline-block; margin-left:28px; color:var(--muted) }
+table.t tr.b2 td { background:#e8f3ec }
+table.t tr.b2 td .in2 { color:var(--accent); font-weight:700 }
+/* the Summary's blocks, a light rule between them */
+.blk { display:grid; gap:14px; min-width:0 }
+.blk + .blk { border-top:1px solid #e3e7e4; padding-top:18px }
+/* Your field: every type's field across the page */
+.fgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px 28px }
+/* the How out ground: a dot, a way out in the bar or its key plays those dismissals */
+g.pl.wk { cursor:pointer }
+g.pl.wk:hover circle, g.pl.wk:focus circle { stroke:#122219; stroke-width:2.6 }
+g.pl.wk:focus { outline:none }
+.hbar span.wk, .vkey .k.wk { cursor:pointer }
+.vkey .k.wk::before { content:"\25B6"; font-size:8px; margin-right:4px; color:var(--accent); vertical-align:1px }
+.vkey .k.wk:hover { text-decoration:underline; text-underline-offset:3px }
+.scr.short .tw { max-height:360px }

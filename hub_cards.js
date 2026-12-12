@@ -156,7 +156,9 @@
     const offSide = lhb ? "Off side on the right." : "Off side on the left.";
     const TODAY = new Date();
     let disp = "balls", view = "all", ang = "any", per = "all", open = false, zone = null, legal, wk, bd, sw, F;
-    const S0 = opts.state || {};
+    // a block can say what it opens on (data-state, the web report's "Where they beat the bat")
+    let S0 = opts.state || {};
+    if (!opts.state && root.dataset.state) { try { S0 = JSON.parse(root.dataset.state); } catch (e) { S0 = {}; } }
     if (S0.disp === "heat" || S0.disp === "balls") disp = S0.disp;
     if (["all", "bdy", "wkt", "swp"].includes(S0.view) && (S0.view !== "swp" || C.sweeps)) view = S0.view;
     if (["any", "over", "round"].includes(S0.ang)) ang = S0.ang;
@@ -166,8 +168,10 @@
        11-12-2026). Share of the balls, as on the cards, or a batting measure of the legal balls pitched
        there: BPD, average, false shots. The cards carry no switch and show the share. */
     const MEAS = root.dataset.measures === "1";
-    let meas = MEAS && ["share", "bpd", "avg", "fs"].includes(S0.meas) ? S0.meas : "share";
-    const MEAS_NAME = { share: "Share", bpd: "BPD", avg: "Average", fs: "False shots" }, MINC = 20;
+    // Beaten (play and miss, `bn`) only where the ball file carries it: a bowler's web report (12-12-2026)
+    const MEAS_NAME = Object.assign({ share: "Share", bpd: "BPD", avg: "Average", fs: "False shots" },
+      B.some(b => b.bn) ? { bn: "Beaten" } : {}), MINC = 20;
+    let meas = MEAS && S0.meas in MEAS_NAME ? S0.meas : "share";
     const sel = new Set();      // several balls can be picked and watched together
     const since = y => new Date(TODAY.getFullYear() - y, TODAY.getMonth(), TODAY.getDate());
     const when = b => { const [d, m, y] = String(b.d || "").split("-").map(Number); return new Date(y || 1900, (m || 1) - 1, d || 1); };
@@ -248,9 +252,9 @@
       const outs = bs.filter(b => b.w).length, runs = bs.reduce((t, b) => t + b.r, 0), q = bs.filter(b => b.q).length;
       if (meas === "bpd") return outs ? bs.length / outs : null;
       if (meas === "avg") return outs ? runs / outs : null;
-      return q >= MINC ? 100 * bs.filter(b => b.fs).length / q : null;
+      return q >= MINC ? 100 * bs.filter(b => (meas === "bn" ? b.bn : b.fs)).length / q : null;
     }
-    const measText = v => meas === "fs" ? Math.round(v) + "%" : String(Math.round(v));
+    const measText = v => meas === "fs" || meas === "bn" ? Math.round(v) + "%" : String(Math.round(v));
     function cells(svg, pic, list, xs, ys, fx, fy, flipY, fs, name) {
       // with a measure: the legal tracked balls, through the over or round and period filters, and a
       // cell picked on another picture. The view switch is a share's, not a measure's
@@ -263,7 +267,7 @@
       // a measure's shade runs from the batter's best cell to their worst: darker is lower BPD or
       // average, or more false shots
       const vals = g.map(c => c[7]).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals);
-      const shade = v => v == null ? 0 : hi === lo ? .6 : meas === "fs" ? (v - lo) / (hi - lo) : (hi - v) / (hi - lo);
+      const shade = v => v == null ? 0 : hi === lo ? .6 : meas === "fs" || meas === "bn" ? (v - lo) / (hi - lo) : (hi - v) / (hi - lo);
       g.forEach(([x0, x1, y0, y1, c, i, j, v, bs]) => { const t = byMeas ? shade(v) : c / (mx || 1), Y = flipY ? -y1 : y0, key = pic + i + "-" + j;
         const r = el("rect", { x: x0, y: Y, width: x1 - x0, height: y1 - y0, fill: byMeas && v == null ? mix(.02) : mix(.06 + .94 * t), stroke: "#fff", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", class: "cell" });
         const tip = byMeas ? `${c.toLocaleString()} ${c === 1 ? "ball" : "balls"}, ${bs.filter(b => b.w).length} out` + (v == null ? (c < MINC ? `, under ${MINC} balls` : "") : `, ${MEAS_NAME[meas]} ${measText(v)}`)
@@ -406,8 +410,8 @@
       const dense = shown.filter(b => b.t).length > DENSE;
       const tail = "<span>Paler is no vision</span>" + (dense ? "" : "<span>A number is that many balls at one spot</span>") + "<span>Click balls to select them, then watch them together</span>";
       const present = DK.filter(([k]) => shown.some(b => kind(b) === k));
-      const measWords = { bpd: "Darker is out more often (fewer balls per dismissal)", avg: "Darker is a lower average", fs: "Darker is more false shots" };
-      leg.innerHTML = heat ? `<span>${meas === "share" ? "Darker is more" : measWords[meas] + ". A blank cell has under " + MINC + " balls or no dismissal"}</span><span>Click a cell or a wheel area to see its balls in the other pictures</span>`
+      const measWords = { bpd: "Darker is out more often (fewer balls per dismissal)", avg: "Darker is a lower average", fs: "Darker is more false shots", bn: "Darker is beaten more often" };
+      leg.innerHTML = heat ? `<span>${meas === "share" ? "Darker is more" : measWords[meas] + ". A blank cell has under " + MINC + (meas === "fs" || meas === "bn" ? " balls with a recorded shot" : " balls or no dismissal")}</span><span>Click a cell or a wheel area to see its balls in the other pictures</span>`
         : (view === "wkt" ? present.map(([k, n, c]) => sw1(c, n + " " + shown.filter(b => kind(b) === k).length)).join("")
           : view === "swp" ? Object.keys(SWN).filter(k => shown.some(b => b.sw === k)).map(k => sw1(SWC[k], SWN[k])).join("")
           : view === "bdy" ? sw1(COL[4], "Four") + sw1(COL[6], "Six")
@@ -420,7 +424,7 @@
       cap.textContent = `${whatSet}${scopeWords ? ", " + scopeWords : ""}. ${zone ? shown.length.toLocaleString() + " in " + zone.label + ". " : ""}`
         + `${trk.toLocaleString()} with ball tracking are on the pitch map and beehive, ${film.toLocaleString()} have vision. `
         + (heat ? (meas === "share" ? "Each cell is its share of the tracked balls shown. "
-          : `Each cell on the pitch map and beehive is the ${meas === "bpd" ? "BPD (balls per dismissal)" : meas === "avg" ? "batting average" : "false-shot rate"} of the legal tracked balls there, over or round and period as set. The wheel shows runs by area. `) : "") + (view === "wkt" && !heat ? "Bowled and LBW have no mark on the wheel. " : "") + offSide + fcNote;
+          : `Each cell on the pitch map and beehive is the ${meas === "bpd" ? "BPD (balls per dismissal)" : meas === "avg" ? "batting average" : meas === "bn" ? "share beaten (played and missed, of the balls with a recorded shot)" : "false-shot rate"} of the legal tracked balls there, over or round and period as set. The wheel shows runs by area. `) : "") + (view === "wkt" && !heat ? "Bowled and LBW have no mark on the wheel. " : "") + offSide + fcNote;
       const picked = B.filter(x => sel.has(x.i)), seen = picked.filter(x => x.u).length, none = picked.length - seen;
       now.hidden = !picked.length;
       if (picked.length) {

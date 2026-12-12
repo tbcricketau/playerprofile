@@ -254,6 +254,8 @@ def catch_map(rows, lhb):
              f"letter-spacing='.05em'>{side[0].upper()}</text><text x='{S - 14}' y='22' text-anchor='end' font-size='12' "
              f"font-weight='700' font-family=\"{FONT_D}\" fill='{MUTED}' letter-spacing='.05em'>{side[1].upper()}</text>")
     mx = max(spots.values()) if spots else 1
+    import json
+    w = lambda f: E(json.dumps(f, ensure_ascii=False))
     for pos, n in sorted(spots.items(), key=lambda kv: kv[1]):
         fc = field_coords(pos)
         radius = fc["radius"]
@@ -261,29 +263,31 @@ def catch_map(rows, lhb):
             radius = 0.17
         x, y = place(radius, fc["angle"])
         rr = 7 + 9 * math.sqrt(n / mx)
-        o.append(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rr:.1f}' fill='#b5452f' stroke='#fff' stroke-width='1.6'>"
-                 f"<title>{E(pos)}: {n}</title></circle>")
-        o.append(f"<text x='{x:.1f}' y='{y + 4.5:.1f}' text-anchor='middle' font-size='13' font-weight='700' "
-                 f"font-family=\"{FONT_D}\" fill='#fff'>{n}</text>")
+        name = pos.split(":")[-1].strip() if ":" in pos else pos
+        name = {"regulation": pos.split(":")[0].strip(), "deep": "deep " + pos.split(":")[0].strip()}.get(name, name)
+        # each dot plays the catches taken there, on a page whose ball file carries `cp` (the web report)
+        o.append(f"<g class='pl' data-w='{w({'cp': pos})}' data-lab='{E('Caught · ' + name)}'>"
+                 f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rr:.1f}' fill='#b5452f' stroke='#fff' stroke-width='1.6'>"
+                 f"<title>{E(pos)}: {n}</title></circle>"
+                 f"<text x='{x:.1f}' y='{y + 4.5:.1f}' text-anchor='middle' font-size='13' font-weight='700' "
+                 f"font-family=\"{FONT_D}\" fill='#fff' pointer-events='none'>{n}</text></g>")
         if n >= 2 or len(spots) <= 8:
-            name = pos.split(":")[-1].strip() if ":" in pos else pos
-            name = {"regulation": pos.split(":")[0].strip(), "deep": "deep " + pos.split(":")[0].strip()}.get(name, name)
             o.append(f"<text x='{x:.1f}' y='{y - rr - 4:.1f}' text-anchor='middle' font-size='11' fill='{INK}' "
-                     f"stroke='{FIELD}' stroke-width='3' paint-order='stroke'>{E(name.capitalize())}</text>")
+                     f"stroke='{FIELD}' stroke-width='3' paint-order='stroke' pointer-events='none'>{E(name.capitalize())}</text>")
     o.append(f"<text x='{c}' y='{S - 14}' text-anchor='middle' font-size='12' fill='{MUTED}'>▲ bowler</text>")
     # how they got out, as one bar
     counts = {}
     for r in outs:
         counts[_how(r)] = counts.get(_how(r), 0) + 1
     tot = sum(counts.values())
-    segs = "".join(f"<span style='flex:{counts[k]};background:{col}' title='{E(k)}: {counts[k]}'></span>"
-                   for k, col in _HOW_ORDER if counts.get(k))
-    leg = "".join(f"<span class='k'><i style='background:{col}'></i>{E(k)} {counts[k]} ({counts[k] / tot * 100:.0f}%)</span>"
-                  for k, col in _HOW_ORDER if counts.get(k))
+    segs = "".join(f"<span style='flex:{counts[k]};background:{col}' title='{E(k)}: {counts[k]}' data-w='{w({'hw': k})}' "
+                   f"data-lab='{E(k)}'></span>" for k, col in _HOW_ORDER if counts.get(k))
+    leg = "".join(f"<span class='k' data-w='{w({'hw': k})}' data-lab='{E(k)}'><i style='background:{col}'></i>{E(k)} "
+                  f"{counts[k]} ({counts[k] / tot * 100:.0f}%)</span>" for k, col in _HOW_ORDER if counts.get(k))
     unplaced = sum(1 for r in outs if r.get("how_out") == "Caught" and not r.get("catch_position"))
     note = (f"<p class='note'>Each dot is a fielding position where they were caught, the number how many times. "
             + (f"{unplaced} catch{'es' if unplaced != 1 else ''} had no position recorded. " if unplaced else "")
-            + "</p>")
+            + "A dot, or a way out in the bar or under it, plays those dismissals where there is vision.</p>")
     return (_svg(S, S, "".join(o), "Where they were caught").replace("class='vx'", "class='vx ground'")
             + f"<div class='hbar'>{segs}</div>"
             f"<div class='vkey'>{leg}</div>" + note)
@@ -293,17 +297,20 @@ def catch_map(rows, lhb):
 def type_bars(rows_by_type, career_avg, min_balls=300):
     """`rows_by_type` is [(label, stats)] with stats from _split_stats; a bar per type to the average,
     a mark at the career average, the lowest (on `min_balls` or more) shaded."""
-    rows = [(l, s) for l, s in rows_by_type if s.get("avg") is not None]
-    if len(rows) < 2:
+    # an item may carry a third element, a class for its bar: "orw" is an over or round the wicket
+    # bar, shown with report_web's tick box and never the shaded lowest
+    rows = [(t[0], t[1], t[2] if len(t) > 2 else "") for t in rows_by_type if t[1].get("avg") is not None]
+    if len([1 for _l, _s, c in rows if not c]) < 2:
         return ""
-    mx = max(max(s["avg"] for _l, s in rows), career_avg or 0) * 1.08
-    scored = [s["avg"] for _l, s in rows if s["balls"] >= min_balls]
+    mx = max(max(s["avg"] for _l, s, _c in rows), career_avg or 0) * 1.08
+    scored = [s["avg"] for _l, s, c in rows if s["balls"] >= min_balls and not c]
     lo = min(scored) if scored else None
     mark = f"<b style='left:{career_avg / mx * 100:.1f}%'></b>" if career_avg else ""
     out = []
-    for l, s in rows:
+    for l, s, extra in rows:
         thin = s["balls"] < min_balls
-        cls = " lo" if lo is not None and s["avg"] == lo and not thin else (" thin" if thin else "")
+        cls = " lo" if lo is not None and s["avg"] == lo and not thin and not extra else (" thin" if thin else "")
+        cls += f" {extra}" if extra else ""
         out.append(f"<div class='tb{cls}'><div class='n'>{l}</div><div class='bar'>"
                    f"<i style='width:{s['avg'] / mx * 100:.1f}%'></i>{mark}</div>"
                    f"<div class='v'>{s['avg']:.1f}<small>{s['balls']:,} balls</small></div></div>")

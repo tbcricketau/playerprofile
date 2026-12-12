@@ -143,8 +143,31 @@
         td.addEventListener("click", go);
         td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       });
+      // the How out ground: a catch dot, a way out in the bar or in its key (Tom, 12-12-2026)
+      document.querySelectorAll("g.pl[data-w], .hbar [data-w], .vkey [data-w]").forEach(el => {
+        let f = {};
+        try { f = JSON.parse(el.getAttribute("data-w") || "{}"); } catch (e) { return; }
+        const sc = el.closest(".scope"), k = sc ? sc.dataset.scope : "all", only = scopeOnly(k);
+        const film = D.balls.filter(b => b.u && fits(b, only) && fits(b, f)).sort((p, q) => day(q) - day(p));
+        if (!film.length) return;
+        const n = Math.min(film.length, MAX), what = (el.getAttribute("data-lab") || "") + (k === "all" ? "" : " · " + tabWord(k));
+        const t = "Watch " + (n < film.length ? `the newest ${n} of ${film.length}` : `${film.length}`) + " with vision";
+        el.classList.add("wk");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-label", t + ": " + what);
+        if (el.tagName.toLowerCase() !== "g") el.title = t;
+        const go = () => window.HubCards.play(film.slice(0, n), what);
+        el.addEventListener("click", go);
+        el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      });
     });
   }
+
+  // By bowler type: the tick box that splits each type by over and round the wicket (12-12-2026)
+  document.querySelectorAll(".orwrap .orsw input").forEach(cb => cb.addEventListener("change", () => {
+    cb.closest(".orwrap").classList.toggle("split", cb.checked);
+  }));
 
   // ── the toggles inside a section (hands, Dots / Density) ─────────────────────────────────
   document.querySelectorAll("[data-switch]").forEach(box => {
