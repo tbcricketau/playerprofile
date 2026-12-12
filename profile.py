@@ -365,6 +365,15 @@ def process_rows(rows: list) -> list:
         r["stroke_txt"]    = _stroke if _stroke and _stroke != "Unknown" else None
         r["has_stroke"]    = r["stroke_txt"] is not None
         r["stroke_family"] = _STROKE_FAMILY.get(_stroke) if _stroke else None
+    # the spell from cricket_core.spells.assign: the column where it is numbered, derived from the
+    # over gaps where an innings carries one number throughout (12-12-2026: 33 of Matt Henry's 60
+    # Test innings, 2021 to 2025, put two thirds of his balls in "Spell 1")
+    from cricket_core import spells
+    spells.assign(rows)
+    for r in rows:
+        n = r.get("spell_n")
+        if n:
+            r["spell_group"] = f"Spell {n}" if n <= 4 else "Spell 5+"
     return rows
 
 

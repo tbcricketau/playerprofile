@@ -191,3 +191,7 @@ table.t td.wc { cursor:pointer }
 table.t td.wc:hover, table.t td.wc:focus-visible { box-shadow:inset 0 0 0 2px var(--accent); outline:none }
 table.t td.wc b::before { content:"\25B6"; font-size:8px; margin-right:4px; color:var(--accent); vertical-align:2px }
 @media print { .scr .tw { max-height:none; overflow:visible } table.t td.wc b::before { content:none } }.anc { scroll-margin-top:56px }
+/* a log reads left to right: every column left but the last */
+table.t.log th, table.t.log td { text-align:left; vertical-align:top }
+table.t.log th:last-child, table.t.log td:last-child { text-align:right }
+table.t.log td .wr { min-width:0 }

@@ -1454,9 +1454,8 @@ def _line_length(key, P, ctx, isg, against):
     # pace bands and the slower ball (call 5: 140 km/h and faster, under 130, the slower ball). They
     # replace the two-row slower-ball table: a slower ball is its own row and in no speed band
     if not isg:
-        ref = _off_pace(ctx.get("fmt", "Test"))
         sped = [r for r in rows if r.get("ball_speed_n")]
-        grp = {c: [r for r in sped if _pace_band(r, ref) == c] for _l, c in _PACE_BANDS}
+        grp = {c: [r for r in rows if _pace_band(r) == c] for _l, c in _PACE_BANDS}
         prs, pws = [], []
         for lab, c in _PACE_BANDS:
             if len(grp[c]) >= 25:
@@ -1468,10 +1467,9 @@ def _line_length(key, P, ctx, isg, against):
             blocks.append(label(f"Pace bands · v {against}") + table(
                 ["Speed"] + _BAT_HEADS, [_bat_row(lab, d) for lab, d in prs], hi=min(low)[1] if low else None, w=pws)
                 + f"<p class='note'>Speeds from ball tracking, on {len(sped):,} of the {len(rows):,} balls. A slower ball is "
-                  f"one well off that bowler's own stock pace, set from their tracked speeds in "
-                  f"{_SPEED_WORD.get(ctx.get('fmt', 'Test'), 'first-class')} cricket ({nslow:,} balls, "
-                  f"{nslow / len(sped) * 100:.0f}%), and is in no speed band. The shaded row has the lowest BPD on two "
-                  "dismissals or more. A row plays its balls.</p>")
+                  f"one the coders marked as a variation (slower ball, off or leg cutter, back of the hand, knuckle ball), "
+                  f"as on the cards' False v slower ball: {nslow:,} balls, in no speed band. The shaded row has the lowest "
+                  "BPD on two dismissals or more. A row plays its balls.</p>")
     # the stumps and the slower ball down the left, the length-by-line grid on the right
     if not (blocks or grid):
         return ""
@@ -1632,15 +1630,20 @@ def _dismissal_log(P, Pb, ctx):
         sp = r.get("ball_speed_n")
         runs, faced = inn.get((r.get("match_id"), r.get("match_innings")), (None, None))
         fc = " · first-class" if r.get("fc") == "1" else ""
+        cp = str(r.get("catch_position") or "")
+        cp = "" if cp in ("None", "nan") or r.get("how_out") != "Caught" else _cap(
+            {"Keeper": "the keeper"}.get(cp, cp.replace("Slip: ", "").replace(": regulation", "").lower()
+                                     + (" slip" if cp.startswith("Slip") else "")))
         rows.append([f"{_day(r.get('match_date'))}<small class='sub'>{E((country_code(team) if team else '') + fc)}</small>",
-                     f"{E(who)}<small class='sub'>{E(typ)}</small>", E(r.get("how_out") or "–"),
+                     f"{E(who)}<small class='sub'>{E(typ)}</small>",
+                     E(r.get("how_out") or "–") + (f"<small class='sub'>{E(cp)}</small>" if cp else ""),
                      f"<span class='wr'>{E(ball)}</span>" + (f"<small class='sub'>{sp:.0f} km/h</small>" if sp and r.get("vs_pace") else ""),
                      E(_cap((r.get("stroke_txt") or "–").lower())),
                      f"{runs:.0f} ({faced})" if runs is not None else "–"])
         ws.append({"mi": _dismissal_key(r)})
     n = len(outs)
     return (label(f"Every dismissal · {n}, newest first")
-            + f"<div class='scr'>{table(['Date', 'Bowler', 'How out', 'Ball', 'Shot', 'Score (balls)'], rows, w=ws)}</div>"
+            + f"<div class='scr'>{table(['Date', 'Bowler', 'How out', 'Ball', 'Shot', 'Score (balls)'], rows, cls='log', w=ws)}</div>"
             + "<p class='note'>Score is the innings' runs and balls faced. The play mark on a row plays that dismissal.</p>")
 
 
@@ -1688,7 +1691,7 @@ def _shot_by_length(key, P, isg, wbase, against):
             pct = len(sub) / len(at) * 100
             outs = sum(1 for r in sub if r.get("is_out"))
             f = E(json.dumps(dict(wbase, lb=lb, sf=c), ensure_ascii=False))
-            tds += (f"<td data-w='{f}' style='--s:{min(pct / 50, 1):.2f}'><b>{pct:.0f}%</b>"
+            tds += (f"<td data-w='{f}' style='--s:{min(pct / 50, 1):.2f}'><b>{'under 1' if pct < 0.5 else f'{pct:.0f}'}%</b>"
                     + (f"<small>{outs} out</small>" if outs else "") + "</td>")
         body += (f"<tr><th>{E(_cap(str(BR._blabel(lb, 'length_band', isg)).lower()))}<small>{len(at):,} balls</small></th>"
                  f"{tds}</tr>")
@@ -1698,15 +1701,18 @@ def _shot_by_length(key, P, isg, wbase, against):
               "length and shot, and the dismissals off it. A cell plays its own balls.</p>")
 
 
-def _pace_band(r, ref):
+def _pace_band(r):
     """A ball from pace in its speed band: f 140 km/h and faster, m 130 to 139, s under 130, x a slower
-    ball (well off that bowler's own stock pace), None without a speed."""
-    sp = r.get("ball_speed_n")
-    if not r.get("vs_pace") or not sp:
+    ball, None without a speed. A slower ball is a coded variation (build_shot_types.SLOWER), the
+    definition behind the cards' False v slower ball, which links here, and is in no speed band."""
+    from build_shot_types import SLOWER
+    if not r.get("vs_pace"):
         return None
-    off = ref.get(str(r.get("bowler_id")))
-    if off and sp < off:
+    if str(r.get("ball_movement_id")) in SLOWER:
         return "x"
+    sp = r.get("ball_speed_n")
+    if not sp:
+        return None
     return "f" if sp >= 140 else "m" if sp >= 130 else "s"
 
 
@@ -1765,6 +1771,17 @@ def _seq(Ps):
     return {"pairs": pairs, "after": after, "first": first, "other": other, "tags": tags, "NZ": NZ}
 
 
+_ZONE_WORD = {"Yorker/Full": "Yorker or very full", "Full": "Full", "Good Length": "Good length",
+              "Back of Length": "Back of a length", "Short": "Short"}
+
+
+def _zone_label(lab, NZ):
+    """A length zone as a table label with its metres: 'Good length<small>6-9 m</small>'."""
+    a, b = next(((a, b) for a, b, l in NZ if l == lab), (None, None))
+    m = f"<small class='sub'>{a:g}-{b:g} m</small>" if a is not None else ""
+    return E(_ZONE_WORD.get(lab, lab)) + " " + m
+
+
 def _in_hand(r, key):
     return key == "all" or bool(r.get("is_lhb")) == (key == "lhb")
 
@@ -1795,13 +1812,20 @@ def _setup_sec(P, seq, key):
     tr = [(p, c) for p, c in pairs if is_tracked_length(p.get("pitch_length_m")) and is_tracked_length(c.get("pitch_length_m"))]
     if len(tr) >= 12:
         dl = st.median(c["pitch_length_m"] - p["pitch_length_m"] for p, c in tr)
-        bits = [f"{abs(dl) * 100:.0f} cm {'fuller' if dl < 0 else 'shorter'}" if abs(dl) >= 0.25 else "the same length"]
         sv = [c["ball_speed_n"] - p["ball_speed_n"] for p, c in tr if c.get("ball_speed_n") and p.get("ball_speed_n")]
-        if len(sv) >= 12:
-            dv = st.median(sv)
-            bits.append(f"{abs(dv):.0f} km/h {'quicker' if dv > 0 else 'slower'}" if abs(dv) >= 2 else "the same pace")
-        lines.append(f"On the middle pair the wicket ball was {' and '.join(bits)} than the ball before it "
-                     f"({len(tr)} pairs with both lengths tracked).")
+        dv = st.median(sv) if len(sv) >= 12 else None
+        same_l, same_p = abs(dl) < 0.25, dv is None or abs(dv) < 2
+        lw = f"{abs(dl) * 100:.0f} cm {'fuller' if dl < 0 else 'shorter'}"
+        pw = f"{abs(dv):.0f} km/h {'quicker' if (dv or 0) > 0 else 'slower'}" if dv is not None else ""
+        if same_l and same_p:
+            txt = "the same length" + (" and pace" if dv is not None else "") + " as the ball before it"
+        elif same_l:
+            txt = f"the same length as the ball before it, {pw}"
+        elif same_p:
+            txt = f"{lw} than the ball before it" + (", at the same pace" if dv is not None else "")
+        else:
+            txt = f"{lw} and {pw} than the ball before it"
+        lines.append(f"Typically the wicket ball was {txt} (the median of {len(tr)} pairs with both lengths tracked).")
     NZ = seq["NZ"]
     allz = [z for z in (_length_zone(r, NZ) for r in P["df"] if r.get("is_legal")) if z]
     prevz = [z for z in (_length_zone(p, NZ) for p, _c in pairs) if z]
@@ -1812,7 +1836,7 @@ def _setup_sec(P, seq, key):
             continue
         sp, sa = k / len(prevz) * 100 if prevz else 0, allz.count(lab) / len(allz) * 100 if allz else 0
         gaps.append((sp - sa if k >= 5 else -1e9, len(rows)))
-        rows.append([E(_len_word(lab).capitalize()), str(k), f"{sp:.0f}%", f"{sa:.0f}%"])
+        rows.append([_zone_label(lab, NZ), str(k), f"{sp:.0f}%", f"{sa:.0f}%"])
         ws.append({"sz": lab})
     best = max(gaps)[1] if gaps and max(gaps)[0] > 0 else None
     LZ = PR.build_line_zones()
@@ -1821,15 +1845,14 @@ def _setup_sec(P, seq, key):
     lrows = [[_day(c.get("match_date")), E(nm("p", c.get("striker_id")) or "–"), _ball_words(p, NZ, LZ), _ball_words(c, NZ, LZ),
               E(c.get("how_out") or "–")] for p, c in log]
     return (label("The set-up · the ball before the wicket ball")
-            + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines)
-            + "<div class='two wide-l'><div class='col'>"
+            + "<div class='two'><div class='col'>" + "".join(f"<p class='lead'>{E(t)}</p>" for t in lines) + "</div><div class='col'>"
             + (table(["Ball before, length", "Wickets after it", "Of the pairs", "Of all balls"], rows, hi=best, w=ws)
                + "<p class='note'>The ball before each wicket ball by its length, against how often the bowler pitches there. "
                  "The shaded row is the length most over-used before a wicket, on five pairs or more. A row plays its pairs.</p>"
                if prevz else "")
-            + "</div><div class='col'>"
-            + f"<div class='scr'>{table(['Date', 'Batter', 'Ball before', 'Wicket ball', 'How out'], lrows, w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
-            + "<p class='note'>Newest first. The play mark on a row plays the ball before, then the wicket ball.</p></div></div>")
+            + "</div></div>" + label(f"Every pair · {len(log)}, newest first")
+            + f"<div class='scr'>{table(['Date', 'Batter', 'Ball before', 'Wicket ball', 'How out'], lrows, cls='log', w=[{'su': _ball_key(c)} for _p, c in log])}</div>"
+            + "<p class='note'>The play mark on a row plays the ball before, then the wicket ball.</p>")
 
 
 _AGES = (("Overs 1-10", 1, 10), ("Overs 11-30", 11, 30), ("Overs 31-60", 31, 60), ("Overs 61-80", 61, 80), ("Overs 81 on", 81, 999))
@@ -1861,7 +1884,7 @@ def _spell_age(P):
 
     sp = block("By spell", [("First spell", [r for r in df if r.get("spell_group") == "Spell 1"], {"spl": "1"}),
                             ("Second spell", [r for r in df if r.get("spell_group") == "Spell 2"], {"spl": "2"}),
-                            ("Third spell on", [r for r in df if r.get("spell_group") not in ("Spell 1", "Spell 2")], {"spl": "3"})])
+                            ("Third spell and later", [r for r in df if r.get("spell_group") not in ("Spell 1", "Spell 2")], {"spl": "3"})])
     ag = block("By the age of the ball", [(lab, [r for r in df if lo <= (r.get("over_n") or 0) <= hi], {"ov": [lo, hi]})
                                           for lab, lo, hi in _AGES])
     if not (sp or ag):
@@ -1893,7 +1916,7 @@ def _after_boundary(P, seq, key):
         if not nz.count(lab) and not allz.count(lab):
             continue
         wk = sum(1 for c in nxt if c.get("is_wicket") and _length_zone(c, NZ) == lab)
-        rows.append([E(_len_word(lab).capitalize()), f"{nz.count(lab) / len(nz) * 100:.0f}%" if nz else "–",
+        rows.append([_zone_label(lab, NZ), f"{nz.count(lab) / len(nz) * 100:.0f}%" if nz else "–",
                      f"{allz.count(lab) / len(allz) * 100:.0f}%" if allz else "–", str(wk)])
         ws.append({"ab": 1, "nz": lab})
     fg = [(f"{len(nxt):,}", "Balls after a boundary"), (str(s["wkts"]), "Wickets on them"),
@@ -2320,8 +2343,6 @@ def bat_ball_file(pid, Pb, before=None):
                 seen.add(id(r))
                 rows.append(r)
 
-    ref = _off_pace(Pb["All"].get("fmt") or "Test")
-
     def extra(r):
         sp = r.get("ball_speed_n")
         # sf carries a leave and a defensive stroke as well as the families, for the shot-by-length
@@ -2330,7 +2351,7 @@ def bat_ball_file(pid, Pb, before=None):
                 "fm": "p" if r.get("vs_pace") else "s" if r.get("vs_spin") else None,
                 "lb": r.get("length_band"), "lr": r.get("line_region"), "sd": r.get("seam_dir"), "spb": r.get("speed_band"),
                 "sf": _shot_group(r), "ho": r.get("how_out"), "bi": r.get("ball_of_innings"),
-                "mi": _dismissal_key(r) if r.get("is_out") else None, "pb": _pace_band(r, ref),
+                "mi": _dismissal_key(r) if r.get("is_out") else None, "pb": _pace_band(r),
                 "sp": round(sp) if sp else None, **_shot_flags(r)}
     P = Pb["All"]
     counts = {g: sum(1 for r in rows if g_of.get(id(r)) == g and r.get("is_legal")) for g, _l in BAT_GROUPS}
