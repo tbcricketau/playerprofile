@@ -169,14 +169,20 @@
         const bs = D.balls.filter(b => b.lg && fits(b, scopeOnly(k)) && fits(b, f)).sort((p, q) => (p.w ? 1 : 0) - (q.w ? 1 : 0));
         const trk = bs.filter(b => b.t), rad = trk.length > 400 ? 1.15 : 1.6;
         const far = Z.far || 15;
-        paint(zm.querySelector(".mpm"), 92, 172, (c, W, H) => {
-          const sx = m => W / 2 - m * M * (W / 2) / 1.75, sy = m => 6 + (Math.max(-.4, Math.min(far, m)) + .4) * (H - 10) / (far + .4);
-          box(c, 0, 0, W, H, "#b9d39a");
-          box(c, sx(M * 1.525) < sx(-M * 1.525) ? sx(M * 1.525) : sx(-M * 1.525), sy(-.4), Math.abs(sx(1.525) - sx(-1.525)), H, "#efecc0");
+        paint(zm.querySelector(".mpm"), 104, 172, (c, W, H) => {
+          // across the line ±0.85 m, stretched as the cards stretch it, so a one-stump zone reads; the
+          // length bands faint with their names, a ball beyond the edge drawn at it
+          const XM = .85, sx = m => W / 2 - Math.max(-XM, Math.min(XM, m)) * M * (W / 2 - 4) / XM;
+          const sy = m => 6 + (Math.max(-.4, Math.min(far, m)) + .4) * (H - 10) / (far + .4);
+          box(c, 0, 0, W, H, "#efecc0");
+          (Z.bands || []).forEach(([a, b, n], i) => {
+            if (i) { c.strokeStyle = "rgba(90,107,97,.28)"; c.lineWidth = 1; c.beginPath(); c.moveTo(0, sy(a)); c.lineTo(W, sy(a)); c.stroke(); }
+            c.fillStyle = "rgba(61,77,68,.75)"; c.font = "600 8px Barlow, sans-serif"; c.textAlign = "right";
+            c.fillText(n, W - 3, (sy(a) + sy(Math.min(b, far))) / 2 + 3); });
           if (Z.x0 != null) { const a = sx(Z.x0), b = sx(Z.x1), x = Math.min(a, b), y = sy(Z.y0);
-            box(c, x, y, Math.abs(b - a), sy(Z.y1) - y, "rgba(245,184,0,.22)");
+            box(c, x, y, Math.abs(b - a), sy(Z.y1) - y, "rgba(245,184,0,.24)");
             c.strokeStyle = "#f5b800"; c.lineWidth = 2; c.strokeRect(x, y, Math.abs(b - a), sy(Z.y1) - y); }
-          c.strokeStyle = "#fff"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(sx(1.525), sy(1.22)); c.lineTo(sx(-1.525), sy(1.22)); c.stroke();
+          c.strokeStyle = "#fff"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, sy(1.22)); c.lineTo(W, sy(1.22)); c.stroke();
           [-.114, 0, .114].forEach(x => box(c, sx(x) - 1, sy(-.32), 2, sy(0) - sy(-.32), "#b8894f"));
           spots(c, trk, b => sx(b.pl), b => sy(b.pn), rad);
         });

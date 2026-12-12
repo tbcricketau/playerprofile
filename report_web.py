@@ -524,6 +524,7 @@ _FIELD_NAME = {"Bouncer plan": "Bouncer"}
 
 
 _WIDTHS = (("close to the stumps", 0, 45), ("at a standard width", 45, 75), ("wide of the crease", 75, None))
+_BAND_SHORT = {"Yorker/Full": "Yorker", "Full": "Full", "Good Length": "Good", "Back of Length": "Back", "Short": "Short"}
 
 
 def _width_line(rows):
@@ -587,7 +588,8 @@ def _zone_cards(P, key="all"):
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
             x0, x1 = span(ln, LZ) if ln else (-W, W)
             y0, y1 = span(lg, NZ) if lg else (0, FAR)
-            zb = {"x0": max(x0, -W), "x1": min(x1, W), "y0": y0, "y1": y1, "far": FAR}
+            zb = {"x0": max(x0, -W), "x1": min(x1, W), "y0": y0, "y1": y1, "far": FAR,
+                  "bands": [[a, b, _BAND_SHORT.get(l, l)] for a, b, l in NZ]}
             rel = _width_line(zone_rows)
             html_.append(f"<div class='z {c}' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>{E(k)}</div>"
                          f"<div class='v'>{E(v)}</div><div class='s'>{E(s)}</div>"
