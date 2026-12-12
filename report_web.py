@@ -554,8 +554,17 @@ def _zone_cards(P, key="all"):
     span = lambda lab, zs: next(((a, b) for a, b, l in zs if l == lab), (None, None))
     W, FAR = 1.525, NZ[-1][1]
     df = P["df"]
-    sets = [("o", "Over the wicket", [r for r in df if r.get("is_round") is False]),
-            ("r", "Round the wicket", [r for r in df if r.get("is_round") is True])]
+    # the All tab splits by hand, since over the wicket to a right-hander and to a left-hander are two
+    # angles to the batter (Tom, atq 12-12-2026). A hand tab splits by angle.
+    by_hand = key == "all"
+    if by_hand:
+        fk = "h"
+        sets = [("rhb", "To right-handers", [r for r in df if not r.get("is_lhb")]),
+                ("lhb", "To left-handers", [r for r in df if r.get("is_lhb")])]
+    else:
+        fk = "ow"
+        sets = [("o", "Over the wicket", [r for r in df if r.get("is_round") is False]),
+                ("r", "Round the wicket", [r for r in df if r.get("is_round") is True])]
     legal = {k: sum(1 for r in rs if r.get("is_legal")) for k, _l, rs in sets}
     tot = sum(legal.values()) or 1
     used = [s for s in sets if legal[s[0]] >= 60]
@@ -583,7 +592,7 @@ def _zone_cards(P, key="all"):
             continue
         html_ = []
         for c, k, v, s, ln, lg in cards:
-            f = {"ow": ow, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
+            f = {fk: ow, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
             zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
             x0, x1 = span(ln, LZ) if ln else (-W, W)
@@ -598,14 +607,17 @@ def _zone_cards(P, key="all"):
                            "</canvas><div class='zr'><canvas class='mbh' aria-label='Where they passed the stumps'></canvas>"
                            "<canvas class='mrl' aria-label='Where they were released'></canvas></div></div></div>")
         head = f"{lab} · {legal[ow]:,} balls ({legal[ow] / tot * 100:.0f}%)"
-        out.append(label(head) + "<div class='zc three'>" + "".join(html_) + "</div>")
+        # a hand set carries its hand, so the pictures draw a left-hander's off side on the right
+        hand = f" data-hand='{ow}'" if by_hand else ""
+        out.append(label(head) + f"<div class='zc three'{hand} data-set='{E(lab.lower())}'>" + "".join(html_) + "</div>")
     few = [(lab, legal[k]) for k, lab, _r in sets if 0 < legal[k] < 60]
     note = "".join(f"<p class='note'>{n} {'ball' if n == 1 else 'balls'} {lab.lower()}, too few for cards of their own (60).</p>"
                    for lab, n in few)
     if not out:
         return note
     return ("".join(out) + note
-            + "<p class='note'>Each card is picked from where the balls pitched, for one angle. Under it: where those balls "
+            + f"<p class='note'>Each card is picked from where the balls pitched, for one {'hand' if by_hand else 'angle'}"
+              f"{', and the hand tabs split each by over and round the wicket' if by_hand else ''}. Under it: where those balls "
               "pitched, the zone outlined in gold, wickets in red · where they passed the stumps · where they were released, "
               "from behind the bowler, the dashed lines 45 cm and 75 cm from middle stump. The release width is of every ball "
               "in the zone.</p>")
@@ -1146,6 +1158,7 @@ TAB_EXCEPTIONS = {("4352441", "leg_spin", "ODI")}
 _TYPE_GROUP = {"Right Fast": "right_pace", "Right Medium": "right_pace", "Left Fast": "left_pace",
                "Left Medium": "left_pace", "Off Spin": "off_spin", "Left Orthodox": "left_orthodox",
                "Leg Break": "leg_spin", "Left Unorthodox": "left_unorthodox"}
+_OR_MIN = 30   # an over or round the wicket row in By bowler type shows from this many balls
 _TYPE_WORD = {"Right Fast": "Right-arm fast", "Right Medium": "Right-arm medium", "Left Fast": "Left-arm fast",
               "Left Medium": "Left-arm medium", "Off Spin": "Off spin", "Left Orthodox": "Left-arm orthodox",
               "Leg Break": "Leg spin", "Left Unorthodox": "Left-arm wrist spin"}
@@ -1264,11 +1277,18 @@ def _bat_facts(P, key):
     if off is not None:
         out.append(("Runs by side", f"off side <b>{off:.0f}%</b> · leg side <b>{leg:.0f}%</b>"))
     if key == "all":
-        vd = [(t, v) for t, v in (P.get("vs_detail") or {}).items() if v["balls"] >= 300 and v.get("avg")]
+        # the By bowler type table's own types and figures, so both name the same lowest average (Tom,
+        # 12-12-2026). Fast against medium came from the coded style, uncorrected on the batting side.
+        from batter_profile import _split_stats
+        vd = []
+        for g, word in BAT_GROUPS:
+            d = _split_stats([r for r in P["raw"] if _TYPE_GROUP.get(r.get("bowler_type_simple")) == g])
+            if d["balls"] >= 300 and d.get("avg"):
+                vd.append((word, d))
         if len(vd) >= 2:
             lo, hi_ = min(vd, key=lambda tv: tv[1]["avg"]), max(vd, key=lambda tv: tv[1]["avg"])
-            out.append(("By bowler type", f"lowest {E(_TYPE_WORD.get(lo[0], lo[0]).lower())} {lo[1]['avg']:.1f} · "
-                        f"highest {E(_TYPE_WORD.get(hi_[0], hi_[0]).lower())} {hi_[1]['avg']:.1f} (300 balls or more)"))
+            out.append(("By bowler type", f"lowest {E(lo[0].lower())} {lo[1]['avg']:.1f} · "
+                        f"highest {E(hi_[0].lower())} {hi_[1]['avg']:.1f} (300 balls or more)"))
     return out
 
 
@@ -1703,7 +1723,7 @@ def _innings_scores(Pb):
 def _dismissal_log(P, Pb, ctx):
     """Every dismissal in this scope, newest first, each row playing its own ball."""
     import batting_report as BR
-    from cricket_core.lookups import country_code
+    from cricket_core.lookups import country_code, BOWLER_TYPE_OVERRIDE
     outs = sorted((r for r in P["raw"] if r.get("is_out")),
                   key=lambda r: (str(r.get("match_date") or ""), str(r.get("match_innings") or "")), reverse=True)
     if not outs:
@@ -1714,7 +1734,9 @@ def _dismissal_log(P, Pb, ctx):
     for r in outs:
         team = nm("t", r.get("team_bowling_id"))
         who = nm("p", r.get("bowler_id")) or "–"
-        typ = _TYPE_WORD.get(r.get("bowler_type_simple"), "")
+        # the bowler's type as their own report names it: the coded style, with the corrections list
+        bt = BOWLER_TYPE_OVERRIDE.get(str(r.get("bowler_id"))) or r.get("bowler_type_simple")
+        typ = _TYPE_WORD.get(bt, "")
         lb, lr = r.get("length_band"), r.get("line_region")
         ball = (_cap(f"{BR._blabel(lb, 'length_band', bool(r.get('vs_spin')))} {lr}".lower()) if lb and lr else "–")
         sp = r.get("ball_speed_n")
@@ -2116,7 +2138,7 @@ def _batter_scope(key, P, Pb, ctx):
                 pair = []
                 for nm, rnd in (("Over the wicket", False), ("Round the wicket", True)):
                     s2 = _split_stats([r for r in rs if r.get("is_round") is rnd])
-                    if not s2["balls"]:
+                    if s2["balls"] < _OR_MIN:          # a handful of balls is no angle (Tom, 12-12-2026)
                         continue
                     if s2["balls"] >= 60 and s2.get("avg") is not None:
                         pair.append((s2["avg"], len(rows)))
@@ -2129,8 +2151,8 @@ def _batter_scope(key, P, Pb, ctx):
         rc = [c + (" b2" if i in better else "") for i, c in enumerate(rc)]
         tab = (table(["Bowler type"] + _BAT_HEADS, rows, hi=min(typed)[1] if typed else None, w=ws, rc=rc)
                + "<p class='note'>The shaded row is the lowest average against a type, on 300 balls or more. Split by over "
-                 "and round the wicket, the green row in each pair has the lower average, on 60 balls or more each. The switch "
-                 "at the top narrows the whole page to one type.</p>")
+                 f"and round the wicket, an angle shows from {_OR_MIN} balls, and the green row in each pair has the lower "
+                 "average, on 60 balls or more each. The switch at the top narrows the whole page to one type.</p>")
         chart = RV.type_bars(bars, P.get("average"))
         tick = ("<label class='orsw'><input type='checkbox'> Split each type by over and round the wicket</label>"
                 if any(c.startswith("orw") for c in rc) else "")

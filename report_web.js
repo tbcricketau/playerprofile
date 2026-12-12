@@ -112,7 +112,10 @@
         if (!film.length) return;
         const label = tr.tagName === "TR" ? cell.textContent.trim()
           : cell.textContent.trim() + ": " + ((tr.querySelector(".v") || {}).textContent || "").trim();
-        const n = Math.min(film.length, MAX), what = label + (k === "all" ? "" : " · " + tabWord(k));
+        // a Threat card names its set too: the hand on the All tab, the angle on a hand tab
+        const zs = tr.tagName === "TR" ? null : tr.closest(".zc[data-set]");
+        const n = Math.min(film.length, MAX), what = label + (k === "all" ? "" : " · " + tabWord(k))
+          + (zs ? " · " + zs.dataset.set : "");
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "wbtn"; btn.textContent = "▶";
         btn.title = "Watch " + (n < film.length ? `the newest ${n} of ${film.length}` : `${film.length}`) + " with vision";
@@ -146,7 +149,7 @@
       /* the Threat cards' pictures (Tom, atq 12-12-2026): the card's balls on a small pitch map with its
          zone outlined in gold, at the stumps, and at release from behind the bowler, wickets in red.
          Canvas, since a card can hold two thousand balls. Off side on the left for a right-hander, as
-         the cards draw it, and an All tab is drawn the right-hander's way. */
+         the cards draw it, and on the right for a left-hander. */
       const paint = (cv, W, H, fn) => {
         if (!cv) return;
         const r = window.devicePixelRatio || 1;
@@ -165,7 +168,9 @@
         let f = {}, Z = {};
         try { f = JSON.parse(zm.closest(".z").dataset.w || "{}"); Z = JSON.parse(zm.dataset.zone || "{}"); } catch (e) { return; }
         const sc = zm.closest(".scope"), k = sc ? sc.dataset.scope : "all";
-        const flip = Number((zm.closest(".thz") || zm).dataset.rflip) || 1, M = k === "lhb" ? 1 : -1;
+        // an All tab's set per hand carries its hand (data-hand), a hand tab's sets take the tab's
+        const hs = zm.closest("[data-hand]"), hand = hs ? hs.dataset.hand : k;
+        const flip = Number((zm.closest(".thz") || zm).dataset.rflip) || 1, M = hand === "lhb" ? 1 : -1;
         const bs = D.balls.filter(b => b.lg && fits(b, scopeOnly(k)) && fits(b, f)).sort((p, q) => (p.w ? 1 : 0) - (q.w ? 1 : 0));
         const trk = bs.filter(b => b.t), rad = trk.length > 400 ? 1.15 : 1.6;
         const far = Z.far || 15;
