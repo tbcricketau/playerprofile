@@ -34,9 +34,9 @@ BANDS = ((0.5, "#b5452f", "#fff", "Out much quicker than usual (under half their
 NO_OUTS = ("#6fa35a", "#fff", "No dismissals")
 
 LENGTHS = ("Full", "Good length", "Back of a length", "Short")
-LINES = ("wide outside off", "outside off", "in the channel", "on the stumps", "down the leg side")
+LINES = ("wide outside off", "outside off", "in the channel", "pitching in line", "pitching outside leg")
 LINE_HEAD = {"wide outside off": "Wide off", "outside off": "Off", "in the channel": "Channel",
-             "on the stumps": "Stumps", "down the leg side": "Leg"}
+             "pitching in line": "In line", "pitching outside leg": "Leg"}
 
 
 def _bpd(s):
@@ -90,7 +90,7 @@ def danger_map(rows, lhb, is_spin=False, min_balls=20):
          f"<rect x='{x0 - 8}' y='{top - 46}' width='{cw * 5 + 16}' height='{ch * len(lengths) + 62}' fill='{STRIP}' "
          f"stroke='{STRIP_EDGE}'/>"]
     # stumps and crease over the stumps column, at the top
-    sx = x0 + cw * lines.index("on the stumps") + cw / 2
+    sx = x0 + cw * lines.index("pitching in line") + cw / 2
     o.append(f"<line x1='{x0 - 8}' y1='{top - 14}' x2='{x0 + cw * 5 + 8}' y2='{top - 14}' stroke='#fff' stroke-width='3'/>")
     for k in (-1, 0, 1):
         o.append(f"<circle cx='{sx + k * 9}' cy='{top - 32}' r='3.4' fill='{INK}'/>")

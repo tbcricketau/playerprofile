@@ -589,10 +589,12 @@ _LEN_ADJ = {
     "Full": "full", "Good length": "a good length",
     "Back of a length": "back of a length", "Short": "short",
 }
+# PITCHING line words. "On the stumps" read as hitting them and "down the leg side" as a ball going
+# past the pads, so the two zones a ball pitches in line or outside leg say so (Tom, atq 12-12-2026)
 _LINE_REGION = {
     "Wide of 6th": "wide outside off", "6th stump": "outside off",
     "5th stump": "outside off", "4th stump": "in the channel",
-    "Stumps": "on the stumps", "Down leg": "down the leg side",
+    "Stumps": "pitching in line", "Down leg": "pitching outside leg",
 }
 _STUMP_HALF = 0.1143   # half the wicket width (m)
 _BAIL_H = 0.71         # top of the stumps (m)
@@ -1193,12 +1195,20 @@ _LEN_PHRASE = {
 _LINE_PHRASE = {
     "Wide of 6th": "wide outside off", "6th stump": "on the 6th stump",
     "5th stump": "on the 5th stump", "4th stump": "in the 4th-stump channel",
-    "Stumps": "on the stumps", "Down leg": "down the leg side",
+    "Stumps": "pitching in line", "Down leg": "pitching outside leg",   # _LINE_REGION, Tom 12-12-2026
 }
 
 
+def pitching(phrase: str) -> str:
+    """'pitching in the channel' for a line phrase a caller prefixes with 'pitching', without doubling
+    the word on the two that already carry it ('pitching in line', 'pitching outside leg')."""
+    p = str(phrase or "")
+    return p if p.startswith("pitching ") else f"pitching {p}"
+
+
 def ball_phrase(length: str | None, line: str | None) -> str:
-    """e.g. ('Good Length', '4th stump') -> 'a good length in the 4th-stump channel'."""
+    """e.g. ('Good Length', '4th stump') -> 'a good length in the 4th-stump channel',
+    ('Full', 'Stumps') -> 'full pitching in line'."""
     lp = _LEN_PHRASE.get(length, (length or "").lower()) if length else ""
     lnp = _LINE_PHRASE.get(line, (f"on a {line.lower()} line" if line else "")) if line else ""
     return f"{lp} {lnp}".strip()
@@ -1256,7 +1266,7 @@ def danger_sets(df: list, hand: str, line_zones: list, length_zones: list) -> li
 
 
 def threat_phrase(kind: str, d: dict) -> str:
-    """'full on the stumps' for a danger cell, 'full' for a danger length."""
+    """'full pitching in line' for a danger cell, 'full' for a danger length."""
     return (ball_phrase(d["length"], d["line"]) if kind == "cell"
             else _LEN_PHRASE.get(d["length"], d["length"].lower()))
 

@@ -248,7 +248,7 @@ _ORDER = {
     "swing_dir":  ["in", "straight", "out"],
     "speed_band": ["<125", "125–133", "133–140", "140+"],
     "length_band": ["Full", "Good length", "Back of a length", "Short"],
-    "line_region": ["wide outside off", "outside off", "in the channel", "on the stumps", "down the leg side"],
+    "line_region": ["wide outside off", "outside off", "in the channel", "pitching in line", "pitching outside leg"],
 }
 
 

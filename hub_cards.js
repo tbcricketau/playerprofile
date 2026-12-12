@@ -279,7 +279,10 @@
           stroke: t > .55 ? "none" : "rgba(255,255,255,.75)", "stroke-width": fs * .18, "paint-order": "stroke", "pointer-events": "none" }, label)); });
       return txt;
     }
-    const pmName = (i, j) => LEN[j][2] + ", " + LINEK[i][2].toLowerCase();
+    // a pitch map cell names where the ball PITCHED: "in line", not "stumps", which reads as hitting
+    // them (Tom, 12-12-2026). The beehive keeps "Stumps", where the ball passed them
+    const PITCHW = { "Stumps": "pitching in line", "Leg side": "pitching outside leg" };
+    const pmName = (i, j) => LEN[j][2] + ", " + (PITCHW[LINEK[i][2]] || LINEK[i][2].toLowerCase());
     const bhName = (i, j) => LINE[i][2] + ", " + HGT[j][0] + " to " + HGT[j][1] + " m high";
     function pitch() {
       const s = $("pm"); s.innerHTML = "";

@@ -1955,7 +1955,7 @@ def _in_hand(r, key):
 
 
 def _ball_words(r, NZ, LZ):
-    """'Back of a length on the stumps · 138' for a ball, '–' untracked."""
+    """'Back of a length pitching in line · 138' for a ball, '–' untracked."""
     z = _length_zone(r, NZ)
     x = r.get("pitch_line_m")
     ln = next((lbl for a, b, lbl in LZ if a <= x < b), None) if x is not None else None
