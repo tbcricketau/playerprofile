@@ -1387,8 +1387,9 @@ def threat_balls(df: list, hand: str, line_zones: list, length_zones: list, dset
     """The threat ball(s) a fact or a card states (Tom, atq 12-12-2026: "facts gated"). Per hand
     (across both, a hand each): where both angles have ANGLE_MIN balls and the shift between them
     is beyond chance, one per angle as danger_sets gives it, else one for both angles with the mix
-    named. [{words, tail, hand, angle, kind, d}]: `words` goes before the ball ("round the wicket"),
-    `tail` after it. None for a record too thin for any angle (read whole by the caller)."""
+    named. [{words, tail, hand, angle, kind, d}]: `words` (the hand, across both) goes before the
+    ball, `tail` (the angle) after it. None for a record too thin for any angle (read whole by the
+    caller)."""
     if dsets is None:
         dsets = danger_sets(df, hand, line_zones, length_zones)
     if dsets is None:
@@ -1409,14 +1410,16 @@ def threat_balls(df: list, hand: str, line_zones: list, length_zones: list, dset
                 out.append({"words": hw, "tail": _angle_mix(rows, pick[0], pick[1], line_zones, length_zones),
                             "hand": hk, "angle": None, "kind": pick[0], "d": pick[1]})
             continue
-        for words, h, a, kind, d in mine:
-            out.append({"words": words, "tail": "", "hand": h, "angle": a, "kind": kind, "d": d})
+        for _words, h, a, kind, d in mine:               # the angle after the ball, as for both angles
+            out.append({"words": hw, "tail": "over the wicket" if a == "o" else "round the wicket",
+                        "hand": h, "angle": a, "kind": kind, "d": d})
     return out
 
 
 def threat_text(t: dict) -> str:
-    """'round the wicket, <b>a good length on the 6th stump</b> · a wicket every 41 balls (4 in 163)',
-    or for both angles '<b>…</b> · a wicket every 31 balls (4 in 125) · both angles (54% over …)'."""
+    """'<b>a good length on the 6th stump</b> · a wicket every 41 balls (4 in 163) · round the wicket',
+    or for both angles '<b>…</b> · … · mostly over the wicket (90% of these balls)'. Across both hands
+    the hand leads: 'to left-handers, <b>…</b> · …'."""
     lead = f"{t['words']}, " if t.get("words") else ""
     tail = f" · {t['tail']}" if t.get("tail") else ""
     return f"{lead}<b>{threat_phrase(t['kind'], t['d'])}</b> · {_wicket_every(t['d'])}{tail}"
