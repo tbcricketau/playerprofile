@@ -402,3 +402,41 @@ the wicket, mostly at a standard width, danger line the stumps, and 1,100 round,
    own row still counts every ball.
 
 Then the draft is shown again before anything goes live.
+
+### Threat balls by angle and by ball age: what the data says, and Tom's calls (12-12-2026)
+
+Tom, on Henry's draft: "Most runs" is not a threat, it should be **Most economical** (built: the area of
+60 balls and 5% of the set or more with the fewest runs an over). And a threat ball should take the angle
+into account: "when creating threat balls, we make sure we split over/round", everywhere a threat ball is
+named (atq: the Scouting card's Wicket ball and the packs too). Then he asked whether pace bowlers have a
+different threat ball with the new ball than the old, and whether the data backs it. It was tested
+before more was built on either.
+
+**The test.** Every Test pace bowler, tracked balls. For each bowler with 15 or more tracked wickets in
+both groups: do the wicket rates by length (and by line) differ between the groups beyond chance, once
+where each group pitched it is allowed for? A Poisson fit with no shift against the record, the gap
+simulated 200 times from the fit. Under no real shift, 5% of bowlers come out below p 0.05. Script:
+the session's `ball_age_threat.py`, now `profile.shift_p`.
+
+| Split | Bowlers | Beyond chance (5% expected) | Population |
+|---|---|---|---|
+| New ball (overs 1-20 of each ball) v old (41-80), batters 1-7 | 51 | 7 (14%): Starc, Jansen, Stuart Clark, Lakmal, Wood · Jamieson p 0.05 · Henry p 0.61 | full takes wickets fastest with the new ball (50 balls a wicket against 61 good length), back of a length with the old (56 against 68 full, to right-handers) |
+| Over v round the wicket, by line | 48 | 3 (6%) · Henry p 0.30 | round to left-handers pitches wide of the 6th stump on 42% of balls against 12% over, and the 5th and 6th stump channel takes wickets faster from round (45 and 52 balls a wicket against 64 and 61) |
+| Over v round the wicket, by length | 48 | 4 (8%) · Henry p 0.98 | |
+
+With all batters, the old ball's short-ball wickets were mostly the tail: against batters 1 to 7 the
+short ball with the old ball is 142 balls a wicket to right-handers. Read whole, the "most wickets per
+ball" pick changes between the groups for most bowlers (55 of 73 by age, 39 of 48 by line by angle),
+almost all of it the noise of halving the sample.
+
+**Tom's calls (atq 12-12-2026):**
+
+1. **New and old ball are stated apart only where the shift is real** (`ball_age.shift_p` under
+   `profile.SHIFT_P`, 0.05). Otherwise Ball types says the wicket ball does not move with the age of
+   the ball and Threat's cards hold for both. Ball age counts the overs of the ball's own life, so the
+   second new ball (overs 81-110) is new ball: they were counted old until then.
+2. **Over and round: the Threat cards stay split, the facts are gated.** Where they bowl and the release
+   width differ by angle, so the web report's Threat cards keep their over and round sets. The Wicket
+   ball fact (Scouting's Their bowlers, the player packs, the web report Summary) names one threat ball
+   for both angles with the mix ("both angles, 54% over the wicket, 46% round") unless the angles
+   differ beyond chance, then one per angle (`profile.threat_balls`).
