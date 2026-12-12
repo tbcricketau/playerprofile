@@ -948,10 +948,11 @@ def _bowler_scope(key, P, Ps, ctx):
         fam = [[E(f["name"].replace("/", " / ").lower().capitalize()), f"{f['balls']:,}", f"{f['runs']:,.0f}", f"{f['runs_pct']:.0f}%",
                 str(f["bdry"]), f"{f['rpb']:.2f}"] for f in sc.get("families") or []]
         fw = [{"sf": f["name"]} for f in sc.get("families") or []]
+        # the figures across the top and the table under them, as How they score (Tom, 12-12-2026)
         s.append(sec(sid("sc"), "Scoring", who,
-                     "<div class='two'><div class='col'>" + figs(sfig) + "</div><div class='col'>"
+                     "<div class='blk'>" + figs(sfig)
                      + (table(["Shot", "Balls", "Runs", "% runs", "4s and 6s", "Per ball"], fam, w=fw) if fam else "")
-                     + "</div></div>"))
+                     + "</div>"))
 
     # ── pace ──
     chart, groups = speed_chart(P["df"])
@@ -2211,10 +2212,14 @@ def _batter_scope(key, P, Pb, ctx):
     rest = [k for k in (clips or {}) if k not in used and k not in (f"risky_stroke{sx}", f"false_shots{sx}")]
     # sweeps against a spin type, ramps against pace (build_shot_types.py, the cards' own figures)
     shots = _shot_figs((ctx.get("shot_types") or {}).get(key)) if key != "all" else ""
+    # the side figures across the top and the tables under them: beside a table the two figures left
+    # a column of white space (Tom, 12-12-2026)
+    snote = "<p class='note'>The shaded shot has the most false shots.</p>" if st else ""
+    tabs = (f"<div class='two'><div class='col'>{shots}</div><div class='col'>{stab}{snote}</div></div>"
+            if shots and stab else shots + stab + snote)
     s.append(sec(sid("score"), "How they score", who,
                  _reels(clips, (f"risky_stroke{sx}", f"false_shots{sx}", *rest), used)
-                 + f"<div class='two'><div class='col'>{figs(sfig)}{shots}</div><div class='col'>{stab}"
-                 + ("<p class='note'>The shaded shot has the most false shots.</p>" if st else "") + "</div></div>"
+                 + f"<div class='blk'>{figs(sfig)}{tabs}</div>"
                  + _shot_by_length(key, P, isg, wbase, against if key == "all" else gword[key].lower())))
 
     # ── line, length and pace ──
