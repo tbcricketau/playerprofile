@@ -370,3 +370,17 @@ Nothing uploaded. Placed as call 4 says:
 
 To go live: merge both branches, rebuild the series' web reports and the coach view on the box with
 `--before 2026-12-09`, every gate, upload. Then the A4 reports stop rendering (call 7).
+
+Tom's review of the draft, the same day: By bowler type ordered Pace, right-arm pace, left-arm pace,
+then Spin and its types, with an over-and-round tick box · How out's ground plays its dismissals ·
+light rules between the Summary's blocks · Your field's types side by side · the set-up without the
+white space · Where they beat the bat as our pitch map on a Beaten heat map measure. All in the draft.
+
+### The Threat cards: pictures and release (atq 12-12-2026)
+
+1. **A small pitch map, beehive and release picture under each Threat card**, always visible, so the
+   card shows which ball it is before anything plays. Not in the video player.
+2. **Over and round each get their own cards wherever the bowler uses both** (60 balls or more each),
+   since the danger line changes with the angle. **Each card names the release width its balls mostly
+   came from** (close to the stumps under 45 cm from middle stump, standard 45 to 75, wide beyond 75).
+   Zones are still picked from where the balls pitched.
