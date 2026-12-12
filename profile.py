@@ -1261,6 +1261,157 @@ def threat_phrase(kind: str, d: dict) -> str:
             else _LEN_PHRASE.get(d["length"], d["length"].lower()))
 
 
+# ── is a threat ball's shift real? (Tom, atq 12-12-2026) ─────────────────────────────────────────
+# Measured on every Test pace bowler, batters 1 to 7: a bowler's wicket ball shifts between the new
+# ball and the old beyond chance for 7 of 51 (chance gives 5%: Starc, Jansen, Lakmal), and between
+# over and round the wicket for 3 of 48 by line and 4 of 48 by length. Read whole, every pick of
+# "most wickets per ball" changes with the split, most of it noise. So a threat ball is stated
+# apart for the new and old ball, or for over and round, only where this test says the shift is
+# more than chance. Where they BOWL does differ by angle, so the web report's Threat cards stay split.
+SHIFT_P = 0.05
+
+
+def _shift_table(ga, gb, zones, field, strata):
+    cells = defaultdict(lambda: [0, 0])
+    for g, rows in (("a", ga), ("b", gb)):
+        for r in rows:
+            if not r.get("is_legal"):
+                continue
+            v = r.get(field)
+            z = None if v is None else next((lbl for lo, hi, lbl in zones if lo <= v < hi), None)
+            if z is None:                                 # untracked (-20 m) or off the zones
+                continue
+            c = cells[(strata(r) if strata else "", z, g)]
+            c[0] += 1
+            c[1] += 1 if r.get("is_wicket") else 0
+    out = []
+    for s in {k[0] for k in cells}:
+        zs = [lbl for _lo, _hi, lbl in zones if any(cells.get((s, lbl, g), [0, 0])[0] for g in "ab")]
+        b = {z: {g: cells.get((s, z, g), [0, 0])[0] for g in "ab"} for z in zs}
+        w = {z: {g: cells.get((s, z, g), [0, 0])[1] for g in "ab"} for z in zs}
+        if (sum(b[z]["a"] for z in zs) and sum(b[z]["b"] for z in zs)
+                and sum(w[z]["a"] + w[z]["b"] for z in zs)):
+            out.append((b, w, zs))
+    return out
+
+
+def _shift_fit(b, w, zs):
+    """Wickets ~ balls x a rate per zone x a rate per group: the fit with no shift."""
+    r = {z: (w[z]["a"] + w[z]["b"]) / max(1, b[z]["a"] + b[z]["b"]) for z in zs}
+    m = {"a": 1.0, "b": 1.0}
+    for _ in range(20):
+        for g in m:
+            den = sum(b[z][g] * r[z] for z in zs)
+            m[g] = sum(w[z][g] for z in zs) / den if den else 1.0
+        for z in zs:
+            den = sum(b[z][g] * m[g] for g in m)
+            r[z] = (w[z]["a"] + w[z]["b"]) / den if den else 0.0
+    return {z: {g: b[z][g] * r[z] * m[g] for g in m} for z in zs}
+
+
+def _shift_dev(w, mu, zs):
+    d = 0.0
+    for z in zs:
+        for g in "ab":
+            x, u = w[z][g], mu[z][g]
+            if x > 0 and u > 0:
+                d += 2 * (x * math.log(x / u) - (x - u))
+            elif u > 0:
+                d += 2 * u
+    return d
+
+
+def _poisson(rng, lam):
+    if lam <= 0:
+        return 0
+    if lam > 30:
+        return max(0, int(round(rng.gauss(lam, math.sqrt(lam)))))
+    lim, k, p = math.exp(-lam), 0, 1.0
+    while True:
+        p *= rng.random()
+        if p <= lim:
+            return k
+        k += 1
+
+
+def _shift_p_one(tables, rng, sims):
+    obs, nulls = 0.0, []
+    for b, w, zs in tables:
+        mu = _shift_fit(b, w, zs)
+        obs += _shift_dev(w, mu, zs)
+        nulls.append((b, mu, zs))
+    if not nulls:
+        return 1.0
+    ge = 0
+    for _ in range(sims):
+        d = 0.0
+        for b, mu, zs in nulls:
+            ws = {z: {g: _poisson(rng, mu[z][g]) for g in "ab"} for z in zs}
+            d += _shift_dev(ws, _shift_fit(b, ws, zs), zs)
+        ge += d >= obs - 1e-9
+    return (ge + 1) / (sims + 1)
+
+
+def shift_p(ga: list, gb: list, line_zones: list, length_zones: list, strata=None, sims: int = 200) -> float:
+    """How likely chance alone gives a shift this large in where the wickets come from, between two
+    groups of balls (new ball and old, or over and round the wicket), allowing for where each group
+    pitched it. Tested by length and by line, the smaller p doubled for the two looks. Simulated
+    from the no-shift fit, seeded so a rebuild gives the same answer. `strata(row)` keeps balls to
+    different hands (or angles) apart."""
+    import random
+    rng = random.Random(12122026)
+    ps = [_shift_p_one(_shift_table(ga, gb, zones, field, strata), rng, sims)
+          for zones, field in ((length_zones, "pitch_length_m"), (line_zones, "pitch_line_m"))]
+    return min(1.0, 2 * min(ps))
+
+
+def _angle_mix(rows: list) -> str:
+    known = [r for r in rows if r.get("is_legal") and r.get("is_round") is not None]
+    if not known:
+        return ""
+    rp = sum(1 for r in known if r["is_round"]) / len(known) * 100
+    return f"{100 - rp:.0f}% over the wicket, {rp:.0f}% round"
+
+
+def threat_balls(df: list, hand: str, line_zones: list, length_zones: list, dsets=None) -> list | None:
+    """The threat ball(s) a fact or a card states (Tom, atq 12-12-2026: "facts gated"). Per hand
+    (across both, a hand each): where both angles have ANGLE_MIN balls and the shift between them
+    is beyond chance, one per angle as danger_sets gives it, else one for both angles with the mix
+    named. [{words, tail, hand, angle, kind, d}]: `words` goes before the ball ("round the wicket"),
+    `tail` after it. None for a record too thin for any angle (read whole by the caller)."""
+    if dsets is None:
+        dsets = danger_sets(df, hand, line_zones, length_zones)
+    if dsets is None:
+        return None
+    one = hand in ("vs LHB", "vs RHB")
+    out = []
+    for hk, hw in ([(None, "")] if one else [("rhb", "to right-handers"), ("lhb", "to left-handers")]):
+        rows = df if one else [r for r in df if bool(r.get("is_lhb")) == (hk == "lhb")]
+        mine = [x for x in dsets if x[1] == hk]
+        over = [r for r in rows if r.get("is_round") is False]
+        rnd = [r for r in rows if r.get("is_round") is True]
+        nl = lambda rs: sum(1 for r in rs if r.get("is_legal"))
+        if nl(over) >= ANGLE_MIN and nl(rnd) >= ANGLE_MIN and shift_p(over, rnd, line_zones, length_zones) >= SHIFT_P:
+            dc = danger_cell(rows, line_zones, length_zones)
+            dl = None if (dc and dc.get("adj_rate")) else danger_length(rows, length_zones)
+            pick = ("cell", dc) if (dc and dc.get("adj_rate")) else ("length", dl) if (dl and dl.get("adj_rate")) else None
+            if pick:
+                out.append({"words": hw, "tail": f"both angles ({_angle_mix(rows)})", "hand": hk,
+                            "angle": None, "kind": pick[0], "d": pick[1]})
+            continue
+        for words, h, a, kind, d in mine:
+            out.append({"words": words, "tail": "", "hand": h, "angle": a, "kind": kind, "d": d})
+    return out
+
+
+def threat_text(t: dict) -> str:
+    """'round the wicket, <b>a good length on the 6th stump</b> · a wicket every 41 balls (4 in 163)',
+    or for both angles '<b>…</b> · a wicket every 31 balls (4 in 125) · both angles (54% over …)'."""
+    lead = f"{t['words']}, " if t.get("words") else ""
+    tail = f" · {t['tail']}" if t.get("tail") else ""
+    return f"{lead}<b>{threat_phrase(t['kind'], t['d'])}</b> · {_wicket_every(t['d'])}{tail}"
+
+
 def _how_to_play(*, is_pace, is_spin, danger_cell, danger_length, scoring, matchups,
                  seq_patterns, wicket_setup, ball_types, sb_econ, sb_wkts, sb_n,
                  repeatability, common_len_band, n_wkts=None, danger_by_angle=None) -> dict:
@@ -1280,11 +1431,12 @@ def _how_to_play(*, is_pace, is_spin, danger_cell, danger_length, scoring, match
 
     # where the wickets come from — the danger cell, else the danger length. Chosen on the adjusted
     # rate, stated as the balls per wicket its own counts give (Tom, 11-11-2026: not per 100 balls).
-    # One per angle (and hand, across both), each naming it (Tom, 12-12-2026). A record too thin for
-    # any angle to hold ANGLE_MIN balls is read whole, as before
-    if danger_by_angle is not None:
-        for words, _h, _a, kind, d in danger_by_angle:
-            add(respect, "Wicket ball", f"{words}, <b>{threat_phrase(kind, d)}</b> · {_wicket_every(d)}")
+    # One per angle (and hand, across both) where the angles' threat balls differ beyond chance, else
+    # one for both angles with the mix named (threat_balls, Tom atq 12-12-2026). A record too thin
+    # for any angle to hold ANGLE_MIN balls is read whole, as before
+    if danger_by_angle is not None:                   # threat_balls: per angle only where it is real
+        for t in danger_by_angle:
+            add(respect, "Wicket ball", threat_text(t))
     elif danger_cell and danger_cell.get("adj_rate"):
         add(respect, "Wicket ball",
             f"<b>{ball_phrase(danger_cell['length'], danger_cell['line'])}</b> · {_wicket_every(danger_cell)}")
@@ -1566,9 +1718,12 @@ def build_profile(
     # ── New ball vs old ball (ball-type mix + danger shift by ball age) ───────────
     # Split at 30 overs: hard/new-ball phase vs old/soft-ball phase (Test-relevant; still
     # informative in ODI, less so in T20). Guarded by min balls so a thin phase is dropped.
+    # The overs are of the ball's own life: the second new ball, assumed at over 81, starts again,
+    # so overs 81-110 are new ball (Tom, atq 12-12-2026: they were counted old until then).
     NEW_MAX_OVER = 30
-    _new_df = [r for r in df if r.get("over_n") is not None and r["over_n"] <= NEW_MAX_OVER]
-    _old_df = [r for r in df if r.get("over_n") is not None and r["over_n"] > NEW_MAX_OVER]
+    _ball_over = lambda o: o if o <= 80 else o - 80
+    _new_df = [r for r in df if r.get("over_n") is not None and _ball_over(r["over_n"]) <= NEW_MAX_OVER]
+    _old_df = [r for r in df if r.get("over_n") is not None and _ball_over(r["over_n"]) > NEW_MAX_OVER]
 
     def _age_block(rows):
         legal_n = sum(1 for r in rows if r["is_legal"])
@@ -1582,12 +1737,20 @@ def build_profile(
             "types": (bt or {}).get("types", [])[:4],
             "danger_cell": danger_cell(rows, line_zones, length_zones),
             "danger_length": danger_length(rows, length_zones),
-            # the threat ball within each angle (and hand, across both): Tom, 12-12-2026
-            "danger_sets": danger_sets(rows, hand, line_zones, length_zones),
+            # the threat ball(s) for this age, per angle where that shift is real (threat_balls)
+            "threats": threat_balls(rows, hand, line_zones, length_zones),
         }
     ball_age = {"new": _age_block(_new_df), "old": _age_block(_old_df), "split_over": NEW_MAX_OVER}
     if not (ball_age["new"] or ball_age["old"]):
         ball_age = None
+    else:
+        # is the new ball's threat ball a different one from the old ball's, beyond chance? Kept
+        # apart by angle (and hand, across both), where the wicket ball moves anyway (Tom, atq
+        # 12-12-2026: the new and old ball are stated apart only where the shift is real)
+        _strata = ((lambda r: r.get("is_round")) if hand in ("vs LHB", "vs RHB")
+                   else (lambda r: (bool(r.get("is_lhb")), r.get("is_round"))))
+        ball_age["shift_p"] = (shift_p(_new_df, _old_df, line_zones, length_zones, _strata)
+                               if ball_age["new"] and ball_age["old"] else None)
 
     # ── Length match-ups (on the hand-filtered set, all positions/overs) ─────────
     new_ball = _len_stats([r for r in hand_df if r.get("over_n") is not None and r["over_n"] < 10])
@@ -1636,6 +1799,9 @@ def build_profile(
     _danger_length = danger_length(df, length_zones)
     _danger_cell = danger_cell(df, line_zones, length_zones)
     _danger_sets = danger_sets(df, hand, line_zones, length_zones)
+    _threats = threat_balls(df, hand, line_zones, length_zones, _danger_sets)
+    if ball_age:
+        ball_age["both"] = _threats              # the threat ball(s) when new and old do not differ
     recent_form = _recent_form(raw)
     matchups = _matchups(df)   # within the report's hand context
     wicket_setup = _wicket_setup(raw)
@@ -1644,7 +1810,7 @@ def build_profile(
         scoring=_scoring, matchups=matchups, seq_patterns=_seq_patterns, wicket_setup=wicket_setup,
         ball_types=_ball_types, sb_econ=sb_econ, sb_wkts=sb_wkts, sb_n=len(short_balls),
         repeatability=_repeat, common_len_band=common_len_band, n_wkts=n_wkts,
-        danger_by_angle=_danger_sets)
+        danger_by_angle=_threats)
 
     return {
         # identity
@@ -1702,6 +1868,7 @@ def build_profile(
         "danger_length": _danger_length,
         "danger_cell": _danger_cell,
         "danger_sets": _danger_sets,       # the threat ball per angle (and hand), Tom 12-12-2026
+        "threat_balls": _threats,          # the ones stated: per angle only where that is real
         # short ball (pace)
         "sb_wkts": sb_wkts, "sb_runs": sb_runs, "sb_econ": sb_econ, "sb_n": len(short_balls),
     }

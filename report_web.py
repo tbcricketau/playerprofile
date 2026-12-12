@@ -930,29 +930,39 @@ def _bowler_scope(key, P, Ps, ctx):
     raw_age = P.get("ball_age") or {}
     import json as _j
     import profile as PR
-    for k in ("new", "old"):
-        b, rb = ba.get(k), raw_age.get(k) or {}
-        if not b:
-            continue
-        so = raw_age["split_over"]
-        lab = f"New ball · overs 1-{so}" if k == "new" else f"Old ball · overs {so + 1} on"
-        # the threat ball within each angle (and hand, on the All tab): Tom, 12-12-2026. A block whose
-        # angles are too thin to read apart keeps the one card read whole, as before
-        dsets = rb.get("danger_sets")
-        if dsets is None and rb.get("danger_cell"):
-            dsets = [("", None, None, "cell", rb["danger_cell"])]
-        # right-handers then left-handers, over then round, so the new and old ball rows line up
-        dsets = sorted(dsets or [], key=lambda t: (t[1] == "lhb", t[2] == "r"))
-        for words, hk, ak, kind, d in dsets:
-            f = {"ov": [1, so] if k == "new" else [so + 1, 999], **({"ow": ak} if ak else {}),
-                 **({"h": hk} if hk else {}), "nz": d["length"], **({"lz": d["line"]} if kind == "cell" else {})}
-            age.append(f"<div class='z w' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>"
-                       f"{E(lab + (' · ' + words if words else ''))}</div><div class='v'>Most wickets per ball: "
-                       f"{E(PR.threat_phrase(kind, d))}</div>"
-                       f"<div class='s'>{E(_rate_line(d))} · all {b['wkts']} wickets in {b['n']} balls · "
-                       f"economy {b['econ']}</div></div>")
+    # the new ball and the old are stated apart only where the wicket ball moves between them beyond
+    # chance (Tom, atq 12-12-2026: Starc, Jansen, Lakmal do, most bowlers do not). The overs are of
+    # the ball's life, so the second new ball (81-110) is new
+    so = raw_age.get("split_over") or 30
+    age_note = ""
+    if raw_age.get("shift_p") is not None and raw_age["shift_p"] < PR.SHIFT_P:
+        for k in ("new", "old"):
+            b, rb = ba.get(k), raw_age.get(k) or {}
+            if not b:
+                continue
+            lab = f"New ball · overs 1-{so} and {81}-{80 + so}" if k == "new" else f"Old ball · overs {so + 1}-80 and {81 + so} on"
+            ts = rb.get("threats")
+            if ts is None and rb.get("danger_cell"):          # an age too thin for an angle: read whole
+                ts = [{"words": "", "tail": "", "hand": None, "angle": None, "kind": "cell", "d": rb["danger_cell"]}]
+            # right-handers then left-handers, over then round, so the new and old ball rows line up
+            for t in sorted(ts or [], key=lambda t: (t.get("hand") == "lhb", t.get("angle") == "r")):
+                d, kind = t["d"], t["kind"]
+                f = {"ba": k[0], **({"ow": t["angle"]} if t.get("angle") else {}), **({"h": t["hand"]} if t.get("hand") else {}),
+                     "nz": d["length"], **({"lz": d["line"]} if kind == "cell" else {})}
+                age.append(f"<div class='z w' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>"
+                           f"{E(lab + (' · ' + t['words'] if t.get('words') else ''))}</div><div class='v'>Most wickets per ball: "
+                           f"{E(PR.threat_phrase(kind, d))}</div>"
+                           f"<div class='s'>{E(_rate_line(d))}{E(' · ' + t['tail'] if t.get('tail') else '')} · "
+                           f"all {b['wkts']} wickets in {b['n']} balls · economy {b['econ']}</div></div>")
+        if age:
+            age_note = ("<p class='note'>Where they take wickets moves between the new ball and the old by more than "
+                        "chance would give, so each has its card. The overs are of the ball's life: the second new ball "
+                        "starts again at over 81.</p>")
+    elif raw_age.get("shift_p") is not None:
+        age_note = ("<p class='note'>Where they take wickets does not move between the new ball (overs 1-30 of each "
+                    "ball) and the old by more than chance would give, so Threat's cards hold for both.</p>")
     s.append(sec(sid("bt"), "Ball types", who, stock + tb + (f"<div class='zc two-up'>{''.join(age)}</div>" if age else "")
-                 + _after_boundary(P, seq, key)))
+                 + age_note + _after_boundary(P, seq, key)))
 
     # ── match-ups ──
     mt = R._matchup_split_tables(P)
@@ -2598,6 +2608,9 @@ def bowl_ball_file(bid, Ps, before=None):
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
                 "bn": 1 if r.get("is_beaten") else None,
+                # new or old ball by the overs of the ball's own life (profile's ball_age, the second
+                # new ball at 81), for the Ball types age cards
+                "ba": None if r.get("over_n") is None else ("n" if (r["over_n"] if r["over_n"] <= 80 else r["over_n"] - 80) <= 30 else "o"),
                 # the Threat cards: the angle each set is for (ow) and the release for their pictures
                 # (rl cm from middle stump as measured, rh m high) (Tom, atq 12-12-2026)
                 "ow": None if r.get("is_round") is None else ("r" if r["is_round"] else "o"),
