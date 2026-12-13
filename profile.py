@@ -1193,8 +1193,8 @@ _LEN_PHRASE = {
     "Back of Length": "back of a length", "Short": "short",
 }
 _LINE_PHRASE = {
-    "Wide of 6th": "wide outside off", "6th stump": "on the 6th stump",
-    "5th stump": "on the 5th stump", "4th stump": "in the 4th-stump channel",
+    "Wide of 6th": "wide outside off", "6th stump": "on 6th stump",          # no "the" (Tom, 13-12-2026)
+    "5th stump": "on 5th stump", "4th stump": "in the 4th-stump channel",
     "Stumps": "pitching in line", "Down leg": "pitching outside leg",   # _LINE_REGION, Tom 12-12-2026
 }
 

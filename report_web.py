@@ -523,20 +523,20 @@ SCOPES = (("all", "All", "All batters", "all batters"), ("rhb", "RHB", "Right-ha
 _FIELD_NAME = {"Bouncer plan": "Bouncer"}
 
 
-_WIDTHS = (("close to the stumps", 0, 45), ("at a standard width", 45, 75), ("wide of the crease", 75, None))
+_WIDTHS = (("close to the stumps", 0, 45), ("standard width", 45, 75), ("wide of the crease", 75, None))
 _BAND_SHORT = {"Yorker/Full": "Yorker", "Full": "Full", "Good Length": "Good", "Back of Length": "Back", "Short": "Short"}
 
 
 def _width_line(rows):
-    """'Released wide of the crease (beyond 75 cm from middle stump) on 64% of them', the release band
-    most of these balls came from (profile._crease_usage's bands), or '' under 20 balls with a release."""
+    """'Release: wide of the crease (64%)', the release band most of these balls came from
+    (profile._crease_usage's bands, defined in the cards' note), or '' under 20 balls with a release.
+    Short, as Tom asked of the cards on 13-12-2026."""
     cm = [abs(r["release_line_n"]) / 10 for r in rows if r.get("is_legal") and r.get("release_line_n") is not None
           and abs(r["release_line_n"]) <= 1500]
     if len(cm) < 20:
         return ""
     n, nm, a, b = max((sum(1 for c in cm if c >= a and (b is None or c < b)), nm, a, b) for nm, a, b in _WIDTHS)
-    rng = f"under {b} cm" if a == 0 else f"beyond {a} cm" if b is None else f"{a} to {b} cm"
-    return f"Released {nm} ({rng} from middle stump) on {n / len(cm) * 100:.0f}% of them."
+    return f"Release: {nm} ({n / len(cm) * 100:.0f}%)"
 
 
 def _econ_cell(rows, LZ, NZ, floor=60, share=0.05):
@@ -601,32 +601,38 @@ def _zone_cards(P, key="all"):
     for (fs, lab, hk, rows), n_set in zip(sets, legal):
         if n_set < 60:
             continue
+        # each card: the ball, then a few numbers ending in how often they bowl it, then the release
+        # width (Tom, 13-12-2026: fewer words, and how often each ball is bowled)
+        every = lambda d: f"A wicket every {d['balls'] / d['wickets']:.0f} balls ({d['wickets']} wickets)"
         cards = []
         w = zone_concentration(rows, LZ, NZ, "wickets")
         r = _econ_cell(rows, LZ, NZ)
         if w:
             cards.append(("w", "Most wickets", _zone(w["length"], w["line"]),
-                          f"{int(w['value'])} of {int(w['total'])} ({w['share'] * 100:.0f}%)", w["line"], w["length"]))
+                          f"{w['share'] * 100:.0f}% of wickets", w["line"], w["length"]))
         if r:
             cards.append(("", "Most economical", _zone(r["length"], r["line"]),
-                          f"{r['econ']:.1f} an over on {r['balls']:,} balls, {r['share']:.0f}% of the set · {r['all']:.1f} overall",
-                          r["line"], r["length"]))
+                          f"{r['econ']:.1f} an over ({r['all']:.1f} overall)", r["line"], r["length"]))
         d = danger_cell(rows, LZ, NZ)
-        if d:
-            cards.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), _rate_line(d), d["line"], d["length"]))
+        if d and d.get("wickets"):
+            cards.append(("w", "Most wickets per ball", _zone(d["length"], d["line"]), every(d), d["line"], d["length"]))
         d = danger_line(rows, LZ)
-        if d:
-            cards.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), _rate_line(d), d["line"], None))
+        if d and d.get("wickets"):
+            cards.append(("w", "Danger pitching line", _cap(_LINE_PHRASE.get(d["line"], d["line"])), every(d), d["line"], None))
         d = danger_length(rows, NZ)
-        if d:
-            cards.append(("w", "Danger length", _cap(_len_word(d["length"])), _rate_line(d), None, d["length"]))
+        if d and d.get("wickets"):
+            cards.append(("w", "Danger length", _cap(_len_word(d["length"])), every(d), None, d["length"]))
         if not cards:
             continue
+        # how often they bowl each: of the set's legal balls with a tracked length
+        n_trk = sum(1 for x in rows if x.get("is_legal") and zl(x.get("pitch_length_m"), NZ) is not None) or 1
         html_ = []
-        for c, k, v, s, ln, lg in cards:
+        for c, k, v, lead, ln, lg in cards:
             f = {**fs, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
             zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
+            n_z = sum(1 for x in zone_rows if x.get("is_legal"))
+            s = f"{lead} · {n_z / n_trk * 100:.0f}% of balls"
             x0, x1 = span(ln, LZ) if ln else (-W, W)
             y0, y1 = span(lg, NZ) if lg else (0, FAR)
             zb = {"x0": max(x0, -W), "x1": min(x1, W), "y0": y0, "y1": y1, "far": FAR,
@@ -649,10 +655,12 @@ def _zone_cards(P, key="all"):
         return note
     return ("".join(out) + note
             + f"<p class='note'>Each card is picked from where the balls pitched, for one angle{' to one hand' if by_hand else ''}. "
-              "Most economical is the area that cost the fewest runs an over, of those holding 60 balls and 5% of the set. "
-              "Under each card: where those balls pitched, the zone outlined in gold, wickets in red · where they passed the "
-              "stumps · where they were released, from behind the bowler, the dashed lines 45 cm and 75 cm from middle stump. "
-              "The release width is of every ball in the zone.</p>")
+              "% of balls is how often they pitch it there, of the set's tracked balls. Most economical is the area that cost "
+              "the fewest runs an over, of those holding 60 balls and 5% of the set. Release is the width most of the "
+              "card's balls came from, measured from middle stump: close to the stumps under 45 cm, standard width 45 to "
+              "75 cm, wide of the crease beyond 75 cm. Under each card: where those balls pitched, the zone in gold, "
+              "wickets in red · where they passed the stumps · where they were released, from behind the bowler, the "
+              "dashed lines at 45 and 75 cm.</p>")
 
 
 def _how_out(P):
