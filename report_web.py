@@ -588,7 +588,8 @@ _NEXT_WORD = {"Yorker/Full": "yorker", "Full": "full", "Good Length": "good leng
 
 
 def _sequences(rows, NZ):
-    """'<b>Sequences</b> · After a short ball: short 16% (3% usually), back of a length 27% (11% usually)',
+    """'<b>Sequences</b> · After a short ball: short 5.3× as often (16%, usually 3%), back of a length
+    2.5× as often (27%, usually 11%)',
     the lengths a bowler goes to next far more often than usual (Tom, 13-12-2026: "after a bouncer, they
     are very likely to bowl another"), from every ball in `rows` (one hand, both angles: a habit, not
     an angle). A pair is two legal balls in a row in an over to the same batter. Strong only: twice the
@@ -612,7 +613,9 @@ def _sequences(rows, NZ):
         for x in labs:
             k = sum(1 for b in after if _length_zone(b, NZ) == x)
             if base[x] > 0 and k >= 15 and k / len(after) >= 2 * base[x] and _binom_sf(k, len(after), base[x]) < 0.001:
-                hits.append(f"{_NEXT_WORD.get(x, x.lower())} {k / len(after) * 100:.0f}% ({base[x] * 100:.0f}% usually)")
+                # how much more likely leads (Tom, atq 13-12-2026), the two shares follow for scale
+                hits.append(f"{_NEXT_WORD.get(x, x.lower())} {k / len(after) / base[x]:.1f}× as often "
+                            f"({k / len(after) * 100:.0f}%, usually {base[x] * 100:.0f}%)")
         if hits:
             parts.append(f"After {_PREV_WORD.get(y, 'a ' + y.lower() + ' ball')}: {', '.join(hits)}")
     return f"<p class='lead'><b>Sequences</b> · {E(' · '.join(parts))}</p>" if parts else ""
