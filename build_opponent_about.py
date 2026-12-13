@@ -1247,8 +1247,15 @@ def main():
     ap.add_argument("--facts-only", action="store_true",
                     help="rewrite only each profiled batter's facts_pace / facts_spin in the existing "
                          "json, every reel left as it is")
+    ap.add_argument("--before", metavar="YYYY-MM-DD",
+                    help="with --facts-only: every record cut there (during a series, its first Test). "
+                         "Reels are never rebuilt by --facts-only, so the cut touches only the facts")
     args = ap.parse_args()
+    if args.before and not args.facts_only:
+        ap.error("--before is for --facts-only. A full build would re-point reels, which take no cut")
     if args.facts_only:
+        import fc_topup
+        fc_topup.cut_before(args.before)        # the cut reaches the loader before the first-class rule
         # The batter summaries were read from the Test record on every white-ball pack until
         # 10-11-2026 (batting_report.card_summary). This puts them right without re-pointing a reel.
         dst = os.path.join(HERE, "data", f"opponent_about_{args.opp}.json")
@@ -1261,7 +1268,7 @@ def main():
             for tw in ("pace", "spin"):
                 try:
                     pts = card_summary(bid, tw, include_matchup=False, fmt=args.fmt, level=lvl,
-                                       source=args.source)
+                                       source=args.source, before=args.before)
                     if pts:
                         entry[f"facts_{tw}"] = pts
                     else:
