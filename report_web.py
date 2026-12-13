@@ -568,6 +568,48 @@ def _econ_cell(rows, LZ, NZ, floor=60, share=0.05):
             "all": runs_all / n_all * 6}
 
 
+def _binom_sf(k, n, p):
+    """P(X >= k) for X ~ Binomial(n, p), in logs."""
+    if k <= 0:
+        return 1.0
+    if p <= 0:
+        return 0.0
+    if p >= 1:
+        return 1.0
+    lp, lq = math.log(p), math.log1p(-p)
+    return min(1.0, sum(math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * lp + (n - i) * lq)
+                        for i in range(k, n + 1)))
+
+
+_PREV_WORD = {"Yorker/Full": "a yorker", "Full": "a full ball", "Good Length": "a good-length ball",
+              "Back of Length": "a ball back of a length", "Short": "a short ball"}
+
+
+def _lead_in(pairs, in_zone, NZ):
+    """'After a short ball: 16% (3% usually)' where a card's ball follows one length far more often than
+    usual (Tom, 13-12-2026: "after a bouncer, they are very likely to bowl another"). `pairs` are two
+    legal balls in a row in an over to the same batter. Strong only: twice the usual share or more, on
+    15 balls after 30 or more of the first, and chance alone under 1 in 1,000. Measured on every Test
+    pace bowler (batters 1-7): 63 of 100 have such a repeat, mostly back of a length or short after
+    back of a length or short, while the ball of the over shows nothing for anyone. '' otherwise."""
+    trk = [(a, b) for a, b in pairs if _length_zone(b, NZ) is not None]
+    if not trk:
+        return ""
+    base = sum(1 for _a, b in trk if in_zone(b)) / len(trk)
+    if base <= 0:
+        return ""
+    best = None
+    for _lo, _hi, lab in NZ:
+        after = [b for a, b in trk if _length_zone(a, NZ) == lab]
+        k = sum(1 for b in after if in_zone(b))
+        if len(after) >= 30 and k >= 15 and k / len(after) >= 2 * base and _binom_sf(k, len(after), base) < 0.001:
+            if best is None or k / len(after) > best[1]:
+                best = (lab, k / len(after))
+    if not best:
+        return ""
+    return f"After {_PREV_WORD.get(best[0], 'a ' + best[0].lower() + ' ball')}: {best[1] * 100:.0f}% ({base * 100:.0f}% usually)"
+
+
 def _zone_cards(P, key="all"):
     """The Threat cards, a set for each angle to each hand the bowler uses on 60 balls or more (Tom,
     12-12-2026: a threat ball is always one angle to one hand, the danger line changes with both),
@@ -626,21 +668,28 @@ def _zone_cards(P, key="all"):
             continue
         # how often they bowl each: of the set's legal balls with a tracked length
         n_trk = sum(1 for x in rows if x.get("is_legal") and zl(x.get("pitch_length_m"), NZ) is not None) or 1
+        # two legal balls in a row in an over to the same batter, for the sequence line
+        pairs = [(a, b) for over in PR._build_overs(rows) for a, b in zip(over, over[1:])
+                 if str(a.get("striker_id")) == str(b.get("striker_id"))]
         html_ = []
         for c, k, v, lead, ln, lg in cards:
             f = {**fs, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
             zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
-            n_z = sum(1 for x in zone_rows if x.get("is_legal"))
+            n_z = sum(1 for x in zone_rows if x.get("is_legal") and zl(x.get("pitch_length_m"), NZ) is not None)
             s = f"{lead} · {n_z / n_trk * 100:.0f}% of balls"
             x0, x1 = span(ln, LZ) if ln else (-W, W)
             y0, y1 = span(lg, NZ) if lg else (0, FAR)
             zb = {"x0": max(x0, -W), "x1": min(x1, W), "y0": y0, "y1": y1, "far": FAR,
                   "bands": [[a, b, _BAND_SHORT.get(l, l)] for a, b, l in NZ]}
             rel = _width_line(zone_rows)
+            # the ball it follows far more often than usual, where that is strong (Tom, atq 13-12-2026)
+            seq = _lead_in(pairs, lambda x, ln=ln, lg=lg: (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
+                           and (not lg or zl(x.get("pitch_length_m"), NZ) == lg), NZ)
             html_.append(f"<div class='z {c}' data-w='{E(_j.dumps(f, ensure_ascii=False))}'><div class='k'>{E(k)}</div>"
                          f"<div class='v'>{E(v)}</div><div class='s'>{E(s)}</div>"
                          + (f"<div class='s rel'>{E(rel)}</div>" if rel else "")
+                         + (f"<div class='s seq'>{E(seq)}</div>" if seq else "")
                          + f"<div class='zm' data-zone='{E(_j.dumps(zb))}'><canvas class='mpm' aria-label='Where these balls pitched'>"
                            "</canvas><div class='zr'><canvas class='mbh' aria-label='Where they passed the stumps'></canvas>"
                            "<canvas class='mrl' aria-label='Where they were released'></canvas></div></div></div>")
@@ -658,7 +707,9 @@ def _zone_cards(P, key="all"):
               "% of balls is how often they pitch it there, of the set's tracked balls. Most economical is the area that cost "
               "the fewest runs an over, of those holding 60 balls and 5% of the set. Release is the width most of the "
               "card's balls came from, measured from middle stump: close to the stumps under 45 cm, standard width 45 to "
-              "75 cm, wide of the crease beyond 75 cm. Under each card: where those balls pitched, the zone in gold, "
+              "75 cm, wide of the crease beyond 75 cm. \"After …\" is shown only where the card's ball follows one "
+              "length to the same batter at least twice as often as usual, on 15 balls or more, beyond chance. "
+              "Under each card: where those balls pitched, the zone in gold, "
               "wickets in red · where they passed the stumps · where they were released, from behind the bowler, the "
               "dashed lines at 45 and 75 cm.</p>")
 
