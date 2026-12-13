@@ -686,9 +686,11 @@ def _zone_cards(P, key="all"):
         html_ = []
         for c, k, v, lead, ln, lg in cards:
             f = {**fs, **({"lz": ln} if ln else {}), **({"nz": lg} if lg else {})}
-            zone_rows = [x for x in rows if (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
+            # tracked balls only: an untracked ball's line of 0 reads as pitching in line
+            zone_rows = [x for x in rows if zl(x.get("pitch_length_m"), NZ) is not None
+                         and (not ln or zl(x.get("pitch_line_m"), LZ) == ln)
                          and (not lg or zl(x.get("pitch_length_m"), NZ) == lg)]
-            n_z = sum(1 for x in zone_rows if x.get("is_legal") and zl(x.get("pitch_length_m"), NZ) is not None)
+            n_z = sum(1 for x in zone_rows if x.get("is_legal"))
             s = f"{lead} · {n_z / n_trk * 100:.0f}% of balls"
             x0, x1 = span(ln, LZ) if ln else (-W, W)
             y0, y1 = span(lg, NZ) if lg else (0, FAR)
@@ -2672,7 +2674,9 @@ def bowl_ball_file(bid, Ps, before=None):
         sp = r.get("ball_speed_n")
         bt = r.get("ball_type")
         return {"h": h_of.get(id(r)) or ("lhb" if r.get("is_lhb") else "rhb"), "na": 0 if id(r) in in_all else 1,
-                "lz": zone(r.get("pitch_line_m"), LZ), "nz": zone(r.get("pitch_length_m"), NZ),
+                # no length, no line: an untracked ball's line of 0 would read as pitching in line
+                "lz": zone(r.get("pitch_line_m"), LZ) if zone(r.get("pitch_length_m"), NZ) else None,
+                "nz": zone(r.get("pitch_length_m"), NZ),
                 "bty": f"{bt[0]}|{bt[1]}" if isinstance(bt, tuple) else None,
                 "sp": round(sp) if sp else None, "ov": r.get("over_n"), "bp": r.get("bat_pos_n"),
                 "sf": r.get("stroke_family"), "ho": r.get("how_out"), "spl": _SPELL_CODE.get(r.get("spell_group"), "3"),
