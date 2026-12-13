@@ -440,3 +440,31 @@ almost all of it the noise of halving the sample.
    ball fact (Scouting's Their bowlers, the player packs, the web report Summary) names one threat ball
    for both angles with the mix ("both angles, 54% over the wicket, 46% round") unless the angles
    differ beyond chance, then one per angle (`profile.threat_balls`).
+
+Built and drafted the same day. A threat ball for both angles names the angle of ITS OWN balls, not
+the hand's: Jamieson's leg-side ball to right-handers is "mostly round the wicket (100% of these
+balls)" though he bowls 96% over to them.
+
+### Pitching line words, shorter cards and sequences (atq 12 and 13-12-2026)
+
+1. **"Pitching in line" and "pitching outside leg"** replace "on the stumps" (read as hitting them)
+   and "down the leg side" (read as past the pads) wherever a pitching line is named, and "on 6th
+   stump" drops its "the". The beehive keeps "Stumps", where the ball passes them. Built text in the
+   overviews and the about file is swapped in place at go-live (`swap_line_words.py`, a dry run passed
+   on all eight New Zealand files), not rebuilt.
+2. **Fewer words on each Threat card**: the ball, one line of numbers ending in the share of the
+   set's tracked balls pitched there ("20% of balls"), and "Release: standard width (68%)". The width
+   bands are defined once in the note.
+3. **Sequences, tested first.** Every Test pace bowler, batters 1-7: after a short ball the next ball
+   to the same batter in the over is short 13% of the time (1% usually) and back of a length 30%
+   (10%). 63 of 100 bowlers have a strong repeat (twice the usual share, 15 balls or more, chance
+   under 1 in 1,000), mostly back of a length or short. The ball of the over shows nothing for anyone.
+   Henry after a short ball: short 16% (3%), back of a length 27% (11%). Jamieson: back of a length
+   after back of a length 27% (13%). **Tom's call: a line on the card the sequence leads to**, only
+   where the bowler's own record passes the test ("After a short ball: 16% (3% usually)").
+4. **Five Tests have lengths about 4 m short** (found by the sequence test: "a yorker after a yorker"
+   at 70% for Naseem Shah, Hasan Mahmud and Asitha Fernando): 5460184, 5460185, 5460186, 5460189,
+   5460190, 07-2023 to 03-2024, 66-77% of pace balls under 3 m. **Tom's call: untracked
+   estate-wide.** cricket-core `config.OFFSET_LENGTH_MATCHES` (`4f44f9e`), matchupmodel's zone
+   queries (`f25747a`), and this project's two delivery loaders. No New Zealand player is in them.
+   referencebuilder reads lengths through its own pulls and is not yet changed.
