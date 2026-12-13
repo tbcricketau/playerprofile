@@ -225,6 +225,10 @@ def _warehouse_batter_rows(batter_id: str, fmt: str, level: str) -> list:
     """
     rows = run_query(q, conn, cur)
     conn.close()
+    # five Tests whose lengths read about 4 m short: their length is untracked (cricket-core
+    # config.OFFSET_LENGTH_MATCHES, 13-12-2026)
+    from cricket_core.charts import untrack_offset_lengths
+    untrack_offset_lengths(rows)
     # plus matches the warehouse has not loaded yet (cricviz_source; see data_loaders)
     import cricviz_source
     return cricviz_source.merge(rows, cricviz_source.batter_rows(batter_id, fmt, level))

@@ -427,6 +427,10 @@ def _warehouse_bowler_rows(bowler_id: str, dev_limit: int, fmt: str, level: str)
         for col in ("season", "gender_id", "match_name", "venue_country", "venue_city",
                     "competition"):
             r[col] = m.get(col, "None")
+    # five Tests whose lengths read about 4 m short: their length is untracked (cricket-core
+    # config.OFFSET_LENGTH_MATCHES, 13-12-2026)
+    from cricket_core.charts import untrack_offset_lengths
+    untrack_offset_lengths(result)
     # Matches the warehouse has not loaded yet, pulled from the CricViz Data API (cricviz_source).
     # Empty unless a pull has cached one, and each retires itself once the warehouse holds it.
     import cricviz_source

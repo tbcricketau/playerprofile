@@ -259,7 +259,7 @@ def _narrative(P: dict) -> dict:
     # Areas to exploit
     if P["run_zone"]:
         r = P["run_zone"]
-        expose.append(f"Concedes most runs pitching <b>{_ball_phrase(r['length'], r['line'])}</b> "
+        expose.append(f"Concedes most runs <b>{_ball_phrase(r['length'], r['line'])}</b> "
                       f"({_pct(r['share'] * 100)} of runs).")
     if P["is_pace"] and P["sb_n"]:
         expose.append(f"Short ball: {_pct(P['short_pct'])} of deliveries, "
@@ -536,8 +536,9 @@ def _chart_reads(P: dict) -> dict:
         tail = "drops short often" if sh >= 28 else ("mixes in the short ball" if sh >= 15 else "rarely drops short")
         I["pitch_count"] = f"Pitches it {_ball_phrase(st['length'], st['line'])} most often ({int(st['share'] * 100)}%), {tail} ({int(sh)}%)."
     if wz:
-        extra = f", but strikes most often pitching {_LINE_PHRASE.get(dl['line'], dl['line'].lower())}" if dl else ""
-        I["pitch_wkts"] = f"Wickets come mostly from balls pitched {_ball_phrase(wz['length'], wz['line'])}{extra}."
+        from profile import pitching
+        extra = f", but strikes most often {pitching(_LINE_PHRASE.get(dl['line'], dl['line'].lower()))}" if dl else ""
+        I["pitch_wkts"] = f"Wickets come mostly from {_ball_phrase(wz['length'], wz['line'])}{extra}."
     # tracked at the stumps only: an untracked ball carries line 0 and would read as "on the stumps"
     wk_at = [r for r in wk if (r.get("at_stumps_height_m") or 0) > 0]
     asz, pz = _modal_zone(wk_at, lz, "at_stumps_line_m"), _modal_zone(wk, lz, "pitch_line_m")
@@ -554,7 +555,7 @@ def _danger_read(P: dict) -> str:
     dl, dlen, wz, rz = P["danger_line"], P["danger_length"], P["wkt_zone"], P["run_zone"]
     out = []
     if dlen and dl:
-        out.append(f"Most threatening pitching {_ball_phrase(dlen['length'], dl['line'])} "
+        out.append(f"Most threatening {_ball_phrase(dlen['length'], dl['line'])} "
                    f"({dlen['wickets']} wkts, {dlen['adj_rate']:.1f}% strike).")
     if wz and rz:
         out.append(f"Most wickets come from {_ball_phrase(wz['length'], wz['line'])}, "

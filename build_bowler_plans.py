@@ -228,7 +228,10 @@ def build(slug, planner_out=None, only=None):
                                          + ([{"label": "Record", "text": FC.label(
                                              P["fc"], "to left-handers" if h == "LHB" else "to right-handers")}]
                                             if P.get("fc") else [])
-                                         + list(htp.get("facts") or [])[:6],
+                                         # six facts, a Wicket ball per angle counting as one
+                                         # (Tom, 12-12-2026: a threat ball per angle)
+                                         + list(htp.get("facts") or [])[:5 + max(1, sum(
+                                             1 for f in htp.get("facts") or [] if f.get("label") == "Wicket ball"))],
                                 **{k: _they(htp.get(k)) for k in ("respect", "attack", "watch")}},
                 "fc": P.get("fc"),
                 "fields": cats}
@@ -406,10 +409,16 @@ def main():
     ap.add_argument("--reseed", action="store_true",
                     help="white-ball only: rewrite the starting fields in place (the cards' file and, with "
                          "--planner-out, the planner's bowlers.json), no warehouse")
+    ap.add_argument("--before", metavar="YYYY-MM-DD",
+                    help="cut every record at this date (each match on or after it dropped), as the other "
+                         "builders of a series in play do. New Zealand Tests: 2026-12-09")
     a = ap.parse_args()
     if a.reseed:
         reseed(a.slug, a.planner_out)
         return
+    if a.before:                        # inside the loaders, before the first-class rule counts (fc_topup)
+        import fc_topup
+        fc_topup.cut_before(a.before)
     build(a.slug, a.planner_out, set(a.only) or None)
     if a.planner_out:                   # the wheels went through kaleido: leave without its exit hang
         from report import finish_rendering

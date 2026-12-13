@@ -886,6 +886,17 @@ def build(slug, out_root, only=None, clips_root=None):
             # the summary points, as the old packs read them: the about facts, and the over/round
             # split where the angle matters to this hand (build_player_site._over_round_point)
             facts = list(meta.get("facts") or [])
+            # the threat ball within each angle to this hand, from the pack figures, in place of the
+            # about file's line read across both hands and angles (Tom, 12-12-2026: "when creating
+            # threat balls, we make sure we split over/round")
+            wb = [f"Wicket ball: {f['text']}" for f in (x or {}).get("facts") or []
+                  if isinstance(f, dict) and f.get("label") == "Wicket ball"]
+            if wb or x:
+                facts = [f for f in facts if not str(f).startswith("Takes most of their wickets")]
+                # after the stock ball and the angle lines, where the about line sat
+                at = max((i + 1 for i, f in enumerate(facts)
+                          if str(f).startswith(("Stock ball", "By angle", "Round the wicket"))), default=len(facts))
+                facts[at:at] = wb
             # the usual overs per phase, straight after the speeds (Tom, 10-11-2026)
             over_split = (splits.get(str(bid)) or {}).get("text")
             if over_split:

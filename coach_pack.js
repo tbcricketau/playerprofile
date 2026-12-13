@@ -199,7 +199,7 @@
   }
 
   /* The scouting notes, one fact per line (Tom, 07-12-2026). The build writes the plan as one
-     sentence, "Lowest average: <b>full</b> 20.0 · <b>pitching on the stumps</b> 45.7 (overall 37.9) ·
+     sentence, "Lowest average: <b>full</b> 20.0 · <b>pitching in line</b> 45.7 (overall 37.9) ·
      …": each part is a line here, the overall average its own, and a pace card's ramps the last. */
   // Each line comes back with the report section it is read from: [line, section].
   function scoutLines(row, g) {

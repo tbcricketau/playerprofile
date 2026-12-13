@@ -27,7 +27,8 @@ from cricket_core.lookups import (
     SPIN_TYPES as _SPIN_TYPES,
     team_flag,
 )
-from cricket_core.charts import LENGTH_ZONES_PACE as _LZ_PACE, LENGTH_ZONES_SPIN as _LZ_SPIN
+from cricket_core.charts import (LENGTH_ZONES_PACE as _LZ_PACE, LENGTH_ZONES_SPIN as _LZ_SPIN,
+                                 is_tracked_length as _is_tracked_length)
 from cricket_core.video import clip_stem as _clip_stem
 # Shared zone vocabulary (length bands, line regions) lives with the bowling profile.
 from profile import build_line_zones as _build_line_zones, _LEN_BAND, _LINE_REGION, _zone_lbl
@@ -151,7 +152,10 @@ def process_batting_rows(rows: list) -> list:
         L, X = r["pitch_length_m"], r["pitch_line_m"]
         zlen = _LZ_PACE if r["vs_pace"] else _LZ_SPIN
         r["length_band"] = _LEN_BAND.get(_zone_lbl(L, zlen) or "") if L is not None else None
-        r["line_region"] = _LINE_REGION.get(_zone_lbl(X, _LINE_ZONES) or "") if X is not None else None
+        # an untracked ball carries a pitch line of 0, which reads as pitching in line: no length, no
+        # line (found 13-12-2026, first-class top-up balls are mostly untracked)
+        r["line_region"] = (_LINE_REGION.get(_zone_lbl(X, _LINE_ZONES) or "")
+                            if X is not None and _is_tracked_length(L) else None)
         # ball of innings (1-based) — legal balls he has faced in this innings so far
         _ik = (r.get("match_id"), r.get("match_innings"))
         r["ball_of_innings"] = _faced[_ik] + 1
@@ -248,7 +252,7 @@ _ORDER = {
     "swing_dir":  ["in", "straight", "out"],
     "speed_band": ["<125", "125–133", "133–140", "140+"],
     "length_band": ["Full", "Good length", "Back of a length", "Short"],
-    "line_region": ["wide outside off", "outside off", "in the channel", "on the stumps", "down the leg side"],
+    "line_region": ["wide outside off", "outside off", "in the channel", "pitching in line", "pitching outside leg"],
 }
 
 

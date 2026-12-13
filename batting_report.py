@@ -390,10 +390,13 @@ def _move_gerund(bucket, key, is_spin=False):
 
 
 def _pitch_line(bucket):
-    """The PITCHING line for a plan — disambiguated with 'pitching' and remapping the leg-side
-    bucket to 'around leg' (a ball pitching on leg), since 'down the leg side' reads as the ball
-    going past the pads (a would-be wide), not where it lands."""
-    return "around leg" if bucket == "down the leg side" else bucket
+    """The PITCHING line for a plan, with the word: 'pitching in the channel'. The two zones whose
+    names carry it already ('pitching in line', 'pitching outside leg', Tom 12-12-2026) are not
+    doubled, and the old names ('on the stumps' read as hitting them, 'down the leg side' as a ball
+    going past the pads) are read as the new ones."""
+    from profile import pitching
+    b = {"on the stumps": "pitching in line", "down the leg side": "pitching outside leg"}.get(bucket, bucket)
+    return pitching(b)
 
 
 def _join_moves(moves):
@@ -654,7 +657,7 @@ def plan_facts(P: dict, baseline: dict = None) -> list:
         overall = f" (overall {P['average']:.1f})" if P.get("average") else ""
         out.append({"label": "Lowest average",
                     "text": f"<b>{wl['bucket'].lower()}</b> {wl['avg']:.1f} · "
-                            f"<b>pitching {_pitch_line(ln['bucket'])}</b> {ln['avg']:.1f}{overall}"})
+                            f"<b>{_pitch_line(ln['bucket'])}</b> {ln['avg']:.1f}{overall}"})
     mv = _moves(P, baseline)
     if mv:
         out.append({"label": "Movement",

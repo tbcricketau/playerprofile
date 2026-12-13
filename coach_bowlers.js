@@ -79,11 +79,11 @@
      (Tom, atq 11-12-2026: the card stays, and links into the report for the detail). Only a web
      report has sections; an A4 report is linked whole from the card's button. */
   const WEB = /(^|\/)web\/bowling_\d+\.html$/;
-  const SEC = { sum: "Summary", thr: "Threat", bt: "Ball types", sc: "Scoring", pace: "Pace", ang: "Angle and release",
-    mv: "Movement" };
+  const SEC = { sum: "Summary", thr: "Threat", su: "The set-up", bt: "Ball types", sc: "Scoring", pace: "Pace",
+    ang: "Angle and release", mv: "Movement" };
   // the section holding the detail behind each fact (the Summary repeats every one of them): the
-  // wicket ball set-up is in the over construction, under Angle and release
-  const FACT_SEC = { "Record": "sum", "Wicket ball": "thr", "Set-up": "ang", "Most expensive": "bt", "Short ball": "bt",
+  // wicket ball set-up is The set-up under Threat since the new sections (call 4 of 11-12-2026)
+  const FACT_SEC = { "Record": "sum", "Wicket ball": "thr", "Set-up": "su", "Most expensive": "bt", "Short ball": "bt",
     "Runs": "sc", "New-ball swing": "sum" };
   const secHref = (b, s) => {
     const k = String(state.h).toLowerCase();
