@@ -87,7 +87,10 @@ def _type_of(r):
     audit_pack_hands applies to the clip, so what is built here is what the gate will hold it to. A
     ball with no type is in no reel: an untyped ball never counts as "any type"."""
     import build_opponent_about as BOA
+    from config import is_seam_up
     s, h = str(r.get("bowler_style_id")), str(r.get("bowler_hand_id"))
+    if is_seam_up(r) and s in ("4", "5"):              # a spinner's seam-up ball is not spin (Labuschagne)
+        return None
     return next((g for g in _EXACT if BOA._STYLE_ROW[g](s, h)), None)
 
 

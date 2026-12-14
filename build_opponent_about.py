@@ -31,7 +31,7 @@ from cricket_core.lookups import BOWLER_TYPE_OVERRIDE, BOWLER_TYPE_LABEL, bowler
 # "the death overs" start to drift apart.
 from cricket_core.formats import phase_bands, PHASE_LABEL
 from cricket_core.video import clip_stem
-from config import DATA_SCHEMA, AMBIDEXTROUS_BOWLERS, PER_BALL_TYPE_BOWLERS
+from config import DATA_SCHEMA, AMBIDEXTROUS_BOWLERS, PER_BALL_TYPE_BOWLERS, seam_up_sql, is_seam_up
 from report import build_profile
 from batter_profile import build_batter_profile
 from batting_report import card_summary, early_line
@@ -792,9 +792,16 @@ _STYLE_ROW = {
 }
 
 
+_SPIN_SCOPES = ("spin", "off_spin", "left_orthodox", "leg_spin", "left_unorthodox")
+
+
 def _style_ok(r, against):
     test = _STYLE_ROW.get(against)
-    return True if test is None else test(str(r.get("bowler_style_id")), str(r.get("bowler_hand_id")))
+    if test is None:
+        return True
+    if against in _SPIN_SCOPES and is_seam_up(r):    # a spinner's seam-up ball is not spin (Labuschagne)
+        return False
+    return test(str(r.get("bowler_style_id")), str(r.get("bowler_hand_id")))
 
 
 def batter_clips(conn, cur, bid, cap=40, against=None, fmt="Test", level="international",
@@ -819,6 +826,8 @@ def batter_clips(conn, cur, bid, cap=40, against=None, fmt="Test", level="intern
         # the hand audit reads the style code and would refuse it.
         ids = ", ".join(f"'{i}'" for i in rule.get(kind) or []) or "''"
         where += f" AND (D.bowler_id <> '{pb}' OR D.ball_movement_id IN ({ids}))"
+    if where and against in _SPIN_SCOPES:
+        where += f" AND NOT {seam_up_sql('D')}"      # a spinner's seam-up ball is not spin (Labuschagne)
     filt = f" AND {where}" if where else ""
     # A borrowed body of cricket is cut to the phase that matches the pack (Tom, 2026-09-17): a Test
     # pack reading ODI footage takes the middle overs, where the bowling is doing the same job. The

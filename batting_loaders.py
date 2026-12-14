@@ -17,7 +17,7 @@ copy here would drift the moment that list changes.
 import streamlit as st
 
 from cricket_core.warehouse import set_conn_cursor, run_query
-from config import DATA_SCHEMA, AMBIDEXTROUS_BOWLERS, PER_BALL_TYPE_BOWLERS
+from config import DATA_SCHEMA, AMBIDEXTROUS_BOWLERS, PER_BALL_TYPE_BOWLERS, seam_up_sql
 from data_loaders import _scope
 
 
@@ -47,8 +47,11 @@ def _per_ball_case() -> str:
     return "\n        ".join(out)
 
 
+# A spinner's seam-up ball coded as spin (config.SEAM_UP_SPINNERS, Labuschagne) reads 'Other' first:
+# in no pace or spin set, still in the all-bowling figures.
 _BOWLER_TYPE_CASE = f"""
     CASE
+        WHEN {seam_up_sql('D')} AND D.[bowler_style_id] IN ('4','5') THEN 'Other'
         {_per_ball_case()}
         WHEN D.[bowler_id] IN ({_AMBI_IDS}) AND D.[bowler_style_id] IN ('4','5') THEN 'Ambi Spin'
         WHEN D.[bowler_style_id] IN ('1','2') AND D.[bowler_hand_id]='1' THEN 'Right Fast'

@@ -8,5 +8,10 @@
     "_note": "Spinners who bowl off spin and leg spin with one arm. Each ball is typed by its coded variation (Deliveries.ball_movement_id, lookup 2812): leg = Legbreak 15, Googly 11, Flipper 20 and off = Offbreak 10, Doosra 18. Every other ball of theirs (carrom ball, arm ball, quicker ball, uncoded) drops out of the exact types and stays in the macro spin group.",
     "5180994": {"why": "Ayub, Saim. Bowls off spin and leg spin (Tom, 09-11-2026). Coded off spin on every match to 20-09-2026 and leg break on every match from 01-10-2026, so the registered style is not a guide.",
                 "leg": ["15", "11", "20"], "off": ["10", "18"]}
+  },
+  "seam_up": {
+    "_note": "Spinners who also bowl seam-up, with the seam-up balls coded as spin. A ball of theirs whose coded variation (Deliveries.ball_movement_id, lookup 2812) is in the list is not spin: it leaves every spin set, exact and macro, and stays in the all-bowling figures (Tom, atq 14-12-2026: take them out of spin, not into pace). By the coded variation, not by speed: speed also catches spin balls whose speed was misread.",
+    "2480058": {"why": "Labuschagne, Marnus. Leg spin and seam-up (Tom, 14-12-2026, seen in the New Zealand leg-spin pack). 'No movement' (1) is on 99 of his Test balls, all 109-139 km/h, and on none of his leg spin (top speed 98 km/h). Matches where the feed coded his seam-up as medium (style 3) are pace already.",
+                "movement": ["1"]}
   }
 }
