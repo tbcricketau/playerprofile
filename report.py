@@ -1685,6 +1685,14 @@ def _find_chromium() -> str:
     ]:
         if os.path.exists(p):
             return p
+    # Anything else (a Mac, Linux): the shared lookup knows those install paths.
+    try:
+        from cricket_core.pdf import find_chromium
+        found = find_chromium()
+        if found:
+            return found
+    except Exception:
+        pass
     raise RuntimeError("No Chromium/Edge/Chrome found for PDF export.")
 
 
