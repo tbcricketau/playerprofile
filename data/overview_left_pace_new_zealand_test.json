@@ -1,0 +1,1588 @@
+{
+ "opp": "new_zealand_test",
+ "group": "left_pace",
+ "label": "left-arm pace",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "380804",
+   "name": "Tom Latham",
+   "sub": "LHB · Opener",
+   "balls": 720,
+   "plan": "Lowest average v left-arm pace: <b>good length</b> 14.0 · <b>pitching outside off</b> 18.7 (overall 22.8) · <b>seaming in</b> 13.0 (straight 41.0) · <b>swinging away</b> 21.5 (straight 29.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 14.0 · <b>pitching outside off</b> 18.7 (overall 22.8)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming in</b> 13.0 (straight 41.0) · <b>swinging away</b> 21.5 (straight 29.7)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "Backward square leg, 3rd slip",
+    "spare": "Point"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_pace_380804_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 153.0,
+       "radius": 0.35,
+       "label": "Slip 2",
+       "tag": "stock"
+      },
+      {
+       "angle": 144.0,
+       "radius": 0.4,
+       "label": "Slip 3",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 7,
+     "spare_name": "Mid-on"
+    },
+    {
+     "label": "Once set",
+     "file": "left_pace_380804_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 144.0,
+       "radius": 0.4,
+       "label": "Slip 3",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 2,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_380804_2.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 720,
+    "n_out": 16,
+    "bpd": 45.0,
+    "false_pct": 10.537190082644628,
+    "area": "leg (47% of runs)",
+    "short": "5% false (71 balls) — vs all pace",
+    "top_out": "LBW (31%)"
+   },
+   "note": "49 of the 720 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "2830015",
+   "name": "Henry Nicholls",
+   "sub": "LHB · Middle order",
+   "balls": 439,
+   "plan": "Lowest average v left-arm pace: <b>back of a length</b> 18.7 · <b>pitching outside off</b> 29.5 (overall 51.4) · <b>seaming in</b> 29.0 (straight 94.0) · <b>swinging in</b> 24.3 (straight 89.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>back of a length</b> 18.7 · <b>pitching outside off</b> 29.5 (overall 51.4)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming in</b> 29.0 (straight 94.0) · <b>swinging in</b> 24.3 (straight 89.0)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "Deep point",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_pace_2830015_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 153.0,
+       "radius": 0.35,
+       "label": "Slip 2",
+       "tag": "stock"
+      },
+      {
+       "angle": 144.0,
+       "radius": 0.4,
+       "label": "Slip 3",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.9,
+       "label": "Deep point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "left_pace_2830015_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.9,
+       "label": "Deep point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_2830015_2.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 439,
+    "n_out": 5,
+    "bpd": 87.8,
+    "false_pct": 15.32258064516129,
+    "area": "leg (51% of runs)",
+    "short": "7% false (66 balls) — vs all pace",
+    "top_out": "Caught in the field (40%)"
+   },
+   "note": "65 of the 439 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "4850002",
+   "name": "Devon Conway",
+   "sub": "LHB · Opener",
+   "balls": 357,
+   "plan": "Lowest average v left-arm pace: <b>good length</b> 30.0 · <b>pitching outside off</b> 72.0 (overall 42.5).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 30.0 · <b>pitching outside off</b> 72.0 (overall 42.5)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_pace_4850002_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 153.0,
+       "radius": 0.35,
+       "label": "Slip 2",
+       "tag": "stock"
+      },
+      {
+       "angle": 144.0,
+       "radius": 0.4,
+       "label": "Slip 3",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 7,
+     "spare_name": "Mid-on"
+    },
+    {
+     "label": "Once set",
+     "file": "left_pace_4850002_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_4850002_2.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 357,
+    "n_out": 4,
+    "bpd": 89.25,
+    "false_pct": 11.204481792717086,
+    "area": "leg (49% of runs)",
+    "short": null,
+    "top_out": "Caught behind (25%)"
+   }
+  },
+  {
+   "bid": "3060041",
+   "name": "Tom Blundell",
+   "sub": "RHB · Middle order",
+   "balls": 335,
+   "plan": "Lowest average v left-arm pace: <b>full</b> 29.0 · <b>pitching on the stumps</b> 14.5 (overall 55.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 29.0 · <b>pitching on the stumps</b> 14.5 (overall 55.0)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "",
+    "spare": "Midwicket"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_pace_3060041_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 153.0,
+       "radius": 0.35,
+       "label": "Slip 2",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 150.0,
+       "radius": 0.5,
+       "label": "Third man",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Mid-on"
+    },
+    {
+     "label": "Once set",
+     "file": "left_pace_3060041_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Midwicket"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_3060041_2.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 335,
+    "n_out": 4,
+    "bpd": 83.75,
+    "false_pct": 14.117647058823529,
+    "area": "leg (61% of runs)",
+    "short": "30% false (41 balls) — vs all pace",
+    "top_out": "Caught in the field (50%)"
+   },
+   "note": "40 of the 335 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "3760056",
+   "name": "Daryl Mitchell",
+   "sub": "RHB · Middle order",
+   "balls": 183,
+   "plan": "Lowest average v left-arm pace: <b>good length</b> 25.0 · <b>pitching wide outside off</b> 16.0 (overall 77.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 25.0 · <b>pitching wide outside off</b> 16.0 (overall 77.0)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "Long-on",
+    "spare": "Backward point"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "left_pace_3760056_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 2,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_3760056_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 183,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 10.465116279069768,
+    "area": "leg (58% of runs)",
+    "short": "13% false (83 balls) — vs all pace",
+    "top_out": "Caught behind (100%)"
+   },
+   "note": "12 of the 183 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "2700191",
+   "name": "Rachin Ravindra",
+   "sub": "LHB · Top order",
+   "balls": 158,
+   "plan": "Lowest average v left-arm pace: <b>full</b> 42.0 · <b>pitching outside off</b> 33.0 (overall 108.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 42.0 · <b>pitching outside off</b> 33.0 (overall 108.0)"
+    }
+   ],
+   "field": {
+    "set": "off-side / square stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "left_pace_2700191_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 153.0,
+       "radius": 0.35,
+       "label": "Slip 2",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_2700191_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 158,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 19.387755102040817,
+    "area": "off (49% of runs)",
+    "short": null,
+    "top_out": "Caught behind (100%)"
+   },
+   "note": "92 of the 158 balls here are first-class cricket (Plunket Shield), from Cricket-21. Thin sample: this plan rests on a length or line group of 38 balls, where a plan usually needs 40 or more."
+  },
+  {
+   "bid": "3760057",
+   "name": "Blair Tickner",
+   "sub": "RHB · Lower order",
+   "balls": 14,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 14,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": null,
+    "area": null,
+    "short": null,
+    "top_out": null
+   },
+   "note": "14 of the 14 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "5460096",
+   "name": "Zakary Foulkes",
+   "sub": "RHB · Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "1440317",
+   "name": "Jacob Duffy",
+   "sub": "RHB · Top order",
+   "balls": 3,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 3,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 100.0,
+    "area": "off (100% of runs)",
+    "short": null,
+    "top_out": "Caught (100%)"
+   },
+   "note": "3 of the 3 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "3760059",
+   "name": "Will Young",
+   "sub": "RHB · Opener",
+   "balls": 121,
+   "plan": "Lowest average v left-arm pace: <b>good length</b> 10.0 · <b>pitching wide outside off</b> 10.0 (overall 9.8).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 10.0 · <b>pitching wide outside off</b> 10.0 (overall 9.8)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 121,
+    "n_out": 4,
+    "bpd": 30.25,
+    "false_pct": 12.903225806451612,
+    "area": "off (50% of runs)",
+    "short": null,
+    "top_out": "Caught behind (75%)"
+   }
+  },
+  {
+   "bid": "4090006",
+   "name": "Glenn Phillips",
+   "sub": "RHB · Middle order",
+   "balls": 92,
+   "plan": "ODI record, not Test (158 balls, 6 dismissals). Lowest average: <b>good length</b> 18.7 · <b>pitching around leg</b> 31.0 (overall 38.5).",
+   "facts": [
+    {
+     "label": "ODI record, not Test",
+     "text": "158 balls, 6 dismissals"
+    },
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 18.7 · <b>pitching around leg</b> 31.0 (overall 38.5)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 92,
+    "n_out": 4,
+    "bpd": 23.0,
+    "false_pct": 11.764705882352942,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": "Caught (50%)"
+   },
+   "note": "45 of the 92 balls here are first-class cricket (Plunket Shield), from Cricket-21. No Test plan: 49 of these 92 balls have a measured length, too few to split by length. The plan is from the ODI record."
+  },
+  {
+   "bid": "2700193",
+   "name": "Ben Sears",
+   "sub": "RHB · Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "4353552",
+   "name": "Michael Rae",
+   "sub": "RHB · Lower order",
+   "balls": 16,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 16,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 0.0,
+    "area": "off (40% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "16 of the 16 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "1940290",
+   "name": "Mitchell Santner",
+   "sub": "LHB · Lower order",
+   "balls": 169,
+   "plan": "Lowest average v left-arm pace: <b>good length</b> 16.0 · <b>pitching outside off</b> 6.0 (overall 35.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 16.0 · <b>pitching outside off</b> 6.0 (overall 35.0)"
+    }
+   ],
+   "field": {
+    "set": "leg-side stock field",
+    "move": "Long-on",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "left_pace_1940290_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Bouncer plan",
+     "file": "left_pace_1940290_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": 143.0,
+       "radius": 0.34,
+       "label": "Gully",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "change"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.9,
+       "label": "Deep fine leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 169,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 17.757009345794394,
+    "area": "leg (65% of runs)",
+    "short": null,
+    "top_out": "Bowled (33%)"
+   },
+   "note": "80 of the 169 balls here are first-class cricket (Plunket Shield), from Cricket-21. Thin sample: this plan rests on a length or line group of 32 balls, where a plan usually needs 40 or more."
+  },
+  {
+   "bid": "6020006",
+   "name": "William O'Rourke",
+   "sub": "RHB · Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "2960001",
+   "name": "Matt Henry",
+   "sub": "RHB · Lower order",
+   "balls": 57,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 57,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 28.571428571428573,
+    "area": "off (86% of runs)",
+    "short": null,
+    "top_out": "Bowled (50%)"
+   },
+   "note": "5 of the 57 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "2540021",
+   "name": "Kyle Jamieson",
+   "sub": "RHB · Lower order",
+   "balls": 54,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 54,
+    "n_out": 4,
+    "bpd": 13.5,
+    "false_pct": 10.416666666666666,
+    "area": "off (84% of runs)",
+    "short": null,
+    "top_out": "Caught behind (50%)"
+   },
+   "note": "18 of the 54 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  },
+  {
+   "bid": "380800",
+   "name": "Michael Bracewell",
+   "sub": "LHB · Middle order",
+   "balls": 15,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 15,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 0.0,
+    "area": null,
+    "short": null,
+    "top_out": null
+   }
+  },
+  {
+   "bid": "4390006",
+   "name": "Matthew Fisher",
+   "sub": "RHB",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "2700194",
+   "name": "Nathan Smith",
+   "sub": "RHB · Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "2793870",
+   "name": "Ajaz Patel",
+   "sub": "LHB · Lower order",
+   "balls": 32,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 32,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 19.23076923076923,
+    "area": "off (48% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "10 of the 32 balls here are first-class cricket (Plunket Shield), from Cricket-21."
+  }
+ ]
+}

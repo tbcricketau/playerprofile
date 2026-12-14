@@ -35,7 +35,9 @@
       "WebFetch(domain:www.learn-cricket.com)",
       "WebFetch(domain:r.jina.ai)",
       "Skill(artifact-design)",
-      "Skill(artifact-design:*)"
+      "Skill(artifact-design:*)",
+      "Skill(loop)",
+      "Skill(loop:*)"
     ],
     "deny": [
       "Read(.env)",
