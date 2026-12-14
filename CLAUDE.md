@@ -905,6 +905,21 @@ code, so a ball pulled in by its variation would be refused). Not applied on the
 coded leg spin, so the England ODI leg-spin counts are their 28-10 figures. Sam Curran keeps a
 leg-spin tab on 57 balls as a one-off (`report_web.TAB_EXCEPTIONS`).
 
+**`seam_up` takes a spinner's seam-up balls out of spin** (Tom, atq 14-12-2026, after Labuschagne
+bowling 122-131 km/h turned up in the New Zealand leg-spin pack). The feed codes some of his seam-up
+overs as leg spin. A ball of a listed bowler whose coded variation is in the list (`movement`,
+Labuschagne: 'No movement', on 99 of his Test balls, all 109-139 km/h, and none of his leg spin)
+reads `Other` in `batting_loaders._BOWLER_TYPE_CASE`: in no pace or spin set, still in the
+all-bowling figures. `build_opponent_about.batter_clips` and `_style_ok` and
+`build_boundary_reels._type_of` skip it for every spin scope (`config.seam_up_sql`, `is_seam_up`).
+Not moved into pace (Tom's call), so it only removes and the gates need no change. **By the coded
+variation, not by speed**: speed also catches leg-spin balls with a misread speed (nine at the SCG in
+2019 at 104-120 km/h, two coded Legbreak at 100 and 121). Root (34 balls at 100 km/h or more since
+2015) and Warner (37) show the same pattern and wait for a footage check before they are listed.
+Lyon and Jadeja have fast readings too, but those are tracking errors on spin balls, so a speed rule
+for everyone would be wrong. New Zealand: 8 balls to Mitchell and Ravindra (Wellington, 08-03-2024),
+rebuilt for those two on 14-12 (`~/tmp/box_nz_labu.sh`), their reels patched in place.
+
 ## Mid-series, a h2h refresh silently re-points every reel at the match just played
 
 `build_h2h.py` takes the newest `MAX_BALLS` (20) of the best available format per pairing. The
@@ -1523,6 +1538,22 @@ snapshots `~/tmp/before_kuhn`): the store exported whole aside and **his rows al
 store in use, 10 `we_bat` (no Test batting profile, so the cohort read, left-handed from the
 warehouse) and 16 `they_bat` from his own Test record. Head-to-head the same: his 1 batting pairing
 (16 clips) and 2 bowling pairings (31 clips). Every other row as it was. 30 hub pages each.
+
+### Ajaz Patel into their squad (14-12-2026)
+
+Tom: added to New Zealand's squad, run on the box with the laptop closed (`~/tmp/box_nz_ajaz.sh`,
+snapshots `~/tmp/before_ajaz`). Off `not_named` and into `tiers` and the bowlers group as squad
+(coaches move him on Squad order), the pin in matchupmodel (untracked there, so copied to the box).
+His rows alone were added to every file, and a comparison that strips his entries proved everyone
+else unchanged: store (16 `they_bat`, 22 `we_bat`), head-to-head (+2, +1), the about file (built by
+`--only-batters`/`--only-bowlers`, then his summaries alone from a `--facts-only --before` run), all
+seven overviews, bowler plans and the planner's bowler side, `build_planner_batters --fill` (a card in
+all five packs), pack figures, shot types, boundary reels, card balls. Then the pages, every gate
+clean, upload. His headshot is Tom's photo (`cricket-core/headshots/2793870.png`). The box's old
+`photos/2793870.png`, which `photos.py` reads first, was moved to `~/tmp/before_ajaz/headshots`. It
+is still in git, so a build on another machine shows the old one until it is replaced there.
+1,546 new clips without a viewing copy went to the temporary machine (Tom atq), 1,543 made, the
+machine deleted by the box when done.
 
 ### New Zealand, the full rebuild of the figures (07-12-2026)
 
