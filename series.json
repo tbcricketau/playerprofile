@@ -497,7 +497,7 @@
    "opposition": "New Zealand",
    "format": "Test",
    "level": "international",
-   "_note": "Named squad, re-pinned 01-12-2026 (Tom): Latham (c), Blundell (wk), Conway, Duffy, Fisher, Foxcroft, Henry, Jamieson, Mitchell, Nicholls, O'Rourke, Phillips, Rae, Ravindra, Smith, Young. Six of the provisional list were never named and came off (`not_named`), nothing saved against them in the fieldplans store. Bring one back by moving the id into `tiers` (and the bowlers group, the pin and the store). The likely XI is still the eleven who played India on 19-11-2026, our reading and not a named side. `first_class_topup`: a section of a player's record with under 300 Test balls also reads their first-class cricket (fc_topup.py, Tom 01-12-2026). `tiers` covers the whole squad, batters included, and the group tiers must stay in step with it.",
+   "_note": "Named squad, re-pinned 01-12-2026 (Tom): Latham (c), Blundell (wk), Conway, Duffy, Fisher, Foxcroft, Henry, Jamieson, Mitchell, Nicholls, O'Rourke, Phillips, Rae, Ravindra, Smith, Young. Six of the provisional list were never named and came off (`not_named`), nothing saved against them in the fieldplans store. Bring one back by moving the id into `tiers` (and the bowlers group, the pin and the store). The likely XI is still the eleven who played India on 19-11-2026, our reading and not a named side. `first_class_topup`: a section of a player's record with under 300 Test balls also reads their first-class cricket (fc_topup.py, Tom 01-12-2026). `tiers` covers the whole squad, batters included, and the group tiers must stay in step with it. Ajaz Patel (2793870) added to the squad 14-12-2026 (Tom), in the squad tier until a coach moves him on the Squad order tab. His headshot is from Tom.",
    "tiers": {
     "380804": "xi",
     "4850002": "xi",
@@ -514,7 +514,8 @@
     "6020006": "squad",
     "4353552": "squad",
     "4390006": "squad",
-    "4353579": "squad"
+    "4353579": "squad",
+    "2793870": "squad"
    },
    "groups": [
     {
@@ -576,6 +577,11 @@
        "id": "4353579",
        "tier": "squad",
        "name": "Dean Foxcroft"
+      },
+      {
+       "id": "2793870",
+       "tier": "squad",
+       "name": "Ajaz Patel"
       }
      ]
     }
@@ -583,7 +589,6 @@
    "first_class_topup": true,
    "not_named": {
     "1940290": "Mitchell Santner",
-    "2793870": "Ajaz Patel",
     "380800": "Michael Bracewell",
     "5460096": "Zakary Foulkes",
     "3760057": "Blair Tickner",
