@@ -1,0 +1,277 @@
+{
+ "opp": "england_odi",
+ "group": "pace",
+ "label": "pace",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3630194",
+   "name": "Jordan Cox",
+   "sub": "RHB · Top order",
+   "balls": 111,
+   "plan": "Lowest average v pace: <b>good length</b> 11.5 · <b>pitching outside off</b> 19.5 (overall 19.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 11.5 · <b>pitching outside off</b> 19.5 (overall 19.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 111,
+    "n_out": 6,
+    "bpd": 18.5,
+    "false_pct": 22.321428571428573,
+    "area": "leg (47% of runs)",
+    "short": null,
+    "top_out": "Caught behind (50%)"
+   }
+  },
+  {
+   "bid": "2070076",
+   "name": "Joe Root",
+   "sub": "RHB · Top order",
+   "balls": 3374,
+   "plan": "Lowest average v pace: <b>full</b> 24.8 · <b>pitching around leg</b> 24.6 (overall 40.2) · <b>seaming in</b> 24.4 (straight 56.0) · <b>swinging in</b> 31.2 (straight 81.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 24.8 · <b>pitching around leg</b> 24.6 (overall 40.2)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming in</b> 24.4 (straight 56.0) · <b>swinging in</b> 31.2 (straight 81.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 3374,
+    "n_out": 71,
+    "bpd": 47.521126760563384,
+    "false_pct": 15.95959595959596,
+    "area": "leg (51% of runs)",
+    "short": "12% false (105 balls)",
+    "top_out": "Caught in the field (24%)"
+   }
+  },
+  {
+   "bid": "4380030",
+   "name": "Harry Brook",
+   "sub": "RHB · Top order",
+   "balls": 943,
+   "plan": "Lowest average v pace: <b>full</b> 39.0 · <b>pitching in the channel</b> 38.0 (overall 45.0) · <b>seaming away</b> 24.8 (straight 80.9) · <b>swinging away</b> 16.9 (straight 54.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 39.0 · <b>pitching in the channel</b> 38.0 (overall 45.0)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming away</b> 24.8 (straight 80.9) · <b>swinging away</b> 16.9 (straight 54.0)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 943,
+    "n_out": 24,
+    "bpd": 39.291666666666664,
+    "false_pct": 18.794688457609805,
+    "area": "leg (45% of runs)",
+    "short": "21% false (42 balls)",
+    "top_out": "Caught in the field (50%)"
+   }
+  },
+  {
+   "bid": "2540202",
+   "name": "Ben Duckett",
+   "sub": "LHB · Opener",
+   "balls": 1202,
+   "plan": "Lowest average v pace: <b>full</b> 41.1 · <b>pitching on the stumps</b> 47.7 (overall 58.2) · <b>seaming away</b> 28.4 (straight 75.2) · <b>swinging in</b> 37.4 (straight 64.1).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 41.1 · <b>pitching on the stumps</b> 47.7 (overall 58.2)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming away</b> 28.4 (straight 75.2) · <b>swinging in</b> 37.4 (straight 64.1)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 1202,
+    "n_out": 21,
+    "bpd": 57.23809523809524,
+    "false_pct": 24.175824175824175,
+    "area": "leg (57% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (62%)"
+   }
+  },
+  {
+   "bid": "3630055",
+   "name": "Will Jacks",
+   "sub": "RHB · Middle order",
+   "balls": 648,
+   "plan": "Lowest average v pace: <b>back of a length</b> 23.0 · <b>pitching in the channel</b> 20.0 (overall 35.3) · <b>seaming away</b> 23.6 (straight 41.1).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>back of a length</b> 23.0 · <b>pitching in the channel</b> 20.0 (overall 35.3)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming away</b> 23.6 (straight 41.1)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 648,
+    "n_out": 20,
+    "bpd": 32.4,
+    "false_pct": 18.22222222222222,
+    "area": "leg (43% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (45%)"
+   }
+  },
+  {
+   "bid": "4352441",
+   "name": "Sam Curran",
+   "sub": "LHB · Lower order",
+   "balls": 466,
+   "plan": "Lowest average v pace: <b>good length</b> 17.6 · <b>pitching outside off</b> 13.3 (overall 23.7) · <b>seaming away</b> 13.5 (straight 31.7) · <b>swinging in</b> 12.0 (straight 31.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 17.6 · <b>pitching outside off</b> 13.3 (overall 23.7)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming away</b> 13.5 (straight 31.7) · <b>swinging in</b> 12.0 (straight 31.0)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 466,
+    "n_out": 19,
+    "bpd": 24.526315789473685,
+    "false_pct": 17.647058823529413,
+    "area": "leg (43% of runs)",
+    "short": null,
+    "top_out": "Caught behind (32%)"
+   }
+  },
+  {
+   "bid": "4352931",
+   "name": "Jacob Bethell",
+   "sub": "LHB · Top order",
+   "balls": 418,
+   "plan": "Lowest average v pace: <b>back of a length</b> 23.8 · <b>pitching outside off</b> 26.2 (overall 38.8) · <b>swinging away</b> 18.0 (straight 74.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>back of a length</b> 23.8 · <b>pitching outside off</b> 26.2 (overall 38.8)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>swinging away</b> 18.0 (straight 74.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 418,
+    "n_out": 10,
+    "bpd": 41.8,
+    "false_pct": 28.767123287671232,
+    "area": "leg (44% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (50%)"
+   }
+  },
+  {
+   "bid": "1440340",
+   "name": "Jamie Overton",
+   "sub": "RHB · Lower order",
+   "balls": 194,
+   "plan": "Lowest average v pace: <b>good length</b> 36.0 · <b>pitching outside off</b> 21.7 (overall 30.2).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 36.0 · <b>pitching outside off</b> 21.7 (overall 30.2)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 194,
+    "n_out": 8,
+    "bpd": 24.25,
+    "false_pct": 34.15841584158416,
+    "area": "leg (55% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   }
+  },
+  {
+   "bid": "3630067",
+   "name": "Tom Banton",
+   "sub": "RHB · Opener",
+   "balls": 349,
+   "plan": "Lowest average v pace: <b>good length</b> 46.0 · <b>pitching wide outside off</b> 33.7 (overall 60.8) · <b>seaming away</b> 33.0 (straight 113.5) · <b>swinging away</b> 32.0 (straight 56.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 46.0 · <b>pitching wide outside off</b> 33.7 (overall 60.8)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming away</b> 33.0 (straight 113.5) · <b>swinging away</b> 32.0 (straight 56.7)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 349,
+    "n_out": 6,
+    "bpd": 58.166666666666664,
+    "false_pct": 21.16991643454039,
+    "area": "off (44% of runs)",
+    "short": null,
+    "top_out": "Caught behind (33%)"
+   }
+  },
+  {
+   "bid": "4352936",
+   "name": "James Coles",
+   "sub": "RHB · Middle order",
+   "balls": 268,
+   "plan": "Lowest average v pace: <b>full</b> 33.5 · <b>pitching on the stumps</b> 15.7 (overall 29.9).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 33.5 · <b>pitching on the stumps</b> 15.7 (overall 29.9)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 268,
+    "n_out": 8,
+    "bpd": 33.5,
+    "false_pct": 13.131313131313131,
+    "area": "leg (57% of runs)",
+    "short": null,
+    "top_out": "Caught (50%)"
+   },
+   "note": "No ODI record. These figures are 525 balls of domestic and England Lions one-day cricket, 2021 to 2026."
+  }
+ ]
+}

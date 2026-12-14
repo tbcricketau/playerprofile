@@ -1,0 +1,288 @@
+{
+ "opp": "england_t20i",
+ "group": "right_pace",
+ "label": "right-arm pace",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3630194",
+   "name": "Jordan Cox",
+   "sub": "RHB · Top order",
+   "balls": 43,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 43,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 34.883720930232556,
+    "area": "leg (60% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "3760070",
+   "name": "Liam Dawson",
+   "sub": "RHB · Lower order",
+   "balls": 43,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 43,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 28.88888888888889,
+    "area": "leg (45% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   }
+  },
+  {
+   "bid": "2750034",
+   "name": "Aneurin Donald",
+   "sub": "RHB · Opener",
+   "balls": 9,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 9,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 55.55555555555556,
+    "area": "leg (78% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   }
+  },
+  {
+   "bid": "1440340",
+   "name": "Jamie Overton",
+   "sub": "RHB · Lower order",
+   "balls": 36,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 36,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 42.10526315789474,
+    "area": "straight (38% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "6380729",
+   "name": "Thomas Rew",
+   "sub": "RHB",
+   "balls": 107,
+   "plan": "Lowest average v right-arm pace: <b>good length</b> 17.2 · <b>pitching outside off</b> 17.2 (overall 20.4).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 17.2 · <b>pitching outside off</b> 17.2 (overall 20.4)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 107,
+    "n_out": 9,
+    "bpd": 11.88888888888889,
+    "false_pct": 15.789473684210526,
+    "area": "leg (59% of runs)",
+    "short": null,
+    "top_out": "Caught (56%)"
+   }
+  },
+  {
+   "bid": "5460035",
+   "name": "Phil Salt",
+   "sub": "RHB · Opener",
+   "balls": 528,
+   "plan": "Lowest average v right-arm pace: <b>back of a length</b> 26.5 · <b>pitching outside off</b> 24.0 (overall 32.3) · <b>swinging away</b> 20.1 (straight 45.9).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>back of a length</b> 26.5 · <b>pitching outside off</b> 24.0 (overall 32.3)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>swinging away</b> 20.1 (straight 45.9)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 528,
+    "n_out": 30,
+    "bpd": 17.6,
+    "false_pct": 23.090586145648313,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (63%)"
+   }
+  },
+  {
+   "bid": "4380030",
+   "name": "Harry Brook",
+   "sub": "RHB · Middle order",
+   "balls": 457,
+   "plan": "Lowest average v right-arm pace: <b>good length</b> 28.5 · <b>pitching on the stumps</b> 39.0 (overall 51.8) · <b>seaming in</b> 21.3 (straight 152.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 28.5 · <b>pitching on the stumps</b> 39.0 (overall 51.8)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming in</b> 21.3 (straight 152.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 457,
+    "n_out": 16,
+    "bpd": 28.5625,
+    "false_pct": 26.069246435845216,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (69%)"
+   }
+  },
+  {
+   "bid": "4352936",
+   "name": "James Coles",
+   "sub": "RHB",
+   "balls": 421,
+   "plan": "Lowest average v right-arm pace: <b>full</b> 25.8 · <b>pitching wide outside off</b> 35.6 (overall 41.9).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 25.8 · <b>pitching wide outside off</b> 35.6 (overall 41.9)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 421,
+    "n_out": 15,
+    "bpd": 28.066666666666666,
+    "false_pct": 15.691489361702128,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught (47%)"
+   }
+  },
+  {
+   "bid": "3630067",
+   "name": "Tom Banton",
+   "sub": "RHB · Top order",
+   "balls": 174,
+   "plan": "Lowest average v right-arm pace: <b>good length</b> 16.0 · <b>pitching outside off</b> 11.3 (overall 21.5).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 16.0 · <b>pitching outside off</b> 11.3 (overall 21.5)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 174,
+    "n_out": 13,
+    "bpd": 13.384615384615385,
+    "false_pct": 21.428571428571427,
+    "area": "leg (52% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (54%)"
+   }
+  },
+  {
+   "bid": "4352931",
+   "name": "Jacob Bethell",
+   "sub": "LHB · Top order",
+   "balls": 239,
+   "plan": "Lowest average v right-arm pace: <b>back of a length</b> 13.8 · <b>pitching on the stumps</b> 17.6 (overall 24.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>back of a length</b> 13.8 · <b>pitching on the stumps</b> 17.6 (overall 24.7)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 239,
+    "n_out": 13,
+    "bpd": 18.384615384615383,
+    "false_pct": 42.74193548387097,
+    "area": "off (45% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (62%)"
+   }
+  },
+  {
+   "bid": "4352441",
+   "name": "Sam Curran",
+   "sub": "LHB · Middle order",
+   "balls": 281,
+   "plan": "Lowest average v right-arm pace: <b>good length</b> 19.0 · <b>pitching around leg</b> 15.6 (overall 19.9).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 19.0 · <b>pitching around leg</b> 15.6 (overall 19.9)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 281,
+    "n_out": 20,
+    "bpd": 14.05,
+    "false_pct": 26.71232876712329,
+    "area": "leg (40% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (75%)"
+   }
+  },
+  {
+   "bid": "3630055",
+   "name": "Will Jacks",
+   "sub": "RHB · Middle order",
+   "balls": 215,
+   "plan": "Lowest average v right-arm pace: <b>full</b> 21.9 · <b>pitching wide outside off</b> 25.0 (overall 21.4) · <b>seaming in</b> 17.7 (straight 24.0) · <b>swinging in</b> 16.3 (straight 23.5).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 21.9 · <b>pitching wide outside off</b> 25.0 (overall 21.4)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>seaming in</b> 17.7 (straight 24.0) · <b>swinging in</b> 16.3 (straight 23.5)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 215,
+    "n_out": 17,
+    "bpd": 12.647058823529411,
+    "false_pct": 28.326180257510728,
+    "area": "off (41% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (76%)"
+   }
+  }
+ ]
+}

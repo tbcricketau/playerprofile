@@ -1,0 +1,238 @@
+{
+ "opp": "england_t20i",
+ "group": "leg_spin",
+ "label": "leg spin",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3630194",
+   "name": "Jordan Cox",
+   "sub": "RHB · Top order",
+   "balls": 10,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 10,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 20.0,
+    "area": "leg (73% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   }
+  },
+  {
+   "bid": "3760070",
+   "name": "Liam Dawson",
+   "sub": "RHB · Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "2750034",
+   "name": "Aneurin Donald",
+   "sub": "RHB · Opener",
+   "balls": 2,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 2,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 50.0,
+    "area": "straight (100% of runs)",
+    "short": null,
+    "top_out": null
+   }
+  },
+  {
+   "bid": "1440340",
+   "name": "Jamie Overton",
+   "sub": "RHB · Lower order",
+   "balls": 14,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 14,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 21.428571428571427,
+    "area": "straight (62% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   }
+  },
+  {
+   "bid": "6380729",
+   "name": "Thomas Rew",
+   "sub": "RHB",
+   "balls": 16,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 16,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 18.75,
+    "area": "off (36% of runs)",
+    "short": null,
+    "top_out": "LBW (100%)"
+   }
+  },
+  {
+   "bid": "5460035",
+   "name": "Phil Salt",
+   "sub": "RHB · Opener",
+   "balls": 70,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 70,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 18.309859154929576,
+    "area": "leg (49% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   }
+  },
+  {
+   "bid": "4380030",
+   "name": "Harry Brook",
+   "sub": "RHB · Middle order",
+   "balls": 195,
+   "plan": "Lowest average v leg spin: <b>good length</b> 13.9 · <b>pitching on the stumps</b> 16.8 (overall 19.9).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 13.9 · <b>pitching on the stumps</b> 16.8 (overall 19.9)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 195,
+    "n_out": 15,
+    "bpd": 13.0,
+    "false_pct": 19.387755102040817,
+    "area": "leg (47% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "4352936",
+   "name": "James Coles",
+   "sub": "RHB",
+   "balls": 140,
+   "plan": "Lowest average v leg spin: <b>full</b> 45.2 · <b>pitching wide outside off</b> 46.0 (overall 46.6).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 45.2 · <b>pitching wide outside off</b> 46.0 (overall 46.6)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 140,
+    "n_out": 5,
+    "bpd": 28.0,
+    "false_pct": 11.627906976744185,
+    "area": "leg (54% of runs)",
+    "short": null,
+    "top_out": "Caught (60%)"
+   }
+  },
+  {
+   "bid": "3630067",
+   "name": "Tom Banton",
+   "sub": "RHB · Top order",
+   "balls": 112,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 112,
+    "n_out": 4,
+    "bpd": 28.0,
+    "false_pct": 22.413793103448278,
+    "area": "off (52% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (50%)"
+   }
+  },
+  {
+   "bid": "4352931",
+   "name": "Jacob Bethell",
+   "sub": "LHB · Top order",
+   "balls": 80,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 80,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 15.294117647058824,
+    "area": "leg (42% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   }
+  },
+  {
+   "bid": "4352441",
+   "name": "Sam Curran",
+   "sub": "LHB · Middle order",
+   "balls": 62,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 62,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 16.129032258064516,
+    "area": "leg (50% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   }
+  },
+  {
+   "bid": "3630055",
+   "name": "Will Jacks",
+   "sub": "RHB · Middle order",
+   "balls": 45,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 45,
+    "n_out": 4,
+    "bpd": 11.25,
+    "false_pct": 13.043478260869565,
+    "area": "off (43% of runs)",
+    "short": null,
+    "top_out": "Caught (25%)"
+   }
+  }
+ ]
+}

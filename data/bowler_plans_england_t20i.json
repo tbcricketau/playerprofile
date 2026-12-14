@@ -2,7 +2,7 @@
  "slug": "england-t20i-home-2026",
  "series": "England Home T20I Series 2026",
  "format": "T20",
- "built": "2026-10-29",
+ "built": "2026-11-16",
  "new_ball_min": 10,
  "bowlers": {
   "4352441": {
@@ -58,62 +58,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 150.0,
          "radius": 0.9,
          "label": "Deep third man"
@@ -160,7 +104,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 43% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -168,62 +112,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.9,
-         "label": "Deep square leg"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -272,7 +160,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 45% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -280,62 +168,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -384,7 +216,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 33% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -437,62 +269,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 162.0,
-         "radius": 0.3,
-         "label": "Slip 1"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 105.0,
          "radius": 0.52,
          "label": "Backward point"
@@ -539,7 +315,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 42% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -710,62 +486,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.5,
-         "label": "Square leg"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": -153.0,
          "radius": 0.3,
          "label": "Leg gully"
@@ -812,7 +532,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: split, set 34% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -820,62 +540,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 143.0,
@@ -924,7 +588,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 50% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -932,62 +596,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -1036,7 +644,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 51% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -1140,62 +748,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -145.0,
          "radius": 0.5,
          "label": "Fine leg"
@@ -1242,7 +794,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 41% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -1413,62 +965,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -58.0,
          "radius": 0.9,
          "label": "Deep midwicket"
@@ -1515,7 +1011,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 41% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -1675,62 +1171,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -145.0,
          "radius": 0.5,
          "label": "Fine leg"
@@ -1777,7 +1217,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 29% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -1897,62 +1337,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 162.0,
-         "radius": 0.3,
-         "label": "Slip 1"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 150.0,
          "radius": 0.9,
          "label": "Deep third man"
@@ -1999,7 +1383,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 30% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2007,62 +1391,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -2111,7 +1439,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2119,62 +1447,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -2223,7 +1495,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 34% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2276,62 +1548,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": -58.0,
          "radius": 0.5,
          "label": "Midwicket"
@@ -2378,7 +1594,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 26% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2386,62 +1602,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.9,
-         "label": "Deep square leg"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -2490,7 +1650,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 31% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2498,62 +1658,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -2602,7 +1706,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2717,62 +1821,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.5,
-         "label": "Third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": 18.0,
          "radius": 0.92,
          "label": "Long-off"
@@ -2819,7 +1867,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 56% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -2827,62 +1875,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 144.0,
-         "radius": 0.4,
-         "label": "Slip 3"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c4",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 143.0,
@@ -2931,7 +1923,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 48% of the time (not adjusted to this player).",
-       "slot": "c5",
+       "slot": "c4",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3035,62 +2027,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -58.0,
          "radius": 0.9,
          "label": "Deep midwicket"
@@ -3137,7 +2073,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 44% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3145,62 +2081,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c4",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -90.0,
@@ -3249,7 +2129,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 25% of the time (not adjusted to this player).",
-       "slot": "c5",
+       "slot": "c4",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3313,62 +2193,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 150.0,
          "radius": 0.9,
          "label": "Deep third man"
@@ -3415,7 +2239,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 43% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3423,62 +2247,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.9,
-         "label": "Deep square leg"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -3527,7 +2295,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 45% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3535,62 +2303,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -3639,7 +2351,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 33% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3692,62 +2404,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 162.0,
-         "radius": 0.3,
-         "label": "Slip 1"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 105.0,
          "radius": 0.52,
          "label": "Backward point"
@@ -3794,7 +2450,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 42% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -3965,62 +2621,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.5,
-         "label": "Square leg"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": -153.0,
          "radius": 0.3,
          "label": "Leg gully"
@@ -4067,7 +2667,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: split, set 34% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4075,62 +2675,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 143.0,
@@ -4179,7 +2723,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 50% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4187,62 +2731,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -4291,7 +2779,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 51% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4384,62 +2872,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -145.0,
          "radius": 0.5,
          "label": "Fine leg"
@@ -4486,7 +2918,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 41% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4555,28 +2987,28 @@
   },
   "4352936": {
    "name": "James Coles",
-   "type": "Left arm orthodox",
+   "type": "Left Orthodox",
    "pace": false,
-   "new_ball": null,
-   "order": 7712,
+   "new_ball": 13.461538461538462,
+   "order": 973,
    "tier": "squad",
    "hands": {
     "RHB": {
-     "n_balls": 762,
-     "n_wkts": 36,
-     "runs": 1043,
-     "economy": 8.21259842519685,
-     "bowl_avg": 28.97222222222222,
-     "strike_rate": 21.166666666666668,
-     "avg_spd": 90.57785714285714,
-     "max_spd_99": 102.23010000000001,
+     "n_balls": 808,
+     "n_wkts": 42,
+     "runs": 1077,
+     "economy": 7.997524752475248,
+     "bowl_avg": 25.642857142857142,
+     "strike_rate": 19.238095238095237,
+     "avg_spd": 91.6158064516129,
+     "max_spd_99": 104.49,
      "short_pct": null,
-     "round_pct": 97.63779527559055,
+     "round_pct": 99.62264150943396,
      "how_to_play": {
       "facts": [
        {
         "label": "Wicket ball",
-        "text": "<b>a good length</b> · a wicket every 16 balls (3 in 47)"
+        "text": "<b>full on the 5th stump</b> · a wicket every 9 balls (7 in 65)"
        },
        {
         "label": "Runs",
@@ -4584,77 +3016,21 @@
        },
        {
         "label": "Most expensive",
-        "text": "<b>full down the leg side</b> · 10.1 an over, beats the bat 19%"
+        "text": "<b>full wide outside off</b> · 9.6 an over, beats the bat 14%"
        }
       ],
       "respect": [
-       "Wicket ball: <b>a good length</b> · a wicket every 16 balls (3 in 47)"
+       "Wicket ball: <b>full on the 5th stump</b> · a wicket every 9 balls (7 in 65)"
       ],
       "attack": [
        "Runs: 43% through the leg side",
-       "Most expensive: <b>full down the leg side</b> · 10.1 an over, beats the bat 19%"
+       "Most expensive: <b>full wide outside off</b> · 9.6 an over, beats the bat 14%"
       ],
       "watch": []
      },
      "fields": [
       {
        "label": "Powerplay",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.5,
-         "label": "Square leg"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
        "fielders": [
         {
          "angle": -153.0,
@@ -4703,7 +3079,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: split, set 34% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4711,62 +3087,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 143.0,
@@ -4815,7 +3135,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 50% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4823,62 +3143,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.34,
-         "label": "Short cover"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": -145.0,
@@ -4927,7 +3191,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 51% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -4936,26 +3200,37 @@
      ]
     },
     "LHB": {
-     "n_balls": 139,
-     "n_wkts": 7,
-     "runs": 201,
-     "economy": 8.676258992805755,
-     "bowl_avg": 28.714285714285715,
-     "strike_rate": 19.857142857142858,
-     "avg_spd": 89.68857142857144,
-     "max_spd_99": 94.11890000000001,
+     "n_balls": 165,
+     "n_wkts": 9,
+     "runs": 227,
+     "economy": 8.254545454545454,
+     "bowl_avg": 25.22222222222222,
+     "strike_rate": 18.333333333333332,
+     "avg_spd": 88.5709090909091,
+     "max_spd_99": 94.78999999999999,
      "short_pct": null,
-     "round_pct": 33.093525179856115,
+     "round_pct": 40.0,
      "how_to_play": {
       "facts": [
        {
+        "label": "Wicket ball",
+        "text": "<b>full</b> · a wicket every 15 balls (6 in 91)"
+       },
+       {
         "label": "Runs",
-        "text": "59% through the leg side"
+        "text": "62% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 9.6 an over, beats the bat 8%"
        }
       ],
-      "respect": [],
+      "respect": [
+       "Wicket ball: <b>full</b> · a wicket every 15 balls (6 in 91)"
+      ],
       "attack": [
-       "Runs: 59% through the leg side"
+       "Runs: 62% through the leg side",
+       "Most expensive: <b>full wide outside off</b> · 9.6 an over, beats the bat 8%"
       ],
       "watch": []
      },
@@ -5020,62 +3295,6 @@
        "label": "Middle overs",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c2",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
-       "fielders": [
-        {
          "angle": -145.0,
          "radius": 0.5,
          "label": "Fine leg"
@@ -5122,7 +3341,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: leg-loaded ring, set 41% of the time (not adjusted to this player).",
-       "slot": "c3",
+       "slot": "c2",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5226,62 +3445,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 162.0,
-         "radius": 0.3,
-         "label": "Slip 1"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": 150.0,
          "radius": 0.9,
          "label": "Deep third man"
@@ -5328,7 +3491,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 30% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5336,62 +3499,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -5440,7 +3547,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5448,62 +3555,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -5552,7 +3603,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 34% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5589,62 +3640,6 @@
        "label": "Powerplay",
        "fielders": [
         {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
-       "fielders": [
-        {
          "angle": -58.0,
          "radius": 0.5,
          "label": "Midwicket"
@@ -5691,7 +3686,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 26% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5699,62 +3694,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.9,
-         "label": "Deep square leg"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -5803,7 +3742,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 31% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5811,62 +3750,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -5915,7 +3798,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -5931,20 +3814,20 @@
    "type": "Right arm medium",
    "pace": true,
    "new_ball": null,
-   "order": 4481,
+   "order": 4505,
    "tier": "squad",
    "hands": {
     "RHB": {
-     "n_balls": 90,
-     "n_wkts": 4,
-     "runs": 175,
-     "economy": 11.666666666666666,
-     "bowl_avg": 43.75,
-     "strike_rate": 22.5,
-     "avg_spd": null,
-     "max_spd_99": null,
-     "short_pct": 0.0,
-     "round_pct": 1.1111111111111112,
+     "n_balls": 106,
+     "n_wkts": 6,
+     "runs": 185,
+     "economy": 10.471698113207546,
+     "bowl_avg": 30.833333333333332,
+     "strike_rate": 17.666666666666668,
+     "avg_spd": 133.32625,
+     "max_spd_99": 142.58800000000002,
+     "short_pct": 19.81132075471698,
+     "round_pct": 0.0,
      "how_to_play": {
       "facts": [
        {
@@ -5961,62 +3844,6 @@
      "fields": [
       {
        "label": "Powerplay",
-       "fielders": [
-        {
-         "angle": 162.0,
-         "radius": 0.3,
-         "label": "Slip 1"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -6065,7 +3892,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 30% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -6073,62 +3900,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -6177,7 +3948,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -6185,62 +3956,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -6289,7 +4004,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 34% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -6298,81 +4013,32 @@
      ]
     },
     "LHB": {
-     "n_balls": 42,
+     "n_balls": 50,
      "n_wkts": 4,
-     "runs": 51,
-     "economy": 7.285714285714286,
-     "bowl_avg": 12.75,
-     "strike_rate": 10.5,
-     "avg_spd": null,
-     "max_spd_99": null,
-     "short_pct": 0.0,
-     "round_pct": 9.523809523809524,
+     "runs": 68,
+     "economy": 8.16,
+     "bowl_avg": 17.0,
+     "strike_rate": 12.5,
+     "avg_spd": 130.896,
+     "max_spd_99": 144.20829999999998,
+     "short_pct": 26.0,
+     "round_pct": 8.0,
      "how_to_play": {
-      "facts": [],
+      "facts": [
+       {
+        "label": "Runs",
+        "text": "55% through the leg side"
+       }
+      ],
       "respect": [],
-      "attack": [],
+      "attack": [
+       "Runs: 55% through the leg side"
+      ],
       "watch": []
      },
      "fields": [
       {
        "label": "Powerplay",
-       "fielders": [
-        {
-         "angle": 90.0,
-         "radius": 0.5,
-         "label": "Point"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.5,
-         "label": "Midwicket"
-        },
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": -145.0,
-         "radius": 0.5,
-         "label": "Fine leg"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "option1",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Powerplay · most set",
        "fielders": [
         {
          "angle": -58.0,
@@ -6421,7 +4087,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: two back, set 26% of the time (not adjusted to this player).",
-       "slot": "c2",
+       "slot": "option1",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -6429,62 +4095,6 @@
       },
       {
        "label": "Middle overs",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": -24.0,
-         "radius": 0.5,
-         "label": "Mid-on"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -105.0,
-         "radius": 0.9,
-         "label": "Deep backward square"
-        },
-        {
-         "angle": -90.0,
-         "radius": 0.9,
-         "label": "Deep square leg"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c3",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Middle overs · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -6533,7 +4143,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 31% of the time (not adjusted to this player).",
-       "slot": "c4",
+       "slot": "c3",
        "spare": null,
        "spare_name": "",
        "adjusted": false,
@@ -6541,62 +4151,6 @@
       },
       {
        "label": "Death",
-       "fielders": [
-        {
-         "angle": 105.0,
-         "radius": 0.52,
-         "label": "Backward point"
-        },
-        {
-         "angle": 55.0,
-         "radius": 0.5,
-         "label": "Cover"
-        },
-        {
-         "angle": 24.0,
-         "radius": 0.5,
-         "label": "Mid-off"
-        },
-        {
-         "angle": 45.0,
-         "radius": 0.55,
-         "label": "Extra cover"
-        },
-        {
-         "angle": 150.0,
-         "radius": 0.9,
-         "label": "Deep third man"
-        },
-        {
-         "angle": 18.0,
-         "radius": 0.92,
-         "label": "Long-off"
-        },
-        {
-         "angle": -18.0,
-         "radius": 0.92,
-         "label": "Long-on"
-        },
-        {
-         "angle": -58.0,
-         "radius": 0.9,
-         "label": "Deep midwicket"
-        },
-        {
-         "angle": 90.0,
-         "radius": 0.9,
-         "label": "Deep point"
-        }
-       ],
-       "basis": "The stock field for the type in this phase, with the changes GPS shows Australia makes (not adjusted to this player).",
-       "slot": "c5",
-       "spare": null,
-       "spare_name": "",
-       "adjusted": false,
-       "notes": []
-      },
-      {
-       "label": "Death · most set",
        "fielders": [
         {
          "angle": 150.0,
@@ -6645,7 +4199,7 @@
         }
        ],
        "basis": "Australia's most-set field in this cell, from GPS: even ring, set 32% of the time (not adjusted to this player).",
-       "slot": "c6",
+       "slot": "c5",
        "spare": null,
        "spare_name": "",
        "adjusted": false,

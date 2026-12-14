@@ -1,0 +1,232 @@
+{
+ "opp": "england_odi",
+ "group": "left_orthodox",
+ "label": "left-arm orthodox",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3630194",
+   "name": "Jordan Cox",
+   "sub": "RHB · Top order",
+   "balls": 23,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 23,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 17.391304347826086,
+    "area": "leg (64% of runs)",
+    "short": null,
+    "top_out": "LBW (100%)"
+   }
+  },
+  {
+   "bid": "2070076",
+   "name": "Joe Root",
+   "sub": "RHB · Top order",
+   "balls": 759,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 58.7 · <b>pitching in the channel</b> 37.5 (overall 61.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 58.7 · <b>pitching in the channel</b> 37.5 (overall 61.7)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 759,
+    "n_out": 11,
+    "bpd": 69.0,
+    "false_pct": 8.571428571428571,
+    "area": "leg (42% of runs)",
+    "short": null,
+    "top_out": "Bowled (36%)"
+   }
+  },
+  {
+   "bid": "4380030",
+   "name": "Harry Brook",
+   "sub": "RHB · Top order",
+   "balls": 314,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 31.5 · <b>pitching on the stumps</b> 20.0 (overall 28.9) · <b>drifting in</b> 28.4 (straight 52.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 31.5 · <b>pitching on the stumps</b> 20.0 (overall 28.9)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting in</b> 28.4 (straight 52.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 314,
+    "n_out": 9,
+    "bpd": 34.888888888888886,
+    "false_pct": 15.50632911392405,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "2540202",
+   "name": "Ben Duckett",
+   "sub": "LHB · Opener",
+   "balls": 220,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 17.2 · <b>pitching outside off</b> 16.3 (overall 26.0) · <b>drifting away</b> 20.2 (straight 38.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 17.2 · <b>pitching outside off</b> 16.3 (overall 26.0)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting away</b> 20.2 (straight 38.7)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 220,
+    "n_out": 9,
+    "bpd": 24.444444444444443,
+    "false_pct": 13.574660633484163,
+    "area": "leg (51% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (44%)"
+   }
+  },
+  {
+   "bid": "3630055",
+   "name": "Will Jacks",
+   "sub": "RHB · Middle order",
+   "balls": 142,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 37.0 · <b>pitching outside off</b> 55.0 (overall 47.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 37.0 · <b>pitching outside off</b> 55.0 (overall 47.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 142,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 11.888111888111888,
+    "area": "off (42% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   }
+  },
+  {
+   "bid": "4352441",
+   "name": "Sam Curran",
+   "sub": "LHB · Lower order",
+   "balls": 144,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 34.5 · <b>pitching outside off</b> 25.5 (overall 42.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 34.5 · <b>pitching outside off</b> 25.5 (overall 42.3)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 144,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 4.137931034482759,
+    "area": "straight (39% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "4352931",
+   "name": "Jacob Bethell",
+   "sub": "LHB · Top order",
+   "balls": 125,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 125,
+    "n_out": 4,
+    "bpd": 31.25,
+    "false_pct": 24.0,
+    "area": "leg (39% of runs)",
+    "short": null,
+    "top_out": "Stumped (50%)"
+   }
+  },
+  {
+   "bid": "1440340",
+   "name": "Jamie Overton",
+   "sub": "RHB · Lower order",
+   "balls": 74,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 74,
+    "n_out": 5,
+    "bpd": 14.8,
+    "false_pct": 16.216216216216218,
+    "area": "off (56% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (80%)"
+   }
+  },
+  {
+   "bid": "3630067",
+   "name": "Tom Banton",
+   "sub": "RHB · Opener",
+   "balls": 65,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 65,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 10.76923076923077,
+    "area": "off (64% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "4352936",
+   "name": "James Coles",
+   "sub": "RHB · Middle order",
+   "balls": 92,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 92,
+    "n_out": 7,
+    "bpd": 13.142857142857142,
+    "false_pct": 15.730337078651685,
+    "area": "off (46% of runs)",
+    "short": null,
+    "top_out": "Caught (43%)"
+   },
+   "note": "No ODI record. These figures are 525 balls of domestic and England Lions one-day cricket, 2021 to 2026."
+  }
+ ]
+}

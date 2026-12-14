@@ -1,0 +1,5662 @@
+{
+ "opp": "england_odi",
+ "cap": 20,
+ "our_batting": [
+  {
+   "striker_id": "1940169",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010104703",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104703"
+    },
+    {
+     "delivery_id": "5460603010104702",
+     "date": "2025-02-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104702"
+    },
+    {
+     "delivery_id": "5460603010104506",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104506"
+    },
+    {
+     "delivery_id": "5460603010104505",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104505"
+    },
+    {
+     "delivery_id": "5460603010104504",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104504"
+    },
+    {
+     "delivery_id": "5460603010104503",
+     "date": "2025-02-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104503"
+    },
+    {
+     "delivery_id": "5460603010104501",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104501"
+    },
+    {
+     "delivery_id": "5460603010103904",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103904"
+    },
+    {
+     "delivery_id": "5460603010103903",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103903"
+    },
+    {
+     "delivery_id": "5460603010103902",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103902"
+    },
+    {
+     "delivery_id": "5460603010103901",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103901"
+    },
+    {
+     "delivery_id": "5460603010103706",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103706"
+    },
+    {
+     "delivery_id": "5460603010103704",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103704"
+    },
+    {
+     "delivery_id": "5460603010103703",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103703"
+    },
+    {
+     "delivery_id": "5460603010103702",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103702"
+    },
+    {
+     "delivery_id": "5460603010103506",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103506"
+    },
+    {
+     "delivery_id": "5460603010103505",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103505"
+    },
+    {
+     "delivery_id": "5460603010103504",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103504"
+    },
+    {
+     "delivery_id": "5460603010103503",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103503"
+    },
+    {
+     "delivery_id": "5460603010103502",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103502"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010104006",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104006"
+    },
+    {
+     "delivery_id": "5460603010104005",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104005"
+    },
+    {
+     "delivery_id": "5460603010104002",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104002"
+    },
+    {
+     "delivery_id": "5460603010103806",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103806"
+    },
+    {
+     "delivery_id": "5460603010103805",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103805"
+    },
+    {
+     "delivery_id": "5460603010103803",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103803"
+    },
+    {
+     "delivery_id": "5460603010103802",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103802"
+    },
+    {
+     "delivery_id": "5460603010103801",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103801"
+    },
+    {
+     "delivery_id": "5460603010103606",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103606"
+    },
+    {
+     "delivery_id": "5460603010103604",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103604"
+    },
+    {
+     "delivery_id": "5460603010103603",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103603"
+    },
+    {
+     "delivery_id": "5460603010103601",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103601"
+    },
+    {
+     "delivery_id": "5460603010103406",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103406"
+    },
+    {
+     "delivery_id": "5460603010103404",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103404"
+    },
+    {
+     "delivery_id": "5460603010103402",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103402"
+    },
+    {
+     "delivery_id": "5460293020102301",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B102301"
+    },
+    {
+     "delivery_id": "5460293020102102",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B102102"
+    },
+    {
+     "delivery_id": "5460293020102101",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B102101"
+    },
+    {
+     "delivery_id": "5460293020101906",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101906"
+    },
+    {
+     "delivery_id": "5460293020101901",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101901"
+    }
+   ]
+  },
+  {
+   "striker_id": "1940169",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010104004",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104004"
+    },
+    {
+     "delivery_id": "5460603010104003",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104003"
+    },
+    {
+     "delivery_id": "5460603010104001",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A104001"
+    },
+    {
+     "delivery_id": "5460603010103804",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103804"
+    },
+    {
+     "delivery_id": "5460603010103605",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103605"
+    },
+    {
+     "delivery_id": "5460603010103602",
+     "date": "2025-02-22",
+     "runs": 3,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103602"
+    },
+    {
+     "delivery_id": "5460603010103405",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103405"
+    },
+    {
+     "delivery_id": "5460603010103403",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103403"
+    },
+    {
+     "delivery_id": "5460603010103401",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103401"
+    },
+    {
+     "delivery_id": "5460603010102206",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102206"
+    },
+    {
+     "delivery_id": "5460603010102205",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102205"
+    },
+    {
+     "delivery_id": "5460603010102204",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102204"
+    },
+    {
+     "delivery_id": "5460603010102203",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102203"
+    },
+    {
+     "delivery_id": "5460603010102006",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102006"
+    },
+    {
+     "delivery_id": "5460603010102005",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102005"
+    },
+    {
+     "delivery_id": "5460603010102004",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102004"
+    },
+    {
+     "delivery_id": "5460603010102003",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102003"
+    },
+    {
+     "delivery_id": "5460294020102101",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B102101"
+    },
+    {
+     "delivery_id": "5460294020101601",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B101601"
+    },
+    {
+     "delivery_id": "5460294020101406",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B101406"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010103906",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103906"
+    },
+    {
+     "delivery_id": "5460603010103905",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103905"
+    },
+    {
+     "delivery_id": "5460603010103705",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103705"
+    },
+    {
+     "delivery_id": "5460603010103701",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103701"
+    },
+    {
+     "delivery_id": "5460293020101806",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101806"
+    },
+    {
+     "delivery_id": "5460293020101805",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101805"
+    },
+    {
+     "delivery_id": "5460293020101602",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101602"
+    },
+    {
+     "delivery_id": "5460293020101601",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101601"
+    },
+    {
+     "delivery_id": "5460292020104905",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B104905"
+    },
+    {
+     "delivery_id": "5460292020104902",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B104902"
+    },
+    {
+     "delivery_id": "5460292020104704",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B104704"
+    },
+    {
+     "delivery_id": "5460292020104703",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B104703"
+    },
+    {
+     "delivery_id": "5460292020103502",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103502"
+    },
+    {
+     "delivery_id": "5460292020103501",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103501"
+    },
+    {
+     "delivery_id": "5460292020103305",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103305"
+    },
+    {
+     "delivery_id": "5460292020103304",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103304"
+    },
+    {
+     "delivery_id": "4100006020104907",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B104907"
+    },
+    {
+     "delivery_id": "4100006020104906",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B104906"
+    },
+    {
+     "delivery_id": "4100006020104905",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B104905"
+    },
+    {
+     "delivery_id": "4100006020104902",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B104902"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "2070076",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010103006",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103006"
+    },
+    {
+     "delivery_id": "5460603010103005",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103005"
+    },
+    {
+     "delivery_id": "5460603010103004",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103004"
+    },
+    {
+     "delivery_id": "5460603010102806",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102806"
+    },
+    {
+     "delivery_id": "5460603010102805",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102805"
+    },
+    {
+     "delivery_id": "5460603010102802",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102802"
+    },
+    {
+     "delivery_id": "5460603010102604",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102604"
+    },
+    {
+     "delivery_id": "5460603010102602",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102602"
+    },
+    {
+     "delivery_id": "5460603010102404",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102404"
+    },
+    {
+     "delivery_id": "5460603010102403",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102403"
+    },
+    {
+     "delivery_id": "5460603010102402",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102402"
+    },
+    {
+     "delivery_id": "4100006020102506",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102506"
+    },
+    {
+     "delivery_id": "4100006020102305",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102305"
+    },
+    {
+     "delivery_id": "4100006020102304",
+     "date": "2020-09-16",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102304"
+    },
+    {
+     "delivery_id": "4100006020102302",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102302"
+    },
+    {
+     "delivery_id": "4100006020102106",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102106"
+    },
+    {
+     "delivery_id": "4100006020102105",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102105"
+    },
+    {
+     "delivery_id": "4100006020102104",
+     "date": "2020-09-16",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102104"
+    },
+    {
+     "delivery_id": "4100006020102102",
+     "date": "2020-09-16",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102102"
+    },
+    {
+     "delivery_id": "4100006020102101",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B102101"
+    }
+   ]
+  },
+  {
+   "striker_id": "1940169",
+   "bowler_id": "2070076",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 13,
+   "clips": 13,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010103003",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103003"
+    },
+    {
+     "delivery_id": "5460603010103002",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103002"
+    },
+    {
+     "delivery_id": "5460603010103001",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A103001"
+    },
+    {
+     "delivery_id": "5460603010102804",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102804"
+    },
+    {
+     "delivery_id": "5460603010102803",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102803"
+    },
+    {
+     "delivery_id": "5460603010102801",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102801"
+    },
+    {
+     "delivery_id": "5460603010102606",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102606"
+    },
+    {
+     "delivery_id": "5460603010102605",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102605"
+    },
+    {
+     "delivery_id": "5460603010102603",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102603"
+    },
+    {
+     "delivery_id": "5460603010102601",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102601"
+    },
+    {
+     "delivery_id": "5460603010102406",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102406"
+    },
+    {
+     "delivery_id": "5460603010102405",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102405"
+    },
+    {
+     "delivery_id": "5460603010102401",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A102401"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603010100401",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A100401"
+    },
+    {
+     "delivery_id": "5460603010100207",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A100207"
+    },
+    {
+     "delivery_id": "5460603010100204",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A100204"
+    },
+    {
+     "delivery_id": "5460603010100203",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A100203"
+    },
+    {
+     "delivery_id": "5460603010100201",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/A/1/5460603A100201"
+    },
+    {
+     "delivery_id": "5460293020100606",
+     "date": "2024-09-27",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100606"
+    },
+    {
+     "delivery_id": "5460293020100602",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100602"
+    },
+    {
+     "delivery_id": "5460293020100601",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100601"
+    },
+    {
+     "delivery_id": "5460293020100406",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100406"
+    },
+    {
+     "delivery_id": "5460293020100405",
+     "date": "2024-09-27",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100405"
+    },
+    {
+     "delivery_id": "5460293020100403",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100403"
+    },
+    {
+     "delivery_id": "5460293020100402",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100402"
+    },
+    {
+     "delivery_id": "5460293020100401",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100401"
+    },
+    {
+     "delivery_id": "5460293020100206",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100206"
+    },
+    {
+     "delivery_id": "5460293020100205",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100205"
+    },
+    {
+     "delivery_id": "5460293020100204",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100204"
+    },
+    {
+     "delivery_id": "5460293020100203",
+     "date": "2024-09-27",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100203"
+    },
+    {
+     "delivery_id": "5460290020102805",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102805"
+    },
+    {
+     "delivery_id": "5460290020102804",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102804"
+    },
+    {
+     "delivery_id": "5460290020102801",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102801"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "3630055",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460294020100606",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100606"
+    },
+    {
+     "delivery_id": "5460294020100605",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100605"
+    },
+    {
+     "delivery_id": "5460294020100604",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100604"
+    },
+    {
+     "delivery_id": "5460294020100603",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100603"
+    },
+    {
+     "delivery_id": "5460294020100602",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100602"
+    },
+    {
+     "delivery_id": "5460294020100601",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/B/1/5460294B100601"
+    },
+    {
+     "delivery_id": "5460290020104405",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104405"
+    },
+    {
+     "delivery_id": "5460290020104404",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104404"
+    },
+    {
+     "delivery_id": "5460290020104402",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104402"
+    },
+    {
+     "delivery_id": "5460290020104401",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104401"
+    },
+    {
+     "delivery_id": "5460290020103506",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103506"
+    },
+    {
+     "delivery_id": "5460290020103504",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103504"
+    },
+    {
+     "delivery_id": "5460290020103306",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103306"
+    },
+    {
+     "delivery_id": "5460290020103303",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103303"
+    },
+    {
+     "delivery_id": "5460290020103302",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103302"
+    },
+    {
+     "delivery_id": "5460290020101406",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101406"
+    },
+    {
+     "delivery_id": "5460290020101404",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101404"
+    },
+    {
+     "delivery_id": "5460290020101403",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101403"
+    },
+    {
+     "delivery_id": "5460290020101402",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101402"
+    },
+    {
+     "delivery_id": "5460290020101206",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101206"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460293020101203",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": "Bowled",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101203"
+    },
+    {
+     "delivery_id": "5460293020101202",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101202"
+    },
+    {
+     "delivery_id": "5460293020101201",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B101201"
+    },
+    {
+     "delivery_id": "5460293020100605",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100605"
+    },
+    {
+     "delivery_id": "5460293020100604",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100604"
+    },
+    {
+     "delivery_id": "5460293020100603",
+     "date": "2024-09-27",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100603"
+    },
+    {
+     "delivery_id": "5460293020100404",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100404"
+    },
+    {
+     "delivery_id": "5460293020100202",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100202"
+    },
+    {
+     "delivery_id": "5460293020100201",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/B/1/5460293B100201"
+    },
+    {
+     "delivery_id": "5460292020100806",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100806"
+    },
+    {
+     "delivery_id": "5460292020100803",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100803"
+    },
+    {
+     "delivery_id": "5460292020100802",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100802"
+    },
+    {
+     "delivery_id": "5460292020100801",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100801"
+    },
+    {
+     "delivery_id": "5460292020100605",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100605"
+    },
+    {
+     "delivery_id": "5460292020100601",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100601"
+    },
+    {
+     "delivery_id": "5460292020100404",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100404"
+    },
+    {
+     "delivery_id": "5460292020100403",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100403"
+    },
+    {
+     "delivery_id": "5460292020100207",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100207"
+    },
+    {
+     "delivery_id": "5460292020100206",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100206"
+    },
+    {
+     "delivery_id": "5460292020100204",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B100204"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "4352931",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 18,
+   "clips": 18,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020103106",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103106"
+    },
+    {
+     "delivery_id": "5460292020103105",
+     "date": "2024-09-24",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103105"
+    },
+    {
+     "delivery_id": "5460292020103104",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103104"
+    },
+    {
+     "delivery_id": "5460292020103103",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103103"
+    },
+    {
+     "delivery_id": "5460292020103101",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103101"
+    },
+    {
+     "delivery_id": "5460292020102905",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102905"
+    },
+    {
+     "delivery_id": "5460292020102904",
+     "date": "2024-09-24",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102904"
+    },
+    {
+     "delivery_id": "5460292020102903",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102903"
+    },
+    {
+     "delivery_id": "5460292020102902",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102902"
+    },
+    {
+     "delivery_id": "5460291020103106",
+     "date": "2024-09-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103106"
+    },
+    {
+     "delivery_id": "5460291020103104",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103104"
+    },
+    {
+     "delivery_id": "5460291020103102",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103102"
+    },
+    {
+     "delivery_id": "5460291020103101",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103101"
+    },
+    {
+     "delivery_id": "5460291020102902",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102902"
+    },
+    {
+     "delivery_id": "5460291020102707",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102707"
+    },
+    {
+     "delivery_id": "5460291020102706",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102706"
+    },
+    {
+     "delivery_id": "5460291020102701",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102701"
+    },
+    {
+     "delivery_id": "5460291020102505",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102505"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "3630055",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 14,
+   "clips": 14,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020103004",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103004"
+    },
+    {
+     "delivery_id": "5460292020103003",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B103003"
+    },
+    {
+     "delivery_id": "5460292020102803",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102803"
+    },
+    {
+     "delivery_id": "5460291020104105",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B104105"
+    },
+    {
+     "delivery_id": "5460291020104104",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B104104"
+    },
+    {
+     "delivery_id": "5460291020104103",
+     "date": "2024-09-21",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B104103"
+    },
+    {
+     "delivery_id": "5460291020104102",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B104102"
+    },
+    {
+     "delivery_id": "5460291020104101",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B104101"
+    },
+    {
+     "delivery_id": "5460291020103406",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103406"
+    },
+    {
+     "delivery_id": "5460291020103405",
+     "date": "2024-09-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103405"
+    },
+    {
+     "delivery_id": "5460291020103404",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103404"
+    },
+    {
+     "delivery_id": "5460291020103403",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103403"
+    },
+    {
+     "delivery_id": "5460291020103402",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103402"
+    },
+    {
+     "delivery_id": "5460291020103401",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103401"
+    }
+   ]
+  },
+  {
+   "striker_id": "2950104",
+   "bowler_id": "4352931",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020102704",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102704"
+    },
+    {
+     "delivery_id": "5460292020102703",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102703"
+    },
+    {
+     "delivery_id": "5460292020102702",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102702"
+    },
+    {
+     "delivery_id": "5460292020102701",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102701"
+    },
+    {
+     "delivery_id": "5460292020102505",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102505"
+    },
+    {
+     "delivery_id": "5460292020102503",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102503"
+    },
+    {
+     "delivery_id": "5460292020102501",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102501"
+    },
+    {
+     "delivery_id": "5460292020102306",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102306"
+    },
+    {
+     "delivery_id": "5460292020102305",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102305"
+    },
+    {
+     "delivery_id": "5460292020102304",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102304"
+    },
+    {
+     "delivery_id": "5460292020102303",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102303"
+    },
+    {
+     "delivery_id": "5460292020102302",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102302"
+    },
+    {
+     "delivery_id": "5460292020102301",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102301"
+    },
+    {
+     "delivery_id": "5460290020102701",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": "Bowled",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102701"
+    },
+    {
+     "delivery_id": "5460290020102507",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102507"
+    },
+    {
+     "delivery_id": "5460290020102506",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102506"
+    },
+    {
+     "delivery_id": "5460290020102503",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102503"
+    },
+    {
+     "delivery_id": "5460290020102502",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102502"
+    },
+    {
+     "delivery_id": "5460290020102501",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102501"
+    },
+    {
+     "delivery_id": "5460290020102304",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102304"
+    }
+   ]
+  },
+  {
+   "striker_id": "2950104",
+   "bowler_id": "3630055",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 2,
+   "clips": 2,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020102602",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102602"
+    },
+    {
+     "delivery_id": "5460292020102601",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102601"
+    }
+   ]
+  },
+  {
+   "striker_id": "2950104",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020102106",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102106"
+    },
+    {
+     "delivery_id": "5460292020102104",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B102104"
+    },
+    {
+     "delivery_id": "5460292020101906",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101906"
+    },
+    {
+     "delivery_id": "5460292020101904",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101904"
+    },
+    {
+     "delivery_id": "5460292020101706",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101706"
+    },
+    {
+     "delivery_id": "5460292020101705",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101705"
+    },
+    {
+     "delivery_id": "5460292020101702",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101702"
+    },
+    {
+     "delivery_id": "5460292020101701",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101701"
+    },
+    {
+     "delivery_id": "5460290020102106",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102106"
+    },
+    {
+     "delivery_id": "5460290020102105",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102105"
+    },
+    {
+     "delivery_id": "5460290020102104",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102104"
+    },
+    {
+     "delivery_id": "5460290020102103",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102103"
+    },
+    {
+     "delivery_id": "5460290020102102",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102102"
+    },
+    {
+     "delivery_id": "5460290020101906",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101906"
+    },
+    {
+     "delivery_id": "5460290020101905",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101905"
+    },
+    {
+     "delivery_id": "5460290020101901",
+     "date": "2024-09-19",
+     "runs": 3,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101901"
+    },
+    {
+     "delivery_id": "5460094020103601",
+     "date": "2023-11-04",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2023/Men/1%20Day/5460094/B/1/5460094B103601"
+    },
+    {
+     "delivery_id": "5460094020103406",
+     "date": "2023-11-04",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2023/Men/1%20Day/5460094/B/1/5460094B103406"
+    },
+    {
+     "delivery_id": "5460094020103405",
+     "date": "2023-11-04",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2023/Men/1%20Day/5460094/B/1/5460094B103405"
+    },
+    {
+     "delivery_id": "5460094020103404",
+     "date": "2023-11-04",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2023/Men/1%20Day/5460094/B/1/5460094B103404"
+    }
+   ]
+  },
+  {
+   "striker_id": "2950104",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 8,
+   "clips": 8,
+   "deliveries": [
+    {
+     "delivery_id": "5460292020101406",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101406"
+    },
+    {
+     "delivery_id": "5460292020101405",
+     "date": "2024-09-24",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101405"
+    },
+    {
+     "delivery_id": "5460292020101404",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101404"
+    },
+    {
+     "delivery_id": "5460292020101403",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101403"
+    },
+    {
+     "delivery_id": "5460292020101402",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101402"
+    },
+    {
+     "delivery_id": "5460292020101401",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/B/1/5460292B101401"
+    },
+    {
+     "delivery_id": "5460290020102604",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102604"
+    },
+    {
+     "delivery_id": "5460290020102603",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102603"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080018",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 2,
+   "clips": 2,
+   "deliveries": [
+    {
+     "delivery_id": "5460291020103703",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103703"
+    },
+    {
+     "delivery_id": "5460291020103701",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B103701"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "4352931",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 10,
+   "clips": 10,
+   "deliveries": [
+    {
+     "delivery_id": "5460291020102702",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": "LBW",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102702"
+    },
+    {
+     "delivery_id": "5460291020102506",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102506"
+    },
+    {
+     "delivery_id": "5460291020102503",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102503"
+    },
+    {
+     "delivery_id": "5460291020102502",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102502"
+    },
+    {
+     "delivery_id": "5460291020102306",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102306"
+    },
+    {
+     "delivery_id": "5460291020102305",
+     "date": "2024-09-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102305"
+    },
+    {
+     "delivery_id": "5460291020102304",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102304"
+    },
+    {
+     "delivery_id": "5460291020102303",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102303"
+    },
+    {
+     "delivery_id": "5460291020102302",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102302"
+    },
+    {
+     "delivery_id": "5460291020102301",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102301"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460291020102607",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102607"
+    },
+    {
+     "delivery_id": "5460291020102606",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102606"
+    },
+    {
+     "delivery_id": "5460291020102605",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102605"
+    },
+    {
+     "delivery_id": "5460291020102603",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102603"
+    },
+    {
+     "delivery_id": "5460291020102602",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102602"
+    },
+    {
+     "delivery_id": "5460291020102104",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102104"
+    },
+    {
+     "delivery_id": "5460291020102102",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102102"
+    },
+    {
+     "delivery_id": "5460291020102101",
+     "date": "2024-09-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B102101"
+    },
+    {
+     "delivery_id": "5460291020101906",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101906"
+    },
+    {
+     "delivery_id": "5460291020101902",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101902"
+    },
+    {
+     "delivery_id": "5460291020101901",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101901"
+    },
+    {
+     "delivery_id": "5460291020101706",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101706"
+    },
+    {
+     "delivery_id": "5460291020101701",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101701"
+    },
+    {
+     "delivery_id": "5460291020101506",
+     "date": "2024-09-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101506"
+    },
+    {
+     "delivery_id": "5460291020101505",
+     "date": "2024-09-21",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101505"
+    },
+    {
+     "delivery_id": "5460291020101501",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/B/1/5460291B101501"
+    },
+    {
+     "delivery_id": "5460052010104406",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104406"
+    },
+    {
+     "delivery_id": "5460052010104401",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104401"
+    },
+    {
+     "delivery_id": "5460052010104006",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104006"
+    },
+    {
+     "delivery_id": "5460052010104004",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104004"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "880048",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460290020104203",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104203"
+    },
+    {
+     "delivery_id": "5460290020104004",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104004"
+    },
+    {
+     "delivery_id": "5460290020104002",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104002"
+    },
+    {
+     "delivery_id": "5460290020104001",
+     "date": "2024-09-19",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B104001"
+    },
+    {
+     "delivery_id": "5460290020103806",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103806"
+    },
+    {
+     "delivery_id": "5460290020103805",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103805"
+    },
+    {
+     "delivery_id": "5460290020103802",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103802"
+    },
+    {
+     "delivery_id": "5460290020103106",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103106"
+    },
+    {
+     "delivery_id": "5460290020103105",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103105"
+    },
+    {
+     "delivery_id": "5460290020103104",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103104"
+    },
+    {
+     "delivery_id": "5460290020103103",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B103103"
+    },
+    {
+     "delivery_id": "5460290020102903",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102903"
+    },
+    {
+     "delivery_id": "5460290020102101",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102101"
+    },
+    {
+     "delivery_id": "5460290020101904",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101904"
+    },
+    {
+     "delivery_id": "5460290020101903",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101903"
+    },
+    {
+     "delivery_id": "5460290020101902",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101902"
+    },
+    {
+     "delivery_id": "5460290020101706",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101706"
+    },
+    {
+     "delivery_id": "5460290020101705",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101705"
+    },
+    {
+     "delivery_id": "5460290020101704",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101704"
+    },
+    {
+     "delivery_id": "5460290020101703",
+     "date": "2024-09-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B101703"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "4352931",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 6,
+   "clips": 6,
+   "deliveries": [
+    {
+     "delivery_id": "5460290020102706",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102706"
+    },
+    {
+     "delivery_id": "5460290020102703",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102703"
+    },
+    {
+     "delivery_id": "5460290020102505",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102505"
+    },
+    {
+     "delivery_id": "5460290020102504",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102504"
+    },
+    {
+     "delivery_id": "5460290020102306",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102306"
+    },
+    {
+     "delivery_id": "5460290020102305",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/B/1/5460290B102305"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "4352441",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 8,
+   "clips": 8,
+   "deliveries": [
+    {
+     "delivery_id": "5460053010104503",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104503"
+    },
+    {
+     "delivery_id": "5460053010104502",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104502"
+    },
+    {
+     "delivery_id": "5460053010104501",
+     "date": "2022-11-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104501"
+    },
+    {
+     "delivery_id": "5460052010104505",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104505"
+    },
+    {
+     "delivery_id": "5460052010104504",
+     "date": "2022-11-19",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104504"
+    },
+    {
+     "delivery_id": "5460052010104306",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104306"
+    },
+    {
+     "delivery_id": "5460052010104305",
+     "date": "2022-11-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104305"
+    },
+    {
+     "delivery_id": "5460052010104303",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A104303"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "3760070",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 12,
+   "clips": 12,
+   "deliveries": [
+    {
+     "delivery_id": "5460053010104306",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104306"
+    },
+    {
+     "delivery_id": "5460053010104305",
+     "date": "2022-11-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104305"
+    },
+    {
+     "delivery_id": "5460053010104304",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A104304"
+    },
+    {
+     "delivery_id": "5460052010103805",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103805"
+    },
+    {
+     "delivery_id": "5460052010103804",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103804"
+    },
+    {
+     "delivery_id": "5460052010103606",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103606"
+    },
+    {
+     "delivery_id": "5460052010103605",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103605"
+    },
+    {
+     "delivery_id": "5460052010103604",
+     "date": "2022-11-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103604"
+    },
+    {
+     "delivery_id": "5460052010103603",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103603"
+    },
+    {
+     "delivery_id": "5460052010103602",
+     "date": "2022-11-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103602"
+    },
+    {
+     "delivery_id": "5460052010103601",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103601"
+    },
+    {
+     "delivery_id": "5460052010103405",
+     "date": "2022-11-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/A/1/5460052A103405"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "4352441",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460053010103806",
+     "date": "2022-11-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103806"
+    },
+    {
+     "delivery_id": "5460053010103802",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103802"
+    },
+    {
+     "delivery_id": "5460053010103801",
+     "date": "2022-11-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103801"
+    },
+    {
+     "delivery_id": "5460053010103607",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103607"
+    },
+    {
+     "delivery_id": "5460053010103606",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103606"
+    },
+    {
+     "delivery_id": "5460053010103605",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103605"
+    },
+    {
+     "delivery_id": "5460053010103406",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103406"
+    },
+    {
+     "delivery_id": "5460053010103404",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103404"
+    },
+    {
+     "delivery_id": "5460053010103402",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103402"
+    },
+    {
+     "delivery_id": "5460053010102006",
+     "date": "2022-11-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102006"
+    },
+    {
+     "delivery_id": "5460053010102004",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102004"
+    },
+    {
+     "delivery_id": "5460053010102003",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102003"
+    },
+    {
+     "delivery_id": "5460053010102002",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102002"
+    },
+    {
+     "delivery_id": "5460053010101606",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101606"
+    },
+    {
+     "delivery_id": "5460053010101605",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101605"
+    },
+    {
+     "delivery_id": "5460053010101604",
+     "date": "2022-11-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101604"
+    },
+    {
+     "delivery_id": "5460053010101603",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101603"
+    },
+    {
+     "delivery_id": "5460053010101602",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101602"
+    },
+    {
+     "delivery_id": "5460053010101406",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101406"
+    },
+    {
+     "delivery_id": "5460053010101405",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101405"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "3760070",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460053010103506",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103506"
+    },
+    {
+     "delivery_id": "5460053010103504",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103504"
+    },
+    {
+     "delivery_id": "5460053010103503",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103503"
+    },
+    {
+     "delivery_id": "5460053010103502",
+     "date": "2022-11-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103502"
+    },
+    {
+     "delivery_id": "5460053010103306",
+     "date": "2022-11-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103306"
+    },
+    {
+     "delivery_id": "5460053010103304",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103304"
+    },
+    {
+     "delivery_id": "5460053010103301",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103301"
+    },
+    {
+     "delivery_id": "5460053010103106",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103106"
+    },
+    {
+     "delivery_id": "5460053010103103",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A103103"
+    },
+    {
+     "delivery_id": "5460053010102305",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102305"
+    },
+    {
+     "delivery_id": "5460053010102303",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102303"
+    },
+    {
+     "delivery_id": "5460053010102302",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102302"
+    },
+    {
+     "delivery_id": "5460053010102301",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102301"
+    },
+    {
+     "delivery_id": "5460053010102105",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102105"
+    },
+    {
+     "delivery_id": "5460053010102103",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A102103"
+    },
+    {
+     "delivery_id": "5460053010101906",
+     "date": "2022-11-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101906"
+    },
+    {
+     "delivery_id": "5460053010101904",
+     "date": "2022-11-22",
+     "runs": 3,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101904"
+    },
+    {
+     "delivery_id": "5460053010101901",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101901"
+    },
+    {
+     "delivery_id": "5460053010101705",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101705"
+    },
+    {
+     "delivery_id": "5460053010101704",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/A/1/5460053A101704"
+    }
+   ]
+  },
+  {
+   "striker_id": "2950104",
+   "bowler_id": "3760070",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 7,
+   "clips": 7,
+   "deliveries": [
+    {
+     "delivery_id": "5460051010104303",
+     "date": "2022-11-17",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104303"
+    },
+    {
+     "delivery_id": "5460051010104302",
+     "date": "2022-11-17",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104302"
+    },
+    {
+     "delivery_id": "5460051010104301",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104301"
+    },
+    {
+     "delivery_id": "5460051010104106",
+     "date": "2022-11-17",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104106"
+    },
+    {
+     "delivery_id": "5460051010104105",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104105"
+    },
+    {
+     "delivery_id": "5460051010104104",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104104"
+    },
+    {
+     "delivery_id": "5460051010104103",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A104103"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "3760070",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 3,
+   "clips": 3,
+   "deliveries": [
+    {
+     "delivery_id": "5460051010103906",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A103906"
+    },
+    {
+     "delivery_id": "5460051010103902",
+     "date": "2022-11-17",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A103902"
+    },
+    {
+     "delivery_id": "5460051010103901",
+     "date": "2022-11-17",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460051/A/1/5460051A103901"
+    }
+   ]
+  },
+  {
+   "striker_id": "1300077",
+   "bowler_id": "2070076",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "4100006020101304",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B101304"
+    },
+    {
+     "delivery_id": "4100006020101303",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B101303"
+    },
+    {
+     "delivery_id": "4100006020101302",
+     "date": "2020-09-16",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B101302"
+    },
+    {
+     "delivery_id": "4100006020101107",
+     "date": "2020-09-16",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100006/B/1/4100006B101107"
+    },
+    {
+     "delivery_id": "3760011010102104",
+     "date": "2018-01-26",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760011/A/1/3760011A102104"
+    },
+    {
+     "delivery_id": "3760011010102101",
+     "date": "2018-01-26",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760011/A/1/3760011A102101"
+    },
+    {
+     "delivery_id": "3760010010103204",
+     "date": "2018-01-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103204"
+    },
+    {
+     "delivery_id": "3760010010103201",
+     "date": "2018-01-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103201"
+    },
+    {
+     "delivery_id": "3760010010103006",
+     "date": "2018-01-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103006"
+    },
+    {
+     "delivery_id": "3760010010103005",
+     "date": "2018-01-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103005"
+    },
+    {
+     "delivery_id": "3760010010103003",
+     "date": "2018-01-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103003"
+    },
+    {
+     "delivery_id": "3760010010103001",
+     "date": "2018-01-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A103001"
+    },
+    {
+     "delivery_id": "3760010010102406",
+     "date": "2018-01-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102406"
+    },
+    {
+     "delivery_id": "3760010010102405",
+     "date": "2018-01-21",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102405"
+    },
+    {
+     "delivery_id": "3760010010102404",
+     "date": "2018-01-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102404"
+    },
+    {
+     "delivery_id": "3760010010102403",
+     "date": "2018-01-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102403"
+    },
+    {
+     "delivery_id": "3760010010102402",
+     "date": "2018-01-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102402"
+    },
+    {
+     "delivery_id": "3760010010102401",
+     "date": "2018-01-21",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102401"
+    },
+    {
+     "delivery_id": "3760010010102206",
+     "date": "2018-01-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102206"
+    },
+    {
+     "delivery_id": "3760010010102205",
+     "date": "2018-01-21",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760010/A/1/3760010A102205"
+    }
+   ]
+  },
+  {
+   "striker_id": "350104",
+   "bowler_id": "4352441",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 12,
+   "clips": 12,
+   "deliveries": [
+    {
+     "delivery_id": "4100005020104806",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104806"
+    },
+    {
+     "delivery_id": "4100005020104805",
+     "date": "2020-09-13",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104805"
+    },
+    {
+     "delivery_id": "4100005020104804",
+     "date": "2020-09-13",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104804"
+    },
+    {
+     "delivery_id": "4100005020104802",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104802"
+    },
+    {
+     "delivery_id": "4100005020104606",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104606"
+    },
+    {
+     "delivery_id": "4100005020104605",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104605"
+    },
+    {
+     "delivery_id": "4100005020104603",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104603"
+    },
+    {
+     "delivery_id": "4100005020104406",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104406"
+    },
+    {
+     "delivery_id": "4100005020104401",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104401"
+    },
+    {
+     "delivery_id": "4100005020104201",
+     "date": "2020-09-13",
+     "runs": 3,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104201"
+    },
+    {
+     "delivery_id": "4100005020104001",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104001"
+    },
+    {
+     "delivery_id": "3760025020102501",
+     "date": "2018-06-24",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760025/B/1/3760025B102501"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080018",
+   "bowler_id": "4352441",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 12,
+   "clips": 12,
+   "deliveries": [
+    {
+     "delivery_id": "4100005020104405",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104405"
+    },
+    {
+     "delivery_id": "4100005020104404",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104404"
+    },
+    {
+     "delivery_id": "4100005020104403",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104403"
+    },
+    {
+     "delivery_id": "4100005020104402",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104402"
+    },
+    {
+     "delivery_id": "4100005020104206",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104206"
+    },
+    {
+     "delivery_id": "4100005020104205",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104205"
+    },
+    {
+     "delivery_id": "4100005020104204",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104204"
+    },
+    {
+     "delivery_id": "4100005020104203",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104203"
+    },
+    {
+     "delivery_id": "4100005020104202",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104202"
+    },
+    {
+     "delivery_id": "4100005020104006",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104006"
+    },
+    {
+     "delivery_id": "4100005020104005",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104005"
+    },
+    {
+     "delivery_id": "4100005020104004",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/B/1/4100005B104004"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080018",
+   "bowler_id": "3550184",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 3,
+   "clips": 3,
+   "deliveries": [
+    {
+     "delivery_id": "4100004020104805",
+     "date": "2020-09-11",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100004/B/1/4100004B104805"
+    },
+    {
+     "delivery_id": "4100004020104804",
+     "date": "2020-09-11",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100004/B/1/4100004B104804"
+    },
+    {
+     "delivery_id": "4100004020104803",
+     "date": "2020-09-11",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100004/B/1/4100004B104803"
+    }
+   ]
+  },
+  {
+   "striker_id": "3080014",
+   "bowler_id": "2070076",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "3760025020100504",
+     "date": "2018-06-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760025/B/1/3760025B100504"
+    },
+    {
+     "delivery_id": "3760025020100503",
+     "date": "2018-06-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760025/B/1/3760025B100503"
+    },
+    {
+     "delivery_id": "3760025020100502",
+     "date": "2018-06-24",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760025/B/1/3760025B100502"
+    },
+    {
+     "delivery_id": "3760025020100501",
+     "date": "2018-06-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760025/B/1/3760025B100501"
+    },
+    {
+     "delivery_id": "3760024020101906",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101906"
+    },
+    {
+     "delivery_id": "3760024020101903",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101903"
+    },
+    {
+     "delivery_id": "3760024020101901",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101901"
+    },
+    {
+     "delivery_id": "3760024020101705",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101705"
+    },
+    {
+     "delivery_id": "3760024020101704",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101704"
+    },
+    {
+     "delivery_id": "3760024020101506",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101506"
+    },
+    {
+     "delivery_id": "3760024020101505",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101505"
+    },
+    {
+     "delivery_id": "3760024020101502",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101502"
+    },
+    {
+     "delivery_id": "3760024020101306",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101306"
+    },
+    {
+     "delivery_id": "3760024020101305",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101305"
+    },
+    {
+     "delivery_id": "3760024020101303",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101303"
+    },
+    {
+     "delivery_id": "3760024020101301",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101301"
+    },
+    {
+     "delivery_id": "3760024020101106",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101106"
+    },
+    {
+     "delivery_id": "3760024020101104",
+     "date": "2018-06-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101104"
+    },
+    {
+     "delivery_id": "3760024020101103",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101103"
+    },
+    {
+     "delivery_id": "3760024020101102",
+     "date": "2018-06-21",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/3760024/B/1/3760024B101102"
+    }
+   ]
+  },
+  {
+   "striker_id": "2480059",
+   "bowler_id": "3760070",
+   "format": "List A",
+   "format_label": "List A",
+   "balls": 5,
+   "clips": 5,
+   "deliveries": [
+    {
+     "delivery_id": "4355197020104503",
+     "date": "2018-06-06",
+     "runs": 0,
+     "wicket": "LBW",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/4355197/B/1/4355197B104503"
+    },
+    {
+     "delivery_id": "4355197020104501",
+     "date": "2018-06-06",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/4355197/B/1/4355197B104501"
+    },
+    {
+     "delivery_id": "4355197020104306",
+     "date": "2018-06-06",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/4355197/B/1/4355197B104306"
+    },
+    {
+     "delivery_id": "4355197020104304",
+     "date": "2018-06-06",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/4355197/B/1/4355197B104304"
+    },
+    {
+     "delivery_id": "4355197020104303",
+     "date": "2018-06-06",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2018/Men/1%20Day/4355197/B/1/4355197B104303"
+    }
+   ]
+  }
+ ],
+ "our_bowling": [
+  {
+   "striker_id": "2540202",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603020104607",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B104607"
+    },
+    {
+     "delivery_id": "5460603020104606",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B104606"
+    },
+    {
+     "delivery_id": "5460603020104602",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B104602"
+    },
+    {
+     "delivery_id": "5460603020104601",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B104601"
+    },
+    {
+     "delivery_id": "5460603020103707",
+     "date": "2025-02-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103707"
+    },
+    {
+     "delivery_id": "5460603020103703",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103703"
+    },
+    {
+     "delivery_id": "5460603020103702",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103702"
+    },
+    {
+     "delivery_id": "5460603020103701",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103701"
+    },
+    {
+     "delivery_id": "5460603020103506",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103506"
+    },
+    {
+     "delivery_id": "5460603020103505",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103505"
+    },
+    {
+     "delivery_id": "5460603020103503",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103503"
+    },
+    {
+     "delivery_id": "5460603020103306",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103306"
+    },
+    {
+     "delivery_id": "5460603020103305",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103305"
+    },
+    {
+     "delivery_id": "5460603020103304",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103304"
+    },
+    {
+     "delivery_id": "5460603020103303",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103303"
+    },
+    {
+     "delivery_id": "5460603020103301",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103301"
+    },
+    {
+     "delivery_id": "5460603020103102",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103102"
+    },
+    {
+     "delivery_id": "5460603020103101",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103101"
+    },
+    {
+     "delivery_id": "5460603020102905",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102905"
+    },
+    {
+     "delivery_id": "5460603020102904",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102904"
+    }
+   ]
+  },
+  {
+   "striker_id": "4380030",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603020103501",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103501"
+    },
+    {
+     "delivery_id": "5460603020103302",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103302"
+    },
+    {
+     "delivery_id": "5460294010102506",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102506"
+    },
+    {
+     "delivery_id": "5460294010102505",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102505"
+    },
+    {
+     "delivery_id": "5460294010102503",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102503"
+    },
+    {
+     "delivery_id": "5460294010102502",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102502"
+    },
+    {
+     "delivery_id": "5460294010102501",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102501"
+    },
+    {
+     "delivery_id": "5460294010101706",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101706"
+    },
+    {
+     "delivery_id": "5460294010101705",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101705"
+    },
+    {
+     "delivery_id": "5460294010101704",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101704"
+    },
+    {
+     "delivery_id": "5460294010101703",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101703"
+    },
+    {
+     "delivery_id": "5460294010101702",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101702"
+    },
+    {
+     "delivery_id": "5460294010101701",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101701"
+    },
+    {
+     "delivery_id": "5460294010101506",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101506"
+    },
+    {
+     "delivery_id": "5460294010101505",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101505"
+    },
+    {
+     "delivery_id": "5460294010101503",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101503"
+    },
+    {
+     "delivery_id": "5460294010101502",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101502"
+    },
+    {
+     "delivery_id": "5460294010101501",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101501"
+    },
+    {
+     "delivery_id": "5460293010103102",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103102"
+    },
+    {
+     "delivery_id": "5460293010102706",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A102706"
+    }
+   ]
+  },
+  {
+   "striker_id": "2540202",
+   "bowler_id": "1070522",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 18,
+   "clips": 18,
+   "deliveries": [
+    {
+     "delivery_id": "5460603020103206",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103206"
+    },
+    {
+     "delivery_id": "5460603020103205",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103205"
+    },
+    {
+     "delivery_id": "5460603020103204",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103204"
+    },
+    {
+     "delivery_id": "5460603020103203",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103203"
+    },
+    {
+     "delivery_id": "5460603020103202",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103202"
+    },
+    {
+     "delivery_id": "5460603020103201",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103201"
+    },
+    {
+     "delivery_id": "5460603020103007",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103007"
+    },
+    {
+     "delivery_id": "5460603020102003",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102003"
+    },
+    {
+     "delivery_id": "5460603020101806",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101806"
+    },
+    {
+     "delivery_id": "5460603020101805",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101805"
+    },
+    {
+     "delivery_id": "5460603020101802",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101802"
+    },
+    {
+     "delivery_id": "5460603020101801",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101801"
+    },
+    {
+     "delivery_id": "5460603020100305",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100305"
+    },
+    {
+     "delivery_id": "5460603020100304",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100304"
+    },
+    {
+     "delivery_id": "5460603020100303",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100303"
+    },
+    {
+     "delivery_id": "5460603020100302",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100302"
+    },
+    {
+     "delivery_id": "5460603020100301",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100301"
+    },
+    {
+     "delivery_id": "5460603020100102",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B100102"
+    }
+   ]
+  },
+  {
+   "striker_id": "2070076",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460603020103106",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": "LBW",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103106"
+    },
+    {
+     "delivery_id": "5460603020103105",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103105"
+    },
+    {
+     "delivery_id": "5460603020103104",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103104"
+    },
+    {
+     "delivery_id": "5460603020103103",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103103"
+    },
+    {
+     "delivery_id": "5460603020102906",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102906"
+    },
+    {
+     "delivery_id": "5460603020102102",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102102"
+    },
+    {
+     "delivery_id": "5460603020102101",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102101"
+    },
+    {
+     "delivery_id": "5460603020101905",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101905"
+    },
+    {
+     "delivery_id": "5460603020101904",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101904"
+    },
+    {
+     "delivery_id": "5460603020101903",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101903"
+    },
+    {
+     "delivery_id": "5460603020101901",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101901"
+    },
+    {
+     "delivery_id": "5460603020101706",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101706"
+    },
+    {
+     "delivery_id": "5460603020101703",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101703"
+    },
+    {
+     "delivery_id": "5460603020101702",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101702"
+    },
+    {
+     "delivery_id": "5460603020101503",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101503"
+    },
+    {
+     "delivery_id": "5460603020101501",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101501"
+    },
+    {
+     "delivery_id": "4100005010102303",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102303"
+    },
+    {
+     "delivery_id": "4100005010102302",
+     "date": "2020-09-13",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102302"
+    },
+    {
+     "delivery_id": "3760012020104207",
+     "date": "2018-01-28",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B104207"
+    },
+    {
+     "delivery_id": "3760012020104006",
+     "date": "2018-01-28",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B104006"
+    }
+   ]
+  },
+  {
+   "striker_id": "2070076",
+   "bowler_id": "1070522",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 13,
+   "clips": 13,
+   "deliveries": [
+    {
+     "delivery_id": "5460603020103006",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103006"
+    },
+    {
+     "delivery_id": "5460603020103005",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103005"
+    },
+    {
+     "delivery_id": "5460603020103004",
+     "date": "2025-02-22",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103004"
+    },
+    {
+     "delivery_id": "5460603020103003",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103003"
+    },
+    {
+     "delivery_id": "5460603020103002",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103002"
+    },
+    {
+     "delivery_id": "5460603020103001",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B103001"
+    },
+    {
+     "delivery_id": "5460603020102006",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102006"
+    },
+    {
+     "delivery_id": "5460603020102005",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102005"
+    },
+    {
+     "delivery_id": "5460603020102004",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102004"
+    },
+    {
+     "delivery_id": "5460603020102002",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102002"
+    },
+    {
+     "delivery_id": "5460603020102001",
+     "date": "2025-02-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B102001"
+    },
+    {
+     "delivery_id": "5460603020101804",
+     "date": "2025-02-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101804"
+    },
+    {
+     "delivery_id": "5460603020101803",
+     "date": "2025-02-22",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2025/Men/1%20Day/5460603/B/1/5460603B101803"
+    }
+   ]
+  },
+  {
+   "striker_id": "4352931",
+   "bowler_id": "3080014",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 17,
+   "clips": 17,
+   "deliveries": [
+    {
+     "delivery_id": "5460294010103803",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": "Stumped",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103803"
+    },
+    {
+     "delivery_id": "5460294010103802",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103802"
+    },
+    {
+     "delivery_id": "5460294010103602",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103602"
+    },
+    {
+     "delivery_id": "5460294010103601",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103601"
+    },
+    {
+     "delivery_id": "5460294010103401",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103401"
+    },
+    {
+     "delivery_id": "5460290010105004",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A105004"
+    },
+    {
+     "delivery_id": "5460290010105003",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A105003"
+    },
+    {
+     "delivery_id": "5460290010105002",
+     "date": "2024-09-19",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A105002"
+    },
+    {
+     "delivery_id": "5460290010105001",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A105001"
+    },
+    {
+     "delivery_id": "5460290010104806",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104806"
+    },
+    {
+     "delivery_id": "5460290010104805",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104805"
+    },
+    {
+     "delivery_id": "5460290010104804",
+     "date": "2024-09-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104804"
+    },
+    {
+     "delivery_id": "5460290010104602",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104602"
+    },
+    {
+     "delivery_id": "5460290010104601",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104601"
+    },
+    {
+     "delivery_id": "5460290010104405",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104405"
+    },
+    {
+     "delivery_id": "5460290010104403",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104403"
+    },
+    {
+     "delivery_id": "5460290010104401",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A104401"
+    }
+   ]
+  },
+  {
+   "striker_id": "4352931",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460294010103704",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103704"
+    },
+    {
+     "delivery_id": "5460294010103703",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103703"
+    },
+    {
+     "delivery_id": "5460294010103506",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103506"
+    },
+    {
+     "delivery_id": "5460294010103505",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103505"
+    },
+    {
+     "delivery_id": "5460294010103503",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103503"
+    },
+    {
+     "delivery_id": "5460294010103502",
+     "date": "2024-09-29",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103502"
+    },
+    {
+     "delivery_id": "5460294010103501",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103501"
+    },
+    {
+     "delivery_id": "5460294010102906",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102906"
+    },
+    {
+     "delivery_id": "5460294010102904",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102904"
+    },
+    {
+     "delivery_id": "5460293010103506",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103506"
+    },
+    {
+     "delivery_id": "5460293010103505",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103505"
+    },
+    {
+     "delivery_id": "5460293010103504",
+     "date": "2024-09-27",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103504"
+    },
+    {
+     "delivery_id": "5460293010103503",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103503"
+    },
+    {
+     "delivery_id": "5460293010103502",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103502"
+    },
+    {
+     "delivery_id": "5460293010103501",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103501"
+    },
+    {
+     "delivery_id": "5460293010103305",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103305"
+    },
+    {
+     "delivery_id": "5460293010103304",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103304"
+    },
+    {
+     "delivery_id": "5460293010103303",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103303"
+    },
+    {
+     "delivery_id": "5460293010103302",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A103302"
+    },
+    {
+     "delivery_id": "5460291010102105",
+     "date": "2024-09-21",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460291/A/1/5460291A102105"
+    }
+   ]
+  },
+  {
+   "striker_id": "2540202",
+   "bowler_id": "3080014",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 3,
+   "clips": 3,
+   "deliveries": [
+    {
+     "delivery_id": "5460294010103404",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103404"
+    },
+    {
+     "delivery_id": "5460294010103403",
+     "date": "2024-09-29",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103403"
+    },
+    {
+     "delivery_id": "5460294010103402",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A103402"
+    }
+   ]
+  },
+  {
+   "striker_id": "2540202",
+   "bowler_id": "3550371",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 8,
+   "clips": 8,
+   "deliveries": [
+    {
+     "delivery_id": "5460294010102306",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102306"
+    },
+    {
+     "delivery_id": "5460294010102303",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102303"
+    },
+    {
+     "delivery_id": "5460294010102302",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102302"
+    },
+    {
+     "delivery_id": "5460294010102301",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102301"
+    },
+    {
+     "delivery_id": "5460294010101906",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101906"
+    },
+    {
+     "delivery_id": "5460294010101905",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101905"
+    },
+    {
+     "delivery_id": "5460294010101904",
+     "date": "2024-09-29",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101904"
+    },
+    {
+     "delivery_id": "5460294010101902",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101902"
+    }
+   ]
+  },
+  {
+   "striker_id": "4380030",
+   "bowler_id": "3550371",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 4,
+   "clips": 4,
+   "deliveries": [
+    {
+     "delivery_id": "5460294010102305",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102305"
+    },
+    {
+     "delivery_id": "5460294010102304",
+     "date": "2024-09-29",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A102304"
+    },
+    {
+     "delivery_id": "5460294010101903",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101903"
+    },
+    {
+     "delivery_id": "5460294010101901",
+     "date": "2024-09-29",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460294/A/1/5460294A101901"
+    }
+   ]
+  },
+  {
+   "striker_id": "4380030",
+   "bowler_id": "1300077",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 11,
+   "clips": 11,
+   "deliveries": [
+    {
+     "delivery_id": "5460293010102406",
+     "date": "2024-09-27",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A102406"
+    },
+    {
+     "delivery_id": "5460293010102405",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A102405"
+    },
+    {
+     "delivery_id": "5460293010102402",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A102402"
+    },
+    {
+     "delivery_id": "5460293010102401",
+     "date": "2024-09-27",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A102401"
+    },
+    {
+     "delivery_id": "5460293010101607",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101607"
+    },
+    {
+     "delivery_id": "5460293010101606",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101606"
+    },
+    {
+     "delivery_id": "5460293010101605",
+     "date": "2024-09-27",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101605"
+    },
+    {
+     "delivery_id": "5460293010101603",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101603"
+    },
+    {
+     "delivery_id": "5460293010101602",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101602"
+    },
+    {
+     "delivery_id": "5460293010101601",
+     "date": "2024-09-27",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101601"
+    },
+    {
+     "delivery_id": "5460293010101406",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101406"
+    }
+   ]
+  },
+  {
+   "striker_id": "2540202",
+   "bowler_id": "1300077",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 4,
+   "clips": 4,
+   "deliveries": [
+    {
+     "delivery_id": "5460293010101604",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101604"
+    },
+    {
+     "delivery_id": "5460293010101206",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101206"
+    },
+    {
+     "delivery_id": "5460293010101205",
+     "date": "2024-09-27",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101205"
+    },
+    {
+     "delivery_id": "5460293010101204",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101204"
+    }
+   ]
+  },
+  {
+   "striker_id": "3630055",
+   "bowler_id": "1300077",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 9,
+   "clips": 9,
+   "deliveries": [
+    {
+     "delivery_id": "5460293010101405",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101405"
+    },
+    {
+     "delivery_id": "5460293010101404",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101404"
+    },
+    {
+     "delivery_id": "5460293010101403",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101403"
+    },
+    {
+     "delivery_id": "5460293010101402",
+     "date": "2024-09-27",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101402"
+    },
+    {
+     "delivery_id": "5460293010101401",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101401"
+    },
+    {
+     "delivery_id": "5460293010101207",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101207"
+    },
+    {
+     "delivery_id": "5460293010101203",
+     "date": "2024-09-27",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101203"
+    },
+    {
+     "delivery_id": "5460293010101202",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101202"
+    },
+    {
+     "delivery_id": "5460293010101201",
+     "date": "2024-09-27",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460293/A/1/5460293A101201"
+    }
+   ]
+  },
+  {
+   "striker_id": "4380030",
+   "bowler_id": "2950104",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460292010103407",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103407"
+    },
+    {
+     "delivery_id": "5460292010103406",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103406"
+    },
+    {
+     "delivery_id": "5460292010103403",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103403"
+    },
+    {
+     "delivery_id": "5460292010103401",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103401"
+    },
+    {
+     "delivery_id": "5460292010103202",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103202"
+    },
+    {
+     "delivery_id": "5460292010103201",
+     "date": "2024-09-24",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103201"
+    },
+    {
+     "delivery_id": "5460292010103007",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103007"
+    },
+    {
+     "delivery_id": "5460292010103004",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103004"
+    },
+    {
+     "delivery_id": "5460292010103003",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103003"
+    },
+    {
+     "delivery_id": "5460292010103002",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103002"
+    },
+    {
+     "delivery_id": "5460292010103001",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A103001"
+    },
+    {
+     "delivery_id": "5460292010102806",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102806"
+    },
+    {
+     "delivery_id": "5460292010102801",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102801"
+    },
+    {
+     "delivery_id": "5460292010101906",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101906"
+    },
+    {
+     "delivery_id": "5460292010101905",
+     "date": "2024-09-24",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101905"
+    },
+    {
+     "delivery_id": "5460292010101904",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101904"
+    },
+    {
+     "delivery_id": "5460292010101903",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101903"
+    },
+    {
+     "delivery_id": "5460290010103206",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103206"
+    },
+    {
+     "delivery_id": "5460290010103205",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103205"
+    },
+    {
+     "delivery_id": "5460290010103202",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103202"
+    }
+   ]
+  },
+  {
+   "striker_id": "3630055",
+   "bowler_id": "2950104",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "5460292010102804",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102804"
+    },
+    {
+     "delivery_id": "5460292010102803",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102803"
+    },
+    {
+     "delivery_id": "5460292010102802",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102802"
+    },
+    {
+     "delivery_id": "5460292010102406",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102406"
+    },
+    {
+     "delivery_id": "5460292010102405",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102405"
+    },
+    {
+     "delivery_id": "5460292010102404",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102404"
+    },
+    {
+     "delivery_id": "5460292010102403",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102403"
+    },
+    {
+     "delivery_id": "5460292010102402",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102402"
+    },
+    {
+     "delivery_id": "5460292010102401",
+     "date": "2024-09-24",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A102401"
+    },
+    {
+     "delivery_id": "5460292010101902",
+     "date": "2024-09-24",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101902"
+    },
+    {
+     "delivery_id": "5460292010101901",
+     "date": "2024-09-24",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460292/A/1/5460292A101901"
+    },
+    {
+     "delivery_id": "5460290010101806",
+     "date": "2024-09-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101806"
+    },
+    {
+     "delivery_id": "5460290010101805",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101805"
+    },
+    {
+     "delivery_id": "5460290010101801",
+     "date": "2024-09-19",
+     "runs": 3,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101801"
+    },
+    {
+     "delivery_id": "5460290010101408",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101408"
+    },
+    {
+     "delivery_id": "5460290010101406",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101406"
+    },
+    {
+     "delivery_id": "5460290010101405",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101405"
+    },
+    {
+     "delivery_id": "5460290010101404",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101404"
+    },
+    {
+     "delivery_id": "5460290010101403",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101403"
+    },
+    {
+     "delivery_id": "5460290010101105",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101105"
+    }
+   ]
+  },
+  {
+   "striker_id": "4380030",
+   "bowler_id": "3080014",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 2,
+   "clips": 2,
+   "deliveries": [
+    {
+     "delivery_id": "5460290010103406",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103406"
+    },
+    {
+     "delivery_id": "5460290010103404",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103404"
+    }
+   ]
+  },
+  {
+   "striker_id": "2540202",
+   "bowler_id": "2950104",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 12,
+   "clips": 12,
+   "deliveries": [
+    {
+     "delivery_id": "5460290010103204",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103204"
+    },
+    {
+     "delivery_id": "5460290010103203",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103203"
+    },
+    {
+     "delivery_id": "5460290010103201",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A103201"
+    },
+    {
+     "delivery_id": "5460290010101804",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101804"
+    },
+    {
+     "delivery_id": "5460290010101803",
+     "date": "2024-09-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101803"
+    },
+    {
+     "delivery_id": "5460290010101802",
+     "date": "2024-09-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101802"
+    },
+    {
+     "delivery_id": "5460290010101407",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101407"
+    },
+    {
+     "delivery_id": "5460290010101402",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101402"
+    },
+    {
+     "delivery_id": "5460290010101401",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101401"
+    },
+    {
+     "delivery_id": "5460290010101106",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101106"
+    },
+    {
+     "delivery_id": "5460290010101104",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101104"
+    },
+    {
+     "delivery_id": "5460290010101103",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101103"
+    }
+   ]
+  },
+  {
+   "striker_id": "3630055",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 9,
+   "clips": 9,
+   "deliveries": [
+    {
+     "delivery_id": "5460290010102503",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A102503"
+    },
+    {
+     "delivery_id": "5460290010101906",
+     "date": "2024-09-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101906"
+    },
+    {
+     "delivery_id": "5460290010101905",
+     "date": "2024-09-19",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101905"
+    },
+    {
+     "delivery_id": "5460290010101902",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101902"
+    },
+    {
+     "delivery_id": "5460290010101706",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101706"
+    },
+    {
+     "delivery_id": "5460290010101704",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101704"
+    },
+    {
+     "delivery_id": "5460290010101701",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101701"
+    },
+    {
+     "delivery_id": "5460290010101503",
+     "date": "2024-09-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101503"
+    },
+    {
+     "delivery_id": "5460290010101502",
+     "date": "2024-09-19",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2024/Men/1%20Day/5460290/A/1/5460290A101502"
+    }
+   ]
+  },
+  {
+   "striker_id": "4352441",
+   "bowler_id": "3080018",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 17,
+   "clips": 17,
+   "deliveries": [
+    {
+     "delivery_id": "5460053020102806",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102806"
+    },
+    {
+     "delivery_id": "5460053020102803",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102803"
+    },
+    {
+     "delivery_id": "5460053020102802",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102802"
+    },
+    {
+     "delivery_id": "5460053020102801",
+     "date": "2022-11-22",
+     "runs": 6,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102801"
+    },
+    {
+     "delivery_id": "5460053020102606",
+     "date": "2022-11-22",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102606"
+    },
+    {
+     "delivery_id": "5460053020102406",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102406"
+    },
+    {
+     "delivery_id": "5460053020102405",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102405"
+    },
+    {
+     "delivery_id": "5460053020102404",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102404"
+    },
+    {
+     "delivery_id": "5460053020102403",
+     "date": "2022-11-22",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460053/B/1/5460053B102403"
+    },
+    {
+     "delivery_id": "5460052020103105",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": "Caught",
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/B/1/5460052B103105"
+    },
+    {
+     "delivery_id": "5460052020103104",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/B/1/5460052B103104"
+    },
+    {
+     "delivery_id": "5460052020103103",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/B/1/5460052B103103"
+    },
+    {
+     "delivery_id": "5460052020103102",
+     "date": "2022-11-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2022-23/Men/1%20Day/5460052/B/1/5460052B103102"
+    },
+    {
+     "delivery_id": "4100005010103706",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A103706"
+    },
+    {
+     "delivery_id": "4100005010103705",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A103705"
+    },
+    {
+     "delivery_id": "4100005010103704",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A103704"
+    },
+    {
+     "delivery_id": "4100005010103702",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A103702"
+    }
+   ]
+  },
+  {
+   "striker_id": "2070076",
+   "bowler_id": "1300077",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 20,
+   "clips": 20,
+   "deliveries": [
+    {
+     "delivery_id": "4100005010102206",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102206"
+    },
+    {
+     "delivery_id": "4100005010102204",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102204"
+    },
+    {
+     "delivery_id": "4100005010102203",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102203"
+    },
+    {
+     "delivery_id": "4100005010102007",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102007"
+    },
+    {
+     "delivery_id": "4100005010102005",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102005"
+    },
+    {
+     "delivery_id": "4100005010102001",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A102001"
+    },
+    {
+     "delivery_id": "4100005010101806",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101806"
+    },
+    {
+     "delivery_id": "4100005010101805",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101805"
+    },
+    {
+     "delivery_id": "4100005010101804",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101804"
+    },
+    {
+     "delivery_id": "4100005010101803",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101803"
+    },
+    {
+     "delivery_id": "4100005010101802",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101802"
+    },
+    {
+     "delivery_id": "4100005010101605",
+     "date": "2020-09-13",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101605"
+    },
+    {
+     "delivery_id": "4100005010101604",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101604"
+    },
+    {
+     "delivery_id": "4100005010101603",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101603"
+    },
+    {
+     "delivery_id": "4100005010101602",
+     "date": "2020-09-13",
+     "runs": 4,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101602"
+    },
+    {
+     "delivery_id": "4100005010101601",
+     "date": "2020-09-13",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2020/Men/1%20Day/4100005/A/1/4100005A101601"
+    },
+    {
+     "delivery_id": "3760012020103105",
+     "date": "2018-01-28",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B103105"
+    },
+    {
+     "delivery_id": "3760012020103103",
+     "date": "2018-01-28",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B103103"
+    },
+    {
+     "delivery_id": "3760012020102904",
+     "date": "2018-01-28",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B102904"
+    },
+    {
+     "delivery_id": "3760012020102902",
+     "date": "2018-01-28",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760012/B/1/3760012B102902"
+    }
+   ]
+  },
+  {
+   "striker_id": "2070076",
+   "bowler_id": "3080014",
+   "format": "ODI",
+   "format_label": "ODI",
+   "balls": 10,
+   "clips": 10,
+   "deliveries": [
+    {
+     "delivery_id": "3760009020103706",
+     "date": "2018-01-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103706"
+    },
+    {
+     "delivery_id": "3760009020103704",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103704"
+    },
+    {
+     "delivery_id": "3760009020103702",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103702"
+    },
+    {
+     "delivery_id": "3760009020103505",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103505"
+    },
+    {
+     "delivery_id": "3760009020103504",
+     "date": "2018-01-19",
+     "runs": 0,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103504"
+    },
+    {
+     "delivery_id": "3760009020103503",
+     "date": "2018-01-19",
+     "runs": 2,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103503"
+    },
+    {
+     "delivery_id": "3760009020103501",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B103501"
+    },
+    {
+     "delivery_id": "3760009020102506",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B102506"
+    },
+    {
+     "delivery_id": "3760009020102301",
+     "date": "2018-01-19",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760009/B/1/3760009B102301"
+    },
+    {
+     "delivery_id": "3760008020104903",
+     "date": "2018-01-14",
+     "runs": 1,
+     "wicket": null,
+     "clip_stem": "https://auscricketfairplayase.blob.core.windows.net/fairplay/2017-18/Men/1%20Day/3760008/B/1/3760008B104903"
+    }
+   ]
+  }
+ ]
+}
