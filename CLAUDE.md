@@ -1036,10 +1036,10 @@ for (`_our_groups`), Scouting and the planner all keep them, and the type they b
 and its coaches' notes. Only `squads.pack_roster` drops them, which `build_hub_packs` and
 `build_player_site` read: no pack pages, no index line, no clip file. `build_hub_packs` never
 removes a page, so their old hub pages are moved aside before the build (`<player-slug>-*.html`).
-Bring one back by deleting their line and rebuilding the packs. New Zealand Tests start with 13 of
-the 20. Swepson is hidden and likely to play the third Test, and leg spin stays on Bowling plans,
-the planner and the web reports. His packs come back when Tom says he is named for Melbourne
-(atq 11-12-2026), not before. Use `not_picked` when a player should leave the roster altogether.
+Bring one back by deleting their line and rebuilding the packs. New Zealand Tests started with 13
+of the 20. Swepson came back on 13-12-2026 (Tom) with Kuhnemann added, so the packs carry 16 of
+the 22 (below, § Kuhnemann into the squad). Use `not_picked` when a player should leave the roster
+altogether.
 
 **An opposition player out of a series is WITHDRAWN, never removed** (Tom, 13-11-2026: "a player can
 be in a squad, never play a game, be removed, but will still be part of that squad", as in
@@ -1513,6 +1513,16 @@ Tom: in as a batter. `squads.json` roster plus an `added` note, a batting pack o
 to the store in use, and the same for head-to-head (he has no meetings on film with their
 bowlers). Snapshots in `~/tmp/before_jw`. 14 player packs. Scouting's Match-ups page is a baked
 copy and does not show him.
+
+### Kuhnemann into the squad, Swepson back on the packs (13-12-2026)
+
+Tom: Matthew Kuhnemann in as a left-arm orthodox spinner, batting and bowling packs, and Swepson's
+`hidden` line deleted. 16 player packs (`53331fd`). `fieldbackup.py who` found nothing saved under
+either. The same pattern as Weatherald, inside the go-live run (`~/tmp/box_nz_golive2.sh`,
+snapshots `~/tmp/before_kuhn`): the store exported whole aside and **his rows alone** added to the
+store in use, 10 `we_bat` (no Test batting profile, so the cohort read, left-handed from the
+warehouse) and 16 `they_bat` from his own Test record. Head-to-head the same: his 1 batting pairing
+(16 clips) and 2 bowling pairings (31 clips). Every other row as it was. 30 hub pages each.
 
 ### New Zealand, the full rebuild of the figures (07-12-2026)
 
@@ -2016,11 +2026,23 @@ the open points: `docs/PLAYER_PACK_REDESIGN.md` § "The web reports".
     figure and scouting line, on Their bowlers each figure and fact, opens the report at its section in
     the card's technique or hand tab (`?scope=<tab>#<tab>-<section>`). The maps are `SEC` and the
     `figures` calls in `coach_pack.js`, `FACT_SEC` in `coach_bowlers.js`. **Move a section in the
-    report and change the map with it**: the set-up fact points at Angle and release, where the over
-    construction is, until call 4 moves it under Threat. `report_web.js` puts the hash back after the
+    report and change the map with it**: since the new sections the set-up fact points at the set-up
+    under Threat (`#<hand>-su`). `report_web.js` puts the hash back after the
     scope switch, falls back to the tab's Summary, and holds the section in view while the pitch visuals
     above it draw. A web report only, an A4 report is linked whole. Headless Edge screenshots a scrolled
     report page blank: check with a copy that records where the section landed (scratch harness).
+  - **The new sections went live on 13-12-2026** (uploaded 23:47 UTC): the batter's early against set,
+    last two years, every dismissal and shot by length · the bowler's Threat cards with pictures and
+    release, split over and round, the set-up, pace by spell and ball age, the ball after a boundary,
+    and a Sequences line where the bowler's own record passes the test ("back of a length 2.2x as
+    often (28%, usually 13%)", `7617361`). `report-new-sections` merged in both repos (`37e0b88`),
+    the series rebuilt at the 09-12 cut. Calls, results and gates: `docs/SCOUTING_PICTURES_PLAN.md`
+    § The new sections live. `build_opponent_about --facts-only --before <date>` rebuilds a series'
+    summaries at its cut (`5cdc310`).
+  - **No A4 reports from the next series** (call 7, Tom atq 12-12-2026). The web report is the coaches'
+    report. The A4 reports already in storage stay, for the archive. ⚠ `build_coach_site` still exits 1
+    for a pinned player with no A4 report (`! no report for`), so it has to stop asking for one before
+    the next series is built, or every player trips it.
 
 ### A short Test record reads first-class cricket, section by section (fc_topup, Tom 01-12-2026)
 

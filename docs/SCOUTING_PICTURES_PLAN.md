@@ -468,3 +468,38 @@ balls)" though he bowls 96% over to them.
    estate-wide.** cricket-core `config.OFFSET_LENGTH_MATCHES` (`4f44f9e`), matchupmodel's zone
    queries (`f25747a`), and this project's two delivery loaders. No New Zealand player is in them.
    referencebuilder reads lengths through its own pulls and is not yet changed.
+5. **A Sequences line leads with how much more often** (atq 13-12-2026): "After a short ball: back of
+   a length 2.2x as often (28%, usually 13%)" (`7617361`).
+
+## The new sections live (13 and 14-12-2026)
+
+Tom's "go" on 13-12. `report-new-sections` merged in playerprofile (`37e0b88`) and cricket-core, and
+the New Zealand series rebuilt on the box at `--before 2026-12-09`: the about file's batter summaries
+(`build_opponent_about --facts-only --before`, 23 rewritten), the seven overviews, the pitching line
+words swapped in place (4 values in the about file, none left in the overviews), bowler plans, pack
+figures, card ball files, the packs, Scouting and the web reports. Kuhnemann and Swepson were added
+to the packs in the same run (playerprofile `CLAUDE.md` § Kuhnemann into the squad).
+
+- **Paused once.** The off-spin overview hung on a database read with no CPU, Tom paused the run, and
+  it resumed (`box_nz_golive2.sh`) with each overview killed after 20 minutes without output. None
+  needed it.
+- **Plans against this morning's files**: pace 16, spin 16, right-arm pace 16, left-arm pace 13,
+  off spin 13 (14), left-arm orthodox 15, leg spin 9, of 16. Plan lines changed on 7 to 10 rows a
+  type. Jamieson lost his off-spin plan on the same 272 balls. Not checked: the likely cause is the
+  fix that takes the pitching line off a ball with no measured length, leaving a line group under 40.
+- **Web reports**: 28 pages, Threat cards on all 11 bowlers, a Sequences line on 7.
+- **Gates**: links and coach links clean · hand audit 2,826 reels on 368 pages, 0 defects · vision gate
+  1,712 reels and 49,084 clips on 245 Scouting pages and 84 card ball files (15,341 clips) on the
+  packs, 0 findings · fieldplans 0 lost, 0 changed, before and after the upload.
+- **The card ball check held the upload.** 233 balls untracked in the 10-12 files were tracked: all
+  day 1 of New Zealand v West Indies, 10-12-2025 (match 5461385), whose tracking the warehouse filled
+  in since (564 of the day's 799 balls tracked then, 797 now, mean length 7.7 m). No code change
+  since 10-12 adds tracking. Uploaded by hand from the same staging at 23:47 UTC 13-12 (881 of 1,982
+  files changed) and the app restarted. The check expected no ball to gain tracking, which a
+  warehouse backfill does: read the dates before treating it as a fault.
+- **Viewing copies**: 99 clips without one, made on the box, 0 failed. 23,597 clips linked, every one
+  with a copy.
+- **The box's disk** was at 622 MB free after the pack figures' pictures. Tom approved clearing system
+  files (atq 13-12): the inactive snap revisions and snapd's cache of them, 3.9 GB free after. A
+  removed revision frees nothing until its cache file goes (`/var/lib/snapd/cache`, link count 1).
+- **Call 7 next**: no A4 reports from the next series, those in storage kept for the archive.
