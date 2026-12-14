@@ -662,7 +662,15 @@ def deploy_github(out_dir, repo_url, branch="main", check=True):
     _rmtree(os.path.join(out_dir, ".git"))
 
     def run(*a):
-        subprocess.run(a, cwd=out_dir, check=True, capture_output=True, text=True)
+        # Git's own message goes to the log before the raise. The 06-12-2026 scheduled refresh
+        # failed at the push with only "returned non-zero exit status 1" in refresh.log, because
+        # the output was captured and dropped.
+        r = subprocess.run(a, cwd=out_dir, capture_output=True, text=True)
+        if r.returncode:
+            print(f"  `{' '.join(a[:3])}` failed (exit {r.returncode}):")
+            for line in ((r.stderr or "") + (r.stdout or "")).strip().splitlines()[-20:]:
+                print(f"    {line}")
+            r.check_returncode()
     run("git", "init", "-q", "-b", branch)
     run("git", "add", "-A")
     run("git", "-c", "user.name=scouting-bot", "-c", "user.email=bot@local",
