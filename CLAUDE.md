@@ -1549,9 +1549,10 @@ else unchanged: store (16 `they_bat`, 22 `we_bat`), head-to-head (+2, +1), the a
 `--only-batters`/`--only-bowlers`, then his summaries alone from a `--facts-only --before` run), all
 seven overviews, bowler plans and the planner's bowler side, `build_planner_batters --fill` (a card in
 all five packs), pack figures, shot types, boundary reels, card balls. Then the pages, every gate
-clean, upload. His headshot is Tom's photo (`cricket-core/headshots/2793870.png`). The box's old
-`photos/2793870.png`, which `photos.py` reads first, was moved to `~/tmp/before_ajaz/headshots`. It
-is still in git, so a build on another machine shows the old one until it is replaced there.
+clean, upload. His headshot is Tom's photo (`cricket-core/headshots/2793870.png`), and it turned
+out to be byte for byte the `photos/2793870.png` committed on 06-07 with the hand-collected
+opposition photos (a Test-kit studio shot, source not recorded). So every machine shows the same
+image. The box's copy, set aside during the run, was put back on 14-12.
 1,546 new clips without a viewing copy went to the temporary machine (Tom atq), 1,543 made, the
 machine deleted by the box when done.
 
