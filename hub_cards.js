@@ -141,8 +141,9 @@
     const fams = ONLY && ONLY.all && D.kind === "batter" ? ["p", "s"].filter(f => nFam(f)) : [];
     const fam = fams.length ? (fams.includes(opts.fam) ? opts.fam : fams.length > 1 && nFam("s") > nFam("p") ? "s" : fams[0]) : null;
     if (fam) B = B.filter(b => b.fm === fam);
-    // the bands follow the bowling: a batter's file names its type, a bowler's card says so (data-spin)
-    const spin = root.dataset.spin === "1" || !!SPIN_GROUPS[D.group] || !!(ONLY && SPIN_GROUPS[ONLY.g]) || fam === "s";
+    // the bands follow the bowling: a batter's file names its type, a bowler's file says so (`spin`,
+    // 15-12-2026), and a block may still say so itself (data-spin)
+    const spin = root.dataset.spin === "1" || D.spin === true || !!SPIN_GROUPS[D.group] || !!(ONLY && SPIN_GROUPS[ONLY.g]) || fam === "s";
     const LEN = spin ? LEN_SPIN : LEN_PACE, FAR = spin ? 10 : 14;
     if (fam || (ONLY && ONLY.g)) C.sweeps = C.sweeps && spin;      // sweeps are a spin view
     const lenName = pn => (LEN.find(([a, b]) => pn >= a && pn < b) || LEN[LEN.length - 1])[2].toLowerCase();

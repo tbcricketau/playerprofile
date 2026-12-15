@@ -179,8 +179,11 @@ def bowler_files(bid, meta, fmt, level, before, odir):
             continue
         balls, refs = _balls(P["df"])
         n = _attach(balls, refs)
+        # `spin`: the pictures draw a spinner on the spin length bands. In the file, not on the page,
+        # so every surface that draws this card agrees (Their bowlers and Set Field Plans passed no
+        # flag and drew spinners on the pace bands until 15-12-2026)
         _write(path, {"kind": "bowler", "id": str(bid), "name": meta.get("name") or bid, "hand": h, "format": fmt,
-                      "fc": bool(P.get("fc"))}, balls)
+                      "fc": bool(P.get("fc")), "spin": bool(P.get("is_spin"))}, balls)
         said.append(f"{h} {len(balls)} balls, {n} clips")
     return " · ".join(said)
 
