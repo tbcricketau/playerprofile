@@ -1556,6 +1556,34 @@ image. The box's copy, set aside during the run, was put back on 14-12.
 1,546 new clips without a viewing copy went to the temporary machine (Tom atq), 1,543 made, the
 machine deleted by the box when done.
 
+### Spin bands for their spinners, the estimates switches, players' own fields (15-12-2026)
+
+Three changes for Tom, all live for New Zealand the same day (`~/tmp/box_nz_spinbands.sh` and
+`box_nz_ownfields.sh` on the box, every gate clean, fieldplans 0 lost and 0 changed both times).
+
+- **A bowler's ball file says `spin`**, and `hub_cards.js` reads it there. Their bowlers and Set
+  Field Plans passed no `data-spin`, so a spinner's pitch map was on the pace bands. For a series
+  already built the flag was set in the files in place (header only, balls byte-identical). A new
+  `build_card_balls.py` run writes it.
+- **The series' switches live in the notes store, pack `cfg`, player "0"**, set on the Publish to
+  players bar (`coach_publish.js`) and read by `hub_pack.js` as published. One line a switch:
+  `E:bowlers:off` and `E:batters:off` hide the estimated fields on their bowlers' cards (our batting
+  packs) and their batters' cards (our bowling packs), `P:own:on` shows players the Add your own
+  field button. No line is the default: estimates shown, own fields off. A card with estimates off
+  and no coaches' field shows no field panel unless key fielders are set. Scouting always shows the
+  estimates. The pack's first field drawing waits for the switches, so nothing hidden flashes up.
+- **A player's own fields** (playerpacks `fieldstore.save_player`, `docs/PLAYER_ACCESS.md`). Players
+  share one login, so a field belongs to the pack it was made on: pack `pl_<our player>_<card pack>`
+  (`pl_350104_vs_lhb`), which no coaches' page uses. A player adds, changes and removes theirs in a
+  small editor on the card (`hub_pack.js`: drag the nine fielders, a name). Read live, no publish,
+  and not counted by a publish. The server takes a players' write for a players' pack alone, and a
+  field being changed must already be in that pack. Coaches see them in Set Field Plans marked
+  "· player", and Add field there copies one into a coaches' field. A coach gets no buttons on a pack.
+  Eight live fields a card. **`?own=1` on a pack page** shows the buttons for that browser session
+  while the switch is off, for trying the editor. Tested on the live store under the throwaway
+  series `zz_player_test`. ⚠ The drag had not been tried on a real phone when this went up, which is
+  why the switch starts off.
+
 ### New Zealand, the full rebuild of the figures (07-12-2026)
 
 Tom, after `refresh_short.py` showed 29 rows on a newer record than the 01-12 build: rebuild all
