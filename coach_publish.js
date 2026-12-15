@@ -51,12 +51,17 @@
       cfg.lines = (row && row.notes) || []; cfg.version = (row && row.version) || 0; cfg.ok = true;
     } catch (e) { /* the bar stands without the switches */ }
   }
+  // Players adding their own fields on their packs (Tom, atq 15-12-2026): off until a coach turns it
+  // on, the line "P:own:on". hub_pack.js shows the Add button when it is there at the last publish.
+  const OWN = "P:own:on";
   const switches = () => !cfg.ok ? "" : `<span class="ps">Players see estimated fields for `
     + SIDES.map(([k, w]) => `<label><input type="checkbox" data-est="${k}"${cfg.lines.includes(lineOf(k)) ? "" : " checked"}> ${w}</label>`).join(" ")
-    + `</span>`;
+    + `</span><span class="ps">Players can <label style="margin-left:0"><input type="checkbox" data-est="own"${cfg.lines.includes(OWN) ? " checked" : ""}> add their own fields</label></span>`;
   async function flip(box) {
-    const k = box.dataset.est, others = cfg.lines.filter(l => l !== lineOf(k));
-    const want = box.checked ? others : others.concat(lineOf(k));
+    // an estimates line means OFF and is there when the box is clear. The own-fields line means ON.
+    const k = box.dataset.est, line = k === "own" ? OWN : lineOf(k), there = k === "own" ? box.checked : !box.checked;
+    const others = cfg.lines.filter(l => l !== line);
+    const want = there ? others.concat(line) : others;
     box.disabled = true;
     let msg = "", err = false;
     try {
@@ -77,7 +82,7 @@
     const since = st.first ? `Players see the plans as they stood at ${when(st.at)}`
       : `Last published to players ${when(st.at)}${st.by ? " by " + esc(st.by) : ""}`;
     const bits = [f ? many(f, "field") : "", nb ? `the notes on ${many(nb, "player")}` : "",
-      sw ? "the estimated fields switch" : ""].filter(Boolean);
+      sw ? "the player pack switches" : ""].filter(Boolean);
     const what = bits.length ? `${bits.join(" and ")} changed since${(p.by || []).length ? " (" + p.by.map(esc).join(", ") + ")" : ""}`
       : "Nothing has changed since";
     el.innerHTML = `<span class="pt">${since}. ${what}.</span>`

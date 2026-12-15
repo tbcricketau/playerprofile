@@ -78,7 +78,16 @@
   const mineFor = bid => (((state.mine || {}).saved) || []).filter(f => f.batter_id === bid);
   const mineOpt = f => ({ name: f.name, plan: f.plan, mine: f,
     cap: ["Your own field"].concat(dayFirst(f.updated_utc) ? [dayFirst(f.updated_utc)] : []).join(" · ") });
-  const canAdd = () => !!(state.mine && !state.mine.canEdit && HP.pid && HP.cardPack);
+  /* The buttons show once the coaches switch them on for the series (the Publish to players bar,
+     the settings line "P:own:on", arriving with a publish like the estimates switches), off to
+     start. Before that, `?own=1` on a pack page shows them to whoever holds the link, for the rest
+     of that browser session, so the editor can be tried on a phone first (Tom, atq 15-12-2026).
+     A field already made always shows. The server's rule does not depend on the switch. */
+  const TRIAL = (() => { try {
+    if (new URLSearchParams(location.search).get("own") === "1") sessionStorage.setItem("pfeTrial", "1");
+    return sessionStorage.getItem("pfeTrial") === "1"; } catch (e) { return false; } })();
+  const ownOn = () => { const saved = ((state.cfg || {}).notes || {})["0"]; return ((saved && saved.notes) || []).includes("P:own:on"); };
+  const canAdd = () => !!(state.mine && !state.mine.canEdit && HP.pid && HP.cardPack && (TRIAL || ownOn()));
   const BLANK = [[162, .3], [143, .34], [105, .52], [55, .5], [24, .5], [-24, .5], [-58, .5], [-145, .5], [150, .5]]
     .map(([angle, radius]) => ({ angle, radius }));
   const clone = o => JSON.parse(JSON.stringify(o));
