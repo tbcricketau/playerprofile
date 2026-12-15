@@ -1440,6 +1440,11 @@ packs only (not Scouting).
   there in 11 seconds. The box has no videobuilder checkout: the publisher and
   `plan_from_folder.py` were copied to `~/projects/videobuilder/scripts/`. `~/tmp/box_nz_fro.sh`.
 - Live 07-12: all 11 links answer, 156 pack pages carry the button, gates clean, fieldplans 0 lost.
+- **Ajaz Patel's added 15-12-2026** (Tom, one video from his Downloads): `--only "Ajaz Patel"
+  --ids "Ajaz Patel=2793870"` into the same sidecar, the other eleven entries proven unchanged, and
+  the Pages build's 16 clip files compared before and after with only his `fro_2793870` key new
+  (`~/tmp/box_nz_fro_ajaz.sh`, `~/tmp/fro_cmp.py`, snapshots in `~/tmp/before_fro_ajaz`). That
+  compare is the pattern for adding one more bowler's video.
 
 ### The bowling plan summary, every batter on one page per bowling type (07-12-2026)
 
