@@ -73,10 +73,11 @@
 
   let busy = false;
   function draw(st, msg, err) {
-    const p = st.pending || {}, f = p.fields || 0, nb = p.notes || 0;
+    const p = st.pending || {}, f = p.fields || 0, nb = p.notes || 0, sw = p.settings || 0;
     const since = st.first ? `Players see the plans as they stood at ${when(st.at)}`
       : `Last published to players ${when(st.at)}${st.by ? " by " + esc(st.by) : ""}`;
-    const bits = [f ? many(f, "field") : "", nb ? `the notes on ${many(nb, "player")}` : ""].filter(Boolean);
+    const bits = [f ? many(f, "field") : "", nb ? `the notes on ${many(nb, "player")}` : "",
+      sw ? "the estimated fields switch" : ""].filter(Boolean);
     const what = bits.length ? `${bits.join(" and ")} changed since${(p.by || []).length ? " (" + p.by.map(esc).join(", ") + ")" : ""}`
       : "Nothing has changed since";
     el.innerHTML = `<span class="pt">${since}. ${what}.</span>`

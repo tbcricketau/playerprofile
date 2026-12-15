@@ -866,7 +866,7 @@ def build(slug, out_root, only=None, clips_root=None):
             tab_list = tab_list[1:] + tab_list[:1]           # a bowler's pack opens on bowling
 
         # ── the batting pack: their bowlers, to our batter's hand ────────────────────────────
-        hp = {"series": planner, "kind": "bat", "pid": str(pid), "hand": hand, "first": name.split()[0],
+        hp = {"series": planner, "kind": "bat", "pid": str(pid), "name": name, "hand": hand, "first": name.split()[0],
               "cardPack": f"vs_{hand.lower()}", "bandPack": "us_bat", "bandTitle": "From the batting coach"}
         xi, more = [], []
         for bid in bowl_order:
@@ -930,7 +930,7 @@ def build(slug, out_root, only=None, clips_root=None):
             ov = _load(os.path.join(DATA, f"overview_{group}_{opp}.json"), {}) or {}
             rows = {str(r.get("bid")): r for r in ov.get("rows") or []}
             glabel = _GROUP_LABEL.get(group, group)
-            hp = {"series": planner, "kind": "bowl", "pid": str(pid), "group": group, "first": name.split()[0],
+            hp = {"series": planner, "kind": "bowl", "pid": str(pid), "name": name, "group": group, "first": name.split()[0],
                   "cardPack": group, "bandPack": "us_bowl", "bandTitle": "From the bowling coach"}
             gword = glabel[:1].upper() + glabel[1:]
             tw = "spin" if group in ("off_spin", "leg_spin", "left_orthodox", "left_unorthodox", "spin") else "pace"

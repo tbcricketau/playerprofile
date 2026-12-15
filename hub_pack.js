@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // view=players: the series as at its last publish, for a coach looking at a pack too (Tom, 10-11-2026)
   const api = p => `/fields/${encodeURIComponent(HP.series)}/api/fields?pack=${encodeURIComponent(p)}&view=players`;
-  const state = { cards: null, band: null, kf: null, cfg: null, cfgDone: false, pick: {} };
+  const state = { cards: null, band: null, kf: null, cfg: null, cfgDone: false, mine: null, pick: {} };
   // the planner's seeded slots, in order (playerpacks fieldstore.SEED_SLOTS)
   const SLOTS = ["option1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
 
@@ -65,7 +65,149 @@
   }
   function options(box) {
     const all = allOptions(box);
-    return estimatesOff(box.dataset.kind) ? all.filter(o => o.set) : all;
+    return (estimatesOff(box.dataset.kind) ? all.filter(o => o.set) : all).concat(mineFor(box.dataset.fb).map(mineOpt));
+  }
+
+  /* A player's own fields (Tom, atq 15-12-2026). Players share one login, so a field belongs to the
+     pack it was made on: it is filed under `pl_<this pack's player>_<the card's pack>` and shows on
+     this pack alone, after the coaches' fields and the estimates, marked as the player's. A player
+     adds, changes and removes their own. The coaches' fields and the estimates cannot be changed
+     from a pack: the server takes a player's write for a players' pack and nothing else. Read as
+     they stand, with no publish. A coach looking at a pack sees them and gets no buttons. */
+  const myPack = () => `pl_${HP.pid}_${HP.cardPack}`;
+  const mineFor = bid => (((state.mine || {}).saved) || []).filter(f => f.batter_id === bid);
+  const mineOpt = f => ({ name: f.name, plan: f.plan, mine: f,
+    cap: ["Your own field"].concat(dayFirst(f.updated_utc) ? [dayFirst(f.updated_utc)] : []).join(" · ") });
+  const canAdd = () => !!(state.mine && !state.mine.canEdit && HP.pid && HP.cardPack);
+  const BLANK = [[162, .3], [143, .34], [105, .52], [55, .5], [24, .5], [-24, .5], [-58, .5], [-145, .5], [150, .5]]
+    .map(([angle, radius]) => ({ angle, radius }));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "";
+  async function post(action, body) {
+    try {
+      const r = await fetch(`/fields/${encodeURIComponent(HP.series)}/api/${action}`, { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "fieldplanner" },
+        body: JSON.stringify(Object.assign({ pack: myPack(), by: HP.name || HP.first || "" }, body)) });
+      return { status: r.status, data: await r.json().catch(() => ({})) };
+    } catch (e) { return { status: 0, data: { error: "Could not reach the app. Check the connection and try again." } }; }
+  }
+  const loadMine = () => load(myPack(), d => { state.mine = d; }, true);
+
+  let ed = null;
+  function myCss() {
+    if (document.getElementById("pfe-css")) return;
+    const st = document.createElement("style");
+    st.id = "pfe-css";
+    st.textContent = ".pfe{position:fixed;inset:0;z-index:60;background:rgba(10,30,20,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:12px}"
+      + ".pfe[hidden]{display:none}.pfe .bx{background:#fff;border-radius:8px;padding:14px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}"
+      + ".pfe h2{margin:0;font-size:18px}.pfe label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}"
+      + ".pfe input{width:100%;box-sizing:border-box;font:16px inherit;padding:7px 9px;border:1px solid #c9d3cd;border-radius:4px}"
+      + ".pfe svg{width:100%;aspect-ratio:1;display:block;touch-action:none;user-select:none;-webkit-user-select:none}"
+      + ".pfe .hint,.pfe .laws{margin:0;font-size:13px;color:#5a6b62}.pfe .laws{color:#a3261c}.pfe .m{margin:0;font-size:14px;color:#a3261c}"
+      + ".pfe .rw{display:flex;gap:8px;flex-wrap:wrap}.pfe .rw .sp{flex:1}"
+      + ".hp .pfe button,.hp .myf button{font:600 14px inherit;letter-spacing:0;text-transform:none;border-radius:4px;padding:7px 14px;cursor:pointer;border:1px solid #0d5b3b;background:#0d5b3b;color:#fff}"
+      + ".hp .pfe button.gh,.hp .myf button.gh{background:#fff;color:#0d5b3b}.hp .pfe button.dg,.hp .myf button.dg{background:#fff;color:#a3261c;border-color:#a3261c}"
+      + ".hp .pfe button[disabled]{opacity:.55;cursor:default}"
+      + ".myf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}"
+      + ".hp .tg button.mine::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f6fb5;margin-right:5px;vertical-align:middle}";
+    document.head.appendChild(st);
+  }
+  function editorBox() {
+    let d = document.querySelector(".pfe");
+    if (d) return d;
+    myCss();
+    d = document.createElement("div"); d.className = "pfe hp"; d.hidden = true;
+    d.innerHTML = `<div class="bx" role="dialog" aria-modal="true" aria-label="Your own field">
+      <h2></h2>
+      <div><label for="pfe-name">Name</label><input id="pfe-name" type="text" maxlength="60" autocomplete="off"></div>
+      <p class="hint">Drag a fielder to move them. The name follows the position.</p>
+      <svg viewBox="-1.12 -1.12 2.24 2.24" aria-label="Field being edited"></svg>
+      <p class="laws" hidden></p><p class="m" hidden></p>
+      <div class="rw"><button type="button" class="dg" data-a="remove">Remove</button><span class="sp"></span>
+        <button type="button" class="gh" data-a="cancel">Cancel</button><button type="button" data-a="save">Save</button></div></div>`;
+    document.body.appendChild(d);
+    d.querySelector('[data-a="cancel"]').addEventListener("click", closeEditor);
+    d.querySelector('[data-a="save"]').addEventListener("click", saveMine);
+    d.querySelector('[data-a="remove"]').addEventListener("click", () => removeMine(ed.box, ed.field));
+    return d;
+  }
+  function say(t) { const m = editorBox().querySelector(".m"); m.textContent = t || ""; m.hidden = !t; }
+  function drawEditor(active) {
+    const d = editorBox(), svg = d.querySelector("svg");
+    const c = FP.drawField(svg, ed.plan, ed.box.dataset.hand, { active, labelSize: 0.06, onFielder: (e, i) => drag(e, i) });
+    const law = d.querySelector(".laws"); law.textContent = (c && c.text) || ""; law.hidden = !(c && c.illegal);
+  }
+  function drag(e, i) {
+    const svg = editorBox().querySelector("svg"), lhb = (ed.box.dataset.hand || "").toUpperCase() === "LHB";
+    e.preventDefault(); e.stopPropagation();
+    svg.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+      const q = p.matrixTransform(svg.getScreenCTM().inverse()), at = FP.fromXY(q.x, q.y, lhb);
+      ed.plan.fielders[i] = { angle: Math.round(at.angle * 10) / 10, radius: Math.round(Math.min(Math.max(at.radius, 0.03), 1) * 1000) / 1000 };
+      drawEditor(i);
+    };
+    const up = () => { ["pointermove", "pointerup", "pointercancel"].forEach((n, k) => svg.removeEventListener(n, k ? up : move)); drawEditor(); };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  }
+  // a new field starts as a copy of the one on show (the fielders alone), or a standard field
+  function openEditor(box, field) {
+    if (!FP || !FP.fromXY) return;
+    const shown = options(box)[Math.min(state.pick[box.dataset.fb] || 0, Math.max(0, options(box).length - 1))];
+    const from = field ? field.plan : (shown && shown.plan);
+    const fielders = from && (from.fielders || []).length === 9 ? clone(from.fielders) : clone(BLANK);
+    ed = { box, field: field || null, plan: { fielders, arrows: [] }, newId: newId() };
+    const d = editorBox(), n = mineFor(box.dataset.fb).length;
+    d.querySelector("h2").textContent = field ? "Change your field" : "Your own field";
+    d.querySelector("#pfe-name").value = field ? field.name : `My field${n ? " " + (n + 1) : ""}`;
+    d.querySelector('[data-a="remove"]').hidden = !field;
+    say(""); d.hidden = false; document.body.style.overflow = "hidden";
+    drawEditor();
+  }
+  function closeEditor() { const d = document.querySelector(".pfe"); if (d) d.hidden = true; document.body.style.overflow = ""; ed = null; }
+  async function saveMine() {
+    const d = editorBox(), name = d.querySelector("#pfe-name").value.trim(), btn = d.querySelector('[data-a="save"]');
+    if (!name) { say("Give the field a name."); return; }
+    const body = { batter_id: ed.box.dataset.fb, name, plan: ed.plan };
+    if (ed.field) { body.field_id = ed.field.field_id; body.version = ed.field.version; } else body.new_id = ed.newId;
+    btn.disabled = true; say("");
+    const r = await post("save", body);
+    btn.disabled = false;
+    if (r.status === 200) {
+      const box = ed.box, id = r.data.field_id;
+      closeEditor();
+      await loadMine();
+      const k = options(box).findIndex(o => o.mine && o.mine.field_id === id);
+      if (k >= 0) state.pick[box.dataset.fb] = k;
+      drawFields();
+      return;
+    }
+    say(r.status === 409 ? "This field was changed or removed since you opened it. Cancel and open it again."
+      : (r.data.error || `Could not save (${r.status}).`));
+  }
+  async function removeMine(box, field) {
+    if (!field || !window.confirm(`Remove "${field.name}"?`)) return;
+    const r = await post("delete", { field_id: field.field_id, version: field.version });
+    if (r.status !== 200 && r.status !== 409) { window.alert(r.data.error || `Could not remove (${r.status}).`); return; }
+    closeEditor();
+    state.pick[box.dataset.fb] = 0;
+    await loadMine();
+    drawFields();
+  }
+  // under the field: Add your own, and on one of the player's own, Change and Remove
+  function myButtons(box, o) {
+    const old = box.querySelector(".myf"); if (old) old.remove();
+    if (!canAdd() || !FP || !FP.fromXY) return;
+    const row = document.createElement("div"); row.className = "myf";
+    row.innerHTML = (o && o.mine ? '<button type="button" class="gh" data-a="edit">Change</button><button type="button" class="dg" data-a="remove">Remove</button>' : "")
+      + '<button type="button" class="gh" data-a="add">Add your own field</button>';
+    const fb = box.querySelector(".fbody");
+    if (fb) fb.insertAdjacentElement("afterend", row); else box.appendChild(row);
+    row.querySelector('[data-a="add"]').addEventListener("click", () => openEditor(box, null));
+    if (o && o.mine) {
+      row.querySelector('[data-a="edit"]').addEventListener("click", () => openEditor(box, o.mine));
+      row.querySelector('[data-a="remove"]').addEventListener("click", () => removeMine(box, o.mine));
+    }
   }
   function allOptions(box) {
     const bid = box.dataset.fb, auto = JSON.parse(box.dataset.opts || "[]"), mine = shared(bid);
@@ -100,15 +242,16 @@
       }
       const old = row.querySelector(".tg"); if (old) old.remove();
       // estimates switched off and no coaches' field: no panel, unless key fielders are set under it
+      // (a player can still add their own there, so for them the panel stays, with that button alone)
       const none = !opts.length && estimatesOff(box.dataset.kind);
-      box.dataset.none = none ? "1" : "";
-      box.hidden = none && !box.querySelector(".kfl");
-      if (none) { body.innerHTML = ""; return; }
-      if (!opts.length) { body.innerHTML = '<p class="fnone">No field yet.</p>'; return; }
+      box.dataset.none = none && !canAdd() ? "1" : "";
+      box.hidden = box.dataset.none === "1" && !box.querySelector(".kfl");
+      if (none) { body.innerHTML = ""; myButtons(box, null); return; }
+      if (!opts.length) { body.innerHTML = '<p class="fnone">No field yet.</p>'; myButtons(box, null); return; }
       const key = box.dataset.fb, i = Math.min(state.pick[key] || 0, opts.length - 1), o = opts[i];
       if (opts.length > 1) {
         const tg = document.createElement("div"); tg.className = "tg";
-        tg.innerHTML = opts.map((c, k) => `<button type="button" class="${k === i ? "on" : ""}${c.set ? " set" : ""}" data-k="${k}">${esc(c.name)}</button>`).join("");
+        tg.innerHTML = opts.map((c, k) => `<button type="button" class="${k === i ? "on" : ""}${c.set ? " set" : ""}${c.mine ? " mine" : ""}" data-k="${k}">${esc(c.name)}</button>`).join("");
         tg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state.pick[key] = +b.dataset.k; drawFields(); }));
         row.appendChild(tg);
       }
@@ -116,6 +259,7 @@
       // labels a size up from the planner's: at 340 px wide its .05 is 7 px
       if (FP) FP.drawField(body.querySelector("svg"), o.plan, box.dataset.hand, { labelSize: 0.066 });
       else body.innerHTML = '<p class="fnone">The field could not be drawn.</p>';
+      myButtons(box, o);
     });
   }
 
@@ -202,6 +346,7 @@
     load(HP.cardPack, d => { state.cards = d; }).then(() => { drawNotes(); drawFields(); });
     load(HP.bandPack, d => { state.band = d; }).then(drawBand);
     load("cfg", d => { state.cfg = d; }).then(() => { state.cfgDone = true; drawFields(); });
+    if (HP.pid && HP.cardPack && document.querySelector(".fb[data-fb]")) { myCss(); loadMine().then(drawFields); }
     if (document.querySelector('.fb[data-fb][data-kind="batter"]')) load("kf_" + HP.cardPack, d => { state.kf = d; }).then(drawKeyFielders);
   }
 })();
