@@ -17,7 +17,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // view=players: the series as at its last publish, for a coach looking at a pack too (Tom, 10-11-2026)
   const api = p => `/fields/${encodeURIComponent(HP.series)}/api/fields?pack=${encodeURIComponent(p)}&view=players`;
-  const state = { cards: null, band: null, kf: null, pick: {} };
+  const state = { cards: null, band: null, kf: null, cfg: null, cfgDone: false, pick: {} };
   // the planner's seeded slots, in order (playerpacks fieldstore.SEED_SLOTS)
   const SLOTS = ["option1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
 
@@ -54,7 +54,20 @@
      slot); a Test pack's carry none, so there the coaches' come first, then the estimates.
      A coaches' field saved in a slot that is no longer seeded (the ODI most-set alternatives, taken
      out 10-11-2026) still shows, in its slot's place: hiding it would lose it, as far as a coach can tell. */
+  /* The coaches can turn the estimated fields off for the players, their bowlers' and their batters'
+     apart (Tom, atq 15-12-2026): two switches on Scouting's Publish to players bar, saved through the
+     planner's notes save under the pack `cfg` (player "0", lines "E:bowlers:off" / "E:batters:off"),
+     so they arrive with a publish like every note and field. Off: a card shows the coaches' fields
+     alone, and no field panel when there are none. */
+  function estimatesOff(kind) {
+    const saved = ((state.cfg || {}).notes || {})["0"];
+    return ((saved && saved.notes) || []).includes(`E:${kind === "bowler" ? "bowlers" : "batters"}:off`);
+  }
   function options(box) {
+    const all = allOptions(box);
+    return estimatesOff(box.dataset.kind) ? all.filter(o => o.set) : all;
+  }
+  function allOptions(box) {
     const bid = box.dataset.fb, auto = JSON.parse(box.dataset.opts || "[]"), mine = shared(bid);
     if (box.dataset.kind === "bowler" || auto.some(c => c.slot)) {
       const st = state.cards || {};
@@ -76,6 +89,7 @@
   }
 
   function drawFields() {
+    if (HP.series && window.fetch && !state.cfgDone) return;
     document.querySelectorAll(".fb[data-fb]").forEach(box => {
       const body = box.querySelector(".fbody") || box;
       const opts = options(box);
@@ -85,6 +99,11 @@
         const lbl = box.querySelector(".lbl"); box.insertBefore(row, lbl); row.appendChild(lbl);
       }
       const old = row.querySelector(".tg"); if (old) old.remove();
+      // estimates switched off and no coaches' field: no panel, unless key fielders are set under it
+      const none = !opts.length && estimatesOff(box.dataset.kind);
+      box.dataset.none = none ? "1" : "";
+      box.hidden = none && !box.querySelector(".kfl");
+      if (none) { body.innerHTML = ""; return; }
       if (!opts.length) { body.innerHTML = '<p class="fnone">No field yet.</p>'; return; }
       const key = box.dataset.fb, i = Math.min(state.pick[key] || 0, opts.length - 1), o = opts[i];
       if (opts.length > 1) {
@@ -135,7 +154,8 @@
       ((saved && saved.notes) || []).forEach(l => { const m = /^([SKOP]):(.+)$/.exec(String(l)); if (!m) return;
         if (m[1] === "S") p.slips = Math.max(0, Math.min(6, parseInt(m[2], 10) || 0)); else p[m[1]].push(m[2].toLowerCase()); });
       const inn = (p.slips ? [p.slips + (p.slips === 1 ? " slip" : " slips")] : []).concat(p.K).join(", ");
-      if (!inn && !p.O.length && !p.P.length) return;
+      if (!inn && !p.O.length && !p.P.length) { box.hidden = box.dataset.none === "1"; return; }
+      box.hidden = false;
       box.insertAdjacentHTML("beforeend", `<div class="kfl"><div class="lbl">Key fielders</div>`
         + (inn ? `<p>${esc(inn.charAt(0).toUpperCase() + inn.slice(1))}</p>` : "")
         + (p.O.length ? `<p><b>Out</b>${esc(p.O.join(", "))}</p>` : "") + (p.P.length ? `<p><b>Spare</b>${esc(p.P.join(", "))}</p>` : "") + `</div>`);
@@ -174,11 +194,14 @@
     });
   }
 
-  drawFields();
+  // with a planner to ask, the first drawing waits for the switches, so an estimate the coaches
+  // turned off never flashes up (the load settles either way, and the page stands without it)
+  if (!(HP.series && window.fetch)) drawFields();
   squadOrder();
   if (HP.series && window.fetch) {
     load(HP.cardPack, d => { state.cards = d; }).then(() => { drawNotes(); drawFields(); });
     load(HP.bandPack, d => { state.band = d; }).then(drawBand);
+    load("cfg", d => { state.cfg = d; }).then(() => { state.cfgDone = true; drawFields(); });
     if (document.querySelector('.fb[data-fb][data-kind="batter"]')) load("kf_" + HP.cardPack, d => { state.kf = d; }).then(drawKeyFielders);
   }
 })();
