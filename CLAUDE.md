@@ -1445,6 +1445,11 @@ packs only (not Scouting).
   the Pages build's 16 clip files compared before and after with only his `fro_2793870` key new
   (`~/tmp/box_nz_fro_ajaz.sh`, `~/tmp/fro_cmp.py`, snapshots in `~/tmp/before_fro_ajaz`). That
   compare is the pattern for adding one more bowler's video.
+- **Matthew Fisher's taken off 17-12-2026** (Tom: the video is of another bowler). His entry came
+  out of the sidecar (the file as it was in `data/_history/`), the packs were rebuilt and
+  `fro_cmp.py … -fro_4390006` proved his key the only reel gone (`~/tmp/box_nz_fro_fisher.sh`,
+  snapshots in `~/tmp/before_fro_fisher`). The video itself is still in the media store, linked from
+  no page. A corrected video goes in as Ajaz's did, with `--ids "<folder>=4390006"`.
 
 ### The bowling plan summary, every batter on one page per bowling type (07-12-2026)
 
