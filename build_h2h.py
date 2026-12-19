@@ -65,7 +65,11 @@ HOW = {"4": "Bowled", "5": "Caught", "6": "LBW", "7": "Hit Wicket", "8": "Stumpe
 
 def _pull(conn, cur, striker_ids, bowler_ids):
     """All balls (any format) striker∈A vs bowler∈B, newest first, with the fields to build a
-    clip stem and classify the format."""
+    clip stem and classify the format. Either side empty means no pairing and no query: a series
+    scouted before Australia's squad is named has no pairings (India Tests 2027, 19-12-2026), and
+    `IN ()` is not SQL, so the build used to stop here and leave no h2h file at all."""
+    if not striker_ids or not bowler_ids:
+        return []
     sl = ",".join(f"'{i}'" for i in striker_ids)
     bl = ",".join(f"'{i}'" for i in bowler_ids)
     q = f"""SELECT D.striker_id, D.bowler_id, D.delivery_id, D.match_id,

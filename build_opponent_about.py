@@ -1183,7 +1183,13 @@ def allfmt_batter_facts(conn, cur, bid, hand, STK, SQ, scope_label="Test"):
         if s and s not in ("None", "No Shot", "Leave"):
             sc[s] += int(r["runs"] or 0)
     if sc:
-        facts.append(f"Main scoring shot is the {sc.most_common(1)[0][0].lower()}.")
+        # A tie names both shots. The query has no order, so a tie used to go to whichever came
+        # first, and the mini and the build machine wrote different shots for Saransh Jain (8 runs
+        # from the pull, 8 from the cut or dab) on 19-12-2026.
+        best = max(sc.values())
+        top = sorted(s.lower() for s, v in sc.items() if v == best)
+        facts.append(f"Main scoring shot is the {top[0]}." if len(top) == 1 else
+                     "Main scoring shots are the " + ", the ".join(top[:-1]) + f" and the {top[-1]}.")
     # false-shot vs pace vs spin
     def false_rate(psval):
         sub = [r for r in rows if r["ps"] == psval and r.get("sq") not in (None, "None", "")]
