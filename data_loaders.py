@@ -256,8 +256,9 @@ def load_bowler_deliveries(bowler_id: str, dev_limit: int = 0, fmt: str = "Test"
 def _load_bowler_deliveries(bowler_id, dev_limit, fmt, level, source, dedupe):
     # a player read with domestic cricket whose Cricket-21 cricket joins it, whatever the builder
     # asked for (c21_source.source_for): their one-day cricket (James Coles and Eddie Jack, Tom
-    # 15-11-2026) and, in the pooled T20 scope, their T20 Blast and Lions T20s (16-11-2026)
-    if source == "warehouse" and (level == "with-domestic" or str(fmt).upper() == "T20"):
+    # 15-11-2026), in the pooled T20 scope, their T20 Blast and Lions T20s (16-11-2026), and in a
+    # Test read topped up with first-class, their Ranji and Duleep cricket (19-12-2026)
+    if source == "warehouse" and (level in ("with-domestic", "with-first-class") or str(fmt).upper() == "T20"):
         import c21_source
         source = c21_source.source_for(bowler_id, level, source, fmt)
     if source != "warehouse":

@@ -216,6 +216,10 @@ def _comp_word(r):
         return "County Championship"
     if n == "Aus Domestic 1st Class M" or "Sheffield" in n:
         return "Sheffield Shield"
+    # India's first-class cricket, read from Cricket-21 (c21_source.reads_first_class, 19-12-2026)
+    for word in ("Ranji Trophy", "Duleep Trophy", "Irani Cup"):
+        if word.split()[0] in n:
+            return word
     return "A-team and tour matches"
 
 

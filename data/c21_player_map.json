@@ -31,7 +31,8 @@
   ],
   "c21_ids_white": [
    27964
-  ]
+  ],
+  "first_class": true
  },
  "3630029": {
   "name": "Anukul Roy",
@@ -137,7 +138,14 @@
   "c21_name": "Gurnoor Brar",
   "bowl_balls": 481,
   "bat_balls": 16,
-  "confidence": "exact"
+  "confidence": "exact",
+  "c21_ids_multiday": [
+   27952
+  ],
+  "c21_ids_white": [
+   27970
+  ],
+  "first_class": true
  },
  "6381489": {
   "name": "Harsh Surendra Dubey",
@@ -148,7 +156,14 @@
   "c21_name": "Harsh Dubey",
   "bowl_balls": 757,
   "bat_balls": 262,
-  "confidence": "exact"
+  "confidence": "exact",
+  "c21_ids_multiday": [
+   15165
+  ],
+  "c21_ids_white": [
+   25138
+  ],
+  "first_class": true
  },
  "3630228": {
   "name": "Kumar Kushagra",
@@ -261,7 +276,14 @@
   "c21_name": "Saransh Subodh Jain",
   "bowl_balls": 799,
   "bat_balls": 293,
-  "confidence": "exact"
+  "confidence": "exact",
+  "c21_ids_multiday": [
+   14360
+  ],
+  "c21_ids_white": [
+   8098
+  ],
+  "first_class": true
  },
  "5490034": {
   "name": "Shaik Rasheed",
@@ -1222,5 +1244,23 @@
    8882
   ],
   "c21_ids_white": []
+ },
+ "6380435": {
+  "name": "Manav Suthar",
+  "c21_ids": [
+   34954,
+   34969
+  ],
+  "c21_name": "Manav Suthar",
+  "bowl_balls": 739,
+  "bat_balls": 299,
+  "confidence": "exact name, one record per database, Rajasthan and India A matches (2026-12-19)",
+  "c21_ids_multiday": [
+   34954
+  ],
+  "c21_ids_white": [
+   34969
+  ],
+  "first_class": true
  }
 }

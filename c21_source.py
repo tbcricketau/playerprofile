@@ -129,14 +129,36 @@ def merge_with_warehouse(base, extra):
     2026-09-07 — and seven more players the same way (found 2026-09-12). A player plays one match
     on a given start date, so the date is the key. Where both sources hold it, keep the copy with
     more balls for this player, and Cricket-21 on a tie (the tracked copy with video): a match C21
-    has barely coded never displaces a fully tracked warehouse one."""
+    has barely coded never displaces a fully tracked warehouse one.
+
+    A first-class match can carry a different start date in each source. India A in New Zealand
+    (October 2026) is 30-10 in Cricket-21 and 31-10 in the warehouse, the local date against the
+    UTC one, and the exact-date key counted Manav Suthar's 46 balls there twice (found 19-12-2026).
+    Nobody starts two first-class matches a day apart, so a Cricket-21 first-class date with no
+    warehouse match that day takes the warehouse's date one day either side. One-day cricket keeps
+    the exact date: a player can play on consecutive days."""
+    import datetime
     from collections import Counter
     day = lambda r: str(r.get("match_date") or "")[:10]
-    wd, cd = Counter(day(r) for r in base), Counter(day(r) for r in extra)
+    wd = Counter(day(r) for r in base)
+
+    def _near(d):
+        try:
+            o = datetime.date.fromisoformat(d)
+        except ValueError:
+            return d
+        for n in (o - datetime.timedelta(days=1), o + datetime.timedelta(days=1)):
+            if n.isoformat() in wd:
+                return n.isoformat()
+        return d
+    alias = {day(r): _near(day(r)) for r in extra
+             if str(r.get("c21_format") or "") in ("First Class", "Test") and day(r) not in wd}
+    key = lambda r: alias.get(day(r), day(r))
+    cd = Counter(key(r) for r in extra)
     shared = (set(wd) & set(cd)) - {""}
     to_c21 = {d for d in shared if cd[d] >= wd[d]}
     return ([r for r in base if day(r) not in to_c21]
-            + [r for r in extra if day(r) not in (shared - to_c21)])
+            + [r for r in extra if key(r) not in (shared - to_c21)])
 
 # C21 bowler_type -> the project's bowler_type_simple vocabulary (cricket_core PACE_TYPES/SPIN_TYPES)
 _BOWLER_TYPE = {
@@ -637,18 +659,40 @@ def reads_with_domestic(pid):
     return bool((player_map().get(str(pid)) or {}).get("with_domestic"))
 
 
+# ── A short Test record read with first-class cricket, and Cricket-21 beside it ─────
+# fc_topup reads a short Test section with the player's first-class cricket at level
+# "with-first-class", and the warehouse holds no Indian domestic cricket. Harsh Dubey had 0 Test
+# balls and 522 first-class in the warehouse, and his batting card was empty (about 190 balls in all
+# cricket), while the mirror holds 453 balls faced and 1,240 bowled in the Ranji Trophy, Duleep
+# Trophy, Irani Cup and the A-team unofficial Tests. Tom, 19-12-2026, India Tests 2027: Cricket-21's
+# first-class cricket joins the top-up for the thin players named. A map entry with
+# "first_class": true is that switch, per player for the same reason as with_domestic.
+_WITH_FIRST_CLASS = "with-first-class"          # fc_topup.LEVEL
+
+
+def reads_first_class(pid):
+    """Does this player's Cricket-21 first-class cricket join a Test read topped up with first-class?"""
+    return bool((player_map().get(str(pid)) or {}).get("first_class"))
+
+
 def source_for(pid, level, source="warehouse", fmt="ODI"):
-    """The source a loader should read: "both" for a with_domestic player read from the warehouse
-    alone in one of two bodies of cricket, otherwise the source it was given.
+    """The source a loader should read: "both" for a switched-on player read from the warehouse
+    alone in one of three bodies of cricket, otherwise the source it was given.
 
     - ODI at the with-domestic level: their senior one-day cricket (Tom, 15-11-2026).
     - The pooled "T20" scope, which already holds the counties' T20 cricket in the warehouse
       without footage: their T20 Blast, England Lions T20s and SA20 (Tom, 16-11-2026, for the
       England T20I packs). A match the warehouse holds is counted once (merge_with_warehouse).
+    - Test at the with-first-class level, for a "first_class" player: their Ranji, Duleep and Irani
+      cricket and the A-team Tests the warehouse lacks (Tom, 19-12-2026). Counted once the same way.
 
     Nothing else: "T20I" (internationals) is what an ODI pack's powerplay and death reels borrow,
     and a Test middle-overs borrow is red-ball, so neither reaches county cricket through this."""
-    if source != "warehouse" or not reads_with_domestic(pid):
+    if source != "warehouse":
+        return source
+    if level == _WITH_FIRST_CLASS and str(fmt) == "Test" and reads_first_class(pid):
+        return "both"
+    if not reads_with_domestic(pid):
         return source
     if level == _WITH_DOMESTIC and str(fmt) == "ODI":
         return "both"

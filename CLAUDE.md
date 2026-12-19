@@ -2242,6 +2242,33 @@ Slug `india-test-away-2027`, opp key `india_test`, planner series `india_away_te
 - Built on the box with `~/tmp/box_ind_1912a.sh` (store, about, overviews, h2h, shot matrix) and
   `box_ind_1912b.sh` (plans, planner, figures, card balls, shot types, swing, boundary reels, Scouting,
   web reports, gates), staged in `~/tmp/up_ind_scouting`, not uploaded.
+- **Cricket-21 first-class for five thin players** (Tom approved, 19-12-2026). The warehouse holds no
+  Indian domestic cricket, so the first-class top-up (`fc_topup`) found only A-team matches. A map
+  entry with `"first_class": true` (`c21_source.reads_first_class`) makes a Test read at level
+  `with-first-class` read source "both": Ranji, Duleep, Irani and the A-team Tests from the mirror.
+  Switched on for Dubey, Brar, Kamboj, Saransh Jain and Suthar (Suthar added to the map, and the
+  per-database ids split for Dubey, Brar and Jain). Legal balls in the whole record, before and after:
+
+  | | faced | bowled |
+  |---|---|---|
+  | Harsh Dubey | 178 → 477 | 522 → 1,426 |
+  | Gurnoor Brar | 70 → 121 | 707 → 1,244 |
+  | Anshul Kamboj | 297 → 509 | 576 (Tests), to right-handers 255 Test + first-class 571 → 1,065 |
+  | Saransh Jain | 157 → 712 | 346 (Tests), by hand first-class 450 → 1,316 |
+  | Manav Suthar | 465 → 657 | 842 (Tests, unchanged) |
+
+  The cards name the competitions (`fc_topup._comp_word` learned Ranji Trophy, Duleep Trophy and
+  Irani Cup). First-class rows carry no footage, as for every topped-up player.
+- ⚠ **`merge_with_warehouse` matched dates exactly, and a first-class match can be a day apart in the
+  two sources.** India A in New Zealand (Oct 2026) is 30-10 in Cricket-21 and 31-10 in the warehouse,
+  and counted twice: Suthar 46 balls faced, Kamboj 49 faced and 203 bowled. A Cricket-21 first-class date now takes a warehouse
+  match one day either side. One-day cricket keeps the exact date. No published build read
+  first-class from both sources before this, so nothing earlier carries the double count.
+- The mirror on the mini held these players' matches from the September India A pull. Ranji 2024,
+  2024/25 and the 2026/27 season are not in it. A pull needs the Cricket-21 session, which was open
+  elsewhere on 19-12, and a forced login logs that session out.
+- Rebuilt on the mini with `~/tmp/mini_ind_c21.sh` (every step `--only` the five, merged), the 19-12
+  outputs kept in `~/tmp/mini_1912_snapshot` for the box comparison.
 
 ### New Zealand home Tests, the named 16 and the 13-player packs (01-12-2026)
 
