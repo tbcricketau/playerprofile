@@ -596,6 +596,129 @@
    }
   },
   {
+   "slug": "india-test-away-2027",
+   "planner_series": "india_away_test",
+   "name": "India Away Test Series 2027",
+   "subtitle": "Australia v India — Tests — in India",
+   "target_country": "India",
+   "opposition": "India",
+   "format": "Test",
+   "level": "international",
+   "_note": "Provisional, 19-12-2026 (Tom): India have not named a squad. The wider 24 is our reading of India's Tests since January 2025 and the December reporting, set out with sources in docs/INDIA_TEST_2027_SQUAD.md. Opposition pinned in matchupmodel/data/opp_squad_india_test.json. TIERS (Tom, 19-12-2026): the likely XI is our reading, not a named side, with Akash Deep in and Kuldeep Yadav in the squad tier. Coaches reorder on the Squad order tab. Squad tier = in India's most recent Test squads, fringe = outside them. `tiers` covers the whole squad, batters included, and the group tiers must stay in step with it. Our squad is not named, so the five bowler types come from our_types in squads.json. `a4_reports`: false, no A4 reports from this series on (call 7, Tom atq 12-12-2026), the web report is the coaches' report. `first_class_topup`: a section with under 300 Test balls also reads first-class cricket (fc_topup.py). Coach-only: closed to players until Tom opens it on playerpacks /admin/players.",
+   "tiers": {
+    "3630214": "xi",
+    "2710012": "xi",
+    "4352110": "xi",
+    "3630016": "xi",
+    "3760026": "xi",
+    "3630218": "xi",
+    "880086": "xi",
+    "3060051": "xi",
+    "4352295": "xi",
+    "2710025": "xi",
+    "3110059": "xi",
+    "5460174": "squad",
+    "5181038": "squad",
+    "3060009": "squad",
+    "3550474": "squad",
+    "6380434": "squad",
+    "5181028": "squad",
+    "2540053": "fringe",
+    "3550471": "fringe",
+    "2730089": "fringe",
+    "6380435": "fringe",
+    "6380716": "fringe",
+    "6381489": "fringe",
+    "3630025": "fringe"
+   },
+   "groups": [
+    {
+     "slug": "bowlers",
+     "name": "India Bowlers",
+     "format": "Test",
+     "reports": [
+      {
+       "id": "880086",
+       "tier": "xi",
+       "name": "Ravindra Jadeja"
+      },
+      {
+       "id": "3060051",
+       "tier": "xi",
+       "name": "Washington Sundar"
+      },
+      {
+       "id": "4352295",
+       "tier": "xi",
+       "name": "Akash Deep"
+      },
+      {
+       "id": "2710025",
+       "tier": "xi",
+       "name": "Jasprit Bumrah"
+      },
+      {
+       "id": "3110059",
+       "tier": "xi",
+       "name": "Mohammed Siraj"
+      },
+      {
+       "id": "5181038",
+       "tier": "squad",
+       "name": "Nitish Kumar Reddy"
+      },
+      {
+       "id": "3060009",
+       "tier": "squad",
+       "name": "Kuldeep Yadav"
+      },
+      {
+       "id": "3550474",
+       "tier": "squad",
+       "name": "Prasidh Krishna"
+      },
+      {
+       "id": "6380434",
+       "tier": "squad",
+       "name": "Anshul Kamboj"
+      },
+      {
+       "id": "5181028",
+       "tier": "squad",
+       "name": "Gurnoor Brar"
+      },
+      {
+       "id": "2730089",
+       "tier": "fringe",
+       "name": "Axar Patel"
+      },
+      {
+       "id": "6380435",
+       "tier": "fringe",
+       "name": "Manav Suthar"
+      },
+      {
+       "id": "6380716",
+       "tier": "fringe",
+       "name": "Saransh Jain"
+      },
+      {
+       "id": "6381489",
+       "tier": "fringe",
+       "name": "Harsh Dubey"
+      },
+      {
+       "id": "3630025",
+       "tier": "fringe",
+       "name": "Arshdeep Singh"
+      }
+     ]
+    }
+   ],
+   "first_class_topup": true,
+   "a4_reports": false
+  },
+  {
    "slug": "australia-reference",
    "name": "Australia — Reference Bowlers",
    "subtitle": "Our bowlers · a sense-check set we know well (LHB + RHB)",

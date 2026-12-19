@@ -197,13 +197,20 @@ def batter_entry(bid, meta, groups, fmt, level, before, pic_dir, source="warehou
 
 
 def _our_groups(slug):
-    """The bowling types our squad bowls — the groups a bowling pack is about."""
+    """The bowling types our squad bowls — the groups a bowling pack is about.
+
+    A squad with no players named yet takes its types from `our_types` on the slug in squads.json
+    (India Tests 2027: Australia's squad not named, Tom 19-12-2026 set the five types). The roster
+    replaces the list as soon as it names anyone."""
     import build_player_site as BPS
-    from squads import roster
+    from squads import roster, meta
+    ids = roster(slug)
+    if not ids:
+        return sorted(str(g) for g in meta(slug).get("our_types") or [])
     by_bowler = BPS._our_bowl_groups(slug)
     players = json.load(open(os.path.join(HERE, "players.json"), encoding="utf-8"))
     out = set()
-    for pid in roster(slug):
+    for pid in ids:
         rec = players.get(str(pid), {})
         for bt in rec.get("bowl_types") or []:
             g = (by_bowler.get(str(pid)) or {}).get(bt)

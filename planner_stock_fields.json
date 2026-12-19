@@ -1,0 +1,270 @@
+{
+ "_note": "Test stock fields for a planner pack with no deck behind it: presentationbuilder scripts/export_field_planner.stock_field(pack), the field the individual-opposition decks place before anyone moves a fielder (STOCK in build_individual_packs.py, Tom 30-09-2026). Written 19-12-2026 for the India Tests, which have no decks. Regenerate from there if STOCK changes.",
+ "packs": {
+  "right_pace": {
+   "label": "Right-arm pace",
+   "bowler_type": "right-arm pace",
+   "stock_field": {
+    "fielders": [
+     {
+      "label": "1st slip",
+      "angle": 172.2,
+      "radius": 0.354
+     },
+     {
+      "label": "2nd slip",
+      "angle": 164.1,
+      "radius": 0.349
+     },
+     {
+      "label": "3rd slip",
+      "angle": 155.5,
+      "radius": 0.345
+     },
+     {
+      "label": "Gully",
+      "angle": 132.4,
+      "radius": 0.302
+     },
+     {
+      "label": "Point",
+      "angle": 87.1,
+      "radius": 0.349
+     },
+     {
+      "label": "Cover",
+      "angle": 55.6,
+      "radius": 0.361
+     },
+     {
+      "label": "Mid-off",
+      "angle": 14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Mid-on",
+      "angle": -14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Fine leg",
+      "angle": -146.9,
+      "radius": 0.881
+     }
+    ]
+   }
+  },
+  "left_pace": {
+   "label": "Left-arm pace",
+   "bowler_type": "left-arm pace",
+   "stock_field": {
+    "fielders": [
+     {
+      "label": "1st slip",
+      "angle": 172.2,
+      "radius": 0.354
+     },
+     {
+      "label": "2nd slip",
+      "angle": 164.1,
+      "radius": 0.349
+     },
+     {
+      "label": "3rd slip",
+      "angle": 155.5,
+      "radius": 0.345
+     },
+     {
+      "label": "Gully",
+      "angle": 132.4,
+      "radius": 0.302
+     },
+     {
+      "label": "Point",
+      "angle": 87.1,
+      "radius": 0.349
+     },
+     {
+      "label": "Cover",
+      "angle": 55.6,
+      "radius": 0.361
+     },
+     {
+      "label": "Mid-off",
+      "angle": 14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Mid-on",
+      "angle": -14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Fine leg",
+      "angle": -146.9,
+      "radius": 0.881
+     }
+    ]
+   }
+  },
+  "off_spin": {
+   "label": "Off spin",
+   "bowler_type": "off-spin",
+   "stock_field": {
+    "fielders": [
+     {
+      "label": "Slip",
+      "angle": 120.3,
+      "radius": 0.132
+     },
+     {
+      "label": "Short leg",
+      "angle": -79.7,
+      "radius": 0.076
+     },
+     {
+      "label": "Point",
+      "angle": 85.0,
+      "radius": 0.296
+     },
+     {
+      "label": "Cover",
+      "angle": 56.3,
+      "radius": 0.34
+     },
+     {
+      "label": "Mid-off",
+      "angle": 14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Mid-on",
+      "angle": -14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Midwicket",
+      "angle": -54.8,
+      "radius": 0.326
+     },
+     {
+      "label": "Backward square leg",
+      "angle": -111.3,
+      "radius": 0.36
+     },
+     {
+      "label": "Deep square leg",
+      "angle": -88.5,
+      "radius": 0.897
+     }
+    ]
+   }
+  },
+  "left_orthodox": {
+   "label": "Left-arm orthodox",
+   "bowler_type": "left-arm orthodox",
+   "stock_field": {
+    "fielders": [
+     {
+      "label": "Slip",
+      "angle": 120.3,
+      "radius": 0.132
+     },
+     {
+      "label": "Point",
+      "angle": 85.0,
+      "radius": 0.296
+     },
+     {
+      "label": "Cover",
+      "angle": 56.3,
+      "radius": 0.34
+     },
+     {
+      "label": "Extra cover",
+      "angle": 28.6,
+      "radius": 0.362
+     },
+     {
+      "label": "Mid-off",
+      "angle": 14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Mid-on",
+      "angle": -14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Midwicket",
+      "angle": -54.8,
+      "radius": 0.326
+     },
+     {
+      "label": "Square leg",
+      "angle": -90.0,
+      "radius": 0.334
+     },
+     {
+      "label": "Deep midwicket",
+      "angle": -49.6,
+      "radius": 0.908
+     }
+    ]
+   }
+  },
+  "leg_spin": {
+   "label": "Leg spin",
+   "bowler_type": "leg-spin",
+   "stock_field": {
+    "fielders": [
+     {
+      "label": "Slip",
+      "angle": 120.3,
+      "radius": 0.132
+     },
+     {
+      "label": "Short leg",
+      "angle": -79.7,
+      "radius": 0.076
+     },
+     {
+      "label": "Point",
+      "angle": 85.0,
+      "radius": 0.296
+     },
+     {
+      "label": "Cover",
+      "angle": 56.3,
+      "radius": 0.34
+     },
+     {
+      "label": "Mid-off",
+      "angle": 14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Mid-on",
+      "angle": -14.8,
+      "radius": 0.525
+     },
+     {
+      "label": "Midwicket",
+      "angle": -54.8,
+      "radius": 0.326
+     },
+     {
+      "label": "Backward square leg",
+      "angle": -111.3,
+      "radius": 0.36
+     },
+     {
+      "label": "Deep square leg",
+      "angle": -88.5,
+      "radius": 0.897
+     }
+    ]
+   }
+  }
+ }
+}

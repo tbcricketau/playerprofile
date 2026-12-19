@@ -153,7 +153,7 @@ def build(slug, out_root, only=None):
     return man
 
 
-def fill(slug, out_root, drop=None):
+def fill(slug, out_root, drop=None, start=False):
     """A Test series' planner comes from the decks, and a deck carries a page only for the batters
     it was built for: New Zealand's five packs held 12 batters each, so Matthew Fisher, William
     O'Rourke and Michael Rae had no card against any type, and nowhere for a coach to write a note
@@ -166,7 +166,12 @@ def fill(slug, out_root, drop=None):
     Nothing the decks exported is rewritten. A card already in a pack is left exactly as it is,
     whatever its figures say. `drop` takes players out of every pack, by id, and says who: for a
     provisional squad cut to the named one, after `playerpacks/fieldbackup.py who` has shown
-    nothing is saved against them. Run it after every deck export, on the build machine."""
+    nothing is saved against them. Run it after every deck export, on the build machine.
+
+    `start`: a Test series with no decks at all (India 2027, 19-12-2026) begins from an empty pack
+    per bowler type we have, each with the decks' stock field (`planner_stock_fields.json`), and
+    every batter is then added as above. Refused when a manifest is already there, so it never
+    replaces an export."""
     from batter_profile import build_batter_profile, process_batting_rows
     from batting_loaders import load_batter_deliveries
     from build_bowler_plans import _webp, _zones_png, WHEEL_PX
@@ -183,10 +188,17 @@ def fill(slug, out_root, drop=None):
         raise SystemExit(f"{slug} is {fmt}: its planner is built whole by this script, with no --fill")
     base = os.path.join(os.path.expanduser(out_root), "fieldplanner", series)
     path = os.path.join(base, "manifest.json")
-    if not os.path.exists(path):
+    if start:
+        if os.path.exists(path):
+            raise SystemExit(f"{path} is already there: --start begins a planner with no decks and never "
+                             f"replaces one. Run --fill without --start to add to it.")
+        man = _start_manifest(slug, entry, series)
+        os.makedirs(base, exist_ok=True)
+    elif not os.path.exists(path):
         raise SystemExit(f"no {path}: export the planner from the decks first (presentationbuilder "
-                         f"scripts/export_field_planner.py)")
-    man = json.load(open(path, encoding="utf-8"))
+                         f"scripts/export_field_planner.py), or --start for a series with no decks")
+    else:
+        man = json.load(open(path, encoding="utf-8"))
     img = os.path.join(base, "img")
     os.makedirs(img, exist_ok=True)
     _bowlers, batters = _about(slug)
@@ -267,6 +279,36 @@ def fill(slug, out_root, drop=None):
     return man
 
 
+_PLANNER_ORDER = ("right_pace", "left_pace", "off_spin", "left_orthodox", "leg_spin")
+
+
+def _start_manifest(slug, entry, series):
+    """An empty Test planner: a pack per bowler type we have, in the decks' order, each starting
+    from the decks' stock field (presentationbuilder's export_field_planner.stock_field, written to
+    planner_stock_fields.json). The cards come from `fill`."""
+    from build_pack_extras import _our_groups
+    stock = json.load(open(os.path.join(HERE, "planner_stock_fields.json"), encoding="utf-8"))["packs"]
+    ours = set(_our_groups(slug))
+    groups = [g for g in _PLANNER_ORDER if g in ours]
+    skipped = sorted(ours - set(groups))
+    if skipped:
+        print(f"  no stock field for {', '.join(skipped)}: no planner pack for it")
+    if not groups:
+        raise SystemExit(f"{slug}: no bowler types to start a planner from (squads.json roster or our_types)")
+    print(f"  starting the planner with no decks: {', '.join(groups)}")
+    return {"series": series, "format": "Test",
+            "opposition": entry.get("opposition") or entry.get("target_country") or "",
+            "coach_slug": slug, "coach_series_name": entry.get("name") or slug, "title": "", "venue": "",
+            "exported_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source": ("playerprofile build_planner_batters.py --fill --start (no decks): each pack starts "
+                       "from the decks' stock field, and a batter from their estimated field where the "
+                       "overview has one"),
+            "geometry": {"note": "angle: degrees from straight, + = batter's off side, +/-180 behind the "
+                                 "keeper. radius: 0 at the bat, 1 at the rope in that direction. Batter-relative."},
+            "packs": [{"key": g, "label": stock[g]["label"], "bowler_type": stock[g]["bowler_type"], "deck": "",
+                       "stock_field": stock[g]["stock_field"], "batters": []} for g in groups]}
+
+
 def planner_seeds(fs):
     """A batter's starting fields as the planner reads them: `auto_fields` (slot, label, fielders,
     spare), and `deck_field` = the first, for a planner that reads Option 1 alone."""
@@ -302,9 +344,12 @@ def main():
                     help="a Test series: add a card for every pinned batter a deck pack lacks, to the manifest "
                          "the decks exported into --out (nothing already there is rewritten)")
     ap.add_argument("--drop", nargs="*", help="with --fill: take these player ids out of every pack")
+    ap.add_argument("--start", action="store_true",
+                    help="with --fill: a Test series with no decks begins its planner here, a pack per bowler "
+                         "type with the decks' stock field (refused if a manifest is already in --out)")
     a = ap.parse_args()
     if a.fill:
-        fill(a.slug, a.out, a.drop)
+        fill(a.slug, a.out, a.drop, a.start)
         from report import finish_rendering
         finish_rendering(0)
         return

@@ -675,6 +675,11 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
     os.makedirs(reports, exist_ok=True)
 
     n_baked, missing = 0, []
+    # No A4 reports from the India Tests on (call 7, Tom atq 12-12-2026): the web report is the
+    # coaches' report. A series with "a4_reports": false in series.json bakes none and asks for
+    # none. A player counts as covered once report_web.py has written their page, so the first
+    # build of a series (before the web pages) lists everyone and the build after them lists no one.
+    a4 = entry.get("a4_reports", True) is not False
     # Which kinds actually carry something a player is not shown. Measured per report rather than
     # asserted: an ODI/T20 BOWLING report has no coach-only section at all, so its player-mode cut
     # is byte-identical, and a page claiming the coach sees the simulated match-ups would be wrong
@@ -694,6 +699,17 @@ def build(slug, out, sas_hours=DEFAULT_SAS_HOURS):
         for pid, meta in ordered:
             name = meta.get("name") or pid
             heads.setdefault(str(pid), _photo(pid, name, fmt, os.path.join(root, "img")))
+            if not a4:
+                if not os.path.exists(os.path.join(root, "web", f"{kind}_{pid}.html")):
+                    missing.append(f"{name} ({kind}, no web report yet)")
+                if kind == "bowling":
+                    tier = tiers.get(str(pid), "")
+                    tiles.setdefault(tier, []).append(SR.bowler_tile(
+                        name, meta.get("type") or "Bowler", _report_href(root, "bowling", pid, ""),
+                        badge=SR.TIER_CHIP.get(tier), badge_class=tier or "squad",
+                        photo=("../" + heads[str(pid)]) if heads.get(str(pid)) else None,
+                        initials=_initials(name)))
+                continue
             hit = _pick(smap, pid, kind, fmt, level)
             if not hit:
                 missing.append(f"{name} ({kind})")

@@ -305,5 +305,22 @@
       "2700257": "Todd Murphy, not in the 13 the packs start with (Tom, 01-12-2026)"
     },
     "_note": "Provisional, 24-11-2026 (Tom, atq): the selection planner's wider squad for Tests v New Zealand, its 11 selected and 9 possible, plus Xavier Bartlett (marked unavailable there, added on Tom's call). Bartlett came off the roster 30-11-2026 (out injured), nothing saved against him in the fieldplans store, bring him back by moving the id into players. 01-12-2026 (Tom): the player packs start with 13 (Cummins, Boland, Carey, Clayton, Green, Hazlewood, Head, Inglis, Neser, Renshaw, Rocchiccioli, Smith, Starc). The other seven are in hidden: still in the squad for every data builder, so every bowler type keeps its plans and coaches' notes, and off the player packs. Bring one back by deleting their hidden line and rebuilding the packs."
+  },
+  "india-test-away-2027": {
+    "name": "India Away Test Series 2027",
+    "team": "Australia",
+    "opponent": "India",
+    "opposition": "Australia v India · Tests · in India",
+    "format": "Test",
+    "opp_key": "india_test",
+    "players": [],
+    "our_types": [
+      "right_pace",
+      "left_pace",
+      "left_orthodox",
+      "off_spin",
+      "leg_spin"
+    ],
+    "_note": "19-12-2026 (Tom): Australia's squad for the India Tests is not named. No players yet, and the attack is set by type: right-arm pace, left-arm pace, left-arm orthodox, off spin, leg spin (our_types, read by build_pack_extras._our_groups while the roster is empty). When the squad is named its players go in `players` and the roster sets the types."
   }
 }
