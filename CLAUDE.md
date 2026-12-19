@@ -2267,8 +2267,20 @@ Slug `india-test-away-2027`, opp key `india_test`, planner series `india_away_te
 - The mirror on the mini held these players' matches from the September India A pull. Ranji 2024,
   2024/25 and the 2026/27 season are not in it. A pull needs the Cricket-21 session, which was open
   elsewhere on 19-12, and a forced login logs that session out.
-- Rebuilt on the mini with `~/tmp/mini_ind_c21.sh` (every step `--only` the five, merged), the 19-12
-  outputs kept in `~/tmp/mini_1912_snapshot` for the box comparison.
+- Rebuilt on the mini with `~/tmp/mini_ind_c21.sh` and `mini_ind_c21b.sh` (every step `--only` the
+  five, merged, 50 minutes of steps), the 19-12 outputs kept in `~/tmp/mini_1912_snapshot`. Gates
+  clean: roster, coach links, vision (354 files), fields 0 lost. Staged in `~/tmp/up_ind_scouting_mini`
+  (694 files, 79 MB), not uploaded. Plans of 24 batters: all pace 20, all spin 20, right-arm pace 20,
+  off spin 16, left-arm orthodox 16, left-arm pace 5, leg spin 1. Dubey's batting card now has facts.
+- **Mini against box, 19-12 build**: every data file identical but two (the about file's tied
+  scoring shot and the empty head-to-head, both fixed in `4e15bf4` after the box's code). The card-ball
+  files and pages differ only in clip links: signed on the mini (Tom's sign-in can sign), bare on the
+  box (the managed identity can only read). The playerpacks app rewrites both to `/vision/` when it
+  serves them, so nothing expires. Pages identical once links and `?v=` stamps are set aside.
+- ⚠ **The figures step lost three players to the gateway on 19-12** (400 "Bad request syntax"): the
+  warehouse mirror's sync was being refused at the same time and its refusals crossed into this
+  build's requests. Fixed in cricket-core `bad61a6` (live once dwgate is redeployed). A step that
+  aborts with `IncompleteRead` or `HTTP 400` from the gateway is worth one retry before any digging.
 
 ### New Zealand home Tests, the named 16 and the 13-player packs (01-12-2026)
 
