@@ -45,6 +45,25 @@ James Franklin's 15 England ODI fields and 3 notes, and Tom's own.
   until `--apply`. All six paths were tested against the live store on 09-11 under a throwaway
   series, `zz_restore_test`, which no page reads.
 
+## Every series build ends with three reports to Tom (Tom, 19-12-2026)
+
+From the India Tests on, for every series. Collect them as the build runs and put them at the end
+of the build report. Tom makes the call on each, so report, do not fix on your own judgement:
+
+1. **Thin samples.** Any player, type tab, plan or picture built on a small sample: who, which
+   section, how many balls, and whether it already reads first-class cricket. Tom decides how the
+   data is supplemented (a new source such as Cricket-21's Ranji Trophy is his call).
+2. **Wrong bowler types in playlists.** A reel must hold only the type it names. Report any clip
+   the vision gate or the hand audit flags, and any reel that fell back to a wider family.
+3. **Matches that need camera-angle QA.** Multi-camera matches holding the series' players whose
+   cameras are not QA'd (`vision.match_cameras`: no human rows, or rows in `review`), front-on
+   vision first (`behind_batter`). The QA is done in footageanalysis `qa_angle_index.py`.
+
+**Publish targets are always named (Tom, 19-12-2026).** "Publish to Scouting" (coaches only, the
+`coach/` paths and the planner) or "publish to players" (the hub packs, and opening a series on
+`/admin/players`). Ask before every publish to players, one at a time: a pack built on a provisional
+squad shows who is in contention. Ask before the first publish to Scouting of a series too.
+
 **Setup:** `.\setup.ps1` (venv + requirements incl. `-e ../cricket-core`).
 **Run:** `.\venv\Scripts\python.exe run.py` — starts Streamlit on port 8060.
 
@@ -2198,6 +2217,31 @@ otherwise we can't put in any coach notes." Three surfaces had gaps:
   [--drop <ids>]` adds a card for every pinned batter a pack lacks and rewrites nothing the decks
   exported. **Run it after every deck export**, or the cards it added are gone.
 - **Bowling plans cards** already showed every batter on every technique.
+
+### India Tests 2027 in India, Scouting with no Australian squad (19-12-2026)
+
+Slug `india-test-away-2027`, opp key `india_test`, planner series `india_away_test`. Five Tests from
+21-01-2027 (Nagpur, Chennai, Guwahati, Ranchi, Ahmedabad). Neither side had named a squad.
+
+- **Their squad is our provisional 24** (`docs/INDIA_TEST_2027_SQUAD.md`, Tom 19-12-2026), pinned in
+  `matchupmodel/data/opp_squad_india_test.json` (on the box and the mini). Tiers: XI = Jaiswal,
+  Rahul, Padikkal, Gill, Pant, Jurel, Jadeja, Sundar, Akash Deep, Bumrah, Siraj (our reading, Tom put
+  Akash Deep in and Kuldeep in the squad tier) · squad = Sudharsan, Reddy, Kuldeep, Prasidh, Kamboj,
+  Brar · fringe = Sarfaraz, Kishan, Axar, Suthar, Saransh Jain, Harsh Dubey, Arshdeep.
+- **Our attack is five types, no names**: `our_types` on the slug in squads.json (right-arm pace,
+  left-arm pace, left-arm orthodox, off spin, leg spin), read by `build_pack_extras._our_groups`
+  while `players` is empty. The store has no pairings and head-to-head is empty, so there is no
+  Match-ups page. When Australia's squad is named, its ids go in `players` and the roster sets the
+  types again.
+- **No A4 reports** (call 7): `"a4_reports": false` on the series. `build_coach_site` bakes none and
+  counts a player as covered once their web report exists.
+- **The planner starts with no decks**: `build_planner_batters.py --fill --start` writes a pack per
+  type with the decks' stock field (`planner_stock_fields.json`, from presentationbuilder's
+  `export_field_planner.stock_field`) and a card for every batter, with the overview's estimated field
+  where there is one. `--start` refuses when a manifest is already there.
+- Built on the box with `~/tmp/box_ind_1912a.sh` (store, about, overviews, h2h, shot matrix) and
+  `box_ind_1912b.sh` (plans, planner, figures, card balls, shot types, swing, boundary reels, Scouting,
+  web reports, gates), staged in `~/tmp/up_ind_scouting`, not uploaded.
 
 ### New Zealand home Tests, the named 16 and the 13-player packs (01-12-2026)
 
