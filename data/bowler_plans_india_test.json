@@ -1,0 +1,5490 @@
+{
+ "slug": "india-test-away-2027",
+ "series": "India Away Test Series 2027",
+ "format": "Test",
+ "built": "2026-12-19",
+ "new_ball_min": 10,
+ "bowlers": {
+  "880086": {
+   "name": "Ravindra Jadeja",
+   "type": "Left Orthodox",
+   "pace": false,
+   "new_ball": 0.0,
+   "order": 14395,
+   "tier": "xi",
+   "hands": {
+    "RHB": {
+     "n_balls": 9760,
+     "n_wkts": 175,
+     "runs": 3974,
+     "economy": 2.443032786885246,
+     "bowl_avg": 22.708571428571428,
+     "strike_rate": 55.77142857142857,
+     "avg_spd": 91.16574608695652,
+     "max_spd_99": 99.2,
+     "short_pct": null,
+     "round_pct": 94.20081967213115,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length on 5th stump</b> · a wicket every 30 balls (26 in 785) · mostly round the wicket (100% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "47% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>good length outside off</b> · 3.4 an over, beats the bat 18%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length on 5th stump</b> · a wicket every 30 balls (26 in 785) · mostly round the wicket (100% of these balls)"
+      ],
+      "attack": [
+       "Runs: 47% through the off side",
+       "Most expensive: <b>good length outside off</b> · 3.4 an over, beats the bat 18%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 1,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 9760,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 9760,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 4635,
+     "n_wkts": 85,
+     "runs": 2442,
+     "economy": 3.1611650485436895,
+     "bowl_avg": 28.729411764705883,
+     "strike_rate": 54.529411764705884,
+     "avg_spd": 91.7757824667169,
+     "max_spd_99": 100.42399999999999,
+     "short_pct": null,
+     "round_pct": 33.635382955771306,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length in the 4th-stump channel</b> · a wicket every 24 balls (5 in 121) · both angles (29% of these balls over the wicket, 71% round)"
+       },
+       {
+        "label": "Runs",
+        "text": "46% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 3.5 an over, beats the bat 24%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length in the 4th-stump channel</b> · a wicket every 24 balls (5 in 121) · both angles (29% of these balls over the wicket, 71% round)"
+      ],
+      "attack": [
+       "Runs: 46% through the leg side",
+       "Most expensive: <b>full wide outside off</b> · 3.5 an over, beats the bat 24%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 4635,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 4635,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "left_orthodox"
+  },
+  "3060051": {
+   "name": "Washington Sundar",
+   "type": "Off Spin",
+   "pace": false,
+   "new_ball": 0.0,
+   "order": 2786,
+   "tier": "xi",
+   "hands": {
+    "RHB": {
+     "n_balls": 1652,
+     "n_wkts": 21,
+     "runs": 967,
+     "economy": 3.5121065375302667,
+     "bowl_avg": 46.04761904761905,
+     "strike_rate": 78.66666666666667,
+     "avg_spd": 89.68895640686922,
+     "max_spd_99": 98.99179999999998,
+     "short_pct": null,
+     "round_pct": 19.249394673123486,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 5th stump</b> · a wicket every 63 balls (3 in 188) · mostly over the wicket (98% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "42% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 3.4 an over, beats the bat 17%"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 82% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 5th stump</b> · a wicket every 63 balls (3 in 188) · mostly over the wicket (98% of these balls)"
+      ],
+      "attack": [
+       "Runs: 42% through the leg side",
+       "Most expensive: <b>full outside off</b> · 3.4 an over, beats the bat 17%"
+      ],
+      "watch": [
+       "Length: more consistent than 82% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 2,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 1652,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 1652,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 1134,
+     "n_wkts": 23,
+     "runs": 472,
+     "economy": 2.497354497354497,
+     "bowl_avg": 20.52173913043478,
+     "strike_rate": 49.30434782608695,
+     "avg_spd": 89.86588447653429,
+     "max_spd_99": 97.61160000000001,
+     "short_pct": null,
+     "round_pct": 97.97178130511463,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full in the 4th-stump channel</b> · a wicket every 25 balls (9 in 225) · round the wicket"
+       },
+       {
+        "label": "Runs",
+        "text": "42% through the off side"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 82% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full in the 4th-stump channel</b> · a wicket every 25 balls (9 in 225) · round the wicket"
+      ],
+      "attack": [
+       "Runs: 42% through the off side"
+      ],
+      "watch": [
+       "Length: more consistent than 82% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 1,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 1134,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 1134,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "off_spin"
+  },
+  "4352295": {
+   "name": "Akash Deep",
+   "type": "Right Fast",
+   "pace": true,
+   "new_ball": 19.047619047619047,
+   "order": 1983,
+   "tier": "xi",
+   "hands": {
+    "RHB": {
+     "n_balls": 1215,
+     "n_wkts": 20,
+     "runs": 770,
+     "economy": 3.802469135802469,
+     "bowl_avg": 38.5,
+     "strike_rate": 60.75,
+     "avg_spd": 134.55862923203964,
+     "max_spd_99": 140.013,
+     "short_pct": 34.97942386831276,
+     "round_pct": 1.3991769547325104,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length wide outside off</b> · a wicket every 51 balls (7 in 359) · over the wicket"
+       },
+       {
+        "label": "Short ball",
+        "text": "9 of 20 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "45% through the off side"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length wide outside off</b> · a wicket every 51 balls (7 in 359) · over the wicket",
+       "Short ball: 9 of 20 wickets"
+      ],
+      "attack": [
+       "Runs: 45% through the off side"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 7,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 472,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 743,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 768,
+     "n_wkts": 16,
+     "runs": 367,
+     "economy": 2.8671875,
+     "bowl_avg": 22.9375,
+     "strike_rate": 48.0,
+     "avg_spd": 135.18674897119342,
+     "max_spd_99": 140.466,
+     "short_pct": 20.833333333333336,
+     "round_pct": 85.80729166666666,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 5th stump</b> · a wicket every 8 balls (5 in 42) · mostly round the wicket (98% of these balls)"
+       },
+       {
+        "label": "Short ball",
+        "text": "4 of 16 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "51% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 4.6 an over, beats the bat 30%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 5th stump</b> · a wicket every 8 balls (5 in 42) · mostly round the wicket (98% of these balls)",
+       "Short ball: 4 of 16 wickets"
+      ],
+      "attack": [
+       "Runs: 51% through the off side",
+       "Most expensive: <b>full outside off</b> · 4.6 an over, beats the bat 30%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 488,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 280,
+       "notes": [
+        "An extra fielder square on the off: 41% of the runs off them to left-handers go square and through the off, 32% through the leg side."
+       ]
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "2710025": {
+   "name": "Jasprit Bumrah",
+   "type": "Right Medium",
+   "pace": true,
+   "new_ball": 65.68627450980392,
+   "order": 10445,
+   "tier": "xi",
+   "hands": {
+    "RHB": {
+     "n_balls": 6292,
+     "n_wkts": 153,
+     "runs": 2781,
+     "economy": 2.651938970120788,
+     "bowl_avg": 18.176470588235293,
+     "strike_rate": 41.12418300653595,
+     "avg_spd": 137.12124364047486,
+     "max_spd_99": 150.58399999999997,
+     "short_pct": 24.07819453273999,
+     "round_pct": 0.7310870947234583,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full pitching in line</b> · a wicket every 7 balls (9 in 66) · over the wicket"
+       },
+       {
+        "label": "Short ball",
+        "text": "30 of 153 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "51% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 3.4 an over, beats the bat 24%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full pitching in line</b> · a wicket every 7 balls (9 in 66) · over the wicket",
+       "Short ball: 30 of 153 wickets"
+      ],
+      "attack": [
+       "Runs: 51% through the off side",
+       "Most expensive: <b>full outside off</b> · 3.4 an over, beats the bat 24%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 7,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 2475,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 3817,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 4153,
+     "n_wkts": 87,
+     "runs": 1838,
+     "economy": 2.6554298097760656,
+     "bowl_avg": 21.126436781609197,
+     "strike_rate": 47.735632183908045,
+     "avg_spd": 137.66197476686781,
+     "max_spd_99": 158.38250000000002,
+     "short_pct": 26.72766674692993,
+     "round_pct": 66.12087647483746,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full pitching in line</b> · a wicket every 18 balls (7 in 127) · both angles (48% of these balls over the wicket, 52% round)"
+       },
+       {
+        "label": "Short ball",
+        "text": "14 of 87 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "47% through the off side"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full pitching in line</b> · a wicket every 18 balls (7 in 127) · both angles (48% of these balls over the wicket, 52% round)",
+       "Short ball: 14 of 87 wickets"
+      ],
+      "attack": [
+       "Runs: 47% through the off side"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 2281,
+       "notes": [
+        "Third slip in for mid-on: 3 of the 20 catches off them to left-handers with a recorded position were taken there."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 1872,
+       "notes": [
+        "A squarer leg-side ring: 43% of the runs off them to left-handers go through the leg side, 30% through the off."
+       ]
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "3110059": {
+   "name": "Mohammed Siraj",
+   "type": "Right Fast",
+   "pace": true,
+   "new_ball": 20.689655172413794,
+   "order": 7206,
+   "tier": "xi",
+   "hands": {
+    "RHB": {
+     "n_balls": 4533,
+     "n_wkts": 98,
+     "runs": 2478,
+     "economy": 3.2799470549305094,
+     "bowl_avg": 25.285714285714285,
+     "strike_rate": 46.255102040816325,
+     "avg_spd": 134.74458290685772,
+     "max_spd_99": 142.4279,
+     "short_pct": 28.48003529671299,
+     "round_pct": 2.029560997132142,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 5th stump</b> · a wicket every 18 balls (9 in 162) · mostly over the wicket (100% of these balls)"
+       },
+       {
+        "label": "Short ball",
+        "text": "20 of 98 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "46% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 5.2 an over, beats the bat 26%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 5th stump</b> · a wicket every 18 balls (9 in 162) · mostly over the wicket (100% of these balls)",
+       "Short ball: 20 of 98 wickets"
+      ],
+      "attack": [
+       "Runs: 46% through the leg side",
+       "Most expensive: <b>full outside off</b> · 5.2 an over, beats the bat 26%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 7,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 1784,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 2749,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 2673,
+     "n_wkts": 45,
+     "runs": 1598,
+     "economy": 3.5869809203142538,
+     "bowl_avg": 35.51111111111111,
+     "strike_rate": 59.4,
+     "avg_spd": 134.61850326264275,
+     "max_spd_99": 142.4492,
+     "short_pct": 32.547699214365885,
+     "round_pct": 35.54059109614665,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>back of a length pitching outside leg</b> · a wicket every 45 balls (5 in 223) · mostly over the wicket (100% of these balls)"
+       },
+       {
+        "label": "Short ball",
+        "text": "4.3 an over, 14 wickets in 870 balls"
+       },
+       {
+        "label": "Runs",
+        "text": "51% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>back of a length pitching outside leg</b> · 4.6 an over, beats the bat 22%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>back of a length pitching outside leg</b> · a wicket every 45 balls (5 in 223) · mostly over the wicket (100% of these balls)"
+      ],
+      "attack": [
+       "Short ball: 4.3 an over, 14 wickets in 870 balls",
+       "Runs: 51% through the off side",
+       "Most expensive: <b>back of a length pitching outside leg</b> · 4.6 an over, beats the bat 22%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 1420,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 1253,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "5181038": {
+   "name": "Nitish Kumar Reddy",
+   "type": "Right Fast",
+   "pace": true,
+   "new_ball": 0.0,
+   "order": 516,
+   "tier": "squad",
+   "hands": {
+    "RHB": {
+     "n_balls": 408,
+     "n_wkts": 6,
+     "runs": 281,
+     "economy": 4.132352941176471,
+     "bowl_avg": 46.833333333333336,
+     "strike_rate": 68.0,
+     "avg_spd": 128.5336274509804,
+     "max_spd_99": 133.2865,
+     "short_pct": 28.431372549019606,
+     "round_pct": 0.0,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length wide outside off</b> · a wicket every 39 balls (3 in 116) · over the wicket"
+       },
+       {
+        "label": "Short ball",
+        "text": "4 of 6 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "56% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 6.5 an over, beats the bat 41%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length wide outside off</b> · a wicket every 39 balls (3 in 116) · over the wicket",
+       "Short ball: 4 of 6 wickets"
+      ],
+      "attack": [
+       "Runs: 56% through the off side",
+       "Most expensive: <b>full wide outside off</b> · 6.5 an over, beats the bat 41%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 234,
+       "notes": [
+        "An extra fielder square on the off: 42% of the runs off them to right-handers go square and through the off, 31% through the leg side."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 209,
+     "n_wkts": 3,
+     "runs": 144,
+     "economy": 4.133971291866028,
+     "bowl_avg": 48.0,
+     "strike_rate": 69.66666666666667,
+     "avg_spd": 129.00060869565218,
+     "max_spd_99": 133.8922,
+     "short_pct": 24.880382775119617,
+     "round_pct": 56.9377990430622,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to left-handers (108 balls). These figures add 101 balls of first-class cricket (A-team and tour matches), 2025."
+       },
+       {
+        "label": "Runs",
+        "text": "53% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>good length pitching outside leg</b> · 5.4 an over"
+       }
+      ],
+      "respect": [],
+      "attack": [
+       "Runs: 53% through the leg side",
+       "Most expensive: <b>good length pitching outside leg</b> · 5.4 an over"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 108,
+      "fc": 101,
+      "first": 2025,
+      "last": 2025,
+      "comps": [
+       "A-team and tour matches"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 197,
+       "notes": [
+        "A squarer leg-side ring: 50% of the runs off them to left-handers go through the leg side, 25% through the off."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "3060009": {
+   "name": "Kuldeep Yadav",
+   "type": "Left Unorthodox",
+   "pace": false,
+   "new_ball": 0.0,
+   "order": 3150,
+   "tier": "squad",
+   "hands": {
+    "RHB": {
+     "n_balls": 2059,
+     "n_wkts": 49,
+     "runs": 1109,
+     "economy": 3.231665857212239,
+     "bowl_avg": 22.632653061224488,
+     "strike_rate": 42.02040816326531,
+     "avg_spd": 80.6206340489266,
+     "max_spd_99": 87.87,
+     "short_pct": null,
+     "round_pct": 10.927634774162215,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 6th stump</b> · a wicket every 19 balls (8 in 149) · mostly over the wicket (85% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "44% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 3.3 an over, beats the bat 18%"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 70% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 6th stump</b> · a wicket every 19 balls (8 in 149) · mostly over the wicket (85% of these balls)"
+      ],
+      "attack": [
+       "Runs: 44% through the leg side",
+       "Most expensive: <b>full outside off</b> · 3.3 an over, beats the bat 18%"
+      ],
+      "watch": [
+       "Length: more consistent than 70% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 2,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 2059,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 8,
+       "spare_name": "Fine leg",
+       "adjusted": true,
+       "balls": 2059,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 1091,
+     "n_wkts": 31,
+     "runs": 754,
+     "economy": 4.146654445462878,
+     "bowl_avg": 24.322580645161292,
+     "strike_rate": 35.193548387096776,
+     "avg_spd": 81.06209981167608,
+     "max_spd_99": 88.01410000000001,
+     "short_pct": null,
+     "round_pct": 3.3913840513290556,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 5th stump</b> · a wicket every 20 balls (6 in 120) · over the wicket"
+       },
+       {
+        "label": "Runs",
+        "text": "50% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full pitching outside leg</b> · 4.9 an over, beats the bat 8%"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 70% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 5th stump</b> · a wicket every 20 balls (6 in 120) · over the wicket"
+      ],
+      "attack": [
+       "Runs: 50% through the leg side",
+       "Most expensive: <b>full pitching outside leg</b> · 4.9 an over, beats the bat 8%"
+      ],
+      "watch": [
+       "Length: more consistent than 70% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 1,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 1091,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 1091,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "left_unorthodox"
+  },
+  "3550474": {
+   "name": "Prasidh Krishna",
+   "type": "Right Fast",
+   "pace": true,
+   "new_ball": 5.0,
+   "order": 1761,
+   "tier": "squad",
+   "hands": {
+    "RHB": {
+     "n_balls": 1081,
+     "n_wkts": 21,
+     "runs": 715,
+     "economy": 3.968547641073081,
+     "bowl_avg": 34.04761904761905,
+     "strike_rate": 51.476190476190474,
+     "avg_spd": 136.52214616096208,
+     "max_spd_99": 144.16000000000003,
+     "short_pct": 46.25346901017576,
+     "round_pct": 2.0351526364477337,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length on 5th stump</b> · a wicket every 29 balls (4 in 115) · over the wicket"
+       },
+       {
+        "label": "Short ball",
+        "text": "11 of 21 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "46% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>back of a length outside off</b> · 5.7 an over, beats the bat 22%"
+       },
+       {
+        "label": "Line",
+        "text": "the wicket ball is <b>straighter</b> than the one before 46% of the time"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length on 5th stump</b> · a wicket every 29 balls (4 in 115) · over the wicket",
+       "Short ball: 11 of 21 wickets"
+      ],
+      "attack": [
+       "Runs: 46% through the off side",
+       "Most expensive: <b>back of a length outside off</b> · 5.7 an over, beats the bat 22%"
+      ],
+      "watch": [
+       "Line: the wicket ball is <b>straighter</b> than the one before 46% of the time"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 701,
+       "notes": [
+        "A squarer leg-side ring: 44% of the runs off them to right-handers go through the leg side, 33% through the off."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 680,
+     "n_wkts": 14,
+     "runs": 400,
+     "economy": 3.5294117647058827,
+     "bowl_avg": 28.571428571428573,
+     "strike_rate": 48.57142857142857,
+     "avg_spd": 136.59527272727271,
+     "max_spd_99": 144.3687,
+     "short_pct": 43.38235294117647,
+     "round_pct": 74.26470588235294,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full</b> · a wicket every 27 balls (4 in 109) · both angles (27% of these balls over the wicket, 73% round)"
+       },
+       {
+        "label": "Short ball",
+        "text": "7 of 14 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "47% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>back of a length wide outside off</b> · 4.9 an over, beats the bat 17%"
+       },
+       {
+        "label": "Line",
+        "text": "the wicket ball is <b>straighter</b> than the one before 46% of the time"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full</b> · a wicket every 27 balls (4 in 109) · both angles (27% of these balls over the wicket, 73% round)",
+       "Short ball: 7 of 14 wickets"
+      ],
+      "attack": [
+       "Runs: 47% through the off side",
+       "Most expensive: <b>back of a length wide outside off</b> · 4.9 an over, beats the bat 17%"
+      ],
+      "watch": [
+       "Line: the wicket ball is <b>straighter</b> than the one before 46% of the time"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 322,
+       "notes": [
+        "A squarer leg-side ring: 43% of the runs off them to left-handers go through the leg side, 26% through the off."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "6380434": {
+   "name": "Anshul Kamboj",
+   "type": "Right Medium",
+   "pace": true,
+   "new_ball": 0.0,
+   "order": 576,
+   "tier": "squad",
+   "hands": {
+    "RHB": {
+     "n_balls": 1320,
+     "n_wkts": 24,
+     "runs": 610,
+     "economy": 2.772727272727273,
+     "bowl_avg": 25.416666666666668,
+     "strike_rate": 55.0,
+     "avg_spd": 132.15105643994212,
+     "max_spd_99": 139.614,
+     "short_pct": 27.424242424242422,
+     "round_pct": 1.4393939393939394,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to right-handers (255 balls). These figures add 1,065 balls of first-class cricket (A-team and tour matches, Duleep Trophy, Ranji Trophy), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length on 6th stump</b> · a wicket every 40 balls (6 in 238) · over the wicket"
+       },
+       {
+        "label": "Short ball",
+        "text": "6 of 24 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "48% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 4.8 an over, beats the bat 25%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length on 6th stump</b> · a wicket every 40 balls (6 in 238) · over the wicket",
+       "Short ball: 6 of 24 wickets"
+      ],
+      "attack": [
+       "Runs: 48% through the off side",
+       "Most expensive: <b>full wide outside off</b> · 4.8 an over, beats the bat 25%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 255,
+      "fc": 1065,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Duleep Trophy",
+       "Ranji Trophy",
+       "Irani Cup"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 757,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 321,
+     "n_wkts": 4,
+     "runs": 171,
+     "economy": 3.196261682242991,
+     "bowl_avg": 42.75,
+     "strike_rate": 80.25,
+     "avg_spd": 132.51115789473684,
+     "max_spd_99": 138.9556,
+     "short_pct": 31.775700934579437,
+     "round_pct": 61.37071651090342,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Runs",
+        "text": "55% through the leg side"
+       }
+      ],
+      "respect": [],
+      "attack": [
+       "Runs: 55% through the leg side"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": 94,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "5181028": {
+   "name": "Gurnoor Brar",
+   "type": "Right Medium",
+   "pace": true,
+   "new_ball": 15.384615384615385,
+   "order": 1244,
+   "tier": "squad",
+   "hands": {
+    "RHB": {
+     "n_balls": 781,
+     "n_wkts": 20,
+     "runs": 446,
+     "economy": 3.4263764404609476,
+     "bowl_avg": 22.3,
+     "strike_rate": 39.05,
+     "avg_spd": 134.81864285714286,
+     "max_spd_99": 141.5362,
+     "short_pct": 45.45454545454545,
+     "round_pct": 16.923076923076923,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to right-handers (143 balls). These figures add 638 balls of first-class cricket (A-team and tour matches, Irani Cup, Duleep Trophy), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>back of a length pitching outside leg</b> · a wicket every 15 balls (4 in 59) · mostly round the wicket (98% of these balls)"
+       },
+       {
+        "label": "Short ball",
+        "text": "8 of 20 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "49% through the leg side"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>back of a length pitching outside leg</b> · a wicket every 15 balls (4 in 59) · mostly round the wicket (98% of these balls)",
+       "Short ball: 8 of 20 wickets"
+      ],
+      "attack": [
+       "Runs: 49% through the leg side"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 143,
+      "fc": 638,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Irani Cup",
+       "Duleep Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 7,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 315,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 466,
+       "notes": [
+        "A squarer leg-side ring: 53% of the runs off them to right-handers go through the leg side, 27% through the off."
+       ]
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 463,
+     "n_wkts": 12,
+     "runs": 297,
+     "economy": 3.848812095032397,
+     "bowl_avg": 24.75,
+     "strike_rate": 38.583333333333336,
+     "avg_spd": 137.149009009009,
+     "max_spd_99": 143.16369999999998,
+     "short_pct": 43.196544276457885,
+     "round_pct": 64.28571428571429,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to left-handers (109 balls). These figures add 354 balls of first-class cricket (A-team and tour matches, Irani Cup, Duleep Trophy), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>back of a length</b> · a wicket every 27 balls (4 in 107) · both angles (39% of these balls over the wicket, 61% round)"
+       },
+       {
+        "label": "Short ball",
+        "text": "7 of 12 wickets"
+       },
+       {
+        "label": "Runs",
+        "text": "47% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 7.3 an over, beats the bat 11%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>back of a length</b> · a wicket every 27 balls (4 in 107) · both angles (39% of these balls over the wicket, 61% round)",
+       "Short ball: 7 of 12 wickets"
+      ],
+      "attack": [
+       "Runs: 47% through the off side",
+       "Most expensive: <b>full outside off</b> · 7.3 an over, beats the bat 11%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 109,
+      "fc": 354,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Irani Cup",
+       "Duleep Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 177,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 286,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "right_pace"
+  },
+  "2730089": {
+   "name": "Axar Patel",
+   "type": "Left Orthodox",
+   "pace": false,
+   "new_ball": 3.4482758620689653,
+   "order": 2660,
+   "tier": "fringe",
+   "hands": {
+    "RHB": {
+     "n_balls": 1897,
+     "n_wkts": 42,
+     "runs": 732,
+     "economy": 2.3152345809172377,
+     "bowl_avg": 17.428571428571427,
+     "strike_rate": 45.166666666666664,
+     "avg_spd": 90.85190654205607,
+     "max_spd_99": 97.4996,
+     "short_pct": null,
+     "round_pct": 96.83711122825514,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length in the 4th-stump channel</b> · a wicket every 24 balls (9 in 213) · mostly round the wicket (100% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "49% through the off side"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 93% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length in the 4th-stump channel</b> · a wicket every 24 balls (9 in 213) · mostly round the wicket (100% of these balls)"
+      ],
+      "attack": [
+       "Runs: 49% through the off side"
+      ],
+      "watch": [
+       "Length: more consistent than 93% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 1897,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 1897,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 763,
+     "n_wkts": 15,
+     "runs": 389,
+     "economy": 3.058977719528178,
+     "bowl_avg": 25.933333333333334,
+     "strike_rate": 50.86666666666667,
+     "avg_spd": 89.99308072487644,
+     "max_spd_99": 97.8994,
+     "short_pct": null,
+     "round_pct": 27.391874180865006,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length on 5th stump</b> · a wicket every 15 balls (4 in 61) · mostly over the wicket (100% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "53% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full pitching outside leg</b> · 3.9 an over, beats the bat 14%"
+       },
+       {
+        "label": "Length",
+        "text": "more consistent than 93% of spinners"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length on 5th stump</b> · a wicket every 15 balls (4 in 61) · mostly over the wicket (100% of these balls)"
+      ],
+      "attack": [
+       "Runs: 53% through the leg side",
+       "Most expensive: <b>full pitching outside leg</b> · 3.9 an over, beats the bat 14%"
+      ],
+      "watch": [
+       "Length: more consistent than 93% of spinners"
+      ]
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": -165.0,
+         "radius": 0.26,
+         "label": "Leg slip"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 2,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 763,
+       "notes": [
+        "Leg slip in for mid-off: 3 of the 7 catches off them to left-handers with a recorded position were taken there."
+       ]
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": -165.0,
+         "radius": 0.26,
+         "label": "Leg slip"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Leg slip",
+       "adjusted": true,
+       "balls": 763,
+       "notes": [
+        "Leg slip in for mid-off: 3 of the 7 catches off them to left-handers with a recorded position were taken there."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "left_orthodox"
+  },
+  "6380435": {
+   "name": "Manav Suthar",
+   "type": "Left Orthodox",
+   "pace": false,
+   "new_ball": 16.666666666666664,
+   "order": 842,
+   "tier": "fringe",
+   "hands": {
+    "RHB": {
+     "n_balls": 473,
+     "n_wkts": 20,
+     "runs": 165,
+     "economy": 2.0930232558139537,
+     "bowl_avg": 8.25,
+     "strike_rate": 23.65,
+     "avg_spd": 87.87871035940803,
+     "max_spd_99": 97.6972,
+     "short_pct": null,
+     "round_pct": 93.23467230443974,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Wicket ball",
+        "text": "<b>full pitching in line</b> · a wicket every 19 balls (10 in 191) · round the wicket"
+       },
+       {
+        "label": "Runs",
+        "text": "54% through the leg side"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full pitching in line</b> · a wicket every 19 balls (10 in 191) · round the wicket"
+      ],
+      "attack": [
+       "Runs: 54% through the leg side"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 473,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 473,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 369,
+     "n_wkts": 3,
+     "runs": 232,
+     "economy": 3.772357723577236,
+     "bowl_avg": 77.33333333333333,
+     "strike_rate": 123.0,
+     "avg_spd": 88.379945799458,
+     "max_spd_99": 96.1808,
+     "short_pct": null,
+     "round_pct": 40.10840108401084,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Runs",
+        "text": "53% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full pitching in line</b> · 5.3 an over, beats the bat 5%"
+       }
+      ],
+      "respect": [],
+      "attack": [
+       "Runs: 53% through the leg side",
+       "Most expensive: <b>full pitching in line</b> · 5.3 an over, beats the bat 5%"
+      ],
+      "watch": []
+     },
+     "fc": null,
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 3,
+       "spare_name": "Point",
+       "adjusted": true,
+       "balls": 369,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 2,
+       "spare_name": "Backward point",
+       "adjusted": true,
+       "balls": 369,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "left_orthodox"
+  },
+  "6380716": {
+   "name": "Saransh Jain",
+   "type": "Off Spin",
+   "pace": false,
+   "new_ball": 0.0,
+   "order": 346,
+   "tier": "fringe",
+   "hands": {
+    "RHB": {
+     "n_balls": 702,
+     "n_wkts": 13,
+     "runs": 373,
+     "economy": 3.1880341880341883,
+     "bowl_avg": 28.692307692307693,
+     "strike_rate": 54.0,
+     "avg_spd": 83.18708860759493,
+     "max_spd_99": 95.6120000000001,
+     "short_pct": null,
+     "round_pct": 45.6490727532097,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to right-handers (106 balls). These figures add 596 balls of first-class cricket (Ranji Trophy, A-team and tour matches, Irani Cup), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>full on 5th stump</b> · a wicket every 19 balls (3 in 57) · both angles (61% of these balls over the wicket, 39% round)"
+       },
+       {
+        "label": "Runs",
+        "text": "50% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 4.5 an over, beats the bat 13%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full on 5th stump</b> · a wicket every 19 balls (3 in 57) · both angles (61% of these balls over the wicket, 39% round)"
+      ],
+      "attack": [
+       "Runs: 50% through the off side",
+       "Most expensive: <b>full wide outside off</b> · 4.5 an over, beats the bat 13%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 106,
+      "fc": 596,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "Ranji Trophy",
+       "A-team and tour matches",
+       "Irani Cup",
+       "Duleep Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 702,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 702,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 960,
+     "n_wkts": 9,
+     "runs": 477,
+     "economy": 2.98125,
+     "bowl_avg": 53.0,
+     "strike_rate": 106.66666666666667,
+     "avg_spd": 84.09326295585413,
+     "max_spd_99": 93.89799999999998,
+     "short_pct": null,
+     "round_pct": 63.854166666666664,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "Short Test record to left-handers (240 balls). These figures add 720 balls of first-class cricket (A-team and tour matches, Ranji Trophy, Irani Cup), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>full pitching in line</b> · a wicket every 60 balls (4 in 240) · both angles (22% of these balls over the wicket, 78% round)"
+       },
+       {
+        "label": "Runs",
+        "text": "55% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full pitching outside leg</b> · 3.4 an over, beats the bat 18%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>full pitching in line</b> · a wicket every 60 balls (4 in 240) · both angles (22% of these balls over the wicket, 78% round)"
+      ],
+      "attack": [
+       "Runs: 55% through the leg side",
+       "Most expensive: <b>full pitching outside leg</b> · 3.4 an over, beats the bat 18%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 240,
+      "fc": 720,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Ranji Trophy",
+       "Irani Cup",
+       "Duleep Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 1,
+       "spare_name": "Silly point",
+       "adjusted": true,
+       "balls": 960,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": true,
+       "balls": 960,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "off_spin"
+  },
+  "6381489": {
+   "name": "Harsh Dubey",
+   "type": "Left Orthodox",
+   "pace": false,
+   "new_ball": 15.384615384615385,
+   "order": 1426,
+   "tier": "fringe",
+   "hands": {
+    "RHB": {
+     "n_balls": 975,
+     "n_wkts": 17,
+     "runs": 600,
+     "economy": 3.6923076923076925,
+     "bowl_avg": 35.294117647058826,
+     "strike_rate": 57.35294117647059,
+     "avg_spd": 87.17365979381444,
+     "max_spd_99": 94.47800000000001,
+     "short_pct": null,
+     "round_pct": 93.53182751540041,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "No Test balls to right-handers. These figures are 975 balls of first-class cricket (A-team and tour matches, Ranji Trophy, Irani Cup), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length pitching in line</b> · a wicket every 31 balls (3 in 94) · mostly round the wicket (100% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "54% through the off side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full outside off</b> · 5.2 an over, beats the bat 27%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length pitching in line</b> · a wicket every 31 balls (3 in 94) · mostly round the wicket (100% of these balls)"
+      ],
+      "attack": [
+       "Runs: 54% through the off side",
+       "Most expensive: <b>full outside off</b> · 5.2 an over, beats the bat 27%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 0,
+      "fc": 975,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Ranji Trophy",
+       "Irani Cup",
+       "Duleep Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.9,
+         "label": "Deep square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 975,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 45.0,
+         "radius": 0.55,
+         "label": "Extra cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 975,
+       "notes": []
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 451,
+     "n_wkts": 13,
+     "runs": 312,
+     "economy": 4.150776053215077,
+     "bowl_avg": 24.0,
+     "strike_rate": 34.69230769230769,
+     "avg_spd": 84.45848484848484,
+     "max_spd_99": 95.748,
+     "short_pct": null,
+     "round_pct": 71.84035476718404,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "No Test balls to left-handers. These figures are 451 balls of first-class cricket (A-team and tour matches, Irani Cup, Duleep Trophy), 2025 to 2026."
+       },
+       {
+        "label": "Wicket ball",
+        "text": "<b>a good length pitching in line</b> · a wicket every 16 balls (4 in 63) · mostly round the wicket (90% of these balls)"
+       },
+       {
+        "label": "Runs",
+        "text": "62% through the leg side"
+       },
+       {
+        "label": "Most expensive",
+        "text": "<b>full wide outside off</b> · 5.3 an over, beats the bat 23%"
+       }
+      ],
+      "respect": [
+       "Wicket ball: <b>a good length pitching in line</b> · a wicket every 16 balls (4 in 63) · mostly round the wicket (90% of these balls)"
+      ],
+      "attack": [
+       "Runs: 62% through the leg side",
+       "Most expensive: <b>full wide outside off</b> · 5.3 an over, beats the bat 23%"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 0,
+      "fc": 451,
+      "first": 2025,
+      "last": 2026,
+      "comps": [
+       "A-team and tour matches",
+       "Irani Cup",
+       "Duleep Trophy",
+       "Ranji Trophy"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.1,
+         "label": "Silly point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 451,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Set batter",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -18.0,
+         "radius": 0.92,
+         "label": "Long-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.9,
+         "label": "Deep midwicket"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.5,
+         "label": "Square leg"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 4,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 451,
+       "notes": []
+      }
+     ]
+    }
+   },
+   "group": "left_orthodox"
+  },
+  "3630025": {
+   "name": "Arshdeep Singh",
+   "type": "Left Fast",
+   "pace": true,
+   "new_ball": 50.0,
+   "order": 968,
+   "tier": "fringe",
+   "hands": {
+    "RHB": {
+     "n_balls": 544,
+     "n_wkts": 9,
+     "runs": 317,
+     "economy": 3.4963235294117645,
+     "bowl_avg": 35.22222222222222,
+     "strike_rate": 60.44444444444444,
+     "avg_spd": null,
+     "max_spd_99": null,
+     "short_pct": 0.0,
+     "round_pct": 36.76470588235294,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "No Test balls to right-handers. These figures are 544 balls of first-class cricket (County Championship), 2023."
+       },
+       {
+        "label": "Runs",
+        "text": "48% through the off side"
+       }
+      ],
+      "respect": [],
+      "attack": [
+       "Runs: 48% through the off side"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 0,
+      "fc": 544,
+      "first": 2023,
+      "last": 2023,
+      "comps": [
+       "County Championship"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 139,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        },
+        {
+         "angle": 150.0,
+         "radius": 0.5,
+         "label": "Third man"
+        }
+       ],
+       "spare": 5,
+       "spare_name": "Mid-on",
+       "adjusted": true,
+       "balls": 405,
+       "notes": []
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    },
+    "LHB": {
+     "n_balls": 424,
+     "n_wkts": 4,
+     "runs": 209,
+     "economy": 2.9575471698113205,
+     "bowl_avg": 52.25,
+     "strike_rate": 106.0,
+     "avg_spd": null,
+     "max_spd_99": null,
+     "short_pct": 0.0,
+     "round_pct": 3.7735849056603774,
+     "how_to_play": {
+      "facts": [
+       {
+        "label": "Record",
+        "text": "No Test balls to left-handers. These figures are 424 balls of first-class cricket (County Championship), 2023."
+       },
+       {
+        "label": "Runs",
+        "text": "46% through the off side"
+       }
+      ],
+      "respect": [],
+      "attack": [
+       "Runs: 46% through the off side"
+      ],
+      "watch": []
+     },
+     "fc": {
+      "test": 0,
+      "fc": 424,
+      "first": 2023,
+      "last": 2023,
+      "comps": [
+       "County Championship"
+      ]
+     },
+     "fields": [
+      {
+       "slot": "option1",
+       "label": "New ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 144.0,
+         "radius": 0.4,
+         "label": "Slip 3"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.5,
+         "label": "Fine leg"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 221,
+       "notes": []
+      },
+      {
+       "slot": "c2",
+       "label": "Old ball",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": 153.0,
+         "radius": 0.35,
+         "label": "Slip 2"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 105.0,
+         "radius": 0.52,
+         "label": "Backward point"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -58.0,
+         "radius": 0.5,
+         "label": "Midwicket"
+        }
+       ],
+       "spare": 6,
+       "spare_name": "Mid-off",
+       "adjusted": true,
+       "balls": 203,
+       "notes": [
+        "An extra fielder square on the off: 46% of the runs off them to left-handers go square and through the off, 32% through the leg side."
+       ]
+      },
+      {
+       "slot": "c3",
+       "label": "Bouncer plan",
+       "fielders": [
+        {
+         "angle": 162.0,
+         "radius": 0.3,
+         "label": "Slip 1"
+        },
+        {
+         "angle": -90.0,
+         "radius": 0.17,
+         "label": "Short leg"
+        },
+        {
+         "angle": 143.0,
+         "radius": 0.34,
+         "label": "Gully"
+        },
+        {
+         "angle": 90.0,
+         "radius": 0.5,
+         "label": "Point"
+        },
+        {
+         "angle": 55.0,
+         "radius": 0.5,
+         "label": "Cover"
+        },
+        {
+         "angle": 24.0,
+         "radius": 0.5,
+         "label": "Mid-off"
+        },
+        {
+         "angle": -24.0,
+         "radius": 0.5,
+         "label": "Mid-on"
+        },
+        {
+         "angle": -105.0,
+         "radius": 0.9,
+         "label": "Deep backward square"
+        },
+        {
+         "angle": -145.0,
+         "radius": 0.9,
+         "label": "Deep fine leg"
+        }
+       ],
+       "spare": null,
+       "spare_name": "",
+       "adjusted": false,
+       "balls": null,
+       "notes": [
+        "The standard bouncer field: one slip, a catcher in front of square, and the two leg-side riders the Laws allow."
+       ]
+      }
+     ]
+    }
+   },
+   "group": "left_pace"
+  }
+ }
+}

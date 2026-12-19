@@ -1,0 +1,2569 @@
+{
+ "opp": "india_test",
+ "group": "left_orthodox",
+ "label": "left-arm orthodox",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3760026",
+   "name": "Rishabh Pant",
+   "sub": "Middle order",
+   "balls": 504,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 89.0 · <b>pitching wide outside off</b> 39.6 (overall 90.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 89.0 · <b>pitching wide outside off</b> 39.6 (overall 90.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off",
+    "spare": "Backward point"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3760026_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3760026_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 2,
+     "spare_name": "Backward point"
+    }
+   ],
+   "threat": {
+    "balls": 504,
+    "n_out": 7,
+    "bpd": 72.0,
+    "false_pct": 15.29175050301811,
+    "area": "leg (53% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (57%)"
+   }
+  },
+  {
+   "bid": "2710012",
+   "name": "KL Rahul",
+   "sub": "Opener",
+   "balls": 969,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 44.7 · <b>pitching in the channel</b> 36.3 (overall 46.1).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 44.7 · <b>pitching in the channel</b> 36.3 (overall 46.1)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Short leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_2710012_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 7,
+     "spare_name": "Midwicket"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_2710012_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 969,
+    "n_out": 12,
+    "bpd": 80.75,
+    "false_pct": 14.163614163614163,
+    "area": "leg (38% of runs)",
+    "short": null,
+    "top_out": "Caught (25%)"
+   }
+  },
+  {
+   "bid": "880086",
+   "name": "Ravindra Jadeja",
+   "sub": "Middle order",
+   "balls": 1002,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 62.8 · <b>pitching in line</b> 41.5 (overall 75.2) · <b>drifting away</b> 73.4 (straight 153.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 62.8 · <b>pitching in line</b> 41.5 (overall 75.2)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting away</b> 73.4 (straight 153.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Backward square leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_880086_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Cover"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_880086_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 1002,
+    "n_out": 9,
+    "bpd": 111.33333333333333,
+    "false_pct": 9.410548086866598,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (33%)"
+   }
+  },
+  {
+   "bid": "3630016",
+   "name": "Shubman Gill",
+   "sub": "Top order",
+   "balls": 1255,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 22.2 · <b>pitching in line</b> 24.8 (overall 35.7) · <b>turning away</b> 32.3 (straight 104.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 22.2 · <b>pitching in line</b> 24.8 (overall 35.7)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>turning away</b> 32.3 (straight 104.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off, Backward square leg",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3630016_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3630016_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 1255,
+    "n_out": 16,
+    "bpd": 78.4375,
+    "false_pct": 10.221870047543582,
+    "area": "leg (52% of runs)",
+    "short": null,
+    "top_out": "Caught behind (38%)"
+   }
+  },
+  {
+   "bid": "3630214",
+   "name": "Yashasvi Jaiswal",
+   "sub": "Opener",
+   "balls": 557,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 48.0 · <b>pitching outside leg</b> 24.0 (overall 55.6).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 48.0 · <b>pitching outside leg</b> 24.0 (overall 55.6)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3630214_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3630214_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 557,
+    "n_out": 8,
+    "bpd": 69.625,
+    "false_pct": 12.724014336917563,
+    "area": "off (46% of runs)",
+    "short": null,
+    "top_out": "Caught behind (38%)"
+   }
+  },
+  {
+   "bid": "3060051",
+   "name": "Washington Sundar",
+   "sub": "Lower order",
+   "balls": 363,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 58.5 · <b>pitching wide outside off</b> 50.5 (overall 94.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 58.5 · <b>pitching wide outside off</b> 50.5 (overall 94.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3060051_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3060051_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 363,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 17.079889807162534,
+    "area": "leg (41% of runs)",
+    "short": null,
+    "top_out": "Bowled (50%)"
+   }
+  },
+  {
+   "bid": "3630218",
+   "name": "Dhruv Jurel",
+   "sub": "Middle order",
+   "balls": 465,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 35.3 · <b>pitching in line</b> 34.5 (overall 68.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 35.3 · <b>pitching in line</b> 34.5 (overall 68.3)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Deep square leg",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3630218_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.9,
+       "label": "Deep point",
+       "tag": "change"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3630218_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 465,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 12.258064516129032,
+    "area": "off (43% of runs)",
+    "short": null,
+    "top_out": "Caught behind (67%)"
+   }
+  },
+  {
+   "bid": "2730089",
+   "name": "Axar Patel",
+   "sub": "Lower order",
+   "balls": 313,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 21.2 · <b>pitching in line</b> 24.0 (overall 40.5) · <b>drifting away</b> 26.2 (straight 49.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 21.2 · <b>pitching in line</b> 24.0 (overall 40.5)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting away</b> 26.2 (straight 49.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Deep square leg",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_2730089_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_2730089_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 313,
+    "n_out": 6,
+    "bpd": 52.166666666666664,
+    "false_pct": 14.012738853503185,
+    "area": "leg (62% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (50%)"
+   }
+  },
+  {
+   "bid": "4352110",
+   "name": "Devdutt Padikkal",
+   "sub": "Top order",
+   "balls": 334,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 113.0 · <b>pitching outside off</b> 57.0 (overall 88.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 113.0 · <b>pitching outside off</b> 57.0 (overall 88.3)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_4352110_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_4352110_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 334,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 5.405405405405405,
+    "area": "off (56% of runs)",
+    "short": null,
+    "top_out": "LBW (33%)"
+   },
+   "note": "Short Test record against left-arm orthodox (170 balls). These figures add 164 balls of first-class cricket (A-team and tour matches), 2025 to 2026.",
+   "fc": {
+    "test": 170,
+    "fc": 164,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "6380716",
+   "name": "Saransh Jain",
+   "sub": "Lower order",
+   "balls": 256,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 52.5 · <b>pitching in the channel</b> 14.0 (overall 71.5).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 52.5 · <b>pitching in the channel</b> 14.0 (overall 71.5)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_6380716_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_6380716_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 256,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 6.172839506172839,
+    "area": "leg (45% of runs)",
+    "short": null,
+    "top_out": "LBW (50%)"
+   },
+   "note": "No Test balls against left-arm orthodox. These figures are 256 balls of first-class cricket (Ranji Trophy, A-team and tour matches, Irani Cup), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 256,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Ranji Trophy",
+     "A-team and tour matches",
+     "Irani Cup"
+    ]
+   }
+  },
+  {
+   "bid": "5181038",
+   "name": "Nitish Kumar Reddy",
+   "sub": "Middle order",
+   "balls": 27,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 27,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 15.0,
+    "area": "off (50% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   },
+   "note": "Short Test record against left-arm orthodox (20 balls). These figures add 7 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 20,
+    "fc": 7,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "5460174",
+   "name": "Sai Sudharsan",
+   "sub": "Top order",
+   "balls": 572,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 35.0 · <b>pitching outside off</b> 42.0 (overall 47.6).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 35.0 · <b>pitching outside off</b> 42.0 (overall 47.6)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Backward square leg",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_5460174_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_5460174_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 572,
+    "n_out": 7,
+    "bpd": 81.71428571428571,
+    "false_pct": 14.087759815242494,
+    "area": "leg (52% of runs)",
+    "short": null,
+    "top_out": "Caught (43%)"
+   },
+   "note": "Short Test record against left-arm orthodox (235 balls). These figures add 337 balls of first-class cricket (A-team and tour matches, County Championship), 2023 to 2026.",
+   "fc": {
+    "test": 235,
+    "fc": 337,
+    "first": 2023,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "2540053",
+   "name": "Sarfaraz Khan",
+   "sub": "Middle order",
+   "balls": 147,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 12.4 · <b>pitching in the channel</b> 8.0 (overall 18.8) · <b>drifting in</b> 17.5 (straight 56.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 12.4 · <b>pitching in the channel</b> 8.0 (overall 18.8)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting in</b> 17.5 (straight 56.0)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_2540053_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 147,
+    "n_out": 5,
+    "bpd": 29.4,
+    "false_pct": 16.3265306122449,
+    "area": "leg (68% of runs)",
+    "short": null,
+    "top_out": "Caught behind (40%)"
+   }
+  },
+  {
+   "bid": "2710025",
+   "name": "Jasprit Bumrah",
+   "sub": "Lower order",
+   "balls": 102,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 9.0 · <b>pitching in line</b> 13.0 (overall 18.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 9.0 · <b>pitching in line</b> 13.0 (overall 18.0)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_2710025_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    }
+   ],
+   "threat": {
+    "balls": 102,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 17.647058823529413,
+    "area": "leg (62% of runs)",
+    "short": null,
+    "top_out": "Caught behind (50%)"
+   }
+  },
+  {
+   "bid": "6380434",
+   "name": "Anshul Kamboj",
+   "sub": "Middle order",
+   "balls": 72,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 72,
+    "n_out": 4,
+    "bpd": 18.0,
+    "false_pct": 22.22222222222222,
+    "area": "leg (40% of runs)",
+    "short": null,
+    "top_out": "Bowled (50%)"
+   },
+   "note": "No Test balls against left-arm orthodox. These figures are 72 balls of first-class cricket (Duleep Trophy, Ranji Trophy, A-team and tour matches), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 72,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Duleep Trophy",
+     "Ranji Trophy",
+     "A-team and tour matches",
+     "Irani Cup"
+    ]
+   }
+  },
+  {
+   "bid": "6380435",
+   "name": "Manav Suthar",
+   "sub": "Lower order",
+   "balls": 191,
+   "plan": null,
+   "facts": [],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_6380435_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_6380435_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 191,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 17.91907514450867,
+    "area": "off (39% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (33%)"
+   },
+   "note": "Short Test record against left-arm orthodox (20 balls). These figures add 171 balls of first-class cricket (Irani Cup, County Championship, A-team and tour matches), 2025 to 2026.",
+   "fc": {
+    "test": 20,
+    "fc": 171,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Irani Cup",
+     "County Championship",
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "6381489",
+   "name": "Harsh Dubey",
+   "sub": "",
+   "balls": 85,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 85,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 14.285714285714286,
+    "area": "leg (62% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "No Test balls against left-arm orthodox. These figures are 85 balls of first-class cricket (A-team and tour matches, Duleep Trophy, Irani Cup), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 85,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "Duleep Trophy",
+     "Irani Cup"
+    ]
+   }
+  },
+  {
+   "bid": "3630025",
+   "name": "Arshdeep Singh",
+   "sub": "",
+   "balls": 6,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 6,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 16.666666666666668,
+    "area": "leg (67% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "No Test balls against left-arm orthodox. These figures are 6 balls of first-class cricket (County Championship), 2023.",
+   "fc": {
+    "test": 0,
+    "fc": 6,
+    "first": 2023,
+    "last": 2023,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "3550474",
+   "name": "Prasidh Krishna",
+   "sub": "Lower order",
+   "balls": 11,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 11,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 54.54545454545455,
+    "area": "off (50% of runs)",
+    "short": null,
+    "top_out": null
+   }
+  },
+  {
+   "bid": "3060009",
+   "name": "Kuldeep Yadav",
+   "sub": "Lower order",
+   "balls": 256,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 27.3 · <b>pitching in line</b> 4.0 (overall 33.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 27.3 · <b>pitching in line</b> 4.0 (overall 33.3)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3060009_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Cover"
+    },
+    {
+     "label": "Once set",
+     "file": "left_orthodox_3060009_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 256,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 17.67676767676768,
+    "area": "leg (53% of runs)",
+    "short": null,
+    "top_out": "LBW (33%)"
+   },
+   "note": "Short Test record against left-arm orthodox (188 balls). These figures add 68 balls of first-class cricket (A-team and tour matches, County Championship), 2018 to 2026.",
+   "fc": {
+    "test": 188,
+    "fc": 68,
+    "first": 2018,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "3550471",
+   "name": "Ishan Kishan",
+   "sub": "Middle order",
+   "balls": 103,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 103,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 6.796116504854369,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   },
+   "note": "Short Test record against left-arm orthodox (32 balls). These figures add 71 balls of first-class cricket (County Championship), 2025.",
+   "fc": {
+    "test": 32,
+    "fc": 71,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "4352295",
+   "name": "Akash Deep",
+   "sub": "Lower order",
+   "balls": 80,
+   "plan": "Lowest average v left-arm orthodox: <b>good length</b> 7.0 · <b>pitching outside off</b> 11.0 (overall 21.5).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 7.0 · <b>pitching outside off</b> 11.0 (overall 21.5)"
+    }
+   ],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 80,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 27.5,
+    "area": "straight (56% of runs)",
+    "short": null,
+    "top_out": "Bowled (50%)"
+   },
+   "note": "Short Test record against left-arm orthodox (37 balls). These figures add 43 balls of first-class cricket (A-team and tour matches), 2026.",
+   "fc": {
+    "test": 37,
+    "fc": 43,
+    "first": 2026,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3110059",
+   "name": "Mohammed Siraj",
+   "sub": "Lower order",
+   "balls": 125,
+   "plan": "Lowest average v left-arm orthodox: <b>full</b> 7.7 · <b>pitching in line</b> 4.0 (overall 7.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 7.7 · <b>pitching in line</b> 4.0 (overall 7.7)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "left_orthodox_3110059_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 125,
+    "n_out": 9,
+    "bpd": 13.88888888888889,
+    "false_pct": 22.80701754385965,
+    "area": "leg (61% of runs)",
+    "short": null,
+    "top_out": "LBW (44%)"
+   },
+   "note": "Short Test record against left-arm orthodox (108 balls). These figures add 17 balls of first-class cricket (A-team and tour matches), 2018.",
+   "fc": {
+    "test": 108,
+    "fc": 17,
+    "first": 2018,
+    "last": 2018,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "5181028",
+   "name": "Gurnoor Brar",
+   "sub": "Lower order",
+   "balls": 39,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 39,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 21.875,
+    "area": "off (50% of runs)",
+    "short": null,
+    "top_out": "Caught (100%)"
+   },
+   "note": "Short Test record against left-arm orthodox (10 balls). These figures add 29 balls of first-class cricket (Irani Cup, A-team and tour matches, Duleep Trophy), 2025 to 2026.",
+   "fc": {
+    "test": 10,
+    "fc": 29,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Irani Cup",
+     "A-team and tour matches",
+     "Duleep Trophy"
+    ]
+   }
+  }
+ ]
+}

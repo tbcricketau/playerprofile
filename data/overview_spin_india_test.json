@@ -1,0 +1,3038 @@
+{
+ "opp": "india_test",
+ "group": "spin",
+ "label": "spin",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3760026",
+   "name": "Rishabh Pant",
+   "sub": "Middle order",
+   "balls": 2252,
+   "plan": "Lowest average v spin: <b>full</b> 49.2 · <b>pitching wide outside off</b> 39.9 (overall 51.1) · <b>drifting in</b> 45.4 (straight 60.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 49.2 · <b>pitching wide outside off</b> 39.9 (overall 51.1)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting in</b> 45.4 (straight 60.3)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3760026_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 1,
+     "spare_name": "Silly point"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3760026_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 2252,
+    "n_out": 38,
+    "bpd": 59.26315789473684,
+    "false_pct": 14.56636320076665,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (55%)"
+   }
+  },
+  {
+   "bid": "2710012",
+   "name": "KL Rahul",
+   "sub": "Opener",
+   "balls": 2127,
+   "plan": "Lowest average v spin: <b>full</b> 39.8 · <b>pitching in the channel</b> 30.4 (overall 42.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 39.8 · <b>pitching in the channel</b> 30.4 (overall 42.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_2710012_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 7,
+     "spare_name": "Midwicket"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_2710012_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 2127,
+    "n_out": 29,
+    "bpd": 73.34482758620689,
+    "false_pct": 13.74924288310115,
+    "area": "off (44% of runs)",
+    "short": null,
+    "top_out": "Caught behind (28%)"
+   }
+  },
+  {
+   "bid": "880086",
+   "name": "Ravindra Jadeja",
+   "sub": "Middle order",
+   "balls": 3133,
+   "plan": "Lowest average v spin: <b>good length</b> 48.1 · <b>pitching in the channel</b> 26.9 (overall 49.9) · <b>drifting in</b> 37.6 (straight 153.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 48.1 · <b>pitching in the channel</b> 26.9 (overall 49.9)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting in</b> 37.6 (straight 153.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Short leg, Backward square leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_880086_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Cover"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_880086_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 3133,
+    "n_out": 36,
+    "bpd": 87.02777777777777,
+    "false_pct": 11.44038594073053,
+    "area": "leg (45% of runs)",
+    "short": null,
+    "top_out": "LBW (31%)"
+   }
+  },
+  {
+   "bid": "3630016",
+   "name": "Shubman Gill",
+   "sub": "Top order",
+   "balls": 2518,
+   "plan": "Lowest average v spin: <b>full</b> 43.6 · <b>pitching in line</b> 36.9 (overall 50.0) · <b>turning away</b> 36.9 (straight 104.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 43.6 · <b>pitching in line</b> 36.9 (overall 50.0)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>turning away</b> 36.9 (straight 104.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off, Backward square leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3630016_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Cover"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3630016_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 2518,
+    "n_out": 29,
+    "bpd": 86.82758620689656,
+    "false_pct": 9.026128266033254,
+    "area": "leg (54% of runs)",
+    "short": null,
+    "top_out": "Caught behind (34%)"
+   }
+  },
+  {
+   "bid": "3630214",
+   "name": "Yashasvi Jaiswal",
+   "sub": "Opener",
+   "balls": 1526,
+   "plan": "Lowest average v spin: <b>good length</b> 68.3 · <b>pitching in the channel</b> 47.2 (overall 78.1) · <b>drifting away</b> 55.9 (straight 167.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 68.3 · <b>pitching in the channel</b> 47.2 (overall 78.1)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting away</b> 55.9 (straight 167.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3630214_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3630214_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 1526,
+    "n_out": 15,
+    "bpd": 101.73333333333333,
+    "false_pct": 12.348322626695218,
+    "area": "off (45% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (40%)"
+   }
+  },
+  {
+   "bid": "3060051",
+   "name": "Washington Sundar",
+   "sub": "Lower order",
+   "balls": 983,
+   "plan": "Lowest average v spin: <b>good length</b> 22.4 · <b>pitching in the channel</b> 12.3 (overall 37.8).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 22.4 · <b>pitching in the channel</b> 12.3 (overall 37.8)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3060051_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3060051_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 983,
+    "n_out": 13,
+    "bpd": 75.61538461538461,
+    "false_pct": 18.149882903981265,
+    "area": "off (49% of runs)",
+    "short": null,
+    "top_out": "Caught behind (46%)"
+   }
+  },
+  {
+   "bid": "3630218",
+   "name": "Dhruv Jurel",
+   "sub": "Middle order",
+   "balls": 769,
+   "plan": "Lowest average v spin: <b>full</b> 45.6 · <b>pitching in line</b> 28.0 (overall 43.1).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 45.6 · <b>pitching in line</b> 28.0 (overall 43.1)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Deep square leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3630218_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.9,
+       "label": "Deep point",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Mid-on"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3630218_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 769,
+    "n_out": 10,
+    "bpd": 76.9,
+    "false_pct": 12.239583333333334,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught behind (40%)"
+   }
+  },
+  {
+   "bid": "2730089",
+   "name": "Axar Patel",
+   "sub": "Lower order",
+   "balls": 1019,
+   "plan": "Lowest average v spin: <b>full</b> 26.7 · <b>pitching in line</b> 23.6 (overall 37.7) · <b>drifting away</b> 26.3 (straight 49.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 26.7 · <b>pitching in line</b> 23.6 (overall 37.7)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting away</b> 26.3 (straight 49.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Deep square leg",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_2730089_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_2730089_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 1019,
+    "n_out": 15,
+    "bpd": 67.93333333333334,
+    "false_pct": 13.137254901960784,
+    "area": "leg (45% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (47%)"
+   }
+  },
+  {
+   "bid": "4352110",
+   "name": "Devdutt Padikkal",
+   "sub": "Top order",
+   "balls": 525,
+   "plan": "Lowest average v spin: <b>good length</b> 59.5 · <b>pitching in line</b> 26.7 (overall 82.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 59.5 · <b>pitching in line</b> 26.7 (overall 82.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "spin_4352110_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 525,
+    "n_out": 4,
+    "bpd": 131.25,
+    "false_pct": 9.218436873747494,
+    "area": "off (48% of runs)",
+    "short": null,
+    "top_out": "Bowled (50%)"
+   }
+  },
+  {
+   "bid": "6380716",
+   "name": "Saransh Jain",
+   "sub": "Lower order",
+   "balls": 422,
+   "plan": "Lowest average v spin: <b>full</b> 55.0 · <b>pitching in the channel</b> 21.0 (overall 73.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 55.0 · <b>pitching in the channel</b> 21.0 (overall 73.7)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_6380716_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_6380716_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 422,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 10.606060606060606,
+    "area": "leg (41% of runs)",
+    "short": null,
+    "top_out": "LBW (67%)"
+   },
+   "note": "No Test balls against spin. These figures are 422 balls of first-class cricket (Ranji Trophy, A-team and tour matches, Irani Cup), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 422,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Ranji Trophy",
+     "A-team and tour matches",
+     "Irani Cup",
+     "Duleep Trophy"
+    ]
+   }
+  },
+  {
+   "bid": "5181038",
+   "name": "Nitish Kumar Reddy",
+   "sub": "Middle order",
+   "balls": 296,
+   "plan": "Lowest average v spin: <b>full</b> 26.0 · <b>pitching outside off</b> 13.5 (overall 40.8).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 26.0 · <b>pitching outside off</b> 13.5 (overall 40.8)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off",
+    "spare": "Backward point"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_5181038_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Square leg"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_5181038_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 2,
+     "spare_name": "Backward point"
+    }
+   ],
+   "threat": {
+    "balls": 296,
+    "n_out": 6,
+    "bpd": 49.333333333333336,
+    "false_pct": 17.088607594936708,
+    "area": "off (50% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (50%)"
+   },
+   "note": "Short Test record against spin (198 balls). These figures add 98 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 198,
+    "fc": 98,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "5460174",
+   "name": "Sai Sudharsan",
+   "sub": "Top order",
+   "balls": 432,
+   "plan": "Lowest average v spin: <b>good length</b> 36.0 · <b>pitching outside leg</b> 16.3 (overall 40.2).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 36.0 · <b>pitching outside leg</b> 16.3 (overall 40.2)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Backward square leg",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_5460174_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_5460174_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 432,
+    "n_out": 5,
+    "bpd": 86.4,
+    "false_pct": 18.706697459584294,
+    "area": "leg (51% of runs)",
+    "short": null,
+    "top_out": "LBW (40%)"
+   }
+  },
+  {
+   "bid": "2540053",
+   "name": "Sarfaraz Khan",
+   "sub": "Middle order",
+   "balls": 323,
+   "plan": "Lowest average v spin: <b>full</b> 26.3 · <b>pitching outside off</b> 20.3 (overall 35.0) · <b>drifting in</b> 17.5 (straight 56.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 26.3 · <b>pitching outside off</b> 20.3 (overall 35.0)"
+    },
+    {
+     "label": "Movement",
+     "text": "<b>drifting in</b> 17.5 (straight 56.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Deep backward square leg",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_2540053_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_2540053_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.9,
+       "label": "Deep backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 323,
+    "n_out": 7,
+    "bpd": 46.142857142857146,
+    "false_pct": 14.551083591331269,
+    "area": "leg (64% of runs)",
+    "short": null,
+    "top_out": "Caught behind (43%)"
+   }
+  },
+  {
+   "bid": "2710025",
+   "name": "Jasprit Bumrah",
+   "sub": "Lower order",
+   "balls": 323,
+   "plan": "Lowest average v spin: <b>good length</b> 6.8 · <b>pitching in line</b> 6.5 (overall 13.2).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 6.8 · <b>pitching in line</b> 6.5 (overall 13.2)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_2710025_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    }
+   ],
+   "threat": {
+    "balls": 323,
+    "n_out": 8,
+    "bpd": 40.375,
+    "false_pct": 21.923076923076923,
+    "area": "leg (49% of runs)",
+    "short": null,
+    "top_out": "Caught behind (38%)"
+   },
+   "note": "Short Test record against spin (288 balls). These figures add 35 balls of first-class cricket (A-team and tour matches), 2014.",
+   "fc": {
+    "test": 288,
+    "fc": 35,
+    "first": 2014,
+    "last": 2014,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "6380434",
+   "name": "Anshul Kamboj",
+   "sub": "Middle order",
+   "balls": 235,
+   "plan": "Lowest average v spin: <b>good length</b> 6.3 · <b>pitching in line</b> 12.0 (overall 16.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 6.3 · <b>pitching in line</b> 12.0 (overall 16.3)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_6380434_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Square leg"
+    }
+   ],
+   "threat": {
+    "balls": 235,
+    "n_out": 9,
+    "bpd": 26.11111111111111,
+    "false_pct": 24.51923076923077,
+    "area": "leg (63% of runs)",
+    "short": null,
+    "top_out": "Bowled (33%)"
+   },
+   "note": "Short Test record against spin (5 balls). These figures add 230 balls of first-class cricket (A-team and tour matches, Duleep Trophy, Ranji Trophy), 2025 to 2026.",
+   "fc": {
+    "test": 5,
+    "fc": 230,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "Duleep Trophy",
+     "Ranji Trophy",
+     "Irani Cup"
+    ]
+   }
+  },
+  {
+   "bid": "6380435",
+   "name": "Manav Suthar",
+   "sub": "Lower order",
+   "balls": 339,
+   "plan": "Lowest average v spin: <b>good length</b> 10.0 · <b>pitching in the channel</b> 10.0 (overall 20.3).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 10.0 · <b>pitching in the channel</b> 10.0 (overall 20.3)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Fine leg"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_6380435_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Backward point"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_6380435_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Fine leg"
+    }
+   ],
+   "threat": {
+    "balls": 339,
+    "n_out": 7,
+    "bpd": 48.42857142857143,
+    "false_pct": 18.092105263157894,
+    "area": "straight (35% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (43%)"
+   },
+   "note": "Short Test record against spin (103 balls). These figures add 236 balls of first-class cricket (Irani Cup, A-team and tour matches, County Championship), 2025 to 2026.",
+   "fc": {
+    "test": 103,
+    "fc": 236,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "Irani Cup",
+     "A-team and tour matches",
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "6381489",
+   "name": "Harsh Dubey",
+   "sub": "",
+   "balls": 264,
+   "plan": "Lowest average v spin: <b>full</b> 154.0 · <b>pitching in line</b> 49.0 (overall 206.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 154.0 · <b>pitching in line</b> 49.0 (overall 206.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Cover"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_6381489_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Cover"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_6381489_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 2,
+     "spare_name": "Cover"
+    }
+   ],
+   "threat": {
+    "balls": 264,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 17.194570135746606,
+    "area": "leg (58% of runs)",
+    "short": null,
+    "top_out": "LBW (100%)"
+   },
+   "note": "No Test balls against spin. These figures are 264 balls of first-class cricket (A-team and tour matches, Duleep Trophy, Irani Cup), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 264,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "Duleep Trophy",
+     "Irani Cup",
+     "Ranji Trophy"
+    ]
+   }
+  },
+  {
+   "bid": "3630025",
+   "name": "Arshdeep Singh",
+   "sub": "",
+   "balls": 18,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 18,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 22.22222222222222,
+    "area": "leg (84% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   },
+   "note": "No Test balls against spin. These figures are 18 balls of first-class cricket (County Championship), 2023.",
+   "fc": {
+    "test": 0,
+    "fc": 18,
+    "first": 2023,
+    "last": 2023,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "3550474",
+   "name": "Prasidh Krishna",
+   "sub": "Lower order",
+   "balls": 38,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 38,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 40.0,
+    "area": "leg (62% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   },
+   "note": "Short Test record against spin (21 balls). These figures add 17 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 21,
+    "fc": 17,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3060009",
+   "name": "Kuldeep Yadav",
+   "sub": "Lower order",
+   "balls": 612,
+   "plan": "Lowest average v spin: <b>full</b> 15.5 · <b>pitching in line</b> 8.3 (overall 17.0).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>full</b> 15.5 · <b>pitching in line</b> 8.3 (overall 17.0)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3060009_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 6,
+     "spare_name": "Mid-on"
+    },
+    {
+     "label": "Once set",
+     "file": "spin_3060009_1.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 45.0,
+       "radius": 0.55,
+       "label": "Extra cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 612,
+    "n_out": 10,
+    "bpd": 61.2,
+    "false_pct": 15.806988352745424,
+    "area": "off (48% of runs)",
+    "short": null,
+    "top_out": "LBW (40%)"
+   }
+  },
+  {
+   "bid": "3550471",
+   "name": "Ishan Kishan",
+   "sub": "Middle order",
+   "balls": 126,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3550471_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 126,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 5.555555555555555,
+    "area": "leg (51% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   },
+   "note": "Short Test record against spin (47 balls). These figures add 79 balls of first-class cricket (County Championship), 2025.",
+   "fc": {
+    "test": 47,
+    "fc": 79,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "4352295",
+   "name": "Akash Deep",
+   "sub": "Lower order",
+   "balls": 139,
+   "plan": "Lowest average v spin: <b>good length</b> 5.8 · <b>pitching outside off</b> 11.0 (overall 8.6).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 5.8 · <b>pitching outside off</b> 11.0 (overall 8.6)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_4352295_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Point"
+    }
+   ],
+   "threat": {
+    "balls": 139,
+    "n_out": 8,
+    "bpd": 17.375,
+    "false_pct": 36.92307692307692,
+    "area": "leg (58% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (50%)"
+   },
+   "note": "Short Test record against spin (95 balls). These figures add 44 balls of first-class cricket (A-team and tour matches), 2026.",
+   "fc": {
+    "test": 95,
+    "fc": 44,
+    "first": 2026,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3110059",
+   "name": "Mohammed Siraj",
+   "sub": "Lower order",
+   "balls": 213,
+   "plan": "Lowest average v spin: <b>good length</b> 3.0 · <b>pitching in line</b> 2.4 (overall 6.2).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 3.0 · <b>pitching in line</b> 2.4 (overall 6.2)"
+    }
+   ],
+   "field": null,
+   "fields": [
+    {
+     "label": "Early — first 30 balls",
+     "file": "spin_3110059_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.1,
+       "label": "Silly point",
+       "tag": "stock"
+      },
+      {
+       "angle": 90.0,
+       "radius": 0.5,
+       "label": "Point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.5,
+       "label": "Midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 5,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 213,
+    "n_out": 15,
+    "bpd": 14.2,
+    "false_pct": 26.767676767676768,
+    "area": "leg (57% of runs)",
+    "short": null,
+    "top_out": "LBW (33%)"
+   },
+   "note": "Short Test record against spin (194 balls). These figures add 19 balls of first-class cricket (A-team and tour matches), 2018 to 2020.",
+   "fc": {
+    "test": 194,
+    "fc": 19,
+    "first": 2018,
+    "last": 2020,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "5181028",
+   "name": "Gurnoor Brar",
+   "sub": "Lower order",
+   "balls": 66,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 66,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 26.19047619047619,
+    "area": "off (57% of runs)",
+    "short": null,
+    "top_out": "Run Out (33%)"
+   },
+   "note": "Short Test record against spin (10 balls). These figures add 56 balls of first-class cricket (A-team and tour matches, Irani Cup, Duleep Trophy), 2025 to 2026.",
+   "fc": {
+    "test": 10,
+    "fc": 56,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "Irani Cup",
+     "Duleep Trophy"
+    ]
+   }
+  }
+ ]
+}

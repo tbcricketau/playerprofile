@@ -1,0 +1,928 @@
+{
+ "opp": "india_test",
+ "group": "leg_spin",
+ "label": "leg spin",
+ "min_balls": 60,
+ "rows": [
+  {
+   "bid": "3760026",
+   "name": "Rishabh Pant",
+   "sub": "Middle order",
+   "balls": 153,
+   "plan": "Lowest average v leg spin: <b>good length</b> 33.0 · <b>pitching wide outside off</b> 34.5 (overall 51.7).",
+   "facts": [
+    {
+     "label": "Lowest average",
+     "text": "<b>good length</b> 33.0 · <b>pitching wide outside off</b> 34.5 (overall 51.7)"
+    }
+   ],
+   "field": {
+    "set": "stock field",
+    "move": "Long-off",
+    "spare": ""
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "leg_spin_3760026_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 18.0,
+       "radius": 0.92,
+       "label": "Long-off",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": null,
+     "spare_name": ""
+    }
+   ],
+   "threat": {
+    "balls": 153,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 15.894039735099337,
+    "area": "leg (50% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   }
+  },
+  {
+   "bid": "2710012",
+   "name": "KL Rahul",
+   "sub": "Opener",
+   "balls": 103,
+   "plan": null,
+   "facts": [],
+   "field": {
+    "set": "stock field",
+    "move": "Short leg",
+    "spare": "Third man"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "leg_spin_2710012_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 150.0,
+       "radius": 0.5,
+       "label": "Third man",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Third man"
+    }
+   ],
+   "threat": {
+    "balls": 103,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 7.865168539325842,
+    "area": "leg (52% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   }
+  },
+  {
+   "bid": "880086",
+   "name": "Ravindra Jadeja",
+   "sub": "Middle order",
+   "balls": 212,
+   "plan": null,
+   "facts": [],
+   "field": {
+    "set": "stock field",
+    "move": "Backward square leg",
+    "spare": "Cover"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "leg_spin_880086_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 3,
+     "spare_name": "Cover"
+    }
+   ],
+   "threat": {
+    "balls": 212,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 4.265402843601896,
+    "area": "straight (41% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "Short Test record against leg spin (207 balls). These figures add 5 balls of first-class cricket (A-team and tour matches), 2026.",
+   "fc": {
+    "test": 207,
+    "fc": 5,
+    "first": 2026,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3630016",
+   "name": "Shubman Gill",
+   "sub": "Top order",
+   "balls": 127,
+   "plan": null,
+   "facts": [],
+   "field": {
+    "set": "stock field",
+    "move": "Backward square leg",
+    "spare": "Third man"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "leg_spin_3630016_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": -105.0,
+       "radius": 0.52,
+       "label": "Backward square leg",
+       "tag": "change"
+      },
+      {
+       "angle": -24.0,
+       "radius": 0.5,
+       "label": "Mid-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.9,
+       "label": "Deep square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 150.0,
+       "radius": 0.5,
+       "label": "Third man",
+       "tag": "stock"
+      }
+     ],
+     "spare": 8,
+     "spare_name": "Third man"
+    }
+   ],
+   "threat": {
+    "balls": 127,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 8.849557522123893,
+    "area": "leg (45% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "Short Test record against leg spin (86 balls). These figures add 41 balls of first-class cricket (A-team and tour matches), 2018 to 2020.",
+   "fc": {
+    "test": 86,
+    "fc": 41,
+    "first": 2018,
+    "last": 2020,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3630214",
+   "name": "Yashasvi Jaiswal",
+   "sub": "Opener",
+   "balls": 141,
+   "plan": null,
+   "facts": [],
+   "field": {
+    "set": "stock field",
+    "move": "",
+    "spare": "Mid-off"
+   },
+   "fields": [
+    {
+     "label": "Once set",
+     "file": "leg_spin_3630214_0.png",
+     "fielders": [
+      {
+       "angle": 162.0,
+       "radius": 0.3,
+       "label": "Slip 1",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.17,
+       "label": "Short leg",
+       "tag": "stock"
+      },
+      {
+       "angle": 105.0,
+       "radius": 0.52,
+       "label": "Backward point",
+       "tag": "stock"
+      },
+      {
+       "angle": 55.0,
+       "radius": 0.5,
+       "label": "Cover",
+       "tag": "stock"
+      },
+      {
+       "angle": 24.0,
+       "radius": 0.5,
+       "label": "Mid-off",
+       "tag": "stock"
+      },
+      {
+       "angle": -18.0,
+       "radius": 0.92,
+       "label": "Long-on",
+       "tag": "stock"
+      },
+      {
+       "angle": -58.0,
+       "radius": 0.9,
+       "label": "Deep midwicket",
+       "tag": "stock"
+      },
+      {
+       "angle": -90.0,
+       "radius": 0.5,
+       "label": "Square leg",
+       "tag": "stock"
+      },
+      {
+       "angle": -145.0,
+       "radius": 0.5,
+       "label": "Fine leg",
+       "tag": "stock"
+      }
+     ],
+     "spare": 4,
+     "spare_name": "Mid-off"
+    }
+   ],
+   "threat": {
+    "balls": 141,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 12.76595744680851,
+    "area": "off (49% of runs)",
+    "short": null,
+    "top_out": "Caught (100%)"
+   },
+   "note": "Short Test record against leg spin (116 balls). These figures add 25 balls of first-class cricket (A-team and tour matches), 2025 to 2026.",
+   "fc": {
+    "test": 116,
+    "fc": 25,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3060051",
+   "name": "Washington Sundar",
+   "sub": "Lower order",
+   "balls": 86,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 86,
+    "n_out": 2,
+    "bpd": null,
+    "false_pct": 14.117647058823529,
+    "area": "leg (47% of runs)",
+    "short": null,
+    "top_out": "Caught (100%)"
+   },
+   "note": "Short Test record against leg spin (6 balls). These figures add 80 balls of first-class cricket (County Championship, A-team and tour matches), 2022 to 2026.",
+   "fc": {
+    "test": 6,
+    "fc": 80,
+    "first": 2022,
+    "last": 2026,
+    "comps": [
+     "County Championship",
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3630218",
+   "name": "Dhruv Jurel",
+   "sub": "Middle order",
+   "balls": 73,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 73,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 9.58904109589041,
+    "area": "leg (48% of runs)",
+    "short": null,
+    "top_out": "Caught behind (100%)"
+   },
+   "note": "Short Test record against leg spin (14 balls). These figures add 59 balls of first-class cricket (A-team and tour matches), 2025 to 2026.",
+   "fc": {
+    "test": 14,
+    "fc": 59,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "2730089",
+   "name": "Axar Patel",
+   "sub": "Lower order",
+   "balls": 109,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 109,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 5.747126436781609,
+    "area": "leg (63% of runs)",
+    "short": null,
+    "top_out": "Bowled (100%)"
+   },
+   "note": "Short Test record against leg spin (87 balls). These figures add 22 balls of first-class cricket (A-team and tour matches), 2014 to 2015.",
+   "fc": {
+    "test": 87,
+    "fc": 22,
+    "first": 2014,
+    "last": 2015,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "4352110",
+   "name": "Devdutt Padikkal",
+   "sub": "Top order",
+   "balls": 17,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 17,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 7.6923076923076925,
+    "area": "off (83% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "No Test balls against leg spin. These figures are 17 balls of first-class cricket (A-team and tour matches), 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 17,
+    "first": 2026,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "6380716",
+   "name": "Saransh Jain",
+   "sub": "Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "5181038",
+   "name": "Nitish Kumar Reddy",
+   "sub": "Middle order",
+   "balls": 28,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 28,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 12.5,
+    "area": "leg (67% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "Short Test record against leg spin (6 balls). These figures add 22 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 6,
+    "fc": 22,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "5460174",
+   "name": "Sai Sudharsan",
+   "sub": "Top order",
+   "balls": 17,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 17,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 0.0,
+    "area": "leg (81% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "No Test balls against leg spin. These figures are 17 balls of first-class cricket (A-team and tour matches, County Championship), 2024 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 17,
+    "first": 2024,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "2540053",
+   "name": "Sarfaraz Khan",
+   "sub": "Middle order",
+   "balls": 62,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 62,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 14.516129032258064,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "Short Test record against leg spin (47 balls). These figures add 15 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 47,
+    "fc": 15,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "2710025",
+   "name": "Jasprit Bumrah",
+   "sub": "Lower order",
+   "balls": 57,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 57,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 42.857142857142854,
+    "area": "leg (46% of runs)",
+    "short": null,
+    "top_out": "Caught behind (100%)"
+   },
+   "note": "Short Test record against leg spin (35 balls). These figures add 22 balls of first-class cricket (A-team and tour matches), 2014.",
+   "fc": {
+    "test": 35,
+    "fc": 22,
+    "first": 2014,
+    "last": 2014,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "6380434",
+   "name": "Anshul Kamboj",
+   "sub": "Middle order",
+   "balls": 25,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 25,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 25.0,
+    "area": "leg (55% of runs)",
+    "short": null,
+    "top_out": "LBW (100%)"
+   },
+   "note": "No Test balls against leg spin. These figures are 25 balls of first-class cricket (A-team and tour matches, Duleep Trophy), 2025 to 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 25,
+    "first": 2025,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "Duleep Trophy"
+    ]
+   }
+  },
+  {
+   "bid": "6380435",
+   "name": "Manav Suthar",
+   "sub": "Lower order",
+   "balls": 8,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 8,
+    "n_out": 1,
+    "bpd": null,
+    "false_pct": 0.0,
+    "area": "straight (83% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (100%)"
+   },
+   "note": "No Test balls against leg spin. These figures are 8 balls of first-class cricket (County Championship), 2026.",
+   "fc": {
+    "test": 0,
+    "fc": 8,
+    "first": 2026,
+    "last": 2026,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "6381489",
+   "name": "Harsh Dubey",
+   "sub": "",
+   "balls": 28,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 28,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 13.636363636363637,
+    "area": "straight (47% of runs)",
+    "short": null,
+    "top_out": null
+   },
+   "note": "No Test balls against leg spin. These figures are 28 balls of first-class cricket (A-team and tour matches), 2025.",
+   "fc": {
+    "test": 0,
+    "fc": 28,
+    "first": 2025,
+    "last": 2025,
+    "comps": [
+     "A-team and tour matches"
+    ]
+   }
+  },
+  {
+   "bid": "3630025",
+   "name": "Arshdeep Singh",
+   "sub": "",
+   "balls": 9,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 9,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 33.333333333333336,
+    "area": "leg (92% of runs)",
+    "short": null,
+    "top_out": "Caught in the field (67%)"
+   },
+   "note": "No Test balls against leg spin. These figures are 9 balls of first-class cricket (County Championship), 2023.",
+   "fc": {
+    "test": 0,
+    "fc": 9,
+    "first": 2023,
+    "last": 2023,
+    "comps": [
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "3550474",
+   "name": "Prasidh Krishna",
+   "sub": "Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "3060009",
+   "name": "Kuldeep Yadav",
+   "sub": "Lower order",
+   "balls": 96,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 96,
+    "n_out": 3,
+    "bpd": null,
+    "false_pct": 23.80952380952381,
+    "area": "off (48% of runs)",
+    "short": null,
+    "top_out": "LBW (33%)"
+   },
+   "note": "Short Test record against leg spin (38 balls). These figures add 58 balls of first-class cricket (A-team and tour matches, County Championship), 2018 to 2026.",
+   "fc": {
+    "test": 38,
+    "fc": 58,
+    "first": 2018,
+    "last": 2026,
+    "comps": [
+     "A-team and tour matches",
+     "County Championship"
+    ]
+   }
+  },
+  {
+   "bid": "3550471",
+   "name": "Ishan Kishan",
+   "sub": "Middle order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "4352295",
+   "name": "Akash Deep",
+   "sub": "Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  },
+  {
+   "bid": "3110059",
+   "name": "Mohammed Siraj",
+   "sub": "Lower order",
+   "balls": 13,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": {
+    "balls": 13,
+    "n_out": 0,
+    "bpd": null,
+    "false_pct": 38.46153846153846,
+    "area": null,
+    "short": null,
+    "top_out": null
+   }
+  },
+  {
+   "bid": "5181028",
+   "name": "Gurnoor Brar",
+   "sub": "Lower order",
+   "balls": 0,
+   "plan": null,
+   "facts": [],
+   "field": null,
+   "fields": [],
+   "threat": null
+  }
+ ]
+}
